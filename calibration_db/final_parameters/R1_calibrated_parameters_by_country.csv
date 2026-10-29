@@ -1,0 +1,86 @@
+"crop","country","units","sow_offset","fert_factor","P1","P5","G2","G3","P2R","G1","G4","NODWT","LAXS","B01ND","B12ND","LLIFA","BR1FX"
+"Maize","Benin",9,10,1,210,600,520,7,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Burkina Faso",13,26,0.75,225,600,520,7.5,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Cameroon",10,30,1,225,675,520,7.5,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Côte d'Ivoire",13,-20,1,218,600,520,6.8,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Gambia",3,-30,1.25,280,707,591,7.5,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Ghana",16,-11,0.75,225,600,520,7,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Guinea",7,0,1,267,600,520,7,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Guinea-Bissau",7,10,1,232,688,749,8.19,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Liberia",7,-30,1,225,600,520,6.6,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Mali",7,-20,1,225,600,520,6.2,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Mauritania",9,10,1,232,760,616,8.8,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Niger",7,22,0.75,265,670,540,6.8,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Nigeria",36,-8,1,225,600,520,7.4,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Senegal",14,-15,0.875,225,733,563,7.25,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Sierra Leone",3,-30,0.75,225,600,520,7,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","Togo",5,6,1,200,600,520,7,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Maize","West Africa",156,-8,1,225,600,520,7,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Rice","Benin",9,20,1,352.9,430,0.018,NA,45,53,NA,NA,NA,NA,NA,NA,NA
+"Rice","Burkina Faso",13,30,1,352.9,335,0.018,NA,49.5,53,NA,NA,NA,NA,NA,NA,NA
+"Rice","Cameroon",10,8,0.825,350.7,291,0.01625,NA,47.1,42.4,NA,NA,NA,NA,NA,NA,NA
+"Rice","Côte d'Ivoire",13,-20,1.25,320,410,0.0175,NA,30.8,60,NA,NA,NA,NA,NA,NA,NA
+"Rice","Gambia",3,20,1.25,388.5,367.8,0.016,NA,44.6,64,NA,NA,NA,NA,NA,NA,NA
+"Rice","Ghana",16,-18.5,1,313.45,395,0.0195,NA,44.55,55.5,NA,NA,NA,NA,NA,NA,NA
+"Rice","Guinea",7,-10,0.75,290,406,0.027,NA,50,55,NA,NA,NA,NA,NA,NA,NA
+"Rice","Guinea-Bissau",7,-20,1,339,364.6,0.0285,NA,20.7,55,NA,NA,NA,NA,NA,NA,NA
+"Rice","Liberia",14,15,1.25,319.95,359.3,0.0175,NA,44.6,53,NA,NA,NA,NA,NA,NA,NA
+"Rice","Mali",8,8,1.25,364.2,410,0.02925,NA,50,54,NA,NA,NA,NA,NA,NA,NA
+"Rice","Mauritania",8,26.5,1,371,510,0.03,NA,58,62,NA,NA,NA,NA,NA,NA,NA
+"Rice","Niger",7,0,0.8,400,377,0.029,NA,54.6,63,NA,NA,NA,NA,NA,NA,NA
+"Rice","Nigeria",36,-6,1.115,310.15,369.7,0.0175,NA,34.8,55.2,NA,NA,NA,NA,NA,NA,NA
+"Rice","Senegal",14,-4,1.2,338.45,340.1,0.0215,NA,34.75,62,NA,NA,NA,NA,NA,NA,NA
+"Rice","Sierra Leone",3,-19,1.25,310,454,0.0188,NA,25,59,NA,NA,NA,NA,NA,NA,NA
+"Rice","Togo",5,6,1.05,322.6,326,0.0191,NA,44.6,50,NA,NA,NA,NA,NA,NA,NA
+"Rice","West Africa",163,0,1,323,367.8,0.0195,NA,44.6,55,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Benin",9,-20,0.75,495,420,1.2,NA,NA,10,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Burkina Faso",13,-30,0.75,495,420,1.2,NA,NA,8,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Cameroon",10,-30,1,487.5,420,1.2,NA,NA,5,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Côte d'Ivoire",13,-30,0.75,495,420,1.2,NA,NA,0.8,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Gambia",3,-30,0.75,480,420,1.2,NA,NA,2,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Ghana",16,-30,0.75,480,420,1.2,NA,NA,2,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Guinea",7,-10,0.75,495,460,1.2,NA,NA,0.8,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Guinea-Bissau",7,-15,1,440,500,2.5,NA,NA,11,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Liberia",7,-30,0.75,420,420,1.2,NA,NA,2,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Mali",8,-2.5,0.875,460,476,1.2,NA,NA,10.5,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Mauritania",11,-15,1,495,484,1.2,NA,NA,5,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Niger",7,-30,1,350,476,1.2,NA,NA,14,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Nigeria",36,-25,1,480,420,1.2,NA,NA,2,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Senegal",14,-30,1,400,420,1.2,NA,NA,14,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Sierra Leone",3,-30,1,400,420,1.2,NA,NA,14,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","Togo",5,-30,1.25,495,420,1.2,NA,NA,0.8,NA,NA,NA,NA,NA,NA,NA
+"Sorghum","West Africa",159,-30,0.75,480,420,1.2,NA,NA,6,NA,NA,NA,NA,NA,NA,NA
+"PearlMillet","Benin",8,15,0.75,325,115,NA,NA,60,1.3,1.66,NA,NA,NA,NA,NA,NA
+"PearlMillet","Burkina Faso",13,20,0.75,240,115,NA,NA,530,1.7,3.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Cameroon",10,-2,0.75,220,115,NA,NA,10,1,1.58,NA,NA,NA,NA,NA,NA
+"PearlMillet","Côte d'Ivoire",12,-10,0.75,200,115,NA,NA,10,0.5,1.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Gambia",3,-20,0.75,220,157,NA,NA,60,1.3,10.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Ghana",15,-24,0.75,200,120,NA,NA,10,0.5,1.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Guinea",7,-18,0.75,266,120,NA,NA,60,2.5,1.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Guinea-Bissau",7,-10,1,320,260,NA,NA,260,1.9,9.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Liberia",5,-30,1.25,325,115,NA,NA,210,0.5,2.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Mali",8,0,1,245,212,NA,NA,445,0.65,1.7,NA,NA,NA,NA,NA,NA
+"PearlMillet","Mauritania",7,6,0.75,310,160,NA,NA,490,0.6,0.73,NA,NA,NA,NA,NA,NA
+"PearlMillet","Niger",7,6,0.75,290,164,NA,NA,350,2.1,5.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Nigeria",34,-3,0.75,220,115,NA,NA,60,0.5,1.66,NA,NA,NA,NA,NA,NA
+"PearlMillet","Senegal",14,-16,0.75,230,120,NA,NA,35,1.2,3.58,NA,NA,NA,NA,NA,NA
+"PearlMillet","Sierra Leone",3,-30,0.75,240,115,NA,NA,260,1.7,10.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","Togo",5,-20,0.75,325,115,NA,NA,10,2.1,1.5,NA,NA,NA,NA,NA,NA
+"PearlMillet","West Africa",148,-10,0.75,240,115,NA,NA,60,0.9,1.66,NA,NA,NA,NA,NA,NA
+"Cassava","Benin",9,0,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,320,600,2.9
+"Cassava","Burkina Faso",13,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2.9
+"Cassava","Cameroon",10,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,302,600,2.45
+"Cassava","Côte d'Ivoire",13,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2
+"Cassava","Gambia",3,-20,1,NA,NA,NA,NA,NA,NA,NA,6,501,715.5,344,600,2.9
+"Cassava","Ghana",16,-20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2
+"Cassava","Guinea",7,-20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2.9
+"Cassava","Guinea-Bissau",7,0,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2
+"Cassava","Liberia",14,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,212,600,2.9
+"Cassava","Mali",8,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,80,600,2.9
+"Cassava","Mauritania",5,20,1,NA,NA,NA,NA,NA,NA,NA,3.9,401,715.5,344,600,2.9
+"Cassava","Niger",7,-20,1,NA,NA,NA,NA,NA,NA,NA,5.1,497,231,212,600,2.9
+"Cassava","Nigeria",36,0,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2.9
+"Cassava","Senegal",14,-20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2.9
+"Cassava","Sierra Leone",3,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2
+"Cassava","Togo",5,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2.9
+"Cassava","West Africa",160,20,1,NA,NA,NA,NA,NA,NA,NA,6,401,715.5,344,600,2.9

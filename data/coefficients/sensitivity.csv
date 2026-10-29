@@ -1,0 +1,48 @@
+crop,model,param,sensitivity,note
+Maize,MZCER048,P1,high,phenology; strong yield effect (grain-fill window)
+Maize,MZCER048,P2,medium,photoperiod
+Maize,MZCER048,P5,high,grain-fill duration & kernel weight
+Maize,MZCER048,G2,medium,potential kernels per plant
+Maize,MZCER048,G3,high,grain-fill rate
+Maize,MZCER048,PHINT,low,phyllochron / leaf area
+Rice,RICER048,P1,high,juvenile phase duration
+Rice,RICER048,P2R,medium,photoperiod sensitivity
+Rice,RICER048,P5,high,grain-fill duration
+Rice,RICER048,P2O,low,critical photoperiod
+Rice,RICER048,G1,high,spikelet number -> yield
+Rice,RICER048,G2,medium,single grain weight
+Rice,RICER048,G3,medium,tillering
+Rice,RICER048,PHINT,low,phyllochron
+Rice,RICER048,THOT,low,heat tolerance threshold
+Rice,RICER048,TCLDP,low,cold tolerance
+Rice,RICER048,TCLDF,low,cold tolerance
+Sorghum,SGCER048,P1,high,juvenile phase duration
+Sorghum,SGCER048,P2,medium,phase 2 duration
+Sorghum,SGCER048,P2O,low,critical photoperiod
+Sorghum,SGCER048,P2R,medium,photoperiod sensitivity
+Sorghum,SGCER048,P5,high,grain-fill duration
+Sorghum,SGCER048,G1,high,grain number
+Sorghum,SGCER048,G2,high,grain weight
+Sorghum,SGCER048,PHINT,low,phyllochron
+Millet,MLCER048,P1,high,juvenile phase duration
+Millet,MLCER048,P2O,low,critical photoperiod
+Millet,MLCER048,P2R,medium,photoperiod sensitivity
+Millet,MLCER048,P5,high,grain-fill duration
+Millet,MLCER048,G1,high,grain number
+Millet,MLCER048,G4,high,grain weight / partitioning
+Millet,MLCER048,PHINT,low,phyllochron
+Cassava,CSYCA048,B01ND,high,thermal time to first branching (phenology)
+Cassava,CSYCA048,B12ND,medium,branching interval
+Cassava,CSYCA048,B23ND,medium,branching interval
+Cassava,CSYCA048,B34ND,medium,branching interval
+Cassava,CSYCA048,BR1FX,medium,fork number
+Cassava,CSYCA048,BR2FX,medium,fork number
+Cassava,CSYCA048,BR3FX,medium,fork number
+Cassava,CSYCA048,BR4FX,medium,fork number
+Cassava,CSYCA048,LAXS,high,max leaf size -> canopy/yield
+Cassava,CSYCA048,SLAS,medium,specific leaf area
+Cassava,CSYCA048,LLIFA,medium,leaf life
+Cassava,CSYCA048,LPEFR,low,petiole fraction
+Cassava,CSYCA048,LNSLP,low,leaf N slope
+Cassava,CSYCA048,NODWT,medium,node weight
+Cassava,CSYCA048,NODLT,low,node length

@@ -1,0 +1,2 @@
+"crop","unit","n","n_grids","n_years","sim_mean","obs_mean","R2","r","d","MAE","RMSE","nRMSE","NSE","PBIAS","pct_within_30"
+"Rice","domain",22700,1499,39,1863.8,1944.3,0.0922,0.3037,0.5593,875.0028,1305.9019,67.1641,-0.103,-4.1416,43.4

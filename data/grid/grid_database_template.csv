@@ -1,0 +1,6 @@
+grid_id,crop,cultivar,cultivar_name,soil_id,weather,plant_date,irrigation,nitrogen,plant_pop,row_spacing,plant_depth,lat,lon,elev
+G0001,Maize,IB0035,McCurdy8401,IBMZ910014,UFGA,1982-03-27,automatic,none,7.2,61,5,29.63,-82.37,10
+G0002,Maize,IB0035,McCurdy8401,IBMZ910014,UFGA,1982-03-27,rainfed,none,7.2,61,5,29.63,-82.37,10
+G0003,Rice,IB0020,RD23,IBRI910024,DTSP,1985-09-03,automatic,automatic,-99,20,2,14.2,100.6,5
+G0004,Cassava,UC0006,MCol1684,CCPA000030,CCPA,1978-12-15,automatic,none,1.0,100,20,3.52,-76.35,423
+G0005,PearlMillet,IB0001,GAM73,IBML910059,ITHY,1982-07-01,rainfed,none,15,50,3,13.1,1.5,300

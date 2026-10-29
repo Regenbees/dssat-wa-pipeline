@@ -1,0 +1,67 @@
+# =============================================================================
+# dssat-autocal configuration (example)
+# Copy to config/config.yaml and edit paths/values for your experiment.
+# Windows paths: use forward slashes or double backslashes.
+# =============================================================================
+
+dssat:
+  install_dir: "C:/DSSAT48"
+  executable:  "DSCSM048.EXE"
+  module:      "MZCER048"     # crop model code. Maize=MZCER048, Wheat=WHCER048,
+                              # Rice=RICER048, Soybean=CRGRO048, etc.
+  batch_crop:  "MAIZE"        # label written into DSSBatch.v48 (cosmetic)
+
+experiment:
+  # The experiment file (FileX) describing treatments = grid cells.
+  filex: "C:/DSSAT48/Maize/UFGA8201.MZX"
+  # Treatment numbers to simulate (one per grid cell / trial).
+  treatments: [1, 2, 3, 4]
+
+  # Weather files to stage into the run dir. Leave empty [] to let DSSAT find
+  # them in its standard C:/DSSAT48/Weather folder.
+  weather_files: []
+
+  cultivar:
+    file:     "C:/DSSAT48/Genotype/MZCER048.CUL"
+    var_code: "IB0011"        # the VAR# whose coefficients you calibrate
+
+  # Optional. Omit this whole block if you are not calibrating soil.
+  soil:
+    file:    "C:/DSSAT48/Soil/SOIL.SOL"
+    soil_id: "IBMZ910014"
+
+observations:
+  path: "data/observations/sample_observations.csv"
+  key:     "TRNO"             # column in the CSV that identifies each grid cell
+  sim_key: "TRNO"             # column in Summary.OUT to join on (usually TRNO)
+
+# Which simulated outputs to compare against which observed columns.
+# sim  = a column name in Summary.OUT (HWAM=yield kg/ha, MDAT=maturity date,
+#        ADAT=anthesis date, CWAM=biomass, LAIX=max LAI, ...).
+# obs  = the matching column in the observations CSV.
+# weight = relative importance when combining into a single objective.
+targets:
+  - { sim: "HWAM", obs: "yield_obs",    weight: 1.0 }
+  - { sim: "MDAT", obs: "maturity_obs", weight: 0.5 }
+
+# Parameters to vary. target = cultivar | ecotype | soil.
+# For soil, add  mode: scalar  (single value) or  mode: scale  (multiply every
+# layer of a depth-resolved property by the value).
+parameters:
+  - { name: "P1", target: "cultivar", min: 180, max: 260, step: 20 }
+  - { name: "P5", target: "cultivar", min: 680, max: 999, step: 40 }
+  - { name: "G2", target: "cultivar", min: 600, max: 1000, step: 100 }
+  - { name: "G3", target: "cultivar", min: 6.0, max: 12.0, step: 1.0 }
+  # Example soil parameter (uncomment and add the soil block above to use):
+  # - { name: "SLPF", target: "soil", min: 0.85, max: 1.0, step: 0.05, mode: "scalar" }
+
+calibration:
+  method:    "grid"    # grid | lhs | random
+  samples:   200       # number of draws for lhs/random (ignored by grid)
+  objective: "rmse"    # rmse | rrmse | mae | mbe | r2 | nse | d_index
+  seed:      42
+
+output:
+  work_dir:    "runs"
+  history_csv: "history/validation_history.csv"
+  best_json:   "history/best_parameters.json"

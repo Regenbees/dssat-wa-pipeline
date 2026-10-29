@@ -1,0 +1,192 @@
+crop,cultivar_code,cultivar_name,country,source_url,param,value
+Maize,LIT001,SAMMAZ-15,Nigeria,https://www.mdpi.com/2073-4395/10/6/871,P1,274.3
+Maize,LIT001,SAMMAZ-15,Nigeria,https://www.mdpi.com/2073-4395/10/6/871,P5,840.5
+Maize,LIT001,SAMMAZ-15,Nigeria,https://www.mdpi.com/2073-4395/10/6/871,G2,816.3
+Maize,LIT001,SAMMAZ-15,Nigeria,https://www.mdpi.com/2073-4395/10/6/871,G3,6.3
+Maize,LIT002,SAMMAZ-16,Nigeria,https://www.mdpi.com/2073-4395/10/6/872,P1,253.3
+Maize,LIT002,SAMMAZ-16,Nigeria,https://www.mdpi.com/2073-4395/10/6/872,P5,794.9
+Maize,LIT002,SAMMAZ-16,Nigeria,https://www.mdpi.com/2073-4395/10/6/872,G2,743.3
+Maize,LIT002,SAMMAZ-16,Nigeria,https://www.mdpi.com/2073-4395/10/6/872,G3,6.25
+Maize,LIT003,Brico,Niger,https://doi.org/10.1016/j.heliyon.2023.e17829,P1,176.1
+Maize,LIT003,Brico,Niger,https://doi.org/10.1016/j.heliyon.2023.e17829,P5,780.5
+Maize,LIT003,Brico,Niger,https://doi.org/10.1016/j.heliyon.2023.e17829,G2,689.1
+Maize,LIT003,Brico,Niger,https://doi.org/10.1016/j.heliyon.2023.e17829,G3,6.46
+Maize,LIT004,2014TZEY,Niger,https://doi.org/10.1016/j.heliyon.2023.e17830,P1,215.2
+Maize,LIT004,2014TZEY,Niger,https://doi.org/10.1016/j.heliyon.2023.e17830,P5,832.3
+Maize,LIT004,2014TZEY,Niger,https://doi.org/10.1016/j.heliyon.2023.e17830,G2,736
+Maize,LIT004,2014TZEY,Niger,https://doi.org/10.1016/j.heliyon.2023.e17830,G3,6.18
+Maize,LIT005,TZEEY-SRBC5,Senegal,https://doi.org/10.3390/agronomy9100639,P1,250
+Maize,LIT005,TZEEY-SRBC5,Senegal,https://doi.org/10.3390/agronomy9100639,P5,720
+Maize,LIT005,TZEEY-SRBC5,Senegal,https://doi.org/10.3390/agronomy9100639,G2,850
+Maize,LIT005,TZEEY-SRBC5,Senegal,https://doi.org/10.3390/agronomy9100639,G3,8
+Maize,LIT006,Obatanpa,Ghana,https://doi.org/10.3390/agronomy9100640,P1,280
+Maize,LIT006,Obatanpa,Ghana,https://doi.org/10.3390/agronomy9100640,P5,837
+Maize,LIT006,Obatanpa,Ghana,https://doi.org/10.3390/agronomy9100640,G2,540
+Maize,LIT006,Obatanpa,Ghana,https://doi.org/10.3390/agronomy9100640,G3,7.5
+Maize,LIT007,Obatanpa,Benin,https://doi.org/10.3389/fenvs.2019.00013,P1,210
+Maize,LIT007,Obatanpa,Benin,https://doi.org/10.3389/fenvs.2019.00013,P5,600
+Maize,LIT007,Obatanpa,Benin,https://doi.org/10.3389/fenvs.2019.00013,G2,520
+Maize,LIT007,Obatanpa,Benin,https://doi.org/10.3389/fenvs.2019.00013,G3,9.5
+Maize,LIT008,Obatanpa,Ghana,https://doi.org/10.3389/fpls.2017.00031,P1,280
+Maize,LIT008,Obatanpa,Ghana,https://doi.org/10.3389/fpls.2017.00031,P5,750
+Maize,LIT008,Obatanpa,Ghana,https://doi.org/10.3389/fpls.2017.00031,G2,591
+Maize,LIT008,Obatanpa,Ghana,https://doi.org/10.3389/fpls.2017.00031,G3,7.5
+Maize,LIT009,Pioneer,Côte d’Ivoire,https://link.springer.com/article/10.1007/s10113-019-01511-w#Tab4,P1,260
+Maize,LIT009,Pioneer,Côte d’Ivoire,https://link.springer.com/article/10.1007/s10113-019-01511-w#Tab4,P5,900
+Maize,LIT009,Pioneer,Côte d’Ivoire,https://link.springer.com/article/10.1007/s10113-019-01511-w#Tab4,G2,900
+Maize,LIT009,Pioneer,Côte d’Ivoire,https://link.springer.com/article/10.1007/s10113-019-01511-w#Tab4,G3,7
+PearlMillet,LIT001,Souna 3,Senegal,https://doi.org/10.1079/ab.2025.0011,P1,310
+PearlMillet,LIT001,Souna 3,Senegal,https://doi.org/10.1079/ab.2025.0011,P5,240
+PearlMillet,LIT001,Souna 3,Senegal,https://doi.org/10.1079/ab.2025.0011,G1,1.4
+PearlMillet,LIT001,Souna 3,Senegal,https://doi.org/10.1079/ab.2025.0011,G4,1.9
+PearlMillet,LIT002,SL 28,Senegal,https://doi.org/10.1079/ab.2025.0012,P1,310
+PearlMillet,LIT002,SL 28,Senegal,https://doi.org/10.1079/ab.2025.0012,P5,210
+PearlMillet,LIT002,SL 28,Senegal,https://doi.org/10.1079/ab.2025.0012,G1,1.2
+PearlMillet,LIT002,SL 28,Senegal,https://doi.org/10.1079/ab.2025.0012,G4,1.9
+PearlMillet,LIT003,SL 423,Senegal,https://doi.org/10.1079/ab.2025.0013,P1,310
+PearlMillet,LIT003,SL 423,Senegal,https://doi.org/10.1079/ab.2025.0013,P5,230
+PearlMillet,LIT003,SL 423,Senegal,https://doi.org/10.1079/ab.2025.0013,G1,1
+PearlMillet,LIT003,SL 423,Senegal,https://doi.org/10.1079/ab.2025.0013,G4,1.9
+PearlMillet,LIT004,Thialack 2,Senegal,https://doi.org/10.1079/ab.2025.0014,P1,240
+PearlMillet,LIT004,Thialack 2,Senegal,https://doi.org/10.1079/ab.2025.0014,P5,260
+PearlMillet,LIT004,Thialack 2,Senegal,https://doi.org/10.1079/ab.2025.0014,G1,0.7
+PearlMillet,LIT004,Thialack 2,Senegal,https://doi.org/10.1079/ab.2025.0014,G4,1.9
+PearlMillet,LIT005,CIVT,Niger,https://doi.org/10.1080/15427528.2022.2048764,P1,180
+PearlMillet,LIT005,CIVT,Niger,https://doi.org/10.1080/15427528.2022.2048764,P5,326
+PearlMillet,LIT005,CIVT,Niger,https://doi.org/10.1080/15427528.2022.2048764,G1,0.5
+PearlMillet,LIT005,CIVT,Niger,https://doi.org/10.1080/15427528.2022.2048764,G4,0.61
+PearlMillet,LIT006,ZATIB,Niger,https://doi.org/10.1080/15427528.2022.2048765,P1,400
+PearlMillet,LIT006,ZATIB,Niger,https://doi.org/10.1080/15427528.2022.2048765,P5,120.8
+PearlMillet,LIT006,ZATIB,Niger,https://doi.org/10.1080/15427528.2022.2048765,G1,2.5
+PearlMillet,LIT006,ZATIB,Niger,https://doi.org/10.1080/15427528.2022.2048765,G4,12
+PearlMillet,LIT007,HKP,Niger,https://doi.org/10.1080/15427528.2022.2048766,P1,325
+PearlMillet,LIT007,HKP,Niger,https://doi.org/10.1080/15427528.2022.2048766,P5,114.8
+PearlMillet,LIT007,HKP,Niger,https://doi.org/10.1080/15427528.2022.2048766,G1,2.5
+PearlMillet,LIT007,HKP,Niger,https://doi.org/10.1080/15427528.2022.2048766,G4,1.66
+PearlMillet,LIT008,H80-10 GR,Niger,https://doi.org/10.1080/15427528.2022.2048767,P1,290
+PearlMillet,LIT008,H80-10 GR,Niger,https://doi.org/10.1080/15427528.2022.2048767,P5,342
+PearlMillet,LIT008,H80-10 GR,Niger,https://doi.org/10.1080/15427528.2022.2048767,G1,0.5
+PearlMillet,LIT008,H80-10 GR,Niger,https://doi.org/10.1080/15427528.2022.2048767,G4,0.56
+Sorghum,LIT001,ICSVII,Ghana,https://doi.org/10.1016/j.agsy.2020.102920,P1,376
+Sorghum,LIT001,ICSVII,Ghana,https://doi.org/10.1016/j.agsy.2020.102920,P5,744
+Sorghum,LIT001,ICSVII,Ghana,https://doi.org/10.1016/j.agsy.2020.102920,G1,1.2
+Sorghum,LIT001,ICSVII,Ghana,https://doi.org/10.1016/j.agsy.2020.102920,G2,8.4
+Sorghum,LIT002,CSM335,Mali,https://doi.org/10.1016/j.agsy.2020.102921,P1,495
+Sorghum,LIT002,CSM335,Mali,https://doi.org/10.1016/j.agsy.2020.102921,P5,484
+Sorghum,LIT002,CSM335,Mali,https://doi.org/10.1016/j.agsy.2020.102921,G1,0.8
+Sorghum,LIT002,CSM335,Mali,https://doi.org/10.1016/j.agsy.2020.102921,G2,1.2
+Sorghum,LIT003,CSM335,Mali,https://doi.org/10.1016/j.eja.2018.04.001,P1,400
+Sorghum,LIT003,CSM335,Mali,https://doi.org/10.1016/j.eja.2018.04.001,P5,400
+Sorghum,LIT003,CSM335,Mali,https://doi.org/10.1016/j.eja.2018.04.001,G1,10
+Sorghum,LIT003,CSM335,Mali,https://doi.org/10.1016/j.eja.2018.04.001,G2,3
+Sorghum,LIT004,CSM63E,Mali,https://doi.org/10.1016/j.eja.2018.04.002,P1,300
+Sorghum,LIT004,CSM63E,Mali,https://doi.org/10.1016/j.eja.2018.04.002,P5,450
+Sorghum,LIT004,CSM63E,Mali,https://doi.org/10.1016/j.eja.2018.04.002,G1,16
+Sorghum,LIT004,CSM63E,Mali,https://doi.org/10.1016/j.eja.2018.04.002,G2,3
+Sorghum,LIT005,Fedda,Mali,https://doi.org/10.1016/j.eja.2018.04.003,P1,300
+Sorghum,LIT005,Fedda,Mali,https://doi.org/10.1016/j.eja.2018.04.003,P5,350
+Sorghum,LIT005,Fedda,Mali,https://doi.org/10.1016/j.eja.2018.04.003,G1,10
+Sorghum,LIT005,Fedda,Mali,https://doi.org/10.1016/j.eja.2018.04.003,G2,6
+Sorghum,LIT006,IS15401,Mali,https://doi.org/10.1016/j.eja.2018.04.004,P1,500
+Sorghum,LIT006,IS15401,Mali,https://doi.org/10.1016/j.eja.2018.04.004,P5,350
+Sorghum,LIT006,IS15401,Mali,https://doi.org/10.1016/j.eja.2018.04.004,G1,0.5
+Sorghum,LIT006,IS15401,Mali,https://doi.org/10.1016/j.eja.2018.04.004,G2,2
+Sorghum,LIT007,Cv.local,Benin,https://doi.org/10.1016/j.fcr.2017.12.017,P1,650
+Sorghum,LIT007,Cv.local,Benin,https://doi.org/10.1016/j.fcr.2017.12.017,P5,500
+Sorghum,LIT007,Cv.local,Benin,https://doi.org/10.1016/j.fcr.2017.12.017,G1,2
+Sorghum,LIT007,Cv.local,Benin,https://doi.org/10.1016/j.fcr.2017.12.017,G2,5
+Rice,LIT001,NE1,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,393.1
+Rice,LIT001,NE1,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,18.9
+Rice,LIT001,NE1,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,350.8
+Rice,LIT002,NE4,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,329.7
+Rice,LIT002,NE4,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,133.5
+Rice,LIT002,NE4,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,364.6
+Rice,LIT003,NE6,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,417.6
+Rice,LIT003,NE6,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,18.8
+Rice,LIT003,NE6,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,327.6
+Rice,LIT004,NE8,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,322.6
+Rice,LIT004,NE8,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,44.2
+Rice,LIT004,NE8,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,281.8
+Rice,LIT005,NE 9,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,335.5
+Rice,LIT005,NE 9,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,19.7
+Rice,LIT005,NE 9,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,324.3
+Rice,LIT006,NE11,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,290
+Rice,LIT006,NE11,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,99.3
+Rice,LIT006,NE11,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,523.8
+Rice,LIT007,NE12,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,292.4
+Rice,LIT007,NE12,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,44.5
+Rice,LIT007,NE12,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,325.8
+Rice,LIT008,NE14,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,253.9
+Rice,LIT008,NE14,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,115.5
+Rice,LIT008,NE14,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,296.8
+Rice,LIT009,NE17,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,378.4
+Rice,LIT009,NE17,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,140.7
+Rice,LIT009,NE17,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,337.8
+Rice,LIT010,DJ11,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,388.3
+Rice,LIT010,DJ11,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,88.1
+Rice,LIT010,DJ11,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,358.8
+Rice,LIT011,FK45,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,316.9
+Rice,LIT011,FK45,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,44.6
+Rice,LIT011,FK45,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,367.8
+Rice,LIT012,WC165,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,417.4
+Rice,LIT012,WC165,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,17.7
+Rice,LIT012,WC165,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,350.8
+Rice,LIT013,W5650,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,376.5
+Rice,LIT013,W5650,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,116
+Rice,LIT013,W5650,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,355.5
+Rice,LIT014,W189,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,350
+Rice,LIT014,W189,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,55.6
+Rice,LIT014,W189,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,371.6
+Rice,LIT015,W181,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,402.3
+Rice,LIT015,W181,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,20.7
+Rice,LIT015,W181,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,357.8
+Rice,LIT016,IR10,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,352.9
+Rice,LIT016,IR10,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,49.5
+Rice,LIT016,IR10,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,335
+Rice,LIT017,ITA,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,413.4
+Rice,LIT017,ITA,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,13.7
+Rice,LIT017,ITA,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,319.2
+Rice,LIT018,DK2,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,379.4
+Rice,LIT018,DK2,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,44.9
+Rice,LIT018,DK2,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,263.8
+Rice,LIT019,DK3,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,417.4
+Rice,LIT019,DK3,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,19.9
+Rice,LIT019,DK3,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,345.2
+Rice,LIT020,DK17,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,418.8
+Rice,LIT020,DK17,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,127.8
+Rice,LIT020,DK17,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,339.5
+Rice,LIT021,INTA,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P1,392.8
+Rice,LIT021,INTA,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P2R,19
+Rice,LIT021,INTA,Senegal,https://link.springer.com/article/10.1007/s13593-021-00710-2,P5,312.9
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B01ND,640
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B12ND,260
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B23ND,295
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),BR1FX,2.6
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODWT,3.3
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LAXS,754
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODLT,2.9
+Cassava,LIT001,BRA 383,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LLIFA,1282
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B01ND,565
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B12ND,225
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B23ND,228
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),BR1FX,2.5
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODWT,3.3
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LAXS,754
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODLT,2.9
+Cassava,LIT002,CM 849,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LLIFA,1282
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B01ND,530
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B12ND,155
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B23ND,228
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),BR1FX,3
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODWT,3.3
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LAXS,754
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODLT,2.9
+Cassava,LIT003,CM 6119-5,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LLIFA,1282
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B01ND,510
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B12ND,210
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),B23ND,188
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),BR1FX,2.4
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODWT,3.3
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LAXS,754
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),NODLT,2.9
+Cassava,LIT004,CM 323-403,West Africa (survey),https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agj2.20876 (gaps filled with survey mean),LLIFA,1282

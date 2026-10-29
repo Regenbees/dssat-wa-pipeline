@@ -1,0 +1,53 @@
+# --- your local config (contains machine-specific paths) ---
+config/config.yaml
+
+# --- DSSAT run artefacts ---
+runs/
+*.OUT
+*.out
+DSSBatch.v48
+ERROR.OUT
+WARNING.OUT
+Warning.OUT
+
+# --- generated experiments (FileX + batch produced by scripts/10_build_filex.R) ---
+experiments/
+
+# --- calibration / screening results (regenerated; keep out of the repo) ---
+history/
+results/
+
+# --- R session junk ---
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# NOTE: keep data/observations/sample_observations.csv as an example,
+# but do NOT commit real (possibly sensitive) observation datasets:
+data/observations/*.csv
+!data/observations/sample_observations.csv
+
+# large generated per-crop grid databases (regenerable from the obs table);
+# keep the small template + seeded example
+data/grid/*_griddb.csv
+
+# per-grid management databases (regenerated from shapefile + ISIMIP by
+# scripts/22; users fill their own copies)
+data/management/
+
+# --- cluster and package output (kept on the cluster, see docs/DATA.md) ---
+logs/
+results_*/
+database_reports/
+run_checks/
+DATA_INDEX/
+accuracy_database/
+inputs/
+*.tar.gz
+*.csv.gz
+*.tif

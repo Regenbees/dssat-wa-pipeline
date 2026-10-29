@@ -1,0 +1,6 @@
+"crop","cr","runs","cpu_h_per_run","cpu_h","n_coef","nodes","task_hours_target","safe_cost_per_run","max_rounds_per_task","runs_per_task","array_tasks","actual_task_hours_est","time_limit_h","est_wall_h"
+"Maize","MZ",9765,0.44,4297,4,5,2.5,0.528,4,391,25,2.11,4,8.6
+"Rice","RI",9003,0.44,3961,5,5,2.5,0.528,4,392,23,2.11,4,7.9
+"Cassava","CS",16587,4.23333333333333,70218,8,80,8,5.08,1,100,166,5.08,7,8.8
+"PearlMillet","ML",11808,0.44,5196,5,6,2.5,0.528,4,394,30,2.11,4,8.7
+"Sorghum","SG",7257,0.44,3193,4,4,2.5,0.528,4,382,19,2.11,4,8

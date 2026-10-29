@@ -1,0 +1,6 @@
+"grid_id","crop","cultivar","cultivar_name","soil_id","weather","plant_date","irrigation","nitrogen","plant_pop","row_spacing","plant_depth","lat","lon","elev"
+"SCIZ","Rice","IB0020","RD 23 (cal.)","IBRI910024","DTSP","85246","automatic","automatic","75","20","5",0,0,0
+"ZMTK","Maize","IB0035","McCurdy 84aa","IBMZ910014","UFGA","82057","automatic","automatic","7.2","61","7",-82.3689,29.638,40
+"BIQH","Sorghum","IB0040","RS610","IBSG910011","CSKU","82146","automatic","automatic","20","75","5",0,0,0
+"BMBH","PearlMillet","IB0033","BJ104","IBML910083","ITHY","82168","rainfed","automatic","15","75","5",0,0,0
+"EEEJ","Cassava","UC0006","MCol-1684","CCPA000030","CCPA","78349","automatic","none","1","100","20",0,0,0
