@@ -32,7 +32,7 @@ done
 IFS=',' read -ra M <<< "$MODES"; IFS=',' read -ra C <<< "$CROPS"
 N=$(( ${#M[@]} * ${#C[@]} ))
 
-module load "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
+load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
 mkdir -p "$HOME/R/library" "$PKG_ROOT/logs"
 export R_LIBS_USER="$HOME/R/library"
 
@@ -61,7 +61,7 @@ for cr in "${C[@]}"; do
   done
 done
 
-sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" job_rasters_array.sbatch > .job_rasters_array.tmp
+sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' job_rasters_array.sbatch > .job_rasters_array.tmp
 echo "submitting $N array task(s): modes=$MODES crops=$CROPS"
 if [[ "$DRY" == 1 ]]; then echo "(dry run) RASTER_MODES=$MODES RASTER_CROPS=$CROPS sbatch --array=1-$N --export=ALL .job_rasters_array.tmp"; rm -f .job_rasters_array.tmp; exit 0; fi
 # the lists contain commas, which sbatch --export would split on - pass them through the environment instead

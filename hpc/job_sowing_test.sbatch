@@ -8,15 +8,15 @@
 #SBATCH --job-name=dssat_sowing_test
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short                 # 6h comfortably fits short QOS's 24h limit
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=28          # 4 x 1 core (fast crops) + 24 cores (Cassava chunk-parallel)
 #SBATCH --time=06:00:00
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/sowing_test_%j.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/sowing_test_%j.err
+#SBATCH --output=logs/sowing_test_%j.out
+#SBATCH --error=logs/sowing_test_%j.err
 
 set -euo pipefail
-cd "/p/tmp/ponraj/dssat_wa"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+cd "$PKG_ROOT"
 
 # run_sowing_test_parallel.sh sources slurm/config.env and loads R_MODULE/
 # DSSAT_MODULE itself (same as if run interactively) - nothing else needed

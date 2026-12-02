@@ -8,15 +8,14 @@
 #SBATCH --job-name=dssat_rasters
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=32G
 #SBATCH --time=06:00:00
 #SBATCH --array=1-15
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/rasters_%A_%a.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/rasters_%A_%a.err
+#SBATCH --output=logs/rasters_%A_%a.out
+#SBATCH --error=logs/rasters_%A_%a.err
 #
 # ONE ARRAY TASK PER (MODE, CROP) so the raster work runs in parallel instead
 # of one slow interactive loop (2026-10-06). Task index -> (mode, crop):
@@ -37,8 +36,8 @@
 # --array is overridden by submit_rasters.sh to match the modes/crops chosen.
 
 set -euo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
-module load "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
 export R_LIBS_USER="${R_LIBS_USER:-$HOME/R/library}"
 cd "$PKG_ROOT"
 

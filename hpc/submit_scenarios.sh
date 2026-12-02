@@ -29,7 +29,7 @@ trap 'rc=$?; echo "ERROR: submit_scenarios.sh stopped at line $LINENO (exit $rc)
 cd "$(dirname "$0")/.."
 echo "=== submit_scenarios: package $PWD"
 source slurm/config.env
-module load "$R_MODULE"
+load_modules "$R_MODULE"
 LINKS=""; SCEN="hist-nat,historicalssp245"; REAL=""; FIRST=""; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"
 SUFFIX="6061"; Y0=1960; Y1=2018; PAR=20; OUT="results_scen"; DRY=0; AFTER=""; ASSUME=0
 for a in "$@"; do
@@ -63,13 +63,17 @@ for s in "${SL[@]}"; do
       [[ "$smp" == *"${SUFFIX}.WTH" ]] || { echo "ERROR: $d contains $smp - does not end in ${SUFFIX}.WTH (check --suffix)"; exit 2; }
       (( n >= 2359 )) || echo "WARNING: $d has only $n weather files (expected 2359)"
     fi
-    for c in "${CL[@]}"; do echo "$s,$r,$c" >> "$MAN"; done
+    for c in "${CL[@]}"; do
+      # SCEN_MISSING_ONLY=1 (2026-11-04): leave out tasks whose table exists, so a resubmission creates no logs for finished tasks
+      [[ "${SCEN_MISSING_ONLY:-0}" == 1 && -f "$OUT/$s/$r/$c/${c}_simulated_grid_year.csv.gz" ]] && continue
+      echo "$s,$r,$c" >> "$MAN"; done
   done
 done
 N=$(wc -l < "$MAN")
+if (( N == 0 )); then echo "tasks: 0 - every table of $OUT ($SCEN) exists already, nothing submitted"; rm -f "$MAN"; exit 0; fi
 echo "tasks: $N  (scenarios: $SCEN | crops: $CROPS | years $Y0-$Y1 | suffix $SUFFIX | max $PAR in parallel${AFTER:+ | starts after job $AFTER})"
 head -3 "$MAN"; if [[ $N -gt 3 ]]; then echo "..."; fi
-fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" "$1"; }
+fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' "$1"; }
 fill slurm/job_scenario.sbatch > slurm/.job_scenario.tmp
 export SCEN_MANIFEST="$PWD/$MAN" SCEN_LINKS="$LINKS" SCEN_SUFFIX="$SUFFIX" SCEN_Y0="$Y0" SCEN_Y1="$Y1" SCEN_OUT="$OUT"
 DEP=(); if [[ -n "$AFTER" ]]; then DEP=(--dependency=afterok:"$AFTER"); fi

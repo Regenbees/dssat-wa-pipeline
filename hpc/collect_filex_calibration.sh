@@ -17,13 +17,13 @@
 # runs delete their FileX after use. FileX of the intermediate calibration rounds (about 54,000 iterations) are NOT exported: each is a
 # pure function of one row of the calibration database and can be rebuilt with 91_export_filex.R --db=<that database> --rows=a:b.
 #
-#   bash slurm/collect_filex_calibration.sh [--out=/p/tmp/ponraj/wa_filex_calibration] [--crops=Maize,Rice,Cassava,PearlMillet,Sorghum]
+#   bash slurm/collect_filex_calibration.sh [--out=$WORK_BASE/wa_filex_calibration] [--crops=Maize,Rice,Cassava,PearlMillet,Sorghum]
 #                                           [--no-round1-db] [--skip-export] [--no-tar]
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE" 2>/dev/null
-OUT=/p/tmp/ponraj/wa_filex_calibration; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; NOR1=0; SKIPX=0; TAR=1
+load_modules "$R_MODULE" 2>/dev/null
+OUT=$WORK_BASE/wa_filex_calibration; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; NOR1=0; SKIPX=0; TAR=1
 for a in "$@"; do
   case "$a" in --out=*) OUT="${a#*=}" ;; --crops=*) CROPS="${a#*=}" ;; --no-round1-db) NOR1=1 ;; --skip-export) SKIPX=1 ;; --no-tar) TAR=0 ;;
     *) echo "unknown option $a"; exit 2 ;; esac
@@ -74,7 +74,7 @@ inputs/, config/                   genotype (.CUL/.ECO/.SPE), templates, sowing 
                                    (grid_main.csv: grid, soil id, weather id, elevation; fertilizer, irrigation, initial conditions),
                                    lookup, observations. The weather itself is NOT included (see below).
 
-Weather: W5E5 files <GridID>7941.WTH; MIROC cleaned files /p/tmp/ponraj/miroc_weather_clean/links/<scenario>/<realization>/<GridID>6061.WTH
+Weather: W5E5 files <GridID>7941.WTH; MIROC cleaned files $WORK_BASE/miroc_weather_clean/links/<scenario>/<realization>/<GridID>6061.WTH
 
 How a FileX was run (hpc_common.R run_chunk): in an empty folder place the FileX, the .CUL, the soil file copied as WA.SOL
 (DSSAT takes the soil file name from the first two characters of the soil id), the needed <station>.WTH files, the DSSAT support files

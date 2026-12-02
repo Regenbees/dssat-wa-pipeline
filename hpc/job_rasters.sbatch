@@ -8,16 +8,15 @@
 #SBATCH --job-name=dssat_rasters
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short                 # 4h comfortably fits short QOS's 24h limit
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=100
 #SBATCH --time=04:00:00
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/rasters_%j.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/rasters_%j.err
+#SBATCH --output=logs/rasters_%j.out
+#SBATCH --error=logs/rasters_%j.err
 
 set -euo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
-module load "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
 # terra (used only here, by hpc_rasterize_best.R) needs GDAL/PROJ/SQLite3/
 # GEOS at RUNTIME, not just to install - the module loads above cover it
 # (confirmed real modules exist on this cluster, unlike Levante, which

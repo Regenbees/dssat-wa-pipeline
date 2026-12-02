@@ -1,9 +1,3 @@
-# =============================================================================
-# Created by : Ponraj
-# Dated on   : 2026-10-26 (last updated)
-# Project    : DSSAT West Africa calibration and climate-scenario pipeline
-# File       : hpc/97_check_all_runs.R
-# =============================================================================
 # 97_check_all_runs.R - ONE CHECK OF ALL SCENARIO OUTCOMES (2026-10-26): are all tables there, are they complete and plausible,
 # are the rasters there, and what are the effects of the adaptation measures and of the 284 ppm CO2 run.
 #
@@ -16,6 +10,8 @@
 #   results_scen_co2_<ppm>      CO2 sensitivity
 #   results_scen_adapt_<m>      adaptation measures (incl. w5e5)
 #   results_scen_sow_<m|p><d>   sowing date shifted by -/+ d days from the calibrated date (incl. w5e5)
+#   results_scen_autosow_*      the same runs with automatic sowing per grid cell (std, co2_284, adapt_irr, adapt_fert_L2, adapt_both_L2; incl. w5e5)
+#   results_scen_adapt_autosow  automatic sowing with each cell's highest-yield setting (incl. w5e5)
 # Writes under --out:
 #   tables.csv          one row per expected table: found, rows, grids, years, share of valid seasons, mean yield, flag
 #   summary.csv         one row per run x scenario x crop: expected, found, flagged, median grids, years, mean yield
@@ -42,12 +38,15 @@ runs <- list()
 add_run <- function(dir, scen, crops, w5 = FALSE) if (dir.exists(file.path(PKG, dir))) runs[[dir]] <<- list(scen = scen, crops = crops, w5 = w5)
 add_run("results_scen_clean", c("hist-nat", "historicalssp245"), CROPS)
 add_run("results_scen_clean_rice2", c("hist-nat", "historicalssp245"), "Rice")
-for (d in list.files(PKG, pattern = "^results_scen_co2_[0-9]+$")) {
+for (d in list.files(PKG, pattern = "^results_scen_(autosow_)?co2_[0-9]+$")) {   # also the automatic-sowing CO2 run (2026-11-05)
   sc <- intersect(c("hist-nat", "historicalssp245"), list.files(file.path(PKG, d)))
   add_run(d, if (length(sc)) sc else "historicalssp245", CROPS, dir.exists(file.path(PKG, d, "w5e5")))
 }
 for (d in list.files(PKG, pattern = "^results_scen_adapt_")) add_run(d, c("hist-nat", "historicalssp245"), CROPS, TRUE)
+# automatic sowing per grid cell (2026-11-05): standard and adaptation runs, each with its own w5e5 folder
+for (d in grep("_co2_", list.files(PKG, pattern = "^results_scen_autosow_"), value = TRUE, invert = TRUE)) add_run(d, c("hist-nat", "historicalssp245"), CROPS, TRUE)
 for (d in list.files(PKG, pattern = "^results_scen_sow_[mp][0-9]+$")) add_run(d, c("hist-nat", "historicalssp245"), CROPS, TRUE)   # sowing-date shifts
+runs <- runs[!grepl("_old", names(runs))]            # folders set aside (e.g. *_old_jan1start) are not checked (2026-11-05)
 if (!length(runs)) stop("no results_scen_* folders found under ", PKG)
 log_msg("runs: %s", paste(names(runs), collapse = ", "))
 

@@ -18,14 +18,14 @@
 # Each variant simulates provinces ROWS of the crop with its finalized coefficients, 1960-2018, one core per province.
 # For hist-nat and historical the scratch directory is KEPT, and DSSAT's own WARNING/ERROR/Overview/Summary files are shown.
 #
-#   bash slurm/test_weather_bisect.sh [--crop=Maize] [--rows=1:6] [--links=/p/tmp/ponraj/miroc_weather/links]
-#                                     [--work=/p/tmp/ponraj/miroc_bisect] [--real=r1i1p1f1] [--out=results_bisect]
+#   bash slurm/test_weather_bisect.sh [--crop=Maize] [--rows=1:6] [--links=$WORK_BASE/miroc_weather/links]
+#                                     [--work=$WORK_BASE/miroc_bisect] [--real=r1i1p1f1] [--out=results_bisect]
 set -eEuo pipefail
 trap 'rc=$?; echo "ERROR: test_weather_bisect.sh stopped at line $LINENO (exit $rc): $BASH_COMMAND" >&2' ERR
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE" "$DSSAT_MODULE"
-CROP=Maize; ROWS="1:6"; LINKS="/p/tmp/ponraj/miroc_weather/links"; WORK="/p/tmp/ponraj/miroc_bisect"; REAL="r1i1p1f1"; OUT="results_bisect"
+load_modules "$R_MODULE" "$DSSAT_MODULE"
+CROP=Maize; ROWS="1:6"; LINKS="$WORK_BASE/miroc_weather/links"; WORK="$WORK_BASE/miroc_bisect"; REAL="r1i1p1f1"; OUT="results_bisect"
 SUFFIX=6061; Y0=1960; Y1=2018; NEED="${BISECT_NEED:-2359}"   # files expected per weather folder
 for a in "$@"; do
   case "$a" in --crop=*) CROP="${a#*=}" ;; --rows=*) ROWS="${a#*=}" ;; --links=*) LINKS="${a#*=}" ;; --work=*) WORK="${a#*=}" ;;
@@ -57,7 +57,7 @@ build col_SRAD_TMAX_TMIN_RAIN SRAD,TMAX,TMIN,RAIN
 declare -A WD=( [hist-nat]="$LINKS/hist-nat/$REAL" [col_SRAD]="$WORK/col_SRAD/links/hist-nat/$REAL" [col_TMAX_TMIN]="$WORK/col_TMAX_TMIN/links/hist-nat/$REAL"
                 [col_RAIN]="$WORK/col_RAIN/links/hist-nat/$REAL" [col_SRAD_TMAX_TMIN_RAIN]="$WORK/col_SRAD_TMAX_TMIN_RAIN/links/hist-nat/$REAL"
                 [historical]="$LINKS/historicalssp245/$REAL" )
-SC="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/bisect_${STAMP}"
+SC="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/bisect_${STAMP}"
 for v in hist-nat col_SRAD col_TMAX_TMIN col_RAIN col_SRAD_TMAX_TMIN_RAIN historical; do
   rm -f "$OUT/$v/$CROP/${CROP}_simulated_grid_year.csv.gz"; mkdir -p "$SC/$v"
   keep=""; [[ "$v" == hist-nat || "$v" == historical ]] && keep=1

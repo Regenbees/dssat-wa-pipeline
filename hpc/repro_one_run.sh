@@ -10,14 +10,14 @@
 # on and the scratch directory KEPT, then prints DSSAT's own files (the end of WARNING.OUT, ERROR.OUT, the last season rows).
 #
 #   bash slurm/repro_one_run.sh [--crop=Cassava] [--run=Ca_F_004] [--scenario=hist-nat] [--real=r34i1p1f1]
-#                               [--links=/p/tmp/ponraj/miroc_weather_clean/links] [--out=results_repro]
+#                               [--links=$WORK_BASE/miroc_weather_clean/links] [--out=results_repro]
 # Output: logs/repro_<run>_<scenario>_<real>.log (full DSSAT console), kept scratch printed at the end.
 set -eEuo pipefail
 trap 'rc=$?; echo "ERROR: repro_one_run.sh stopped at line $LINENO (exit $rc): $BASH_COMMAND" >&2' ERR
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE" "$DSSAT_MODULE"
-CROP=Cassava; RUN=Ca_F_004; SCEN=hist-nat; REAL=r34i1p1f1; LINKS=/p/tmp/ponraj/miroc_weather_clean/links; OUT=results_repro
+load_modules "$R_MODULE" "$DSSAT_MODULE"
+CROP=Cassava; RUN=Ca_F_004; SCEN=hist-nat; REAL=r34i1p1f1; LINKS=$WORK_BASE/miroc_weather_clean/links; OUT=results_repro
 SUFFIX=6061; Y0=1960; Y1=2018
 for a in "$@"; do
   case "$a" in --crop=*) CROP="${a#*=}" ;; --run=*) RUN="${a#*=}" ;; --scenario=*) SCEN="${a#*=}" ;; --real=*) REAL="${a#*=}" ;;
@@ -28,7 +28,7 @@ WD="$LINKS/$SCEN/$REAL"; [[ -d "$WD" ]] || { echo "ERROR: missing weather folder
 ln=$(grep -nE "(^|,)\"?${RUN}\"?(,|$)" "$DB" | sed -n 1p | cut -d: -f1)
 [[ -n "$ln" ]] || { echo "ERROR: run $RUN not found in $DB"; exit 2; }
 ROW=$(( ln - 1 ))
-SC="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/repro_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$SC" logs
+SC="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/repro_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$SC" logs
 LOG="logs/repro_${RUN}_${SCEN}_${REAL}.log"
 echo "=== $CROP $RUN (database row $ROW) | $SCEN $REAL | weather $WD | $(date '+%F %T') ==="
 ( export WEATHER_DIR="$WD" WEATHER_SUFFIX="$SUFFIX" SIM_Y0="$Y0" SIM_Y1="$Y1" SIM_ONLY=1 RESULTS_DIR="$OUT/$SCEN/$REAL" SCRATCH_DIR="$SC" \

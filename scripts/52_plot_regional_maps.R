@@ -42,7 +42,7 @@
 # used everywhere else (matches how terra was installed for
 # hpc_rasterize_best.R - see the README's cluster setup steps).
 # Copy the resulting PNGs back afterwards, e.g.:
-#   scp ponraj@hpc.pik-potsdam.de:'/p/tmp/ponraj/dssat_wa/results/maps/*.png' <local_dir>/
+#   scp <user>@<login host>:'<PKG_ROOT>/results/maps/*.png' <local_dir>/
 #
 #   Rscript scripts/52_plot_regional_maps.R <PKG_ROOT> [crops] [--level=region|country] [--out=results/maps] [--results-dir=results]
 

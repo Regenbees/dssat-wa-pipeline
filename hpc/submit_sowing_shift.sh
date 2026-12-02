@@ -25,7 +25,7 @@ trap 'rc=$?; echo "ERROR: submit_sowing_shift.sh stopped at line $LINENO (exit $
 cd "$(dirname "$0")/.."
 source slurm/config.env
 SHIFTS="-20,-10,10,20"; FIRST=50; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; SCEN="hist-nat,historicalssp245"; PAR=30
-DRY=0; VERIFY=0; W5=1; MI=1; W5DIR="${W5E5_DIR:-$PKG_ROOT/inputs/weather/W5E5}"; LT="${SOW_LINKS:-/p/tmp/ponraj/sow_links}"
+DRY=0; VERIFY=0; W5=1; MI=1; W5DIR="${W5E5_DIR:-$PKG_ROOT/inputs/weather/W5E5}"; LT="${SOW_LINKS:-$WORK_BASE/sow_links}"
 for a in "$@"; do
   case "$a" in --shifts=*) SHIFTS="${a#*=}" ;; --first=*) FIRST="${a#*=}" ;; --crops=*) CROPS="${a#*=}" ;; --scenarios=*) SCEN="${a#*=}" ;;
     --max-parallel=*) PAR="${a#*=}" ;; --w5e5-dir=*) W5DIR="${a#*=}" ;; --links=*) LT="${a#*=}" ;; --dry-run) DRY=1 ;; --verify) VERIFY=1 ;;
@@ -38,8 +38,8 @@ outname() { local s=$1; s=${s#+}; if (( s < 0 )); then echo "results_scen_sow_m$
 unset ADAPT_IRR ADAPT_N ADAPT_N_SPLIT CO2_PPM CO2_OPT SOW_SHIFT
 
 if [[ "$VERIFY" == 1 ]]; then
-  module load "$R_MODULE" "$DSSAT_MODULE"
-  V="results_sow_verify"; rm -rf "$V"; SC="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/sow_verify_$(date +%H%M%S)"; mkdir -p "$SC" logs
+  load_modules "$R_MODULE" "$DSSAT_MODULE"
+  V="results_sow_verify"; rm -rf "$V"; SC="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/sow_verify_$(date +%H%M%S)"; mkdir -p "$SC" logs
   [[ -d "$W5DIR" ]] || { echo "ERROR: W5E5 weather folder not found: $W5DIR (use --w5e5-dir)"; exit 2; }
   echo "=== verify: province row 1 of each crop, W5E5 weather, shifts 0 ${SH[*]} ==="
   IFS=',' read -ra CL <<< "$CROPS"
@@ -62,7 +62,7 @@ echo "=== SOWING-DATE ANALYSIS: shifts ${SH[*]} days | crops $CROPS | scenarios 
 IFS=',' read -ra SL <<< "$SCEN"
 if [[ "$MI" == 1 ]]; then
   for s in "${SL[@]}"; do for ((i = 1; i <= FIRST; i++)); do
-    [[ -f "${CLEAN_OUT:-/p/tmp/ponraj/miroc_weather_clean}/links/$s/r${i}i1p1f1/.clean_done" ]] || { echo "ERROR: cleaned weather missing for $s r${i}i1p1f1: run the standard pipeline first"; exit 1; }
+    [[ -f "${CLEAN_OUT:-$WORK_BASE/miroc_weather_clean}/links/$s/r${i}i1p1f1/.clean_done" ]] || { echo "ERROR: cleaned weather missing for $s r${i}i1p1f1: run the standard pipeline first"; exit 1; }
   done; done
 fi
 if [[ "$W5" == 1 ]]; then

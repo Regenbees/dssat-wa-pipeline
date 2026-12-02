@@ -180,7 +180,10 @@ build_filex <- function(meta, rows, out_path, nyers = 1L, start_year = NULL,
 
     # INITIAL CONDITIONS (one level per grid; date tied to planting)
     icm <- .setv(ic[[1]]$rows[1], ic[[1]]$header, "C", i)
-    icm <- .sett(icm, ic[[1]]$header, "ICDAT", pdate, justify = "right")
+    # SIMULATION START per grid (2026-11-04): column sdate (YYYYDDD) = first simulated day of every season, also the date of
+    # the initial conditions; set by apply_spinup in hpc_common.R (SPINUP_DAYS before the sowing window). Without it as before.
+    has_sd <- hascol("sdate") && .provided(r$sdate)
+    icm <- .sett(icm, ic[[1]]$header, "ICDAT", if (has_sd) to_dssat_date(r$sdate) else pdate, justify = "right")
     icmain_rows <- c(icmain_rows, icm)
     gl <- if (!is.null(ic_layers)) ic_layers[ic_layers$grid_id == r$grid_id, ] else NULL
     if (!is.null(gl) && nrow(gl)) {
@@ -344,7 +347,8 @@ build_filex <- function(meta, rows, out_path, nyers = 1L, start_year = NULL,
                   as.integer(substr(gsub("[^0-9]", "", rows$plant_date[1]), 1, 4))
           row <- .setv(row, sb$header, "NYERS", nyers)
           row <- .sett(row, sb$header, "START", "S", justify = "right")
-          row <- .sett(row, sb$header, "SDATE", sprintf("%02d001", sy %% 100), justify = "right")
+          sdv <- if (hascol("sdate") && .provided(r$sdate)) to_dssat_date(r$sdate) else sprintf("%02d001", sy %% 100)
+          row <- .sett(row, sb$header, "SDATE", sdv, justify = "right")
         } else {
           row <- .setv(row, sb$header, "NYERS", 1L)
           row <- .sett(row, sb$header, "START", "P", justify = "right")

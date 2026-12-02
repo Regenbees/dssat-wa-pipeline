@@ -8,14 +8,13 @@
 #SBATCH --job-name=dssat_finalpost
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=48G
 #SBATCH --time=04:00:00
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/finalpost_%j.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/finalpost_%j.err
+#SBATCH --output=logs/finalpost_%j.out
+#SBATCH --error=logs/finalpost_%j.err
 #
 # FINAL PRODUCTION RUN, after the simulations: rasters, validation metrics, then the package.
 #   1. rasters      hpc_rasterize_best.R --by=final with FINAL_TABLE=finalrun   -> results_finalrun/rasters_final/<Crop>/
@@ -24,8 +23,8 @@
 # Always run for ALL crops together: step 3 rebuilds the package folder from scratch.
 
 set -uo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
-module load "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
 export R_LIBS_USER="${R_LIBS_USER:-$HOME/R/library}"
 cd "$PKG_ROOT"
 export RESULTS_DIR=results_finalrun

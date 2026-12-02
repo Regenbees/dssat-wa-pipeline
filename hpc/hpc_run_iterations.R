@@ -1,6 +1,6 @@
 # =============================================================================
 # Created by : Ponraj
-# Dated on   : 2026-10-26 (last updated)
+# Dated on   : 2026-11-01 (last updated)
 # Project    : DSSAT West Africa calibration and climate-scenario pipeline
 # File       : hpc/hpc_run_iterations.R
 # =============================================================================
@@ -172,7 +172,10 @@ init_ok <- tryCatch(
     summary_task_dir <<- file.path(out_dir, "summary_task")
     # SIM_ONLY (scenario runs, 2026-10-26): only the crop folder is needed (one .csv.gz per task); the five per-run
     # subfolders stayed empty and added ~5 empty folders per task (thousands per ensemble) to the file-count quota
+    # LEAN_OUTPUT=1 (2026-11-01, large sensitivity tests): only the province table and the per-worker summary - no grid
+    # and national tables and no archived Summary.OUT, about 1 file per run instead of 4-5 (file-count quota of /p/tmp)
     sub_dirs <- if (nzchar(Sys.getenv("SIM_ONLY", ""))) { if (nzchar(Sys.getenv("KEEP_SUMMARY_OUT", ""))) summary_out_dir else character(0) }
+                else if (nzchar(Sys.getenv("LEAN_OUTPUT", ""))) c(subnational_dir, summary_task_dir)
                 else c(grid_dir, subnational_dir, national_dir, summary_out_dir, summary_task_dir)
     for (dd in c(out_dir, sub_dirs))
       dir.create(dd, recursive = TRUE, showWarnings = FALSE)
@@ -228,7 +231,7 @@ run_one <- function(row_idx) {
   # returns its grid-year yield table and the master writes ONE compressed file per crop (KEEP_SUMMARY_OUT=1 also
   # archives the raw Summary.OUT).
   sim_only <- nzchar(Sys.getenv("SIM_ONLY", ""))
-  if (length(ds) && file.exists(file.path(ds, "Summary.OUT")) && (!sim_only || nzchar(Sys.getenv("KEEP_SUMMARY_OUT", "")))) {
+  if (length(ds) && file.exists(file.path(ds, "Summary.OUT")) && (!sim_only || nzchar(Sys.getenv("KEEP_SUMMARY_OUT", ""))) && !nzchar(Sys.getenv("LEAN_OUTPUT", ""))) {
     sd <- file.path(summary_out_dir, rid)
     dir.create(sd, recursive = TRUE, showWarnings = FALSE)
     file.copy(file.path(ds, "Summary.OUT"), file.path(sd, "Summary.OUT"), overwrite = TRUE)
@@ -272,9 +275,9 @@ run_one <- function(row_idx) {
   # iteration's grid/subnational/national validation tables survive
   # individually until the best parameter set is chosen and these get cleaned
   # up by hand.
-  utils::write.csv(res$grid,    file.path(grid_dir,        sprintf("%s.csv", rid)), row.names = FALSE)
+  if (!nzchar(Sys.getenv("LEAN_OUTPUT", ""))) utils::write.csv(res$grid,    file.path(grid_dir,        sprintf("%s.csv", rid)), row.names = FALSE)
   utils::write.csv(res$region,  file.path(subnational_dir, sprintf("%s.csv", rid)), row.names = FALSE)
-  utils::write.csv(res$country, file.path(national_dir,    sprintf("%s.csv", rid)), row.names = FALSE)
+  if (!nzchar(Sys.getenv("LEAN_OUTPUT", ""))) utils::write.csv(res$country, file.path(national_dir,    sprintf("%s.csv", rid)), row.names = FALSE)
 
   if (live) cat(sprintf("[%s] [core %02d | pid %d] DONE   %s  (%.1f min)\n", format(Sys.time(), "%H:%M:%S"), WORKER_SLOT, Sys.getpid(), rid, mins))
   rid

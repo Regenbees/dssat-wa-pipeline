@@ -29,7 +29,7 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 dest <- if (length(args) >= 1) args[1] else
-  "~/PIK_Crop_Modeling/hpc_dkrz/calibration_db/Maize_smoketest_newparams.csv"
+  file.path(Sys.getenv("WA_PROJECT_DIR", ".."), "hpc_dkrz/calibration_db/Maize_smoketest_newparams.csv")
 
 base <- data.frame(
   crop = "Maize", model = "MZCER048", yield_col = "HWAM",

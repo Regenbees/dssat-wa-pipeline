@@ -26,9 +26,9 @@ suppressMessages({library(ggplot2); library(patchwork)})
 args <- commandArgs(trailingOnly = TRUE)
 pos <- args[!startsWith(args, "--")]
 getarg <- function(k, default) { m <- grep(sprintf("^--%s=", k), args, value = TRUE); if (length(m)) sub(sprintf("^--%s=", k), "", m[1]) else default }
-CMP <- getarg("cmp-dir", "~/PIK_Crop_Modeling/Outputs/climate/obs_vs_sim")
+CMP <- getarg("cmp-dir", file.path(Sys.getenv("WA_PROJECT_DIR", ".."), "Outputs/climate/obs_vs_sim"))
 OUT <- getarg("out", file.path(CMP, "timeseries"))
-REP <- getarg("report-dir", "~/PIK_Crop_Modeling/report_obs_vs_sim")
+REP <- getarg("report-dir", file.path(Sys.getenv("WA_PROJECT_DIR", ".."), "report_obs_vs_sim"))
 MIN_PROV <- as.integer(getarg("min-prov", "15"))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE); dir.create(file.path(REP, "figures"), recursive = TRUE, showWarnings = FALSE); dir.create(file.path(REP, "tables"), recursive = TRUE, showWarnings = FALSE)
 CROPS <- c("Maize", "Rice", "Cassava", "PearlMillet", "Sorghum"); if (length(pos)) CROPS <- intersect(CROPS, strsplit(pos[1], ",")[[1]])

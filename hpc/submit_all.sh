@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 source ./config.env
 
 fill() {  # substitute the account/partition/time placeholders
-  sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" \
+  sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' \
       -e "s/__TIME__/$HPC_TIME/" "$1"
 }
 

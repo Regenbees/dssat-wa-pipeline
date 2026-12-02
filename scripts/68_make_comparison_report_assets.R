@@ -15,9 +15,9 @@ args <- commandArgs(trailingOnly = TRUE)
 pos <- args[!startsWith(args, "--")]
 getarg <- function(k, default) { m <- grep(sprintf("^--%s=", k), args, value = TRUE); if (length(m)) sub(sprintf("^--%s=", k), "", m[1]) else default }
 PKG_ROOT <- normalizePath(pos[1])
-CMP <- getarg("cmp-dir", "~/PIK_Crop_Modeling/Outputs/climate/obs_vs_sim")
-QA <- getarg("qa-dir", "~/PIK_Crop_Modeling/Outputs/climate/quality_assessment")
-REP <- getarg("report-dir", "~/PIK_Crop_Modeling/report_obs_vs_sim")
+CMP <- getarg("cmp-dir", file.path(Sys.getenv("WA_PROJECT_DIR", ".."), "Outputs/climate/obs_vs_sim"))
+QA <- getarg("qa-dir", file.path(Sys.getenv("WA_PROJECT_DIR", ".."), "Outputs/climate/quality_assessment"))
+REP <- getarg("report-dir", file.path(Sys.getenv("WA_PROJECT_DIR", ".."), "report_obs_vs_sim"))
 FIG <- file.path(REP, "figures"); TAB <- file.path(REP, "tables")
 dir.create(FIG, recursive = TRUE, showWarnings = FALSE); dir.create(TAB, recursive = TRUE, showWarnings = FALSE)
 CROPS <- c("Maize", "Rice", "Cassava", "PearlMillet", "Sorghum")

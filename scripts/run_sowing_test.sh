@@ -15,13 +15,13 @@
 # minutes) - if that doesn't look sane, this script will only waste cluster
 # time confirming the same problem the hard way.
 #
-#   cd /p/tmp/ponraj/dssat_wa   (or wherever slurm/config.env's PKG_ROOT points)
+#   cd <PKG_ROOT>   (PKG_ROOT of slurm/config.env)
 #   bash scripts/run_sowing_test.sh
 set -euo pipefail
 
 source slurm/config.env
-module load "$R_MODULE"
-module load "$DSSAT_MODULE"
+load_modules "$R_MODULE"
+load_modules "$DSSAT_MODULE"
 cd "$PKG_ROOT"
 # 2026-09-28 request ("it is not printing anything"): this is a single-core
 # smoke test (--cores=1 below), so it's safe (and useful) to let DSSAT's own

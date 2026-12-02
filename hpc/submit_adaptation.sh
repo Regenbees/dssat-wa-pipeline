@@ -29,7 +29,7 @@ trap 'rc=$?; echo "ERROR: submit_adaptation.sh stopped at line $LINENO (exit $rc
 cd "$(dirname "$0")/.."
 source slurm/config.env
 MEASURE=""; NLEVEL=L2; FIRST=50; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; OUT=""; PAR=30; DRY=0; VERIFY=0; W5=1; MI=1
-W5DIR="${W5E5_DIR:-$PKG_ROOT/inputs/weather/W5E5}"; LT="${ADAPT_LINKS:-/p/tmp/ponraj/adapt_links}"
+W5DIR="${W5E5_DIR:-$PKG_ROOT/inputs/weather/W5E5}"; LT="${ADAPT_LINKS:-$WORK_BASE/adapt_links}"
 for a in "$@"; do
   case "$a" in --measure=*) MEASURE="${a#*=}" ;; --n-level=*) NLEVEL="${a#*=}" ;; --first=*) FIRST="${a#*=}" ;; --crops=*) CROPS="${a#*=}" ;; --out=*) OUT="${a#*=}" ;;
     --max-parallel=*) PAR="${a#*=}" ;; --w5e5-dir=*) W5DIR="${a#*=}" ;; --links=*) LT="${a#*=}" ;; --dry-run) DRY=1 ;; --verify) VERIFY=1 ;; --no-w5e5) W5=0 ;; --no-miroc) MI=0 ;;
@@ -44,8 +44,8 @@ unset CO2_OPT                                   # CO2 from the weather files, as
 [[ -f inputs/adaptation/phenology_by_run.csv ]] || { echo "ERROR: inputs/adaptation/phenology_by_run.csv is missing (Rscript scripts/93_build_adaptation_inputs.R .)"; exit 1; }
 
 if [[ "$VERIFY" == 1 ]]; then
-  module load "$R_MODULE" "$DSSAT_MODULE"
-  V="results_adapt_verify"; SC="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/adapt_verify_$(date +%H%M%S)"; mkdir -p "$SC" logs
+  load_modules "$R_MODULE" "$DSSAT_MODULE"
+  V="results_adapt_verify"; SC="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/adapt_verify_$(date +%H%M%S)"; mkdir -p "$SC" logs
   [[ -d "$W5DIR" ]] || { echo "ERROR: W5E5 weather folder not found: $W5DIR (use --w5e5-dir)"; exit 2; }
   echo "=== verify: province row 1 of each crop, W5E5 weather, measure $MEASURE (ADAPT_IRR=${ADAPT_IRR:-0}, ADAPT_N=${ADAPT_N:-none}) ==="
   IFS=',' read -ra CL <<< "$CROPS"
@@ -69,7 +69,7 @@ echo "=== ADAPTATION: measure $MEASURE | N level $NLEVEL | CO2 from the weather 
 IFS=',' read -ra SL <<< "hist-nat,historicalssp245"
 if [[ "$MI" == 1 ]]; then
   for s in "${SL[@]}"; do for ((i = 1; i <= FIRST; i++)); do
-    [[ -f "${CLEAN_OUT:-/p/tmp/ponraj/miroc_weather_clean}/links/$s/r${i}i1p1f1/.clean_done" ]] || { echo "ERROR: cleaned weather missing for $s r${i}i1p1f1: run the standard pipeline first (slurm/submit_miroc_all.sh)"; exit 1; }
+    [[ -f "${CLEAN_OUT:-$WORK_BASE/miroc_weather_clean}/links/$s/r${i}i1p1f1/.clean_done" ]] || { echo "ERROR: cleaned weather missing for $s r${i}i1p1f1: run the standard pipeline first (slurm/submit_miroc_all.sh)"; exit 1; }
   done; done
 fi
 if [[ "$W5" == 1 ]]; then

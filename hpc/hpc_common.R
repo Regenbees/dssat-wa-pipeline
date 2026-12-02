@@ -1,9 +1,3 @@
-# =============================================================================
-# Created by : Ponraj
-# Dated on   : 2026-10-26 (last updated)
-# Project    : DSSAT West Africa calibration and climate-scenario pipeline
-# File       : hpc/hpc_common.R
-# =============================================================================
 # Shared machinery for the HPC scripts. Sourced by hpc_run_iterations.R and
 # hpc_rasterize_best.R, so both build and run a simulation in exactly the same
 # way - the rasters therefore correspond to the calibration exactly.
@@ -498,6 +492,115 @@ apply_management <- function(gdb, row, crop) {
 #                scaling entirely when present and finite
 #   rue_pct      scales PARSR by (1 + pct/100) via a private per-run .SPE
 #                (Maize/Sorghum/PearlMillet only - see write_spe_param above)
+# AUTOMATIC PLANTING (Ponraj, 2026-10-30, recalibration with automatic planting). Environment switches, unset = unchanged
+# (planting on the calibrated date, PLANT=R):
+#   AUTO_PLANT=F        plant on the first day of the window on which the soil conditions are met; if they never are, plant on
+#                       the last day of the window (forced). AUTO_PLANT=A: conditions only (no planting if never met).
+#   AUTO_WINDOW_FILE    sowing file (inputs/sowing/) whose first_doy..last_doy is each cell's window; default = SOWING_FILE
+#   AUTO_WINDOW_CENTER=calibrated  window = the run's own sowing day (calibrated date: sowing file date + sow_offset)
+#                       +/- AUTO_WINDOW_HALF days (default 15), instead of the sowing file's window (2026-10-31)
+#                       (column auto_window_half of the run database overrides AUTO_WINDOW_HALF for that run, 2026-11-01)
+#   AUTO_PH2OL, AUTO_PH2OU   soil water, lower and upper limit, % of available water; AUTO_PH2OD depth checked (cm)
+#   AUTO_PSTMN, AUTO_PSTMX   soil temperature limits (C). Each one unset: the value of automatic_management.csv.
+# The sowing date of the run (calibrated date + sow_offset) no longer sets the sowing day. A cell without a window gets
+# its run sowing day +/- 15 days.
+# Window shift (2026-10-31, the window is calibrated too): column win_shift of the run database moves the whole window by
+# that many days (e.g. -30, -15, 0, 15, 30); absent = 0.
+# Per-run conditions (2026-10-31, sowing-condition test): columns auto_plant (F/A), auto_ph2ol, auto_ph2ou, auto_ph2od,
+# auto_pstmn, auto_pstmx of the run database override the AUTO_* environment values for that run.
+apply_auto_plant <- function(gdb, opt, shift = 0, row = NULL) {
+  opt <- toupper(opt)
+  if (!opt %in% c("F", "A")) stop("AUTO_PLANT must be F or A, got: ", opt)
+  wf <- Sys.getenv("AUTO_WINDOW_FILE", "")
+  # window centre (2026-11-05): "calibrated" = the run's sowing day (sowing file date + sow_offset); "fao" = the sowing file's
+  # own date (FAO calendar, sowing_doy, before any sow_offset). Column auto_window_center of the run database overrides it.
+  ctr <- tolower(Sys.getenv("AUTO_WINDOW_CENTER", ""))
+  if (!is.null(row) && "auto_window_center" %in% names(row) && !is.na(row$auto_window_center) && nzchar(as.character(row$auto_window_center))) ctr <- tolower(as.character(row$auto_window_center))
+  if (ctr %in% c("calibrated", "fao")) {
+    h <- suppressWarnings(as.integer(Sys.getenv("AUTO_WINDOW_HALF", "15")))
+    if (!is.null(row) && "auto_window_half" %in% names(row)) { rh <- suppressWarnings(as.integer(row$auto_window_half)); if (is.finite(rh)) h <- rh }   # per-run width (2026-11-01)
+    if (!is.finite(h) || h < 1L) h <- 15L
+    c0 <- as.integer(substr(gdb$plant_date, 5, 7))
+    if (ctr == "fao") { fd <- suppressWarnings(as.integer(wv$sowing_doy[match(gdb$grid_id, wv$GridID)])); c0 <- ifelse(is.finite(fd), fd, c0) }
+    aw <- data.frame(GridID = gdb$grid_id, first_doy = c0 - h, last_doy = c0 + h)
+  } else aw <- if (nzchar(wf)) { z <- utils::read.csv(file.path(IN, "sowing", wf), stringsAsFactors = FALSE); z[z$crop == CROP, ] } else wv
+  i <- match(gdb$grid_id, aw$GridID)
+  f <- suppressWarnings(as.integer(aw$first_doy[i])); l <- suppressWarnings(as.integer(aw$last_doy[i]))
+  miss <- !is.finite(f) | !is.finite(l)
+  if (any(miss)) {
+    p <- as.integer(substr(gdb$plant_date[miss], 5, 7)); f[miss] <- p - 15L; l[miss] <- p + 15L
+    message(sprintf("  AUTO_PLANT: %d of %d cells have no window in the sowing file: sowing day +/- 15 days", sum(miss), length(f)))
+  }
+  f <- f + as.integer(round(shift)); l <- l + as.integer(round(shift))
+  f <- pmax(1L, pmin(365L, f))
+  roll <- l < f | l > 365L                        # window running into the next year
+  l <- ifelse(l > 365L, l - 365L, l)
+  gdb$pfrst <- sprintf("%02d%03d", Y0 %% 100, f)
+  gdb$plast <- sprintf("%02d%03d", (Y0 + roll) %% 100, l)
+  for (k in c("PH2OL", "PH2OU", "PH2OD", "PSTMN", "PSTMX")) {
+    v <- suppressWarnings(as.numeric(Sys.getenv(paste0("AUTO_", k), "")))
+    rc <- paste0("auto_", tolower(k))
+    if (!is.null(row) && rc %in% names(row)) { rv <- suppressWarnings(as.numeric(row[[rc]])); if (is.finite(rv)) v <- rv }
+    if (is.finite(v)) gdb[[tolower(k)]] <- v
+  }
+  gdb$plant_opt <- opt
+  gdb
+}
+
+# AUTOMATIC SOWING PER GRID CELL (2026-11-02, adaptation run): AUTO_CELL_FILE = csv with GridID, ph2od, ph2ol, window_half
+# and win_shift (one row per cell; "{crop}" in the path is replaced by the crop name). Every listed cell is sown with
+# PLANT=F: on the first day with soil water >= ph2ol % of available water over the top ph2od cm, inside the window
+# calibrated sowing date (or the FAO date if the file has center = fao) + win_shift +/- window_half days, else on the last
+# day of the window. Cells not in the file keep
+# their fixed calibrated date. Unset: no change.
+auto_cells <- local({ cache <- NULL; function() {
+  f <- Sys.getenv("AUTO_CELL_FILE", ""); if (!nzchar(f)) return(NULL)
+  f <- gsub("{crop}", CROP, f, fixed = TRUE)
+  if (is.null(cache)) { if (!file.exists(f)) f <- file.path(PKG, f)
+    if (!file.exists(f)) { message("AUTO_CELL_FILE not found for ", CROP, " (", f, "): fixed sowing dates kept"); cache <<- data.frame() }
+    else cache <<- utils::read.csv(f, stringsAsFactors = FALSE) }
+  cache } })
+apply_auto_cells <- function(gdb) {
+  ac <- auto_cells(); if (is.null(ac) || !nrow(ac)) return(gdb)
+  i <- match(gdb$grid_id, ac$GridID); k <- which(!is.na(i)); if (!length(k)) return(gdb)
+  a <- ac[i[k], ]
+  p <- as.integer(substr(gdb$plant_date[k], 5, 7))
+  if ("center" %in% names(a)) {                     # 2026-11-05: column center = "fao" puts the window around the FAO date
+    fz <- tolower(as.character(a$center)) == "fao"; fd <- suppressWarnings(as.integer(wv$sowing_doy[match(gdb$grid_id[k], wv$GridID)]))
+    p <- ifelse(fz & is.finite(fd), fd, p)
+  }
+  p <- p + as.integer(round(a$win_shift))
+  f <- pmax(1L, pmin(365L, p - as.integer(a$window_half))); l <- p + as.integer(a$window_half)
+  roll <- l > 365L; l <- ifelse(roll, l - 365L, l)
+  gdb$pfrst[k] <- sprintf("%02d%03d", Y0 %% 100, f); gdb$plast[k] <- sprintf("%02d%03d", (Y0 + roll) %% 100, l)
+  gdb$ph2ol[k] <- a$ph2ol; gdb$ph2od[k] <- a$ph2od; gdb$ph2ou[k] <- 100; gdb$pstmn[k] <- 10; gdb$pstmx[k] <- 40
+  gdb$plant_opt[k] <- "F"
+  gdb
+}
+
+# SIMULATION START BEFORE THE SOWING WINDOW (2026-11-04): SPINUP_DAYS=<n> (environment) starts every season of a grid sown
+# automatically (PLANT=A or F) n days before its sowing window opens (PFRST), so the soil water on the sowing days comes from
+# the weather of those n days and not from the starting values (column sdate, read by build_filex as SDATE and ICDAT).
+# Windows opening before day n+1 start on 1 January (counted in the log). Unset or 0: every season starts on 1 January,
+# as before. Grids with a fixed sowing date are not changed.
+apply_spinup <- function(gdb, rid = "") {
+  n <- suppressWarnings(as.integer(Sys.getenv("SPINUP_DAYS", "0")))
+  if (!is.finite(n) || n <= 0L || !all(c("pfrst", "plant_opt") %in% names(gdb))) return(gdb)
+  k <- which(toupper(as.character(gdb$plant_opt)) %in% c("A", "F") & !is.na(gdb$pfrst) & nzchar(as.character(gdb$pfrst)))
+  if (!length(k)) return(gdb)
+  d <- as.integer(substr(sprintf("%05d", as.integer(gdb$pfrst[k])), 3, 5)) - n
+  early <- d < 1L; d[early] <- 1L
+  if (!"sdate" %in% names(gdb)) gdb$sdate <- NA_character_
+  gdb$sdate[k] <- sprintf("%04d%03d", Y0, d)
+  if (any(early)) message(sprintf("  %s: %d of %d automatic-sowing grids open their window before day %d; they start on 1 January", rid, sum(early), length(k), n + 1L))
+  gdb
+}
+
+cell_mgmt <- local({ cache <- NULL; function() {
+  f <- Sys.getenv("CELL_MGMT_FILE", ""); if (!nzchar(f)) return(NULL)
+  if (is.null(cache)) { if (!file.exists(f)) f <- file.path(PKG, f); cache <<- utils::read.csv(f, stringsAsFactors = FALSE) }
+  cache } })
+
 prepare_row <- function(row, pars, workdir) {
   rid <- row$run_id
   rd <- file.path(workdir, rid); dir.create(rd, recursive = TRUE, showWarnings = FALSE)
@@ -547,20 +650,21 @@ prepare_row <- function(row, pars, workdir) {
   # when present and finite; otherwise the existing PERCENTAGE scaling of
   # each grid's own ISIMIP-derived rate - unchanged for the production db,
   # which never sets fert_abs_kg (the column will not even exist on those rows).
-  if ("fert_abs_kg" %in% names(row) && is.finite(row$fert_abs_kg)) {
-    gdb$fert_n <- row$fert_abs_kg
-  } else {
-    gdb$fert_n <- suppressWarnings(as.numeric(gdb$fert_n)) * row$fert_factor
-  }
+  # CELL_MGMT_FILE (2026-10-31, coefficient-sensitivity test): csv with GridID and any of sow_offset, fert_abs_kg, fert_factor,
+  # density_pct. Cells listed there take THESE values instead of the run row's (each cell keeps its province's calibrated
+  # management while the coefficients vary). Unset: the run row's values for every cell, unchanged.
+  cm <- cell_mgmt(); ci <- if (is.null(cm)) rep(NA_integer_, nrow(gdb)) else match(gdb$grid_id, cm$GridID)
+  rv <- function(col) if (col %in% names(row)) suppressWarnings(as.numeric(row[[col]])) else NA_real_
+  cv <- function(col) { v <- rep(rv(col), nrow(gdb)); if (!is.null(cm) && col %in% names(cm)) v[!is.na(ci)] <- cm[[col]][ci[!is.na(ci)]]; v }
+  fa <- cv("fert_abs_kg"); ff <- cv("fert_factor"); dp <- cv("density_pct"); so <- cv("sow_offset")
+  gdb$fert_n <- ifelse(is.finite(fa), fa, suppressWarnings(as.numeric(gdb$fert_n)) * ff)
 
   # sowing density sensitivity: scales plant population (writes to BOTH PPOP
   # and PPOE, R/filex.R) by (1 + density_pct/100). -99 ("not specified for
   # this grid") and non-positive values are left untouched, not scaled.
-  if ("density_pct" %in% names(row) && is.finite(row$density_pct)) {
-    pp <- suppressWarnings(as.numeric(gdb$plant_pop))
-    ok <- is.finite(pp) & pp > 0
-    gdb$plant_pop[ok] <- pp[ok] * (1 + row$density_pct / 100)
-  }
+  pp <- suppressWarnings(as.numeric(gdb$plant_pop))
+  ok <- is.finite(pp) & pp > 0 & is.finite(dp)
+  gdb$plant_pop[ok] <- pp[ok] * (1 + dp[ok] / 100)
 
   # sowing date = each grid's NOMINAL date (sowing_doy) + this row's signed
   # offset (e.g. -30..+30). Automatic soil-water planting was unreliable, so
@@ -569,7 +673,7 @@ prepare_row <- function(row, pars, workdir) {
   # the sweep); only guarded to a valid day-of-year. Grids missing a nominal
   # date fall back to the grid database's own plant_date.
   i <- match(gdb$grid_id, wv$GridID)
-  pdoy <- wv$sowing_doy[i] + row$sow_offset
+  pdoy <- wv$sowing_doy[i] + so
   miss <- !is.finite(pdoy)
   pdoy[miss] <- suppressWarnings(as.integer(substr(gdb$plant_date[miss], 5, 7)))
   # SOW_SHIFT (2026-10-26, sowing-date analysis): environment, days added to the CALIBRATED sowing date of every grid
@@ -583,6 +687,15 @@ prepare_row <- function(row, pars, workdir) {
   pdoy <- pmax(1L, pmin(365L, as.integer(pdoy)))     # keep a valid DOY
   gdb$plant_date <- sprintf("%04d%03d", Y0, pdoy)
   gdb <- apply_management(gdb, row, CROP)        # irrigation and split nitrogen of this run (row columns and ADAPT_* switches)
+  gdb <- apply_auto_cells(gdb)                                                        # AUTO_CELL_FILE (per-cell automatic sowing)
+  ap <- Sys.getenv("AUTO_PLANT", "")
+  if ("auto_plant" %in% names(row) && !is.na(row$auto_plant) && nzchar(as.character(row$auto_plant))) ap <- as.character(row$auto_plant)
+  if (identical(ap, "FALSE")) ap <- "F"                                               # read.csv turns a column of "F" into FALSE
+  if (nzchar(ap)) {                                                                   # automatic planting (see apply_auto_plant)
+    ws <- if ("win_shift" %in% names(row)) suppressWarnings(as.numeric(row$win_shift)) else 0
+    gdb <- apply_auto_plant(gdb, ap, if (is.finite(ws)) ws else 0, row)
+  }
+  gdb <- apply_spinup(gdb, rid)                                                       # SPINUP_DAYS (simulation start before the window)
 
   # harvest timing override (Cassava-only sensitivity parameter -- reported
   # HARVS=R harvest date = planting + harvest_dap days). Absent/non-finite

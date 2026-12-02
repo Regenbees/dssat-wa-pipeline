@@ -46,7 +46,7 @@ next row, so a slow row never holds up the others.
 
 For each row the worker:
 
-1. creates a private folder under `SCRATCH_DIR` (`/p/tmp/<you>/dssat_scratch/...`) with the FileX, the cultivar file,
+1. creates a private folder under `SCRATCH_DIR` (`$SCRATCH_DIR/...`) with the FileX, the cultivar file,
    the soil file and links to just the weather files it needs;
 2. runs DSSAT in batch mode over its cells, 99 cells per DSSAT process (`CHUNK_GRIDS`); `CHUNK_GRIDS=1` gives every cell
    its own process, which the cassava repair uses so one crashing cell cannot take others with it;
@@ -76,8 +76,8 @@ The submit scripts set these; you do not normally set them by hand.
   stopped loses only the row in progress, and resubmitting skips finished rows and tables.
 - **File count.** Each running task holds a scratch folder with many small DSSAT files. With about 120 tasks running
   at once, the per-user file-count limit on `/p/tmp` was reached and new tasks failed within seconds with exit code
-  `0:53` and no log file. Run at most two scenario runs at the same time, empty `/p/tmp/<you>/dssat_scratch/*` when no
-  job runs, and check usage with `du -s --inodes /p/tmp/<you>/* | sort -n`.
+  `0:53` and no log file. Run at most two scenario runs at the same time, empty `$SCRATCH_DIR/*` when no
+  job runs, and check usage with `du -s --inodes $WORK_BASE/* | sort -n`.
 - **Concurrent runs.** Scratch folder names include the results folder, scenario, realization and crop, so different
   runs can run side by side. Submit scripts share a temporary sbatch file while submitting: submit one run after
   another, not from two terminals at once.

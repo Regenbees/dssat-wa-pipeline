@@ -12,14 +12,15 @@
 #   bash slurm/stop_scenario_run.sh                                  # dry run: shows the jobs and folders it would remove
 #   bash slurm/stop_scenario_run.sh --yes                            # cancel + delete
 #   bash slurm/stop_scenario_run.sh --jobs=2712345,2712346 --yes     # give the job IDs yourself if the search finds none
-#   options: --out=results_scen_co2380  --links=/p/tmp/ponraj/co2380_links  --window=90 (seconds around the W5E5 submission)
+#   options: --out=results_scen_co2380  --links=$WORK_BASE/co2380_links  --window=90 (seconds around the W5E5 submission)
 #
 # How the jobs are found: the W5E5 part of the run is the only job whose task logs (logs/scen_<job>_<task>.out) name the run's
 # W5E5 link folder; its MIROC array and raster job were submitted by the same command within seconds, so every job of this user
 # submitted within --window seconds of it belongs to the same run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OUT="results_scen_co2380"; LT="/p/tmp/ponraj/co2380_links"; WIN=90; YES=0; JOBS=""
+source slurm/config.env                                   # WORK_BASE and the other folders of this cluster
+OUT="results_scen_co2380"; LT="$WORK_BASE/co2380_links"; WIN=90; YES=0; JOBS=""
 for a in "$@"; do
   case "$a" in --out=*) OUT="${a#*=}" ;; --links=*) LT="${a#*=}" ;; --window=*) WIN="${a#*=}" ;; --jobs=*) JOBS="${a#*=}" ;; --yes) YES=1 ;;
     *) echo "unknown option $a"; exit 2 ;; esac
@@ -46,8 +47,8 @@ if [[ -n "$JOBS" ]]; then
 fi
 echo; echo "folders to delete:"
 for d in "$OUT" "$LT" results_co2_verify; do [[ -e "$d" ]] && echo "  $d ($(find "$d" -type f 2>/dev/null | wc -l) files)"; done
-ls -d /p/tmp/ponraj/dssat_scratch/scen/"$(basename "$OUT")"_* 2>/dev/null | sed 's/^/  /' | head -5
-n=$(ls -d /p/tmp/ponraj/dssat_scratch/scen/"$(basename "$OUT")"_* 2>/dev/null | wc -l); (( n > 5 )) && echo "  ... $n scratch folders in total"
+ls -d $WORK_BASE/dssat_scratch/scen/"$(basename "$OUT")"_* 2>/dev/null | sed 's/^/  /' | head -5
+n=$(ls -d $WORK_BASE/dssat_scratch/scen/"$(basename "$OUT")"_* 2>/dev/null | wc -l); (( n > 5 )) && echo "  ... $n scratch folders in total"
 
 if [[ "$YES" != 1 ]]; then echo; echo "DRY RUN: nothing changed. If the jobs above are the $OUT run (and only those), rerun with --yes."; exit 0; fi
 if [[ -n "$JOBS" ]]; then
@@ -55,5 +56,5 @@ if [[ -n "$JOBS" ]]; then
   for i in $(seq 1 24); do left=$(squeue -h -j "$JOBS" 2>/dev/null | wc -l); (( left == 0 )) && break; sleep 5; done
   echo "jobs still listed: $(squeue -h -j "$JOBS" 2>/dev/null | wc -l)"
 fi
-rm -rf "$OUT" "$LT" results_co2_verify /p/tmp/ponraj/dssat_scratch/scen/"$(basename "$OUT")"_*
+rm -rf "$OUT" "$LT" results_co2_verify $WORK_BASE/dssat_scratch/scen/"$(basename "$OUT")"_*
 echo "deleted. Remaining: $(ls -d "$OUT" "$LT" 2>/dev/null | wc -l) of the folders; logs/ kept."

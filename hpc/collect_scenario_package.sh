@@ -8,8 +8,8 @@
 # COLLECT EVERYTHING FOR THE LOCAL COMPUTER IN ONE ARRANGED FOLDER (2026-10-14). Run on the CLUSTER after the scenario tables are
 # complete and the rasters are regenerated. Copies, never moves; nothing in the package root is modified.
 #
-#   bash slurm/collect_scenario_package.sh [--results=results_scen_clean] [--out=/p/tmp/ponraj/wa_scenario_package]
-#        [--clean-reports=/p/tmp/ponraj/miroc_weather_clean/reports] [--miroc-out=/p/tmp/ponraj/miroc_weather]
+#   bash slurm/collect_scenario_package.sh [--results=results_scen_clean] [--out=$WORK_BASE/wa_scenario_package]
+#        [--clean-reports=$WORK_BASE/miroc_weather_clean/reports] [--miroc-out=$WORK_BASE/miroc_weather]
 #        [--no-realization-stacks] [--no-tables] [--no-w5e5-final] [--with-round1-db] [--no-tar]
 #
 # Layout of <out>/:
@@ -26,7 +26,8 @@
 #   7_code/                 scripts and job files that produced all of this
 set -uo pipefail
 cd "$(dirname "$0")/.."
-RES=results_scen_clean; OUT=/p/tmp/ponraj/wa_scenario_package; CLR=/p/tmp/ponraj/miroc_weather_clean/reports; MO=/p/tmp/ponraj/miroc_weather
+source slurm/config.env                                   # WORK_BASE and the other folders of this cluster
+RES=results_scen_clean; OUT=$WORK_BASE/wa_scenario_package; CLR=$WORK_BASE/miroc_weather_clean/reports; MO=$WORK_BASE/miroc_weather
 STACKS=1; TABLES=1; W5=1; R1DB=0; TAR=1
 for a in "$@"; do
   case "$a" in --results=*) RES="${a#*=}" ;; --out=*) OUT="${a#*=}" ;; --clean-reports=*) CLR="${a#*=}" ;; --miroc-out=*) MO="${a#*=}" ;;

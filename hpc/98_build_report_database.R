@@ -1,13 +1,8 @@
-# =============================================================================
-# Created by : Ponraj
-# Dated on   : 2026-10-28 (last updated)
-# Project    : DSSAT West Africa calibration and climate-scenario pipeline
-# File       : hpc/98_build_report_database.R
-# =============================================================================
 # 98_build_report_database.R - REPORT DATABASES and the MASTER CATALOGUE of all scenario simulations (2026-10-28).
 # Same 6-column format as the transfer database used by Report 2 (post_processing_scripts/01_build_database.R):
 #   GridID, Yield, scenario, gcm, crop, year      (one row per grid cell, harvest year, scenario and gcm; a failed season = 0)
-#   scenario  w5e5 | historical (= historicalssp245) | hist-nat        gcm  w5e5 | miroc6_<realization>
+#   + sowing_doy (sowing day of year of that season; added 2026-11-02, other scripts read the first six columns by name)
+#   scenario  w5e5 | historical (= historicalssp245) | historicalLowCO2 (run co2_284: historical at 284 ppm CO2) | hist-nat        gcm  w5e5 | miroc6_<realization>
 # Duplicate grid-years (a season crossing 31 December sharing its harvest year): the same rule as 01_build_database.R
 # (keep the smaller PDOY + MDAP; on a tie the higher yield).
 #
@@ -37,7 +32,7 @@ runs <- list()
 if (dir.exists(file.path(PKG, "results_scen_clean")))
   runs$standard <- list(dir = "results_scen_clean", crop_dir = if (dir.exists(file.path(PKG, "results_scen_clean_rice2"))) c(Rice = "results_scen_clean_rice2") else character(0), w5e5_final = TRUE)
 for (d in list.files(PKG, pattern = "^results_scen_")) {
-  if (d %in% c("results_scen_clean", "results_scen_clean_rice2", "results_scen_co2380") || !dir.exists(file.path(PKG, d))) next
+  if (d %in% c("results_scen_clean", "results_scen_clean_rice2", "results_scen_co2380") || grepl("_old", d) || !dir.exists(file.path(PKG, d))) next   # *_old*: set aside (2026-11-05)
   runs[[sub("^results_scen_", "", d)]] <- list(dir = d, crop_dir = character(0), w5e5_final = FALSE)
 }
 sel <- getarg("runs", ""); if (nzchar(sel)) runs <- runs[intersect(names(runs), strsplit(sel, ",")[[1]])]
@@ -47,7 +42,8 @@ finish <- function(dt) {                       # duplicate rule of 01_build_data
   key <- c("GridID", "gcm", "year")
   dt[, .cross := .PDOY + .MDAP]; setorderv(dt, c(key, ".cross", "Yield"), c(1L, 1L, 1L, 1L, -1L))
   dup <- duplicated(dt, by = key); nd <- sum(dup); dt <- dt[!dup]
-  dt[, c(".cross", ".PDOY", ".MDAP") := NULL]; setcolorder(dt, c("GridID", "Yield", "scenario", "gcm", "crop", "year")); setorder(dt, gcm, GridID, year)
+  dt[, sowing_doy := as.integer(round(.PDOY))]   # sowing day of year of the season (2026-11-02: kept for the sowing-date maps)
+  dt[, c(".cross", ".PDOY", ".MDAP") := NULL]; setcolorder(dt, c("GridID", "Yield", "scenario", "gcm", "crop", "year", "sowing_doy")); setorder(dt, gcm, GridID, year)
   attr(dt, "n_dup") <- nd; dt
 }
 read_tab <- function(f, scen_label, gcm, crop) {
@@ -62,7 +58,10 @@ for (rn in names(runs)) {
   for (crop in CROPS) {
     src <- if (crop %in% names(r$crop_dir)) r$crop_dir[[crop]] else r$dir
     for (sc in names(SCEN)) {
-      lab <- SCEN[[sc]]; of <- file.path(OUT, rn, crop, sprintf("%s_grid_year_%s.csv.gz", crop, lab))
+      lab <- SCEN[[sc]]
+      # 2026-10-29 (user): the historical run with CO2 fixed at the pre-industrial 284 ppm is labelled "historicalLowCO2"
+      if (grepl("(^|_)co2_", rn) && lab == "historical") lab <- "historicalLowCO2"   # also autosow_co2_284 (2026-11-02)
+      of <- file.path(OUT, rn, crop, sprintf("%s_grid_year_%s.csv.gz", crop, lab))
       if (sc == "w5e5" && r$w5e5_final) {          # standard W5E5 = final run
         fs <- file.path(PKG, "results_finalrun", "validation", sprintf("%s_grid_year_sim_obs.csv", crop)); reals <- "w5e5"
         rast <- file.path(PKG, "results_finalrun", "rasters_final", crop)

@@ -193,4 +193,4 @@ if (MAKE_TAR) {
   rc <- system2("tar", c("-czf", shQuote(tarf), "-C", shQuote(dirname(OUT)), shQuote(basename(OUT))))
   if (rc == 0) cat(sprintf("\npacked: %s (%.1f MB)\n", tarf, file.size(tarf) / 1024^2)) else cat("\ntar failed - copy the folder instead\n")
 }
-cat("\ncopy to your PC (run in WSL):\n  rsync -av ponraj@hpc.pik-potsdam.de:", paste0(OUT, ".tar.gz"), " /mnt/c/ClusterSync/\n", sep = "")
+cat("\ncopy to your PC (run in WSL):\n  rsync -av <user>@<login host>:", paste0(OUT, ".tar.gz"), " /mnt/c/ClusterSync/\n", sep = "")

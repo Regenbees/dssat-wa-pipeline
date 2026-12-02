@@ -51,3 +51,8 @@ inputs/
 *.tar.gz
 *.csv.gz
 *.tif
+
+# --- laptop settings of the copy helpers and test output ---
+transfer/remote.env
+hpc/remote.env
+results_smoke/

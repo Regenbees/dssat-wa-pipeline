@@ -8,19 +8,18 @@
 #SBATCH --job-name=dssat_sorghum
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short                 # 4h comfortably fits short QOS's 24h limit
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=100
 #SBATCH --time=04:00:00
 #SBATCH --array=1-19%4
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/Sorghum_%A_%a.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/Sorghum_%A_%a.err
+#SBATCH --output=logs/Sorghum_%A_%a.out
+#SBATCH --error=logs/Sorghum_%A_%a.err
 
 set -euo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
-module load "$R_MODULE"
-module load "$DSSAT_MODULE"   # dscsm048 needs its runtime libs, same as at build time
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+load_modules "$R_MODULE"
+load_modules "$DSSAT_MODULE"   # dscsm048 needs its runtime libs, same as at build time
 cd "$PKG_ROOT"
 
 # Sorghum: 4 nodes dedicated to this crop, 19 array tasks chaining

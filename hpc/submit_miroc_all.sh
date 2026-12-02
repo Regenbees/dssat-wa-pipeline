@@ -37,8 +37,8 @@ cd "$(dirname "$0")/.."
 source slurm/config.env
 FIRST=50; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; SCEN="hist-nat,historicalssp245"; PAR=30; DRY=0; RAST=1; OUTD="results_scen_clean"
 CLEAN=1; CMODE=conserve; CWIN=5; CPAR=10; SPACE=1; SKIPPREP=0; ALSO=""
-MIROC_SRC="${MIROC_SRC:-/p/projects/climakid/containers/dssat/data/Weather_MIROC_WA}"; MIROC_OUT="${MIROC_OUT:-/p/tmp/ponraj/miroc_weather}"
-CLEAN_OUT="${CLEAN_OUT:-/p/tmp/ponraj/miroc_weather_clean}"
+MIROC_SRC="${MIROC_SRC:?set MIROC_SRC in slurm/config.env}"; MIROC_OUT="${MIROC_OUT:-$WORK_BASE/miroc_weather}"
+CLEAN_OUT="${CLEAN_OUT:-$WORK_BASE/miroc_weather_clean}"
 for a in "$@"; do
   case "$a" in --first=*) FIRST="${a#*=}" ;; --crops=*) CROPS="${a#*=}" ;; --scenarios=*) SCEN="${a#*=}" ;; --max-parallel=*) PAR="${a#*=}" ;;
     --out=*) OUTD="${a#*=}" ;; --clean-mode=*) CMODE="${a#*=}" ;; --clean-window=*) CWIN="${a#*=}" ;; --max-clean-parallel=*) CPAR="${a#*=}" ;;
@@ -71,7 +71,7 @@ if [[ "$CLEAN" == 1 && "$SPACE" == 1 && "$SKIPPREP" == 0 ]]; then
   echo "    cleaned weather needs about $need_gb GB in $CLEAN_OUT; free there: $avail_gb GB"
   (( avail_gb > need_gb + need_gb / 10 )) || { echo "ERROR: not enough free space for the cleaned weather. Free some space, point CLEAN_OUT elsewhere, or use --skip-space-check"; exit 1; }
 fi
-fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" "$1"; }
+fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' "$1"; }
 DEP=""
 if [[ "$SKIPPREP" == 1 ]]; then
   echo "1/4 weather link job:   skipped (--skip-prep)"; echo "2/4 cleaning array:     skipped (--skip-prep)"

@@ -37,14 +37,14 @@ for a in "$@"; do
     *) echo "unknown option $a"; exit 2 ;; esac
 done
 [[ "$PPM" =~ ^[0-9]+$ ]] || { echo "ERROR: --ppm must be a whole number of ppm, got $PPM"; exit 2; }
-OUT="${OUT:-results_scen_co2_${PPM}}"; LT="${LT:-${CO2_LINKS:-/p/tmp/ponraj/co2${PPM}_links}}"
+OUT="${OUT:-results_scen_co2_${PPM}}"; LT="${LT:-${CO2_LINKS:-$WORK_BASE/co2${PPM}_links}}"
 # reaches every job through sbatch --export=ALL: 380 = DSSAT's built-in constant (CO2 = D), otherwise CO2_PPM (ENVIRONMENT MODIFICATIONS)
 if [[ "$PPM" == 380 ]]; then export CO2_OPT=D; unset CO2_PPM; FIXSET="CO2_OPT=D"; else export CO2_OPT=W CO2_PPM="$PPM"; FIXSET="CO2_PPM=$PPM"; fi
 
 if [[ "$VERIFY" == 1 ]]; then
-  module load "$R_MODULE" "$DSSAT_MODULE"
+  load_modules "$R_MODULE" "$DSSAT_MODULE"
   V="results_co2_verify"; rm -rf "$V"   # never read a Summary.OUT left by an earlier verify
-  SC="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/co2_verify_$(date +%H%M%S)"; mkdir -p "$SC" logs
+  SC="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/co2_verify_$(date +%H%M%S)"; mkdir -p "$SC" logs
   DB="calibration_db/Maize_final_run_db.csv"; [[ -f "$DB" ]] || { echo "ERROR: missing $DB"; exit 2; }
   [[ -d "$W5DIR" ]] || { echo "ERROR: W5E5 weather folder not found: $W5DIR (use --w5e5-dir)"; exit 2; }
   echo "=== verify: Maize, province row 1, W5E5 weather, standard CO2 against fixed $PPM ppm ($FIXSET) ==="
@@ -65,7 +65,7 @@ echo "=== CO2 SENSITIVITY at $PPM ppm ($FIXSET) | scenarios $SCEN | W5E5 $([[ $W
 IFS=',' read -ra SL <<< "$SCEN"
 if [[ "$MI" == 1 ]]; then   # the cleaned weather must exist
   for s in "${SL[@]}"; do for ((i = 1; i <= FIRST; i++)); do
-    [[ -f "${CLEAN_OUT:-/p/tmp/ponraj/miroc_weather_clean}/links/$s/r${i}i1p1f1/.clean_done" ]] || { echo "ERROR: cleaned weather missing for $s r${i}i1p1f1: run the standard pipeline first (slurm/submit_miroc_all.sh)"; exit 1; }
+    [[ -f "${CLEAN_OUT:-$WORK_BASE/miroc_weather_clean}/links/$s/r${i}i1p1f1/.clean_done" ]] || { echo "ERROR: cleaned weather missing for $s r${i}i1p1f1: run the standard pipeline first (slurm/submit_miroc_all.sh)"; exit 1; }
   done; done
 fi
 if [[ "$W5" == 1 ]]; then

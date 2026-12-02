@@ -1,11 +1,14 @@
 # How to run the pipeline
 
-Created by Ponraj. Version of 2026-10-29.
+Created by Ponraj. Version of 2026-12-02 (any SLURM cluster: site file, docs/PORTING.md).
+
+A longer, step-by-step version for new users (with the column layout of every input table and how to add a crop) is
+`docs/DSSAT_WA_How_to_run_and_add_a_crop.docx`.
 
 The pipeline runs in two places. Input preparation, the calibration design and the report analysis run on a laptop
 (R only). All DSSAT simulations of the full domain run on a SLURM cluster. Commands below marked **laptop** run from
 the repository root on your computer; commands marked **cluster** run from the package folder on the cluster
-(`/p/tmp/<you>/dssat_wa`, called the *package* below).
+(`PKG_ROOT` of the site file, called the *package* below).
 
 Every step can be repeated: submit scripts skip tables that already exist, so rerunning the same command only fills
 the gaps.
@@ -17,42 +20,27 @@ the gaps.
 ```bash
 git clone <this repository> dssat-wa-pipeline && cd dssat-wa-pipeline
 Rscript scripts/00_install_deps.R
-bash tools/configure.sh --base=/p/tmp/<you> --project=/p/projects/<project> --account=<slurm account>            # dry run
-bash tools/configure.sh --base=/p/tmp/<you> --project=/p/projects/<project> --account=<slurm account> --apply
+bash tools/configure.sh --list                       # site files that exist; pik_hpc2024 = the cluster of the project
+bash tools/configure.sh --site=<site> [...]          # choose one, or write one for your cluster (docs/PORTING.md, step 1)
 ```
 
-`configure.sh` replaces the PIK paths and account written into the scripts. Partition, QOS and module versions are in
-`hpc/config.env`; check them against your cluster (`sinfo -s`, `module avail R gdal proj geos sqlite3 gcc`).
+Every cluster-specific value (account, partition, QOS, folders, modules, DSSAT) is in the site file `hpc/config.env`; the
+scripts themselves are the same on every cluster.
 
 ## 2. Set up the cluster (once)
 
-**Build DSSAT 4.8** in persistent project storage (not in scratch, which is cleaned automatically):
+Follow `docs/PORTING.md`, steps 2 to 7. In short, from the package folder on the cluster:
 
 ```bash
-mkdir -p /p/projects/<project>/dssat485 && cd /p/projects/<project>/dssat485
-git clone https://github.com/DSSAT/dssat-csm-os.git .
-git clone https://github.com/DSSAT/dssat-csm-data.git /p/tmp/<you>/dssat-csm-data
-cp -r /p/tmp/<you>/dssat-csm-data/* Data/ && rm -rf /p/tmp/<you>/dssat-csm-data
-grep -n '\-static' cmake/Modules/SetFortranFlags.cmake      # comment that line out if static libc/libm is missing
-module load cmake gcc/15.2.0
-mkdir build && cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=/p/projects/<project>/dssat485 -DCMAKE_Fortran_COMPILER=$(which gfortran) -DCMAKE_BUILD_TYPE=RELEASE
-make -j4 && cp bin/dscsm048 /p/projects/<project>/dssat485/
-cp -r /p/projects/<project>/dssat485/Data/* /p/projects/<project>/dssat485/
-sed -i "s#/usr/local#/p/projects/<project>/dssat485#g" /p/projects/<project>/dssat485/DSSATPRO.L48
-cd /p/projects/<project>/dssat485/Maize && ../dscsm048 A UFGA8201.MZX && tail -5 Summary.OUT   # a real Summary.OUT = it works
-```
-
-**Install the R packages** into a personal library (the system library is read-only):
-
-```bash
-module load R/4.3.2 gcc/15.2.0 gdal/3.13.0 proj/9.5.1 sqlite3/3.44.2 geos/3.12.1
-echo 'R_LIBS_USER=~/R/library' >> ~/.Renviron
-Rscript scripts/00_install_deps.R --lib=~/R/library
+bash slurm/check_site.sh                                    # every value of slurm/config.env tested on the cluster
+bash slurm/build_dssat.sh                                   # DSSAT 4.8 at the pinned version (config/dssat_version.env)
+source slurm/config.env && load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE" "$DSSAT_MODULE"
+Rscript scripts/00_install_deps.R --lib="$R_LIBS_USER" --pinned
+bash slurm/smoke_test.sh --submit                           # must show PASS for every crop
 ```
 
 `data.table`, `R.utils` (to read `.csv.gz`) and `writexl` are needed by the checks and the report databases; `terra`
-by the rasters. A missing package shows as `there is no package called ...`: install it with the same command.
+by the rasters. A missing package shows as `there is no package called ...`.
 
 ## 3. Prepare the inputs (laptop)
 
@@ -81,28 +69,30 @@ This writes the package folder (default `../hpc_pik`): `R/`, `scripts/` (from `s
 `inputs/` and `calibration_db/`. Copy it to the cluster once in full:
 
 ```bash
-rsync -av <package folder>/ <user>@<login host>:/p/tmp/<you>/dssat_wa/
+rsync -av <package folder>/ <user>@<login host>:<PKG_ROOT>/
 ```
 
 Afterwards, after a code change, copy only the code folders, one command per folder (never use `--delete` on the
 whole package, it would remove results):
 
 ```bash
-rsync -av <package folder>/scripts/ <user>@<login host>:/p/tmp/<you>/dssat_wa/scripts/
-rsync -av <package folder>/slurm/   <user>@<login host>:/p/tmp/<you>/dssat_wa/slurm/
-rsync -av <package folder>/R/       <user>@<login host>:/p/tmp/<you>/dssat_wa/R/
+rsync -av <package folder>/scripts/ <user>@<login host>:<PKG_ROOT>/scripts/
+rsync -av <package folder>/slurm/   <user>@<login host>:<PKG_ROOT>/slurm/
+rsync -av <package folder>/R/       <user>@<login host>:<PKG_ROOT>/R/
 ```
 
 ## 5. Smoke test on the cluster
 
 ```bash
-cd /p/tmp/<you>/dssat_wa && source slurm/config.env
-srun --account=$HPC_ACCOUNT --partition=$HPC_PARTITION --qos=short --time=01:00:00 --cpus-per-task=3 --pty bash
-module load "$R_MODULE" "$DSSAT_MODULE"
-Rscript scripts/hpc_run_iterations.R Maize --rows=1:3 --cores=3
+cd <PKG_ROOT> && bash slurm/smoke_test.sh --submit       # reproduction check: one province per crop against the project's yields
+source slurm/config.env
+srun ${HPC_ACCOUNT:+--account=$HPC_ACCOUNT} ${HPC_PARTITION:+--partition=$HPC_PARTITION} --time=01:00:00 --cpus-per-task=3 --pty bash
+load_modules "$R_MODULE" "$DSSAT_MODULE"
+Rscript scripts/hpc_run_iterations.R Maize --rows=1:3 --cores=3     # a few calibration rows
 ```
 
-Expect one line per iteration with `d=`, `RMSE=`, `PBIAS=`, and result files in `results/Maize/`.
+Expect `SMOKE_RESULT.csv` with PASS for every crop, then one line per calibration iteration with `d=`, `RMSE=`, `PBIAS=`,
+and result files in `results/Maize/`.
 
 ## 6. Calibration round 1 (cluster)
 
@@ -153,13 +143,71 @@ full run is 505 tasks (W5E5 5 + MIROC6 2 scenarios x 50 realizations x 5 crops).
 | CO2 fixed at 284 ppm, historical only | `bash slurm/submit_co2_sensitivity.sh --verify`, then `bash slurm/submit_co2_sensitivity.sh` | `results_scen_co2_284` |
 | Adaptation: irrigation, nitrogen, both | `bash slurm/submit_adaptation.sh --measure=both --verify`, then `--measure=irr`, `--measure=fert`, `--measure=both` | `results_scen_adapt_irr`, `_fert_L2`, `_both_L2` |
 | Sowing date -20, -10, +10, +20 days | `bash slurm/submit_sowing_shift.sh --verify`, then `bash slurm/submit_sowing_shift.sh` | `results_scen_sow_m20`, `_m10`, `_p10`, `_p20` |
+| Adaptation: automatic sowing, highest-yield setting per grid cell (maize, rice non-irrigated, sorghum, pearl millet) | `bash slurm/submit_adapt_autosow.sh --verify`, then `bash slurm/submit_adapt_autosow.sh` | `results_scen_adapt_autosow` |
 
 Always run the `--verify` step first: it simulates one province directly in a few minutes and prints what DSSAT
 applied (CO2, irrigation, nitrogen, sowing day). Submit no more than two runs at the same time (see
 `docs/PARALLEL.md`, file-count limit). `slurm/stop_scenario_run.sh` cancels a run and deletes its folders (dry run
 unless `--yes`).
 
-## 10. Check every run (cluster)
+## 10. Automatic sowing (cluster)
+
+Steps 6 to 8 sow on a fixed, calibrated date. Here DSSAT decides the sowing day every year from the soil moisture, inside
+a window around the calibrated date, and sows on the last day of the window if the soil never gets moist enough
+(`PLANT=F`). The genetic coefficients, nitrogen, density and sowing offset stay as calibrated. Cassava keeps fixed
+planting dates: its model gives no output with automatic planting. Rice: only the non-irrigated provinces (practice
+rainfed or bund).
+
+Copy the scripts first, with one password for all files (**laptop**):
+
+```bash
+bash <package folder>/transfer/push_scripts.sh --dry-run
+bash <package folder>/transfer/push_scripts.sh
+```
+
+| Step | Command (cluster) | Result |
+|---|---|---|
+| Sensitivity test: every unique round-1 parameter set with fixed and with automatic sowing | `bash slurm/submit_autoplant_sens_round1.sh --mode=sets --dry-run`, then without `--dry-run` | `results_autoplant/sens_round1/<Crop>/COEF_SENSITIVITY.txt` (decision: coefficients insensitive or sensitive) |
+| Cassava planting-date test (fixed -60 to +60 days, and automatic) | `bash slurm/submit_cassava_sowing.sh` | `results_autoplant/cassava_sowing/Cassava/CASSAVA_SOWING_SUMMARY.txt` |
+| Calibration of the sowing settings, maize, rice, sorghum, pearl millet: fixed-date reference, 12 combinations per province (window +/-10 or +/-20 days, soil water 10, 20 or 40 % of available water over 5 or 10 cm), choice per grid cell | `bash slurm/submit_autoplant_calibration.sh --dry-run`, then without `--dry-run` | `results_autoplant/window_sym/<Crop>/cell/CELL_WINDOW_SUMMARY.txt` and `CELL_AUTOSOW_<Crop>.csv` |
+
+Choice per cell (`scripts/autoplant_window_cell.R`): for calibration the combination with the highest R2 against the
+reported yield (bias at most 10 points worse than the fixed date; cells with fewer than 8 observed years take their
+province's choice); for adaptation the combination with the highest mean simulated yield. The summary also gives a
+split-sample check (choice on odd years, validated on even years and the reverse) for the fixed date, one setting per
+province and one setting per cell; use the level that is best on the held-out years.
+
+Switches used by these runs (set in the job files or in the run database; unset = fixed date, unchanged):
+`AUTO_PLANT` (F or A), `AUTO_WINDOW_CENTER=calibrated` with `AUTO_WINDOW_HALF`, `AUTO_PH2OL`, `AUTO_PH2OU`,
+`AUTO_PH2OD`, `AUTO_PSTMN`, `AUTO_PSTMX`, the per-run columns `auto_plant`, `auto_ph2ol`, `auto_ph2od`,
+`auto_window_half`, `win_shift`, `CELL_MGMT_FILE` (calibrated management per cell) and `LEAN_OUTPUT=1` (one table per
+run, for large tests). All are described at the top of `scripts/hpc_common.R` (`apply_auto_plant`).
+
+Literature: round 1 used the published cultivars of `data/coefficients/literature_cultivars.csv` as candidates and the
+literature rounds kept the coefficients inside their range; round 2 used no literature. The sources were checked on
+2026-11-02 (`docs/literature/README.md`, `coefficient_values_verification.csv`); the papers themselves are not shared,
+`docs/literature/LITERATURE_URLS.csv` lists every link (also on the cluster in `literature/`). For a new calibration,
+build round 1 with the coefficients inside the literature range and, for rice, every water practice as its own row
+(column `irr_mode`).
+
+Decision (2026-11-02): all simulations use automatic sowing with each grid cell's CALIBRATED setting (window, soil water
+threshold and depth with the highest R2 against reported yield; forced sowing on the last day of the window). Cassava keeps
+its fixed planting date (no output under automatic planting); rice sows automatically in its non-irrigated cells. The runs
+write to their own folders, so the earlier fixed-date results stay:
+
+| Run | Command (cluster) | Results folder |
+|---|---|---|
+| Standard: W5E5 + MIROC6 hist-nat and historical | `bash slurm/submit_all_autosow.sh --run=standard --verify`, then `--run=standard` | `results_scen_autosow_std` |
+| CO2 fixed at 284 ppm (historicalLowCO2) | `bash slurm/submit_all_autosow.sh --run=co2` | `results_scen_autosow_co2_284` |
+| Adaptation: irrigation, nitrogen, both | `--run=irr`, `--run=fert`, `--run=both` | `results_scen_autosow_adapt_irr`, `_adapt_fert_L2`, `_adapt_both_L2` |
+| Adaptation: automatic sowing with the highest-yield setting | `--run=adapt` | `results_scen_adapt_autosow` |
+
+Submit no more than two runs at the same time. Per-cell settings: `calibration_db/autoplant/<Crop>_autosow_calib_cells.csv`
+(calibration) and `_autosow_adapt_cells.csv` (adaptation), read through `AUTO_CELL_FILE`. On years not used for the choice,
+automatic sowing was about as accurate as the fixed date for rice, slightly better for sorghum and slightly worse for maize
+and pearl millet (d 0.582 against 0.594 and 0.662 against 0.695).
+
+## 11. Check every run (cluster)
 
 ```bash
 bash slurm/submit_check_all.sh                       # prints the job number
@@ -175,13 +223,13 @@ against the standard run. Tables are in `run_checks/`.
 
 | Problem | Fix |
 |---|---|
-| Tasks failed in 0-3 s, exit `0:53`, no log file | SLURM could not write the log (file-count limit). Empty `/p/tmp/<you>/dssat_scratch/*` when nothing runs, then resubmit the same command |
+| Tasks failed in 0-3 s, exit `0:53`, no log file | SLURM could not write the log (file-count limit). Empty `$SCRATCH_DIR/*` when nothing runs, then resubmit the same command |
 | `FEW_GRIDS` (cassava: one very dry cell crashes DSSAT and the rest of the batch is lost) | `bash slurm/repair_few_grids.sh --dry-run`, then `--submit` (one DSSAT process per cell) |
 | Rasters missing for some realizations | `sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" slurm/job_scenario_rasters.sbatch > slurm/.rast.tmp && sbatch --export=ALL,SCEN_OUT=<results folder> slurm/.rast.tmp` |
 
 Run the check again until only `YEARS` flags remain.
 
-## 11. Report databases and data index (cluster)
+## 12. Report databases and data index (cluster)
 
 ```bash
 bash slurm/submit_report_db.sh --force               # as a job
@@ -190,7 +238,7 @@ bash slurm/submit_report_db.sh --force               # as a job
 or directly on the login node (moderate load: it reads the tables one at a time), inside `tmux`:
 
 ```bash
-source slurm/config.env && module load "$R_MODULE"
+source slurm/config.env && load_modules "$R_MODULE"
 LANG=C nice -n 10 Rscript scripts/98_build_report_database.R . --force 2>&1 | tee logs/report_db_direct.log
 ```
 
@@ -202,11 +250,16 @@ all folders (calibration rounds, accuracy per iteration, final run, scenarios) i
 Copy the databases to the laptop:
 
 ```bash
-rsync -av <user>@<login host>:/p/tmp/<you>/dssat_wa/database_reports ~/ClusterSync/
-rsync -av <user>@<login host>:/p/tmp/<you>/dssat_wa/run_checks ~/ClusterSync/
+rsync -av <user>@<login host>:<PKG_ROOT>/database_reports ~/ClusterSync/
+rsync -av <user>@<login host>:<PKG_ROOT>/run_checks ~/ClusterSync/
 ```
 
-## 12. Report analysis (laptop)
+## 13. Report analysis (laptop)
+
+Sowing dates: the report databases have a column `sowing_doy` (sowing day of each season, 98_build_report_database.R of
+2026-11-02 or later). `postprocessing/report_analysis/RW_70_sowing_maps.R` maps the median sowing date per grid cell over
+many seasons (W5E5, historical, hist-nat), its year-to-year spread and the shift historical minus hist-nat, and writes a
+table by country (`WA_SOW_RUN=autosow_std` or `adapt_autosow`).
 
 `postprocessing/report_database/` builds the transfer database from a scenario package; `postprocessing/report_analysis/`
 holds the analysis of each report (`R1_*`: calibration and climate-yield relations; `R2_*`: hist-nat against historical

@@ -8,14 +8,13 @@
 #SBATCH --job-name=dssat_finalrun
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=100
 #SBATCH --time=06:00:00
 #SBATCH --array=1-5
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/finalrun_%A_%a.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/finalrun_%A_%a.err
+#SBATCH --output=logs/finalrun_%A_%a.out
+#SBATCH --error=logs/finalrun_%A_%a.err
 #
 # FINAL PRODUCTION RUN (2026-10-08): ONE ARRAY TASK PER CROP. Each task simulates every
 # province once, with that province's finalized coefficients (calibration_db/<Crop>_final_run_db.csv,
@@ -25,8 +24,8 @@
 # The crop list comes from FINAL_CROPS (set by slurm/submit_final_run.sh).
 
 set -euo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
-module load "$R_MODULE" "$DSSAT_MODULE"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+load_modules "$R_MODULE" "$DSSAT_MODULE"
 cd "$PKG_ROOT"
 
 IFS=',' read -ra CROPS <<< "${FINAL_CROPS:-Maize,Rice,Cassava,PearlMillet,Sorghum}"

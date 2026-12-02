@@ -1,6 +1,6 @@
 # DSSAT West Africa: crop model calibration and climate-scenario pipeline
 
-Created by Ponraj. Version of 2026-10-29.
+Created by Ponraj. Version of 2026-12-02 (runs on any SLURM cluster: docs/PORTING.md).
 
 This repository holds the complete code used to calibrate the DSSAT 4.8 crop models for five crops across West Africa
 and to run them under observed and simulated climate:
@@ -43,7 +43,9 @@ management are calibrated per province against detrended subnational yield stati
 | `config/` | Crop registry, coefficient ranges, example project configuration |
 | `data/` | Small reference tables (DSSAT codes, coefficient ranges, grid templates, management templates) |
 | `docs/` | Guides: how to run, parallel computing, data and paths, the full script index |
-| `tools/` | `configure.sh`: point the scripts at your own cluster account and folders |
+| `hpc/sites/` | Site files: everything that belongs to one cluster (`TEMPLATE.env`, `pik_hpc2024.env`); the active one is `hpc/config.env` |
+| `tests/` | Unit tests and the reference yields of the reproduction check (`slurm/smoke_test.sh`) |
+| `tools/` | `configure.sh`: choose or write the site file of your cluster |
 | `app.R`, `app_inputs.R` | Optional Shiny apps: calibration viewer and the map-based input editor |
 
 Large inputs (weather, soils, observations) and results are not in the repository; `docs/DATA.md` says what they are and
@@ -52,16 +54,18 @@ where they are kept.
 ## Quick start
 
 1. Read `docs/HOW_TO_RUN.md` from the top. It walks through the whole pipeline with the exact commands.
-2. Install the R packages: `Rscript scripts/00_install_deps.R` (on a cluster: `--lib=~/R/library`).
-3. Build DSSAT 4.8 on the cluster (steps in `docs/HOW_TO_RUN.md`, section 2). DSSAT is not part of this repository.
-4. Point the scripts at your account: `bash tools/configure.sh --base=/p/tmp/<you> --project=/p/projects/<project> --account=<account> --apply`.
-5. Build the cluster package (`scripts/42_build_hpc_package.R`), copy it to the cluster and follow the run order.
+2. On a new cluster follow `docs/PORTING.md`: write the site file (`bash tools/configure.sh --site=<name> ...`), copy the
+   data, build the package, then on the cluster `bash slurm/check_site.sh`, `bash slurm/build_dssat.sh`,
+   `Rscript scripts/00_install_deps.R --pinned` and `bash slurm/smoke_test.sh --submit` (reproduces the project's yields).
+3. Then run the pipeline steps of `docs/HOW_TO_RUN.md`.
 
 ## Guides
 
 | Guide | Read it for |
 |---|---|
 | [docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md) | Every step in order, with commands and what to check |
+| [docs/PORTING.md](docs/PORTING.md) | Setting up any SLURM cluster: site file, data, DSSAT build, pinned R packages, reproduction check |
+| [CHANGELOG.md](CHANGELOG.md) | What changed when |
 | [docs/PARALLEL.md](docs/PARALLEL.md) | How the work is split over SLURM arrays and cores, limits, scratch and file counts |
 | [docs/DATA.md](docs/DATA.md) | Calibration databases, inputs, result folders, report database format, cluster paths |
 | [docs/SCRIPT_INDEX.md](docs/SCRIPT_INDEX.md) | One line per script, grouped by pipeline stage |
@@ -70,8 +74,8 @@ where they are kept.
 ## Requirements
 
 - DSSAT 4.8 (built from the open-source dssat-csm-os code), Linux.
-- R 4.3 with the packages in `scripts/00_install_deps.R`.
-- A SLURM cluster for calibration and scenarios (written for PIK HPC2024: 100 cores per node, 24 h tasks).
+- R 4.3 or later with the packages in `scripts/00_install_deps.R` (exact versions: `config/r_packages.csv`, `--pinned`).
+- A SLURM cluster for calibration and scenarios (any; the project ran on PIK HPC2024: 100 cores per node, 24 h tasks).
   Single cells and single provinces run on a laptop.
 
 ## Every script carries

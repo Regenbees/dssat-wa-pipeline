@@ -15,16 +15,16 @@
 # Afterwards scripts/85_summarize_one_province_test.R prints valid share and yield per crop and weather set.
 #
 #   bash slurm/test_one_province_per_crop.sh [--row=1] [--crops=Maize,Rice,Cassava,PearlMillet,Sorghum] [--out=results_test]
-#                                            [--links=/p/tmp/ponraj/miroc_weather/links] [--swap-links=/p/tmp/ponraj/miroc_co2test/links]
+#                                            [--links=$WORK_BASE/miroc_weather/links] [--swap-links=$WORK_BASE/miroc_co2test/links]
 #                                            [--real=r1i1p1f1] [--suffix=6061] [--y0=1960] [--y1=2018]
 # Logs: logs/test1_<Crop>.log      Output: <out>/<set>/<Crop>/<Crop>_simulated_grid_year.csv.gz and <out>/timing.csv
 set -eEuo pipefail
 trap 'rc=$?; echo "ERROR: test_one_province_per_crop.sh stopped at line $LINENO (exit $rc): $BASH_COMMAND" >&2' ERR
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE" "$DSSAT_MODULE"
+load_modules "$R_MODULE" "$DSSAT_MODULE"
 ROW=1; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; OUT="results_test"; REAL="r1i1p1f1"; SUFFIX=6061; Y0=1960; Y1=2018
-LINKS="/p/tmp/ponraj/miroc_weather/links"; SWAP="/p/tmp/ponraj/miroc_co2test/links"
+LINKS="$WORK_BASE/miroc_weather/links"; SWAP="$WORK_BASE/miroc_co2test/links"
 for a in "$@"; do
   case "$a" in --row=*) ROW="${a#*=}" ;; --crops=*) CROPS="${a#*=}" ;; --out=*) OUT="${a#*=}" ;; --links=*) LINKS="${a#*=}" ;;
     --swap-links=*) SWAP="${a#*=}" ;; --real=*) REAL="${a#*=}" ;; --suffix=*) SUFFIX="${a#*=}" ;; --y0=*) Y0="${a#*=}" ;; --y1=*) Y1="${a#*=}" ;;
@@ -44,7 +44,7 @@ one_crop() {
   local c="$1" s t0 rc scratch
   for s in "${SETS[@]}"; do
     rm -f "$OUT/$s/$c/${c}_simulated_grid_year.csv.gz"
-    scratch="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/test1_${STAMP}/${s}_${c}"; mkdir -p "$scratch"
+    scratch="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/test1_${STAMP}/${s}_${c}"; mkdir -p "$scratch"
     t0=$(date +%s); rc=0
     ( export WEATHER_DIR="${WD[$s]}" WEATHER_SUFFIX="$SUFFIX" SIM_Y0="$Y0" SIM_Y1="$Y1" SIM_ONLY=1 RESULTS_DIR="$OUT/$s" SCRATCH_DIR="$scratch"
       echo "--- $c / $s ($(date '+%T'))"

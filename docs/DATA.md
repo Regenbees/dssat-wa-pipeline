@@ -30,7 +30,7 @@ templates. Observed yields are not included (`data/observations/` holds only the
 |---|---|---|
 | Grid and provinces | 2,359 cells of 0.5 degree, GADM admin-1 | `inputs/lookup/grid_admin_lookup.csv`, `inputs/project/<Crop>/grid_main.csv` |
 | Weather, observed | W5E5, 1979-2019, DSSAT `.WTH` per cell | `inputs/weather/W5E5/` |
-| Weather, scenarios | MIROC6 hist-nat and historicalssp245, 50 realizations, 1960-2020, cleaned (`scripts/miroc_weather_clean.sh`) | `/p/tmp/<you>/miroc_weather_clean/links/<scenario>/<realization>/` |
+| Weather, scenarios | MIROC6 hist-nat and historicalssp245, 50 realizations, 1960-2020, cleaned (`scripts/miroc_weather_clean.sh`) | `$WORK_BASE/miroc_weather_clean/links/<scenario>/<realization>/` |
 | Soils | ISRIC SoilGrids profiles converted to DSSAT | `inputs/soil/WAF.SOL` |
 | Cultivars | DSSAT 4.8 genotype files | `inputs/genotype/*.CUL, *.ECO, *.SPE` |
 | Sowing calendar | FAO crop calendar, ISIMIP, literature | `inputs/sowing/` |
@@ -39,7 +39,7 @@ templates. Observed yields are not included (`data/observations/` holds only the
 
 `scripts/42_build_hpc_package.R` copies these into the cluster package.
 
-## On the cluster (package `/p/tmp/<you>/dssat_wa`)
+## On the cluster (package `<PKG_ROOT>`)
 
 | Folder | Contents |
 |---|---|

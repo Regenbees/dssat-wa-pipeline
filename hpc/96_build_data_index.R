@@ -8,7 +8,7 @@
 # plus an ACCURACY DATABASE of every calibration iteration. (2026-10-26)
 #
 #   Rscript scripts/96_build_data_index.R <PKG_ROOT> [--parts=validation,accuracy,index] [--crops=Maize,Rice,...]
-#           [--index-dir=<PKG_ROOT>/DATA_INDEX] [--acc-dir=<PKG_ROOT>/accuracy_database] [--extra-roots=/p/tmp/ponraj/miroc_weather_clean]
+#           [--index-dir=<PKG_ROOT>/DATA_INDEX] [--acc-dir=<PKG_ROOT>/accuracy_database] [--extra-roots=$WORK_BASE/miroc_weather_clean]
 #
 # validation  restores the W5E5 validation of ALL crops in results_finalrun/validation (77_final_validation.R; the rice-only final
 #             run of 2026-10-24 had rewritten those tables with rice only): grid-year simulated + observed yield per crop (CSV),
@@ -31,7 +31,7 @@ PKG <- normalizePath(pos[1])
 PARTS <- strsplit(getarg("parts", "validation,accuracy,index"), ",")[[1]]
 CROPS <- strsplit(getarg("crops", "Maize,Rice,Cassava,PearlMillet,Sorghum"), ",")[[1]]
 IDX <- getarg("index-dir", file.path(PKG, "DATA_INDEX")); ACC <- getarg("acc-dir", file.path(PKG, "accuracy_database"))
-EXTRA <- strsplit(getarg("extra-roots", Sys.getenv("CLEAN_OUT", "/p/tmp/ponraj/miroc_weather_clean")), ",")[[1]]
+EXTRA <- strsplit(getarg("extra-roots", Sys.getenv("CLEAN_OUT", file.path(Sys.getenv("WORK_BASE", ".."), "miroc_weather_clean"))), ",")[[1]]
 HAVE_DT <- requireNamespace("data.table", quietly = TRUE)
 log_msg <- function(...) { cat(format(Sys.time(), "%H:%M:%S"), sprintf(...), "\n"); flush.console() }
 rel <- function(p) sub(paste0("^", PKG, "/"), "", p)

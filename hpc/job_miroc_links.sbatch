@@ -8,13 +8,12 @@
 #SBATCH --job-name=miroc_links
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --time=04:00:00
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/miroc_links_%j.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/miroc_links_%j.err
+#SBATCH --output=logs/miroc_links_%j.out
+#SBATCH --error=logs/miroc_links_%j.err
 #
 # Step 1 of the MIROC ensemble run (2026-10-11): audit every weather file (first and last date) and build the
 # renamed symlink tree  <MIROC_OUT>/links/<scenario>/<realization>/<GridID><YY><NN>.WTH
@@ -22,10 +21,10 @@
 # simulation array does not start on bad input.
 # Settings (environment, set by slurm/submit_miroc_all.sh): MIROC_SRC, MIROC_OUT, MIROC_REALS (comma list, empty = all).
 set -uo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
 cd "$PKG_ROOT"
-SRC="${MIROC_SRC:-/p/projects/climakid/containers/dssat/data/Weather_MIROC_WA}"
-OUT="${MIROC_OUT:-/p/tmp/ponraj/miroc_weather}"
+SRC="${MIROC_SRC:?set MIROC_SRC in slurm/config.env}"
+OUT="${MIROC_OUT:-$WORK_BASE/miroc_weather}"
 ARGS=(--src="$SRC" --out="$OUT" --jobs=${SLURM_CPUS_PER_TASK:-16} --apply)
 [[ -n "${MIROC_REALS:-}" ]] && ARGS+=(--realizations="$MIROC_REALS")
 echo "=== MIROC weather audit + links: src=$SRC out=$OUT realizations=${MIROC_REALS:-all} $(date '+%F %T') ==="

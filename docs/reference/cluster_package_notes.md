@@ -1,3 +1,6 @@
+> **Historical notes of the PIK set-up (2026-09), kept as a record.** The paths below are those of the PIK cluster.
+> To set up any other cluster use `docs/PORTING.md`, `hpc/sites/TEMPLATE.env` and `slurm/build_dssat.sh`. (HISTORICAL NOTES)
+
 # DSSAT West Africa calibration - PIK cluster package (project climakid)
 
 54420 calibration simulations across 5 crops, 2359 grid cells, 1979-2019.

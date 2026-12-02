@@ -8,14 +8,13 @@
 #SBATCH --job-name=miroc_clean
 #SBATCH --account=__ACCOUNT__
 #SBATCH --partition=__PARTITION__
-#SBATCH --qos=short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --time=02:00:00
 #SBATCH --array=1-2
-#SBATCH --output=/p/tmp/ponraj/dssat_wa/logs/miroc_clean_%A_%a.out
-#SBATCH --error=/p/tmp/ponraj/dssat_wa/logs/miroc_clean_%A_%a.err
+#SBATCH --output=logs/miroc_clean_%A_%a.out
+#SBATCH --error=logs/miroc_clean_%A_%a.err
 #
 # MIROC ensemble, cleaning step (2026-10-13): ONE ARRAY TASK = ONE (scenario, realization) folder of 2,359 weather files.
 # Writes cleaned copies <CLEAN_OUT>/links/<scenario>/<realization>/<same names> (negative rain removed with the water kept
@@ -24,7 +23,7 @@
 # Settings (environment, from slurm/submit_miroc_all.sh): CLEAN_MANIFEST (scenario,realization per line), MIROC_OUT, CLEAN_OUT,
 # CLEAN_MODE (conserve|zero), CLEAN_WINDOW (days).
 set -euo pipefail
-source "/p/tmp/ponraj/dssat_wa/slurm/config.env"
+source "${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
 cd "$PKG_ROOT"
 LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$CLEAN_MANIFEST")
 [[ -n "$LINE" ]] || { echo "no manifest line $SLURM_ARRAY_TASK_ID in $CLEAN_MANIFEST"; exit 1; }

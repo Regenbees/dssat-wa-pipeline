@@ -60,3 +60,22 @@ Checks: maize, cassava and pearl millet reproduce v12 (differences < 1e-8); ever
 2 more observations on the Mac (Bono East, Ghana, 2011 and 2012, both exactly 1000 kg/ha, at a screening boundary that R 4.5 treats
 differently from R 4.4); no printed sorghum number changes, and the macro ScreenKept was set back to the v12 value 128,225.
 Build on the Mac: build.sh uses pdflatex of TeX Live (BasicTeX + `tlmgr --usermode install sfmath siunitx helvetic`).
+
+SCRIPTS FOR REPORTS 3, 4 AND 5 (CO2, adaptation and sowing dates, automatic sowing)
+===================================================================================
+Run from this folder with LANG=en_US.UTF-8 (Rscript). Every folder is set in RW_00_config.R and can be overridden:
+  WA_BASE          folder that holds CLIMAKID_PIK/ and PIK_Crop_Modeling/ (default: your home folder)
+  WA_DB            report databases copied from the cluster (database_reports/, default ~/ClusterSync/database_reports)
+  WA_TRANSFER      CLIMAKID_PIK/WA_simulations/transfer (grid lookup, shapes)      WA_SHP  West Africa shapefile
+  WA_WORK          reports working folder (summaries/, figures_review/, tables/, reports/Report N/)
+  WA_AUTOSOW_DATA  Report 5 data written on the cluster by scripts/98e_autosow_report_data.R (default ~/ClusterSync/autosow_report_data)
+
+  RW_00_config.R              paths, periods, labels, colours, map helpers
+  RW_01_summaries.R           compact summaries of every report database (about 6 minutes)
+  RW_30_report3_co2.R         Report 3: hist-nat, historical and historicalLowCO2
+  RW_40_report4_adaptation.R  Report 4: irrigation, nitrogen, both, sowing-date shifts
+  RW_50_slide_maps.R          slide versions of the maps (WA_FONT="Google Sans" WA_FIG_PREFIX="gs_")
+  RW_60_numbers.R             number macros numbers_r3.tex, numbers_r4.tex
+  RW_70_sowing_maps.R         sowing-date maps of an automatic-sowing run (WA_SOW_RUN=autosow_std | adapt_autosow)
+  RW_80_report5_autosow.R     Report 5: windows, settings, sowing dates, climate shift, accuracy, factual vs counterfactual,
+                              adaptation; figures, tables and numbers_r5.tex straight into reports/Report 5/

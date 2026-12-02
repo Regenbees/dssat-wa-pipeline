@@ -1,0 +1,55 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/check_site.sh
+# =============================================================================
+# CHECK THE SITE FILE OF A CLUSTER (slurm/config.env) BEFORE ANY JOB: every value is tested on the cluster itself. Reads only.
+#   bash slurm/check_site.sh
+# Each line is OK, WARN (works, but check) or FAIL (fix it in slurm/config.env first). Exit code 1 if anything FAILs.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+nf=0; nw=0
+ok()   { printf "  [ OK ] %s\n" "$*"; }
+warn() { printf "  [WARN] %s\n" "$*"; nw=$((nw + 1)); }
+fail() { printf "  [FAIL] %s\n" "$*"; nf=$((nf + 1)); }
+[[ -f slurm/config.env ]] || { echo "slurm/config.env missing: copy hpc/sites/TEMPLATE.env (or your site file) to slurm/config.env"; exit 1; }
+source slurm/config.env || { echo "slurm/config.env could not be read"; exit 1; }
+echo "SITE CHECK $(date '+%F %T') on $(hostname) for $USER, package $PKG_ROOT"
+
+echo "SLURM"
+command -v sbatch >/dev/null && ok "sbatch found ($(sbatch --version 2>/dev/null))" || fail "sbatch not found: this pipeline needs SLURM"
+if [[ -n "${HPC_ACCOUNT:-}" ]]; then
+  if command -v sacctmgr >/dev/null; then sacctmgr -nP show assoc where user="$USER" format=account 2>/dev/null | grep -qx "$HPC_ACCOUNT" \
+    && ok "account $HPC_ACCOUNT is yours" || fail "account $HPC_ACCOUNT is not among yours: $(sacctmgr -nP show assoc where user=$USER format=account 2>/dev/null | sort -u | tr '\n' ' ')"
+  else warn "sacctmgr not available: account $HPC_ACCOUNT not checked"; fi
+else ok "no account set (sbatch gets none)"; fi
+if [[ -n "${HPC_PARTITION:-}" ]]; then sinfo -h -p "$HPC_PARTITION" >/dev/null 2>&1 && [[ -n "$(sinfo -h -p "$HPC_PARTITION" 2>/dev/null)" ]] \
+  && ok "partition $HPC_PARTITION exists (time limit $(sinfo -h -p "$HPC_PARTITION" -o %l 2>/dev/null | head -1))" || fail "partition $HPC_PARTITION not found: $(sinfo -h -o %P 2>/dev/null | tr '\n' ' ')"
+else warn "no partition set: jobs go to the default partition"; fi
+if [[ -n "${HPC_QOS:-}" ]]; then sacctmgr -nP show qos format=name 2>/dev/null | grep -qx "$HPC_QOS" && ok "QOS $HPC_QOS exists" || fail "QOS $HPC_QOS not found"
+else ok "no QOS set (sbatch gets none)"; fi
+[[ "${CORES_PER_NODE:-0}" -ge 1 ]] && ok "CORES_PER_NODE=$CORES_PER_NODE" || fail "CORES_PER_NODE not set"
+
+echo "FOLDERS"
+for v in PKG_ROOT WORK_BASE SCRATCH_DIR PROJECT_DIR; do d="${!v:-}"
+  if [[ -z "$d" ]]; then fail "$v empty"; elif mkdir -p "$d" 2>/dev/null && [[ -w "$d" ]]; then ok "$v=$d writable ($(df -h "$d" | awk 'NR==2{print $4}') free)"; else fail "$v=$d not writable"; fi; done
+[[ "$(cd "$PKG_ROOT" && pwd)" == "$(pwd)" ]] && ok "this folder is PKG_ROOT" || warn "this folder ($(pwd)) is not PKG_ROOT ($PKG_ROOT)"
+[[ -n "${MIROC_SRC:-}" ]] && { [[ -d "$MIROC_SRC" ]] && ok "MIROC_SRC=$MIROC_SRC" || warn "MIROC_SRC=$MIROC_SRC not found (needed only for the climate scenarios)"; } || warn "MIROC_SRC empty (needed only for the climate scenarios)"
+[[ -n "${SHARE_GROUP:-}" ]] && { id -nG | tr ' ' '\n' | grep -qx "$SHARE_GROUP" && ok "you are in group $SHARE_GROUP" || fail "you are not in group $SHARE_GROUP"; } || ok "no sharing group"
+for d in inputs/weather/W5E5 inputs/soil inputs/genotype calibration_db scripts R; do [[ -d "$d" ]] && ok "package has $d ($(ls "$d" | wc -l) files)" || fail "package lacks $d"; done
+
+echo "SOFTWARE"
+if load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE" "$DSSAT_MODULE" 2>/dev/null; then ok "modules load: ${R_MODULE:-} ${DSSAT_MODULE:-} ${GDAL_MODULE:-}"; else fail "a module does not load (module avail)"; fi
+command -v "$R_BIN" >/dev/null && ok "$($R_BIN --version 2>&1 | head -1)" || fail "$R_BIN not found"
+miss=$($R_BIN -e 'p <- c("data.table","R.utils","yaml","jsonlite","terra","sf","ggplot2"); cat(p[!vapply(p, requireNamespace, TRUE, quietly = TRUE)])' 2>/dev/null)
+[[ -z "$miss" ]] && ok "R packages present" || fail "R packages missing: $miss (Rscript scripts/00_install_deps.R --lib=\$R_LIBS_USER --pinned)"
+if [[ -x "${DSSAT_EXE:-}" ]]; then ok "DSSAT_EXE=$DSSAT_EXE"
+  ls "$(dirname "$DSSAT_EXE")"/DSSATPRO.* >/dev/null 2>&1 && ok "DSSATPRO file next to the executable" || fail "no DSSATPRO file next to $DSSAT_EXE"
+  [[ -f "$(dirname "$DSSAT_EXE")/BUILD_INFO.txt" ]] && ok "built: $(sed -n 2p "$(dirname "$DSSAT_EXE")/BUILD_INFO.txt")" || warn "no BUILD_INFO.txt: DSSAT version not recorded (built before build_dssat.sh?)"
+  ldd "$DSSAT_EXE" 2>/dev/null | grep -q "not found" && fail "DSSAT misses libraries: $(ldd "$DSSAT_EXE" | grep 'not found' | head -2 | tr -s ' ')" || ok "DSSAT libraries resolved"
+else fail "DSSAT_EXE=${DSSAT_EXE:-} is not an executable (bash slurm/build_dssat.sh)"; fi
+
+echo; if [[ $nf -gt 0 ]]; then echo "RESULT: $nf FAIL, $nw WARN - fix the FAIL lines in slurm/config.env"; exit 1; fi
+echo "RESULT: ready ($nw WARN). Next: bash slurm/smoke_test.sh --submit"

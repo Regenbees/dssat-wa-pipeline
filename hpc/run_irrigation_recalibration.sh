@@ -25,7 +25,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE"
+load_modules "$R_MODULE"
 CROP=Rice; MODE=""; V=irr; TOP=10; PICK=top; ROUNDS=3; TOL=0.002; NODES=100; DRY=0; SKIPSEED=0
 for a in "$@"; do
   case "$a" in --crop=*) CROP="${a#*=}" ;; --mode=*) MODE="${a#*=}" ;; --top=*) TOP="${a#*=}" ;; --pick=*) PICK="${a#*=}" ;; --rounds=*) ROUNDS="${a#*=}" ;; --tol=*) TOL="${a#*=}" ;;
@@ -34,7 +34,7 @@ done
 [[ -n "$MODE" ]] || { case "$V" in flood) MODE=flood ;; auto) MODE=automatic ;; *) MODE=supplemental ;; esac; }
 [[ -f "calibration_db/lit/${CROP}_incumbent.csv" && -f "calibration_db/lit/${CROP}_evaluated.csv" ]] || { echo "ERROR: no rainfed literature state for $CROP in calibration_db/lit/ (run the literature rounds first)"; exit 1; }
 [[ -f inputs/adaptation/phenology_by_run.csv ]] || { echo "ERROR: inputs/adaptation/phenology_by_run.csv is missing (Rscript scripts/93_build_adaptation_inputs.R .)"; exit 1; }
-fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e "s/__TIME__/$HPC_TIME/" "$1"; }
+fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' -e "s/__TIME__/$HPC_TIME/" "$1"; }
 mkdir -p logs
 echo "=== irrigation recalibration: $CROP | mode $MODE | top $TOP | refinement rounds $ROUNDS | tol $TOL | $(date '+%F %T') ==="
 if [[ "$SKIPSEED" == 0 ]]; then

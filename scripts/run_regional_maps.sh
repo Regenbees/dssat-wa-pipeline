@@ -14,16 +14,16 @@
 # report.R first - 52 reads its <Crop>_region_validation_top10.csv output,
 # so this script is self-contained rather than assuming 51 was already run.
 #
-#   cd /p/tmp/ponraj/dssat_wa   (or wherever slurm/config.env's PKG_ROOT points)
+#   cd <PKG_ROOT>   (PKG_ROOT of slurm/config.env)
 #   bash scripts/run_regional_maps.sh
 set -euo pipefail
 
 source slurm/config.env
 
-module load "$R_MODULE"
-module load "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
-module load udunits/2.2.28
-module load "$DSSAT_MODULE"   # newer gcc's libstdc++ - Rcpp/sf need CXXABI_1.3.15
+load_modules "$R_MODULE"
+load_modules "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE"
+load_modules "${UDUNITS_MODULE:-}"          # udunits for the R package units (sf); UDUNITS_MODULE in slurm/config.env
+load_modules "$DSSAT_MODULE"   # newer gcc's libstdc++ - Rcpp/sf need CXXABI_1.3.15
 
 cd "$PKG_ROOT"
 Rscript scripts/51_regional_validation_report.R . --level=region

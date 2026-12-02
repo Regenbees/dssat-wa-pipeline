@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 source slurm/config.env
 mkdir -p logs
 export INDEX_ARGS="$*"
-sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" slurm/job_data_index.sbatch > slurm/.job_data_index.tmp
+sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' slurm/job_data_index.sbatch > slurm/.job_data_index.tmp
 J=$(sbatch --parsable --export=ALL slurm/.job_data_index.tmp); rm -f slurm/.job_data_index.tmp
 echo "data index job $J submitted (arguments: ${INDEX_ARGS:-none}); log: logs/data_index_${J}.out"
 echo "results: $PKG_ROOT/DATA_INDEX/DATA_INDEX.xlsx, $PKG_ROOT/accuracy_database/, $PKG_ROOT/results_finalrun/validation/"

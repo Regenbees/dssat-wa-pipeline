@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 source ./config.env
-sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" \
+sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' \
     job_sowing_test.sbatch > .job_sowing_test.tmp
 ID=$(sbatch --parsable .job_sowing_test.tmp); rm -f .job_sowing_test.tmp
 echo "submitted job_sowing_test.sbatch as job $ID"

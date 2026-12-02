@@ -27,7 +27,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE"
+load_modules "$R_MODULE"
 CROP=Rice; V=alloc; ALLOC=calibration_db/Rice_practice_allocation.csv; TOP=20; PICK=spread; BUDGET=10000; MAXR=15; PAT=1; LEVELS=3; NODES=100; DRY=0; RESUME=0; ALLOC_SET=0
 for a in "$@"; do
   case "$a" in --alloc=*) ALLOC="${a#*=}"; ALLOC_SET=1 ;; --crop=*) CROP="${a#*=}" ;; --variant=*) V="${a#*=}" ;; --top=*) TOP="${a#*=}" ;; --pick=*) PICK="${a#*=}" ;;
@@ -40,7 +40,7 @@ STATE="calibration_db/lit_${V}"; INC="$STATE/${CROP}_incumbent.csv"; LOGCSV="$ST
 [[ -f inputs/adaptation/phenology_by_run.csv ]] || { echo "ERROR: inputs/adaptation/phenology_by_run.csv is missing (Rscript scripts/93_build_adaptation_inputs.R .)"; exit 1; }
 [[ -f "$ALLOC" ]] || { echo "ERROR: allocation table $ALLOC not found (Rscript scripts/94_allocate_practice.R .)"; exit 1; }
 if [[ -f "$INC" && "$RESUME" == 0 && "$DRY" == 0 ]]; then echo "ERROR: $INC exists (an earlier run of variant '$V'). Use --resume to continue it, or --variant=<new name>, or move $STATE and results_lit_$V away."; exit 1; fi
-fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e "s/__TIME__/$HPC_TIME/" "$1"; }
+fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' -e "s/__TIME__/$HPC_TIME/" "$1"; }
 runs_so_far() { Rscript -e "f <- '$LOGCSV'; n <- 0; if (file.exists(f)) { x <- read.csv(f); n <- sum(x\$runs_scored[x\$crop == '$CROP'], na.rm = TRUE) }; cat(n)"; }
 last_round_runs() { Rscript -e "f <- '$LOGCSV'; n <- 0; if (file.exists(f)) { x <- read.csv(f); x <- x[x\$crop == '$CROP', ]; if (nrow(x)) n <- x\$runs_scored[which.max(x\$round)] }; cat(n)"; }
 all_converged() { Rscript -e "i <- read.csv('$INC'); cat(if (all(i\$converged)) 'yes' else 'no')"; }

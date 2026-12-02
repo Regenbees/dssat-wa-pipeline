@@ -1,44 +1,52 @@
 #!/bin/bash
 # =============================================================================
 # Created by : Ponraj
-# Dated on   : 2026-10-29 (last updated)
+# Dated on   : 2026-12-02 (last updated)
 # Project    : DSSAT West Africa calibration and climate-scenario pipeline
 # File       : tools/configure.sh
 # =============================================================================
-# Point the pipeline at YOUR cluster account and folders. The scripts were written for the PIK HPC2024 cluster
-# and carry its paths (scratch base /p/tmp/ponraj, project storage /p/projects/climakid, SLURM account agrica).
-# This replaces them in every script and document of this repository. Run it once after cloning, from the
-# repository root. Without --apply it only lists what it would change.
+# CHOOSE OR WRITE THE SITE FILE hpc/config.env (everything that belongs to one cluster). No script is changed: every script
+# reads its cluster values from this one file (slurm/config.env in the package). Run from the repository root.
 #
-#   bash tools/configure.sh --base=/p/tmp/<you> --project=/p/projects/<yourproject> --account=<slurm account> \
-#        [--host=<user>@<login host>] [--apply]
-#
-#   --base     your scratch base; the package then lives in <base>/dssat_wa, temporary DSSAT folders in
-#              <base>/dssat_scratch and the MIROC weather in <base>/miroc_weather_clean
-#   --project  persistent project storage that holds the DSSAT build (<project>/dssat485/dscsm048)
-#   --account  SLURM account for sbatch (sacctmgr -p show assoc where user=$USER lists yours)
-#   --host     ssh target used by the sync helpers (default ponraj@hpc.pik-potsdam.de)
-# Partition, QOS and module versions are in hpc/config.env; edit them there by hand if your cluster differs.
+#   bash tools/configure.sh --list                              the site files that exist (hpc/sites/*.env)
+#   bash tools/configure.sh --site=pik_hpc2024                  use an existing site file
+#   bash tools/configure.sh --site=<new name> --pkg-root=/scratch/<you>/dssat_wa --account=<acct> --partition=<part>
+#        [--qos=<qos or empty>] [--cores=128] [--project-dir=<persistent folder>] [--dssat-exe=<folder>/dscsm048]
+#        [--r-module=R/4.3.2] [--gcc-module=gcc/13] [--cmake-module=cmake] [--gdal-module=..] [--proj-module=..]
+#        [--sqlite-module=..] [--geos-module=..] [--group=<unix group>] [--miroc-src=<folder>]
+#                                                               write hpc/sites/<new name>.env from TEMPLATE.env and use it
+# Afterwards: build the package (scripts/42_build_hpc_package.R), copy it to the cluster, and there run
+# bash slurm/check_site.sh (checks every value on the cluster itself). See docs/PORTING.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BASE=""; PROJ=""; ACC=""; HOST=""; APPLY=0
+S=hpc/sites; SITE=""; KEYS=(); VALS=()                # plain arrays: macOS still ships bash 3.2
+setv() { KEYS+=("$1"); VALS+=("$2"); }
 for a in "$@"; do
-  case "$a" in --base=*) BASE="${a#*=}" ;; --project=*) PROJ="${a#*=}" ;; --account=*) ACC="${a#*=}" ;; --host=*) HOST="${a#*=}" ;;
-    --apply) APPLY=1 ;; *) echo "unknown option $a"; exit 2 ;; esac
+  case "$a" in
+    --list) ls $S/*.env | xargs -n1 basename | sed 's/\.env$//'; exit 0 ;;
+    --site=*) SITE="${a#*=}" ;;
+    --pkg-root=*) setv PKG_ROOT "${a#*=}" ;;           --account=*) setv HPC_ACCOUNT "${a#*=}" ;;
+    --partition=*) setv HPC_PARTITION "${a#*=}" ;;     --qos=*) setv HPC_QOS "${a#*=}" ;;
+    --cores=*) setv CORES_PER_NODE "${a#*=}" ;;        --project-dir=*) setv PROJECT_DIR "${a#*=}" ;;
+    --dssat-exe=*) setv DSSAT_EXE "${a#*=}" ;;         --r-module=*) setv R_MODULE "${a#*=}" ;;
+    --gcc-module=*) setv DSSAT_MODULE "${a#*=}" ;;     --cmake-module=*) setv CMAKE_MODULE "${a#*=}" ;;
+    --gdal-module=*) setv GDAL_MODULE "${a#*=}" ;;     --proj-module=*) setv PROJ_MODULE "${a#*=}" ;;
+    --sqlite-module=*) setv SQLITE_MODULE "${a#*=}" ;; --geos-module=*) setv GEOS_MODULE "${a#*=}" ;;
+    --group=*) setv SHARE_GROUP "${a#*=}" ;;           --miroc-src=*) setv MIROC_SRC "${a#*=}" ;;
+    *) echo "unknown option $a"; sed -n '8,19p' "$0"; exit 2 ;;
+  esac
 done
-[[ -n "$BASE$PROJ$ACC$HOST" ]] || { sed -n '8,21p' "$0"; exit 2; }
-FILES=$(grep -rIl --exclude-dir=.git -e "/p/tmp/ponraj" -e "/p/projects/climakid" -e "HPC_ACCOUNT=agrica" -e "ponraj@hpc.pik-potsdam.de" R scripts hpc postprocessing docs README.md 2>/dev/null || true)
-echo "files with cluster-specific values: $(echo "$FILES" | grep -c . || true)"
-[[ -n "$BASE" ]] && echo "  /p/tmp/ponraj        -> $BASE      ($(grep -rIo --exclude-dir=.git /p/tmp/ponraj $FILES | wc -l) places)"
-[[ -n "$PROJ" ]] && echo "  /p/projects/climakid -> $PROJ"
-[[ -n "$ACC"  ]] && echo "  HPC_ACCOUNT=agrica   -> HPC_ACCOUNT=$ACC"
-[[ -n "$HOST" ]] && echo "  ponraj@hpc.pik-potsdam.de -> $HOST"
-if [[ "$APPLY" != 1 ]]; then echo "(dry run) add --apply to change the files"; exit 0; fi
-for f in $FILES; do
-  B="$BASE" P="$PROJ" A="$ACC" H="$HOST" perl -pi -e '
-    s{/p/tmp/ponraj}{$ENV{B}}g if length $ENV{B};
-    s{/p/projects/climakid}{$ENV{P}}g if length $ENV{P};
-    s{HPC_ACCOUNT=agrica}{HPC_ACCOUNT=$ENV{A}}g if length $ENV{A};
-    s{ponraj\@hpc\.pik-potsdam\.de}{$ENV{H}}g if length $ENV{H};' "$f"
+[[ -n "$SITE" ]] || { sed -n '8,19p' "$0"; exit 2; }
+F="$S/$SITE.env"
+if [[ ! -f "$F" ]]; then
+  [[ ${#KEYS[@]} -gt 0 ]] || { echo "no site file $F; give at least --pkg-root= and --account= to write it"; exit 2; }
+  sed "s#File       : hpc/sites/TEMPLATE.env#File       : hpc/sites/$SITE.env#" $S/TEMPLATE.env > "$F"; echo "new site file $F"
+fi
+for (( i = 0; i < ${#KEYS[@]}; i++ )); do      # set KEY=value in the site file, keeping its comment
+  k="${KEYS[$i]}"; v="${VALS[$i]}"; grep -q "^export $k=" "$F" || { echo "export $k=$v" >> "$F"; continue; }
+  K="$k" VAL="$v" perl -pi -e 's{^(export \Q$ENV{K}\E=)(\S*)(\s*#.*)?$}{ my $c = defined $3 ? $3 : ""; "$1$ENV{VAL}$c" }e' "$F"
 done
-echo "done. Check with: git diff --stat"
+sed "s#^\(\# File       : \).*#\1hpc/config.env  (active copy of hpc/sites/$SITE.env)#" "$F" > hpc/config.env
+echo "hpc/config.env now = $F"; grep -E '^export (PKG_ROOT|HPC_ACCOUNT|HPC_PARTITION|HPC_QOS|DSSAT_EXE|R_MODULE)=' hpc/config.env | sed 's/  *#.*//; s/^export /  /'
+empty=$(grep -E '^export (PKG_ROOT|DSSAT_EXE|HPC_PARTITION)=\s*(#|$)' hpc/config.env | sed 's/=.*//; s/export //' | tr '\n' ' ')
+[[ -n "$empty" ]] && echo "still empty: $empty- edit hpc/config.env (and $F) by hand" || true

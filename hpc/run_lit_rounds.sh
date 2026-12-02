@@ -36,7 +36,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE"
+load_modules "$R_MODULE"
 RUNNAME=""; VARIANT=""; REINIT=0; MAXR=10; START=3; CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; LEVELS=3; LEVEL=envelope; PATIENCE=1; NODES=100; INIT=1
 for a in "$@"; do
   case "$a" in
@@ -49,7 +49,7 @@ done
 VSUF=""; [[ -n "$VARIANT" ]] && VSUF="_$VARIANT"
 OPT="--level=$LEVEL --patience=$PATIENCE${VARIANT:+ --variant=$VARIANT}"
 TAGS="${VARIANT}${RUNNAME}"   # job/manifest tag: a variant loop never collides with the standard loop
-fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e "s/__TIME__/$HPC_TIME/" "$1"; }
+fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' -e "s/__TIME__/$HPC_TIME/" "$1"; }
 IFS=',' read -ra CL <<< "$CROPS"
 mkdir -p logs
 

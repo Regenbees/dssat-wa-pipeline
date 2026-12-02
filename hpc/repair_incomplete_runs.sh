@@ -12,14 +12,14 @@
 # The original tables are copied to the backup folder first (outside the results root, so no later script reads them).
 #
 #   bash slurm/repair_incomplete_runs.sh --tasks=hist-nat:r12i1p1f1,hist-nat:r34i1p1f1,... [--crop=Cassava] [--run=Ca_F_004]
-#        [--results=results_scen_clean] [--links=/p/tmp/ponraj/miroc_weather_clean/links] [--cores=6]
+#        [--results=results_scen_clean] [--links=$WORK_BASE/miroc_weather_clean/links] [--cores=6]
 #        [--backup=incomplete_tables_backup] [--dry-run]
 set -eEuo pipefail
 trap 'rc=$?; echo "ERROR: repair_incomplete_runs.sh stopped at line $LINENO (exit $rc): $BASH_COMMAND" >&2' ERR
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE" "$DSSAT_MODULE"
-CROP=Cassava; RUN=Ca_F_004; RES=results_scen_clean; LINKS=/p/tmp/ponraj/miroc_weather_clean/links; CORES=6; BK=incomplete_tables_backup; TASKS=""; DRY=0
+load_modules "$R_MODULE" "$DSSAT_MODULE"
+CROP=Cassava; RUN=Ca_F_004; RES=results_scen_clean; LINKS=$WORK_BASE/miroc_weather_clean/links; CORES=6; BK=incomplete_tables_backup; TASKS=""; DRY=0
 SUFFIX=6061; Y0=1960; Y1=2018
 for a in "$@"; do
   case "$a" in --crop=*) CROP="${a#*=}" ;; --run=*) RUN="${a#*=}" ;; --results=*) RES="${a#*=}" ;; --links=*) LINKS="${a#*=}" ;; --cores=*) CORES="${a#*=}" ;;
@@ -29,7 +29,7 @@ done
 DB="calibration_db/${CROP}_final_run_db.csv"; [[ -f "$DB" ]] || { echo "ERROR: missing $DB"; exit 2; }
 ln=$(grep -nE "(^|,)\"?${RUN}\"?(,|$)" "$DB" | sed -n 1p | cut -d: -f1); [[ -n "$ln" ]] || { echo "ERROR: run $RUN not in $DB"; exit 2; }
 ROW=$(( ln - 1 )); IFS=',' read -ra TL <<< "$TASKS"
-SC="${SCRATCH_BASE:-/p/tmp/ponraj/dssat_scratch}/repair_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$SC" logs "$BK"
+SC="${SCRATCH_BASE:-$WORK_BASE/dssat_scratch}/repair_$(date +%Y%m%d_%H%M%S)"; mkdir -p "$SC" logs "$BK"
 echo "=== repair $CROP $RUN (database row $ROW) in ${#TL[@]} table(s) | one DSSAT process per cell on $CORES core(s) | $(date '+%F %T') ==="
 for t in "${TL[@]}"; do
   s="${t%%:*}"; r="${t##*:}"

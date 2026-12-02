@@ -23,7 +23,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
-module load "$R_MODULE"
+load_modules "$R_MODULE"
 CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; TABLE="litfinal"; DRY=0; POSTONLY=0; declare -A TBL=()
 for a in "$@"; do
   case "$a" in --crops=*) CROPS="${a#--crops=}" ;; --table=*) TABLE="${a#--table=}" ;; --dry-run) DRY=1 ;; --post-only) POSTONLY=1 ;; --table-for=*) tf="${a#--table-for=}"; TBL["${tf%%:*}"]="${tf#*:}" ;; *) echo "unknown option $a"; exit 2 ;; esac
@@ -31,7 +31,7 @@ done
 IFS=',' read -ra CL <<< "$CROPS"; N=${#CL[@]}
 mkdir -p logs
 if [[ "$POSTONLY" == 1 ]]; then
-  fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" "$1"; }
+  fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' "$1"; }
   fill slurm/job_final_post.sbatch > slurm/.job_final_post.tmp; export FINAL_CROPS="$CROPS"
   if [[ "$DRY" == 1 ]]; then echo "(dry run) would submit only the post-processing job (FINAL_CROPS=$CROPS)"; rm -f slurm/.job_final_post.tmp; exit 0; fi
   J2=$(sbatch --parsable --export=ALL slurm/.job_final_post.tmp); rm -f slurm/.job_final_post.tmp
@@ -44,7 +44,7 @@ for c in "${CL[@]}"; do
 done
 for c in "${CL[@]}"; do [[ -f "calibration_db/${c}_final_run_db.csv" ]] || { echo "ERROR: no run database for $c (is calibration_db/${c}_${TABLE}_best_per_region.csv there?)"; exit 1; }; done
 
-fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" "$1"; }
+fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' "$1"; }
 fill slurm/job_final_run.sbatch > slurm/.job_final_run.tmp; fill slurm/job_final_post.sbatch > slurm/.job_final_post.tmp
 export FINAL_CROPS="$CROPS"
 if [[ "$DRY" == 1 ]]; then

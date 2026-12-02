@@ -10,6 +10,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
 mkdir -p logs
-sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" slurm/job_check_all.sbatch > slurm/.job_check_all.tmp
+sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' slurm/job_check_all.sbatch > slurm/.job_check_all.tmp
 J=$(sbatch --parsable slurm/.job_check_all.tmp); rm -f slurm/.job_check_all.tmp
 echo "check job $J submitted; when it has finished: cat logs/check_all_${J}.out"
