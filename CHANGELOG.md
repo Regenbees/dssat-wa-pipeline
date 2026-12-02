@@ -3,6 +3,12 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-02: interactive menu
+- `slurm/menu.sh`: one menu for the reproduction check, quick test, calibration (crops, table, results folder, rows,
+  processors with a suggestion), final run and validation, scenarios, job status and results; `--dry-run`; a record of every
+  command in `runs/`.
+- `submit_final_run.sh --keep-db`: simulate the run databases already in `calibration_db/` without rebuilding them.
+
 ## 2026-12-02: container and machines without SLURM
 - `container/Dockerfile`: DSSAT 4.8 from source at the version of `config/dssat_version.env`, R 4.3.2 with a frozen CRAN, all
   R packages; Apptainer recipe `container/dssat_wa.def`; `container/build.sh`. GitHub Actions (`.github/workflows/container.yml`)

@@ -15,6 +15,23 @@ the gaps.
 
 ---
 
+## The menu (cluster)
+
+Once the package, its inputs and (with a container) the image are on the cluster, every step below can also be chosen from
+a menu instead of typed:
+
+```bash
+cd <PKG_ROOT> && bash slurm/menu.sh            # bash slurm/menu.sh --dry-run prints the commands without running them
+```
+
+It shows the setup (folder, scheduler, account, container, which databases are there) and offers: the reproduction check,
+a quick test of a few rows, a calibration (crops, calibration table, results folder, rows, and the processors with a
+suggestion from the number of runs, the cost of one run and the cores of a node), the final run and validation (with the
+copied run databases, `--keep-db`, or rebuilt from a finalized table), the climate and adaptation runs (always the
+`--verify` step first), the status of the jobs, and the results (smoke test, validation by domain, country and province,
+calibration ranking and progress). `h` explains how to choose the processors. Every command it runs is printed and kept
+with its job files in `runs/<date>_<time>_<what>.txt`, so a run can be repeated by hand.
+
 ## 1. Set up the laptop
 
 ```bash

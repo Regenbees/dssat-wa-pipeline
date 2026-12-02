@@ -16,6 +16,8 @@
 #   --table-for=Crop:table   a different table for one crop, repeatable (e.g. --table-for=Rice:litirr: rice with its rainfed/irrigated choice from
 #                      92_irrigation_recalibration.R choose; all other crops keep --table)
 #   --dry-run          build the database and print what would be submitted, submit nothing
+#   --keep-db          do NOT rebuild calibration_db/<Crop>_final_run_db.csv: simulate the run databases that are there
+#                      (e.g. copied from another package; the finalized tables are then not needed)
 #   --post-only        do NOT simulate again: only redo rasters + validation + package from the existing final run
 #                      (use it after a fix to the raster / validation / report scripts)
 #
@@ -24,9 +26,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
 load_modules "$R_MODULE"
-CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; TABLE="litfinal"; DRY=0; POSTONLY=0; declare -A TBL=()
+CROPS="Maize,Rice,Cassava,PearlMillet,Sorghum"; TABLE="litfinal"; DRY=0; POSTONLY=0; KEEPDB=0; declare -A TBL=()
 for a in "$@"; do
-  case "$a" in --crops=*) CROPS="${a#--crops=}" ;; --table=*) TABLE="${a#--table=}" ;; --dry-run) DRY=1 ;; --post-only) POSTONLY=1 ;; --table-for=*) tf="${a#--table-for=}"; TBL["${tf%%:*}"]="${tf#*:}" ;; *) echo "unknown option $a"; exit 2 ;; esac
+  case "$a" in --crops=*) CROPS="${a#--crops=}" ;; --table=*) TABLE="${a#--table=}" ;; --dry-run) DRY=1 ;; --post-only) POSTONLY=1 ;; --keep-db) KEEPDB=1 ;; --table-for=*) tf="${a#--table-for=}"; TBL["${tf%%:*}"]="${tf#*:}" ;; *) echo "unknown option $a"; exit 2 ;; esac
 done
 IFS=',' read -ra CL <<< "$CROPS"; N=${#CL[@]}
 mkdir -p logs
@@ -38,10 +40,13 @@ if [[ "$POSTONLY" == 1 ]]; then
   echo "post-processing only: job $J2   (logs/finalpost_${J2}.out)"; exit 0
 fi
 
+if [[ "$KEEPDB" == 1 ]]; then echo "=== 1/3 using the run databases already in calibration_db/ (--keep-db) ==="
+else
 echo "=== 1/3 building the final run database (table: $TABLE) ==="
 for c in "${CL[@]}"; do
   Rscript scripts/77_build_final_run.R . "$c" --table="${TBL[$c]:-$TABLE}" || { echo "build failed for $c"; exit 1; }
 done
+fi
 for c in "${CL[@]}"; do [[ -f "calibration_db/${c}_final_run_db.csv" ]] || { echo "ERROR: no run database for $c (is calibration_db/${c}_${TABLE}_best_per_region.csv there?)"; exit 1; }; done
 
 fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION/" -e '/^#SBATCH --[a-z-]*=$/d' "$1"; }

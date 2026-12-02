@@ -172,6 +172,7 @@ scripts,verify_sowing_in_summary.R,scripts
 hpc,check_site.sh,slurm
 hpc,build_dssat.sh,slurm
 hpc,smoke_test.sh,slurm
+hpc,menu.sh,slurm
 hpc,smoke_compare.R,scripts
 scripts,00_install_deps.R,scripts
 tests,reference/smoke_reference_w5e5.csv,tests
