@@ -1,0 +1,9 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/local_slurm/scancel
+# =============================================================================
+# SCANCEL FOR A MACHINE WITHOUT SLURM: jobs run at once and are finished when sbatch returns; nothing to cancel.
+echo "scancel (local): no queued jobs on this machine" >&2

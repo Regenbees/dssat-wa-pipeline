@@ -211,6 +211,7 @@ cp(file.path(repo, "shp"), "shp", rec = TRUE)
 local({ m <- utils::read.csv(file.path(root, "hpc", "MANIFEST.csv"), stringsAsFactors = FALSE)
   for (i in seq_len(nrow(m))) cp(file.path(root, m$source[i], m$file[i]), file.path(m$package_folder[i], m$file[i]))
   sh <- list.files(file.path(DEST, c("slurm", "scripts", "transfer")), pattern = "\\.sh$", full.names = TRUE); Sys.chmod(sh, "0755")
+  Sys.chmod(list.files(file.path(DEST, "slurm", c("container_bin", "local_slurm")), full.names = TRUE), "0755")   # wrappers without .sh
   message(sprintf("  %d files of hpc/MANIFEST.csv staged", nrow(m))) })
 
 # ---- 2. inputs --------------------------------------------------------------

@@ -177,3 +177,12 @@ scripts,00_install_deps.R,scripts
 tests,reference/smoke_reference_w5e5.csv,tests
 config,dssat_version.env,config
 hpc,remote.env.example,transfer
+hpc,container_bin/Rscript,slurm
+hpc,container_bin/R,slurm
+hpc,container_bin/_in_container,slurm
+hpc,local_slurm/sbatch,slurm
+hpc,local_slurm/squeue,slurm
+hpc,local_slurm/scancel,slurm
+hpc,local_slurm/sinfo,slurm
+hpc,local_slurm/srun,slurm
+hpc,local_slurm/sacct,slurm

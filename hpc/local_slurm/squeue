@@ -1,0 +1,11 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/local_slurm/squeue
+# =============================================================================
+# SQUEUE FOR A MACHINE WITHOUT SLURM: the local sbatch finishes every job before it returns, so nothing is ever waiting.
+# Prints the header unless -h/--noheader, and no jobs.
+for a in "$@"; do [[ "$a" == -h || "$a" == --noheader ]] && exit 0; done
+echo "             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)"

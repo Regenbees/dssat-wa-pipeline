@@ -1,0 +1,13 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/container_bin/Rscript
+# =============================================================================
+# Rscript INSIDE THE CONTAINER. When CONTAINER is set in slurm/config.env, common_env.sh puts this folder first on the PATH, so
+# every "Rscript ..." of the pipeline (and DSSAT, which R starts) runs in the image, with the same versions on every machine.
+#   CONTAINER_RUNTIME=apptainer | singularity   CONTAINER = the .sif file   (clusters)
+#   CONTAINER_RUNTIME=docker                    CONTAINER = the image name   (workstations, laptops)
+# The pipeline folders (CONTAINER_BINDS, set by common_env.sh) are mounted at the same paths inside, so no path changes.
+exec "$(dirname "$0")/_in_container" /usr/local/bin/Rscript "$@"

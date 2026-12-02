@@ -1,0 +1,31 @@
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : container/dssat_wa.def
+# =============================================================================
+# APPTAINER / SINGULARITY IMAGE of the pipeline runtime, made from the Docker image (container/Dockerfile) published on GitHub.
+# Usually not needed: "apptainer pull dssat_wa.sif docker://ghcr.io/<owner>/dssat-wa-pipeline:<tag>" gives the same image.
+# This recipe adds a self-test (apptainer test dssat_wa.sif):
+#   apptainer build dssat_wa.sif container/dssat_wa.def
+#   (edit the From line to the tag you want; a private image needs: apptainer registry login -u <github user> docker://ghcr.io)
+Bootstrap: docker
+From: ghcr.io/regenbees/dssat-wa-pipeline:latest
+
+%environment
+    export DSSAT_EXE=/opt/dssat/dscsm048
+    export PATH=/opt/dssat:$PATH
+    export R_LIBS_USER=/nonexistent
+
+%runscript
+    exec /usr/local/bin/Rscript "$@"
+
+%test
+    cat /opt/dssat/BUILD_INFO.txt
+    T=$(mktemp -d); cp -r /opt/dssat/Maize/. /opt/dssat/DSSATPRO.L48 /opt/dssat/MODEL.ERR "$T"/
+    cd "$T" && /opt/dssat/dscsm048 A UFGA8201.MZX > /dev/null && test -s Summary.OUT && echo "DSSAT OK"
+    /usr/local/bin/Rscript -e 'for (p in c("data.table","terra","sf")) stopifnot(requireNamespace(p, quietly = TRUE)); cat("R packages OK\n")'
+
+%labels
+    Author Ponraj
+    Description DSSAT 4.8 and R runtime of the DSSAT West Africa pipeline

@@ -9,7 +9,7 @@
 # It fills the folders a site file leaves empty, makes the SLURM quality of service optional, and gives every script
 # two helpers so that no script depends on one cluster:
 #   load_modules <module> ...   loads the named environment modules; empty names are skipped, and on a cluster without
-#                               the module command (software already on the PATH) it does nothing
+#                               the module command (software already on the PATH), or with a CONTAINER, it does nothing
 #   set_group [-R] <path> ...   gives files to the sharing group SHARE_GROUP (and group read/write); nothing if it is empty
 
 : "${PKG_ROOT:?PKG_ROOT is not set: copy hpc/sites/TEMPLATE.env to slurm/config.env and fill it in}"
@@ -28,7 +28,28 @@ for _v in ACCOUNT PARTITION QOS; do
 done
 unset _v _src
 
+# ---- runtime: CONTAINER (Apptainer/Singularity .sif, or a Docker image) and SCHEDULER (slurm, or local = this machine) ----------
+# With a container, R and DSSAT come from the image: the wrappers in container_bin/ (first on the PATH) run every Rscript of the
+# pipeline inside it, with the pipeline folders mounted at their own paths. Modules for R, GDAL ... and DSSAT are then not needed.
+# With SCHEDULER=local, local_slurm/ (first on the PATH) stands in for sbatch, squeue, sacct, sinfo, srun and scancel: every job
+# runs at once on this machine's cores (LOCAL_CORES), so the same submit scripts work on a workstation or a cloud machine.
+_cenv_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export CONTAINER="${CONTAINER:-}" CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-apptainer}" SCHEDULER="${SCHEDULER:-slurm}"
+if [[ -n "$CONTAINER" ]]; then
+  export DSSAT_EXE=/opt/dssat/dscsm048 R_BIN=Rscript
+  _b=""; for _d in "$PKG_ROOT" "$WORK_BASE" "$SCRATCH_DIR" "$PROJECT_DIR" "${MIROC_SRC:-}" "${CONTAINER_EXTRA_BINDS:-}"; do
+    if [[ -n "$_d" && -d "$_d" && ",$_b," != *",$_d,"* ]]; then _b="${_b:+$_b,}$_d"; fi; done
+  export CONTAINER_BINDS="$_b" APPTAINER_BINDPATH="$_b" SINGULARITY_BINDPATH="$_b"
+  chmod +x "$_cenv_dir/container_bin/"* 2>/dev/null; case ":$PATH:" in *":$_cenv_dir/container_bin:"*) ;; *) export PATH="$_cenv_dir/container_bin:$PATH" ;; esac
+  unset _b _d
+fi
+if [[ "$SCHEDULER" == local ]]; then
+  chmod +x "$_cenv_dir/local_slurm/"* 2>/dev/null; case ":$PATH:" in *":$_cenv_dir/local_slurm:"*) ;; *) export PATH="$_cenv_dir/local_slurm:$PATH" ;; esac
+fi
+unset _cenv_dir
+
 load_modules() {
+  [[ -n "${CONTAINER:-}" ]] && return 0          # with a container, R, GDAL ... and DSSAT come from the image, not from modules
   local m=(); for x in "$@"; do [[ -n "$x" ]] && m+=("$x"); done
   [[ ${#m[@]} -eq 0 ]] && return 0
   if ! type module >/dev/null 2>&1; then

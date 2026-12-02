@@ -1,0 +1,12 @@
+.git
+**/.DS_Store
+results*
+logs
+inputs
+*.tif
+*.csv.gz
+docs/*.pdf
+docs/*.docx
+postprocessing
+data
+calibration_db

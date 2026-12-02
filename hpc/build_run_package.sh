@@ -71,6 +71,11 @@ mkdir -p "$OUT" || fail "cannot create $OUT"; OUT="$(cd "$OUT" && pwd)"
 
 step "1 DSSAT"
 DH="$(dirname "$DSSAT_EXE")"; D="$OUT/dssat"; mkdir -p "$D/lib"
+if [[ -n "${CONTAINER:-}" ]]; then                          # DSSAT, its data and its runtime libraries come out of the container image
+  slurm/container_bin/_in_container bash -c "cp -r /opt/dssat/. '$D/' && cp /opt/dssat/DSSATPRO.L48 '$D/DSSATPRO.template' && sed -i 's#/opt/dssat#@DSSAT_HOME@#g' '$D/DSSATPRO.template' && rm -f '$D/DSSATPRO.L48' && ldd /opt/dssat/dscsm048 | awk '/gfortran|quadmath|libgcc_s/ {print \$3}' | xargs -r -I{} cp -L {} '$D/lib/'" \
+    || fail "could not copy DSSAT out of the container"
+  echo "  dssat/ from the container: $(du -sh "$D" | cut -f1)"
+else
 cp "$DSSAT_EXE" "$D/dscsm048"; chmod 755 "$D/dscsm048"
 [[ -f "$DH/MODEL.ERR" ]] && cp "$DH/MODEL.ERR" "$D/"
 PRO=$(ls "$DH"/DSSATPRO.* 2>/dev/null | head -1); [[ -n "$PRO" ]] || fail "no DSSATPRO file next to $DSSAT_EXE"
@@ -81,7 +86,8 @@ for p in $(grep -oE "$DH/[^ ]+" "$PRO" | sed 's#/*$##' | sort -u); do
   elif [[ -f "$p" ]]; then mkdir -p "$D/$(dirname "$rel")"; cp -L "$p" "$D/$rel" && echo "  $rel"; fi
 done
 for l in $(ldd "$DSSAT_EXE" 2>/dev/null | awk '/gfortran|quadmath|libgcc_s/ {print $3}'); do cp -L "$l" "$D/lib/" && echo "  lib/$(basename "$l")"; done
-echo "dssat/: $(du -sh "$D" | cut -f1)"; grep -c "@DSSAT_HOME@" "$D/DSSATPRO.template" | sed 's/^/  DSSATPRO lines with the install path: /'
+echo "dssat/: $(du -sh "$D" | cut -f1)"
+fi; grep -c "@DSSAT_HOME@" "$D/DSSATPRO.template" | sed 's/^/  DSSATPRO lines with the install path: /'
 
 step "2 soil"
 mkdir -p "$OUT/soil"; cp "inputs/soil/WAF.SOL" "$OUT/soil/WA.SOL" || fail "inputs/soil/WAF.SOL missing"; ls -lh "$OUT/soil/WA.SOL"

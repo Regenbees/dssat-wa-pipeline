@@ -29,12 +29,12 @@ fi
 load_modules "$R_MODULE" "$DSSAT_MODULE"
 REF=tests/reference/smoke_reference_w5e5.csv
 [[ -f "$REF" ]] || { echo "ERROR: $REF missing (copy tests/ of the repository into the package)"; exit 2; }
-[[ -x "${DSSAT_EXE:-}" ]] || { echo "ERROR: DSSAT_EXE ($DSSAT_EXE) is not an executable: build it with bash slurm/build_dssat.sh"; exit 2; }
+if [[ -z "${CONTAINER:-}" ]]; then [[ -x "${DSSAT_EXE:-}" ]] || { echo "ERROR: DSSAT_EXE ($DSSAT_EXE) is not an executable: build it with bash slurm/build_dssat.sh"; exit 2; }; fi
 rm -rf results_smoke; mkdir -p results_smoke logs
 # every switch of the other runs off: the reference is the plain final run (fixed sowing date, calibrated management)
 UNSET="-u ADAPT_IRR -u ADAPT_N -u ADAPT_N_SPLIT -u SOW_SHIFT -u CO2_PPM -u CO2_OPT -u AUTO_CELL_FILE -u SPINUP_DAYS -u AUTO_PLANT -u AUTO_WINDOW_FILE -u CELL_MGMT_FILE -u AUTO_WINDOW_CENTER -u AUTO_WINDOW_HALF -u WEATHER_SUFFIX -u WEATHER_DIR"
 IFS=',' read -ra CL <<< "$CROPS"; pids=()
-echo "=== smoke test $(date '+%F %T') | DSSAT $DSSAT_EXE | $($R_BIN --version 2>&1 | head -1)"
+echo "=== smoke test $(date '+%F %T') | DSSAT $DSSAT_EXE${CONTAINER:+ in $CONTAINER} | scheduler $SCHEDULER | $($R_BIN --version 2>&1 | head -1)"
 for cr in "${CL[@]}"; do
   db="calibration_db/${cr}_final_run_db.csv"; [[ -f "$db" ]] || { echo "  $cr: $db missing - skipped"; continue; }
   rid=$(awk -F, -v c="$cr" 'NR > 1 && $1 == c {print $2; exit}' "$REF")

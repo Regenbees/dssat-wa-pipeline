@@ -2,6 +2,11 @@
 
 Created by Ponraj. Version of 2026-12-02.
 
+The pipeline runs on any Linux cluster with SLURM, and with `SCHEDULER=local` on any Linux machine without it. The easiest
+and most reproducible way is the **container** (`docs/CONTAINER.md`): DSSAT, R and the R packages come in one image, so steps
+5 and 6 below are replaced by one `apptainer pull` and two lines of the site file (`CONTAINER=`, `CONTAINER_RUNTIME=`).
+Without a container the steps below build everything on the cluster itself.
+
 The pipeline runs on any Linux cluster with SLURM. Nothing in the scripts belongs to one cluster: every value that does
 (account, partition, quality of service, folders, modules, the DSSAT executable, the sharing group) is in **one site file**,
 `hpc/config.env`, which becomes `slurm/config.env` in the package on the cluster. The steps below take a new cluster from
@@ -139,3 +144,4 @@ Every crop must show `PASS` (99 % of the grid-years within 1 kg/ha). Then the fu
 - `module load` replaced by `load_modules`, which skips empty names and works on clusters without modules
 - the package builder copies every file of `hpc/MANIFEST.csv`; before, scripts added after October were left out
 - new: `check_site.sh`, `build_dssat.sh`, `smoke_test.sh`, pinned R packages, the DSSAT version file
+- the container (`container/`, published by GitHub Actions) and the local scheduler for machines without SLURM (`docs/CONTAINER.md`)

@@ -1,0 +1,12 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/local_slurm/sinfo
+# =============================================================================
+# SINFO FOR A MACHINE WITHOUT SLURM: one partition "local" with the cores of this machine.
+c="${LOCAL_CORES:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)}"
+case " $* " in *" -o %l"*|*" -o%l"*) echo "infinite"; exit 0 ;; esac
+for a in "$@"; do [[ "$a" == -h ]] && { echo "local up infinite 1 idle $(hostname)"; exit 0; }; done
+echo "PARTITION AVAIL TIMELIMIT NODES STATE CPUS NODELIST"; echo "local     up    infinite  1     idle  $c    $(hostname)"

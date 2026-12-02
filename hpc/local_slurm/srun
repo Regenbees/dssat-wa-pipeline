@@ -1,0 +1,10 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/local_slurm/srun
+# =============================================================================
+# SRUN FOR A MACHINE WITHOUT SLURM: runs the command here (options are accepted and ignored; --pty bash opens a shell).
+while [[ $# -gt 0 && "$1" == -* ]]; do case "$1" in -A|-p|-q|-t|-c|-n|-N|--account|--partition|--qos|--time|--mem) shift ;; esac; shift; done
+[[ $# -gt 0 ]] && exec "$@" || exec bash

@@ -1,0 +1,28 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/container_bin/_in_container
+# =============================================================================
+# RUN ONE COMMAND IN THE PIPELINE CONTAINER, in the current folder, with the pipeline folders mounted at their own paths.
+#   _in_container <command> [args]        used by the Rscript and R wrappers next to it
+: "${CONTAINER:?CONTAINER is not set in slurm/config.env}"
+RT="${CONTAINER_RUNTIME:-apptainer}"
+case "$RT" in
+  apptainer|singularity)
+    # host variables pass through (SIM_ONLY, WEATHER_DIR, ...); the folders come from APPTAINER_BINDPATH set by common_env.sh.
+    # The host R library must not mix with the image's packages, and DSSAT is the one in the image.
+    exec "$RT" exec --env R_LIBS_USER=/nonexistent --env DSSAT_EXE=/opt/dssat/dscsm048 "$CONTAINER" "$@" ;;
+  docker|podman)
+    # docker passes no variables by default: hand over every single-line variable except the ones that belong to the host
+    EF=$(mktemp); trap 'rm -f "$EF"' EXIT
+    while IFS= read -r n; do
+      case "$n" in PATH|HOME|PWD|OLDPWD|SHLVL|_|HOSTNAME|TERM|SHELL|USER|LOGNAME|TMPDIR|LD_LIBRARY_PATH|R_LIBS_USER|DSSAT_EXE|BASH_FUNC*|DISPLAY|SSH_*|XDG_*) continue ;; esac
+      v="${!n}"; [[ "$v" == *$'\n'* ]] || printf '%s=%s\n' "$n" "$v" >> "$EF"
+    done < <(compgen -e)
+    V=(); IFS=',' read -ra B <<< "${CONTAINER_BINDS:-$PWD}"; for d in "${B[@]}" "$PWD"; do [[ -n "$d" && -d "$d" ]] && V+=(-v "$d:$d"); done
+    "$RT" run --rm -i -u "$(id -u):$(id -g)" -w "$PWD" "${V[@]}" --env-file "$EF" -e R_LIBS_USER=/nonexistent -e DSSAT_EXE=/opt/dssat/dscsm048 \
+      -e HOME=/tmp "$CONTAINER" "$@" ;;
+  *) echo "CONTAINER_RUNTIME=$RT is not known (apptainer, singularity, docker, podman)" >&2; exit 2 ;;
+esac

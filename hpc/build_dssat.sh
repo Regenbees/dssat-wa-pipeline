@@ -20,6 +20,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source slurm/config.env
+[[ -n "${CONTAINER:-}" ]] && { echo "CONTAINER is set: DSSAT is already built inside the image ($CONTAINER); nothing to build"; exit 0; }
 [[ -f config/dssat_version.env ]] && source config/dssat_version.env
 PREFIX="$(dirname "${DSSAT_EXE:-/nonexistent/dscsm048}")"; REF="${DSSAT_REF:-}"; DREF="${DSSAT_DATA_REF:-}"; FORCE=0
 for a in "$@"; do case "$a" in --prefix=*) PREFIX="${a#*=}" ;; --ref=*) REF="${a#*=}" ;; --data-ref=*) DREF="${a#*=}" ;; --force) FORCE=1 ;;

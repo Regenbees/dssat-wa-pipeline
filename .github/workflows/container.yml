@@ -1,0 +1,112 @@
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : .github/workflows/container.yml
+# =============================================================================
+# BUILDS, TESTS AND PUBLISHES THE PIPELINE CONTAINER (container/Dockerfile) to the GitHub container registry:
+#   ghcr.io/<owner>/dssat-wa-pipeline:<tag>      tags: latest (main), the git tag (releases), dssat-<DSSAT version>, sha-<commit>
+# Runs when the container recipe, the DSSAT version or the R package list change on main, on a release tag (v*), or by hand
+# (Actions > container > Run workflow, optionally with another DSSAT version). The image is for x86-64 (linux/amd64), the
+# architecture of HPC clusters. Pull it on a cluster with: apptainer pull dssat_wa.sif docker://ghcr.io/<owner>/dssat-wa-pipeline:<tag>
+name: container
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: ["container/**", "config/dssat_version.env", "config/r_packages.csv", "scripts/00_install_deps.R", ".github/workflows/container.yml"]
+  workflow_dispatch:
+    inputs:
+      dssat_ref:
+        description: "DSSAT version (tag or commit of dssat-csm-os); empty = config/dssat_version.env"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: DSSAT version and image name
+        id: v
+        run: |
+          source config/dssat_version.env
+          REF="${{ github.event.inputs.dssat_ref }}"; NOTE="given by hand in the workflow"
+          if [ -z "$REF" ]; then REF="$DSSAT_REF"; NOTE="config/dssat_version.env"; fi
+          if [ -z "$REF" ] || [ "$REF" = "unknown" ]; then
+            REF="v4.8.5.62"; NOTE="NOT the recorded project version: config/dssat_version.env has none yet (default v4.8.5.62)"
+            echo "::warning::$NOTE"
+          fi
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"; echo "data_ref=${DSSAT_DATA_REF:-}" >> "$GITHUB_OUTPUT"; echo "note=$NOTE" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.v.outputs.image }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=ref,event=tag
+            type=raw,value=dssat-${{ steps.v.outputs.ref }}
+            type=sha,prefix=sha-
+
+      - name: Build (not pushed yet)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: container/Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: dssat-wa:test
+          build-args: |
+            DSSAT_REF=${{ steps.v.outputs.ref }}
+            DSSAT_DATA_REF=${{ steps.v.outputs.data_ref }}
+            DSSAT_REF_NOTE=${{ steps.v.outputs.note }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Test the image (DSSAT example experiment, R packages)
+        run: |
+          docker run --rm dssat-wa:test bash -c '
+            set -e; cat /opt/dssat/BUILD_INFO.txt
+            T=$(mktemp -d); cp -r /opt/dssat/Maize/. /opt/dssat/DSSATPRO.L48 /opt/dssat/MODEL.ERR $T/
+            cd $T && /opt/dssat/dscsm048 A UFGA8201.MZX > /dev/null && test -s Summary.OUT && echo "DSSAT OK"
+            Rscript -e "for (p in c(\"data.table\",\"R.utils\",\"terra\",\"sf\",\"ggplot2\")) stopifnot(requireNamespace(p, quietly = TRUE)); cat(\"R packages OK\n\")"'
+
+      - name: Publish
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: container/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            DSSAT_REF=${{ steps.v.outputs.ref }}
+            DSSAT_DATA_REF=${{ steps.v.outputs.data_ref }}
+            DSSAT_REF_NOTE=${{ steps.v.outputs.note }}
+          cache-from: type=gha
+
+      - name: Summary
+        run: |
+          echo "### Container published" >> "$GITHUB_STEP_SUMMARY"
+          echo "DSSAT ${{ steps.v.outputs.ref }} (${{ steps.v.outputs.note }})" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; echo "${{ steps.meta.outputs.tags }}" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "On a cluster: \`apptainer pull dssat_wa.sif docker://${{ steps.v.outputs.image }}:dssat-${{ steps.v.outputs.ref }}\`" >> "$GITHUB_STEP_SUMMARY"

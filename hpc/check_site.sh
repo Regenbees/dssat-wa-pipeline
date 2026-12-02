@@ -18,7 +18,8 @@ fail() { printf "  [FAIL] %s\n" "$*"; nf=$((nf + 1)); }
 source slurm/config.env || { echo "slurm/config.env could not be read"; exit 1; }
 echo "SITE CHECK $(date '+%F %T') on $(hostname) for $USER, package $PKG_ROOT"
 
-echo "SLURM"
+echo "SCHEDULER: $SCHEDULER${CONTAINER:+ | CONTAINER: $CONTAINER ($CONTAINER_RUNTIME)}"
+if [[ "$SCHEDULER" == local ]]; then ok "local scheduler: jobs run on this machine, ${LOCAL_CORES:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)} cores ($(command -v sbatch))"; else
 command -v sbatch >/dev/null && ok "sbatch found ($(sbatch --version 2>/dev/null))" || fail "sbatch not found: this pipeline needs SLURM"
 if [[ -n "${HPC_ACCOUNT:-}" ]]; then
   if command -v sacctmgr >/dev/null; then sacctmgr -nP show assoc where user="$USER" format=account 2>/dev/null | grep -qx "$HPC_ACCOUNT" \
@@ -30,6 +31,7 @@ if [[ -n "${HPC_PARTITION:-}" ]]; then sinfo -h -p "$HPC_PARTITION" >/dev/null 2
 else warn "no partition set: jobs go to the default partition"; fi
 if [[ -n "${HPC_QOS:-}" ]]; then sacctmgr -nP show qos format=name 2>/dev/null | grep -qx "$HPC_QOS" && ok "QOS $HPC_QOS exists" || fail "QOS $HPC_QOS not found"
 else ok "no QOS set (sbatch gets none)"; fi
+fi
 [[ "${CORES_PER_NODE:-0}" -ge 1 ]] && ok "CORES_PER_NODE=$CORES_PER_NODE" || fail "CORES_PER_NODE not set"
 
 echo "FOLDERS"
@@ -41,6 +43,15 @@ for v in PKG_ROOT WORK_BASE SCRATCH_DIR PROJECT_DIR; do d="${!v:-}"
 for d in inputs/weather/W5E5 inputs/soil inputs/genotype calibration_db scripts R; do [[ -d "$d" ]] && ok "package has $d ($(ls "$d" | wc -l) files)" || fail "package lacks $d"; done
 
 echo "SOFTWARE"
+if [[ -n "${CONTAINER:-}" ]]; then
+  command -v "$CONTAINER_RUNTIME" >/dev/null && ok "$CONTAINER_RUNTIME found" || fail "$CONTAINER_RUNTIME not found (module load apptainer?)"
+  [[ "$CONTAINER_RUNTIME" =~ ^(docker|podman)$ || -f "$CONTAINER" ]] && ok "image $CONTAINER" || fail "image $CONTAINER not found (docs/CONTAINER.md: apptainer pull)"
+  v=$(slurm/container_bin/_in_container cat /opt/dssat/BUILD_INFO.txt 2>/dev/null | sed -n 2p); [[ -n "$v" ]] && ok "DSSAT in the image: $v" || fail "no DSSAT in the image"
+  r=$(Rscript -e 'p <- c("data.table","R.utils","terra","sf","ggplot2"); cat(R.version.string, "|", if (all(vapply(p, requireNamespace, TRUE, quietly = TRUE))) "packages OK" else "packages MISSING")' 2>/dev/null)
+  [[ "$r" == *"packages OK"* ]] && ok "R in the image: $r" || fail "R in the image: ${r:-does not start}"
+  echo; if [[ $nf -gt 0 ]]; then echo "RESULT: $nf FAIL, $nw WARN - fix the FAIL lines in slurm/config.env"; exit 1; fi
+  echo "RESULT: ready ($nw WARN). Next: bash slurm/smoke_test.sh --submit"; exit 0
+fi
 if load_modules "$R_MODULE" "$GDAL_MODULE" "$PROJ_MODULE" "$SQLITE_MODULE" "$GEOS_MODULE" "$DSSAT_MODULE" 2>/dev/null; then ok "modules load: ${R_MODULE:-} ${DSSAT_MODULE:-} ${GDAL_MODULE:-}"; else fail "a module does not load (module avail)"; fi
 command -v "$R_BIN" >/dev/null && ok "$($R_BIN --version 2>&1 | head -1)" || fail "$R_BIN not found"
 miss=$($R_BIN -e 'p <- c("data.table","R.utils","yaml","jsonlite","terra","sf","ggplot2"); cat(p[!vapply(p, requireNamespace, TRUE, quietly = TRUE)])' 2>/dev/null)

@@ -44,6 +44,7 @@ management are calibrated per province against detrended subnational yield stati
 | `data/` | Small reference tables (DSSAT codes, coefficient ranges, grid templates, management templates) |
 | `docs/` | Guides: how to run, parallel computing, data and paths, the full script index |
 | `hpc/sites/` | Site files: everything that belongs to one cluster (`TEMPLATE.env`, `pik_hpc2024.env`); the active one is `hpc/config.env` |
+| `container/` | Container recipe (`Dockerfile`, Apptainer `dssat_wa.def`, `build.sh`); published by `.github/workflows/container.yml` |
 | `tests/` | Unit tests and the reference yields of the reproduction check (`slurm/smoke_test.sh`) |
 | `tools/` | `configure.sh`: choose or write the site file of your cluster |
 | `app.R`, `app_inputs.R` | Optional Shiny apps: calibration viewer and the map-based input editor |
@@ -54,7 +55,9 @@ where they are kept.
 ## Quick start
 
 1. Read `docs/HOW_TO_RUN.md` from the top. It walks through the whole pipeline with the exact commands.
-2. On a new cluster follow `docs/PORTING.md`: write the site file (`bash tools/configure.sh --site=<name> ...`), copy the
+2. Easiest on any machine: the container (`docs/CONTAINER.md`): `apptainer pull dssat_wa.sif docker://ghcr.io/regenbees/dssat-wa-pipeline:<tag>`,
+   set `CONTAINER=` in the site file (and `SCHEDULER=local` on a machine without SLURM).
+   On a new cluster follow `docs/PORTING.md`: write the site file (`bash tools/configure.sh --site=<name> ...`), copy the
    data, build the package, then on the cluster `bash slurm/check_site.sh`, `bash slurm/build_dssat.sh`,
    `Rscript scripts/00_install_deps.R --pinned` and `bash slurm/smoke_test.sh --submit` (reproduces the project's yields).
 3. Then run the pipeline steps of `docs/HOW_TO_RUN.md`.
@@ -65,6 +68,7 @@ where they are kept.
 |---|---|
 | [docs/HOW_TO_RUN.md](docs/HOW_TO_RUN.md) | Every step in order, with commands and what to check |
 | [docs/PORTING.md](docs/PORTING.md) | Setting up any SLURM cluster: site file, data, DSSAT build, pinned R packages, reproduction check |
+| [docs/CONTAINER.md](docs/CONTAINER.md) | The container with DSSAT, R and all packages (GitHub, Apptainer, Docker), and running without SLURM |
 | [CHANGELOG.md](CHANGELOG.md) | What changed when |
 | [docs/PARALLEL.md](docs/PARALLEL.md) | How the work is split over SLURM arrays and cores, limits, scratch and file counts |
 | [docs/DATA.md](docs/DATA.md) | Calibration databases, inputs, result folders, report database format, cluster paths |
@@ -75,7 +79,9 @@ where they are kept.
 
 - DSSAT 4.8 (built from the open-source dssat-csm-os code), Linux.
 - R 4.3 or later with the packages in `scripts/00_install_deps.R` (exact versions: `config/r_packages.csv`, `--pinned`).
-- A SLURM cluster for calibration and scenarios (any; the project ran on PIK HPC2024: 100 cores per node, 24 h tasks).
+- A SLURM cluster for calibration and scenarios (any; the project ran on PIK HPC2024: 100 cores per node, 24 h tasks), or any
+  Linux machine with `SCHEDULER=local` (slower: only its own cores).
+- Or instead of DSSAT and R: Apptainer/Singularity, Docker or Podman with the pipeline container (`docs/CONTAINER.md`).
   Single cells and single provinces run on a laptop.
 
 ## Every script carries

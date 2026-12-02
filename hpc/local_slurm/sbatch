@@ -1,0 +1,66 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/local_slurm/sbatch
+# =============================================================================
+# SBATCH FOR A MACHINE WITHOUT SLURM (SCHEDULER=local in slurm/config.env; common_env.sh puts this folder first on the PATH).
+# Runs the job at once on this machine and returns when it has finished, so every submit script of the pipeline works unchanged
+# and job dependencies are met by the order of the calls. Array tasks run side by side: as many at a time as the cores allow
+# (LOCAL_CORES, default all cores, divided by --cpus-per-task), never more than the %N throttle of the array.
+# Understood: --array (1-25, 1,3,7, 1-9:2, %N), --cpus-per-task, --output, --error (%j %A %a %x), --job-name, --wrap, --parsable,
+# the same options in #SBATCH lines of the job file (the command line wins); every other option (--account, --dependency,
+# --time, --mem, --qos, --export ...) is accepted and ignored. Job records: $WORK_BASE/.local_slurm/<job id>.state
+set -u
+ST="${WORK_BASE:-$HOME}/.local_slurm"; mkdir -p "$ST"
+ARR=""; CPT=""; OUTP=""; ERRP=""; NAME=""; WRAP=""; PARS=0; FILE=""; FARGS=()
+while [[ $# -gt 0 ]]; do
+  if [[ -n "$FILE" ]]; then FARGS+=("$1"); shift; continue; fi
+  case "$1" in
+    --array=*) ARR="${1#*=}" ;; -a) ARR="$2"; shift ;;
+    --cpus-per-task=*) CPT="${1#*=}" ;; -c) CPT="$2"; shift ;;
+    --output=*) OUTP="${1#*=}" ;; -o) OUTP="$2"; shift ;;
+    --error=*) ERRP="${1#*=}" ;; -e) ERRP="$2"; shift ;;
+    --job-name=*) NAME="${1#*=}" ;; -J) NAME="$2"; shift ;;
+    --wrap=*) WRAP="${1#*=}" ;; --parsable) PARS=1 ;;
+    --version) echo "local-sbatch (DSSAT WA pipeline, no SLURM)"; exit 0 ;;
+    -A|-p|-q|-t|-N|-n|-d|--mem|--nodes|--ntasks|--time|--account|--partition|--qos|--dependency) shift ;;   # option with a separate value
+    -*) ;;
+    *) FILE="$1" ;;
+  esac; shift
+done
+if [[ -n "$WRAP" ]]; then FILE="$ST/wrap_$$.sh"; printf '#!/bin/bash\n%s\n' "$WRAP" > "$FILE"; fi
+[[ -n "$FILE" && -f "$FILE" ]] || { echo "sbatch (local): no job file" >&2; exit 1; }
+d() { grep -m1 -oE "^#SBATCH +--$1=[^ ]+" "$FILE" | sed "s/^#SBATCH *--$1=//"; }
+[[ -z "$ARR" ]] && ARR="$(d array)"; [[ -z "$CPT" ]] && CPT="$(d cpus-per-task)"; [[ -z "$OUTP" ]] && OUTP="$(d output)"
+[[ -z "$ERRP" ]] && ERRP="$(d error)"; [[ -z "$NAME" ]] && NAME="$(d job-name)"
+CPT="${CPT:-1}"; NAME="${NAME:-$(basename "$FILE")}"
+JID=$(( $(cat "$ST/next_id" 2>/dev/null || echo 1000) + 1 )); echo "$JID" > "$ST/next_id"
+CORES="${LOCAL_CORES:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)}"; PAR=$(( CORES / CPT )); [[ $PAR -lt 1 ]] && PAR=1
+tasks=()
+if [[ -n "$ARR" ]]; then
+  thr="${ARR##*%}"; [[ "$ARR" == *%* ]] && { [[ "$thr" -lt "$PAR" ]] && PAR="$thr"; ARR="${ARR%\%*}"; }
+  IFS=',' read -ra parts <<< "$ARR"
+  for p in "${parts[@]}"; do step=1; [[ "$p" == *:* ]] && { step="${p##*:}"; p="${p%:*}"; }
+    if [[ "$p" == *-* ]]; then for (( i = ${p%-*}; i <= ${p#*-}; i += step )); do tasks+=("$i"); done; else tasks+=("$p"); fi; done
+else tasks=("")
+fi
+cp "$FILE" "$ST/$JID.job"; echo "RUNNING $NAME ${#tasks[@]}" > "$ST/$JID.state"
+sub() { local s="$1" t="$2"; s="${s//%A/$JID}"; s="${s//%a/${t:-0}}"; s="${s//%j/$JID}"; s="${s//%x/$NAME}"; echo "$s"; }
+run_task() {
+  local t="$1" o e; o=$(sub "${OUTP:-slurm-%j.out}" "$t"); e=$(sub "${ERRP:-$o}" "$t"); mkdir -p "$(dirname "$o")" "$(dirname "$e")"
+  ( export SLURM_JOB_ID="$JID" SLURM_JOBID="$JID" SLURM_JOB_NAME="$NAME" SLURM_SUBMIT_DIR="$PWD" SLURM_CPUS_PER_TASK="$CPT" SLURM_NTASKS=1
+    if [[ -n "$t" ]]; then export SLURM_ARRAY_JOB_ID="$JID" SLURM_ARRAY_TASK_ID="$t"; fi
+    bash "$ST/$JID.job" "${FARGS[@]+"${FARGS[@]}"}" > "$o" 2> "$e" ); echo "${t:-0} $?" >> "$ST/$JID.rc"
+}
+[[ "$PARS" == 0 ]] && echo "Submitted batch job $JID (local: ${#tasks[@]} task(s), $PAR at a time, $CPT core(s) each)" >&2
+running=0
+for t in "${tasks[@]}"; do
+  run_task "$t" & running=$((running + 1))
+  if [[ $running -ge $PAR ]]; then if wait -n 2>/dev/null; then running=$((running - 1)); else wait; running=0; fi; fi   # bash < 4.3: wait for the batch
+done
+wait
+bad=$(awk '$2 != 0' "$ST/$JID.rc" 2>/dev/null | wc -l)
+if [[ "$bad" -eq 0 ]]; then echo "COMPLETED $NAME ${#tasks[@]}" > "$ST/$JID.state"; else echo "FAILED $NAME ${#tasks[@]} $bad" > "$ST/$JID.state"; fi
+if [[ "$PARS" == 1 ]]; then echo "$JID"; else echo "Submitted batch job $JID"; fi

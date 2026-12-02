@@ -1,0 +1,13 @@
+#!/bin/bash
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-02
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : hpc/local_slurm/sacct
+# =============================================================================
+# SACCT FOR A MACHINE WITHOUT SLURM: the jobs run by the local sbatch, from $WORK_BASE/.local_slurm (JobID, JobName, State).
+ST="${WORK_BASE:-$HOME}/.local_slurm"; J=""; NOH=0
+while [[ $# -gt 0 ]]; do case "$1" in -j) J="$2"; shift ;; -j*|--jobs=*) J="${1#*=}"; J="${J#-j}" ;; -n|--noheader) NOH=1 ;; esac; shift; done
+[[ $NOH == 0 ]] && echo "JobID JobName State"
+for f in "$ST"/*.state; do [[ -f "$f" ]] || continue; id=$(basename "$f" .state)
+  if [[ -n "$J" && ",$J," != *",$id,"* ]]; then continue; fi; read -r s n _ < "$f"; echo "$id $n $s"; done

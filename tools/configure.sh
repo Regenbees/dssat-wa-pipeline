@@ -14,6 +14,8 @@
 #        [--qos=<qos or empty>] [--cores=128] [--project-dir=<persistent folder>] [--dssat-exe=<folder>/dscsm048]
 #        [--r-module=R/4.3.2] [--gcc-module=gcc/13] [--cmake-module=cmake] [--gdal-module=..] [--proj-module=..]
 #        [--sqlite-module=..] [--geos-module=..] [--group=<unix group>] [--miroc-src=<folder>]
+#        [--container=<.sif file or docker image>] [--runtime=apptainer|singularity|docker|podman] [--scheduler=slurm|local]
+#        [--local-cores=N]            (container and local scheduler: docs/CONTAINER.md)
 #                                                               write hpc/sites/<new name>.env from TEMPLATE.env and use it
 # Afterwards: build the package (scripts/42_build_hpc_package.R), copy it to the cluster, and there run
 # bash slurm/check_site.sh (checks every value on the cluster itself). See docs/PORTING.md.
@@ -33,10 +35,12 @@ for a in "$@"; do
     --gdal-module=*) setv GDAL_MODULE "${a#*=}" ;;     --proj-module=*) setv PROJ_MODULE "${a#*=}" ;;
     --sqlite-module=*) setv SQLITE_MODULE "${a#*=}" ;; --geos-module=*) setv GEOS_MODULE "${a#*=}" ;;
     --group=*) setv SHARE_GROUP "${a#*=}" ;;           --miroc-src=*) setv MIROC_SRC "${a#*=}" ;;
-    *) echo "unknown option $a"; sed -n '8,19p' "$0"; exit 2 ;;
+    --container=*) setv CONTAINER "${a#*=}" ;;        --runtime=*) setv CONTAINER_RUNTIME "${a#*=}" ;;
+    --scheduler=*) setv SCHEDULER "${a#*=}" ;;        --local-cores=*) setv LOCAL_CORES "${a#*=}" ;;
+    *) echo "unknown option $a"; sed -n '8,21p' "$0"; exit 2 ;;
   esac
 done
-[[ -n "$SITE" ]] || { sed -n '8,19p' "$0"; exit 2; }
+[[ -n "$SITE" ]] || { sed -n '8,21p' "$0"; exit 2; }
 F="$S/$SITE.env"
 if [[ ! -f "$F" ]]; then
   [[ ${#KEYS[@]} -gt 0 ]] || { echo "no site file $F; give at least --pkg-root= and --account= to write it"; exit 2; }
@@ -48,5 +52,5 @@ for (( i = 0; i < ${#KEYS[@]}; i++ )); do      # set KEY=value in the site file,
 done
 sed "s#^\(\# File       : \).*#\1hpc/config.env  (active copy of hpc/sites/$SITE.env)#" "$F" > hpc/config.env
 echo "hpc/config.env now = $F"; grep -E '^export (PKG_ROOT|HPC_ACCOUNT|HPC_PARTITION|HPC_QOS|DSSAT_EXE|R_MODULE)=' hpc/config.env | sed 's/  *#.*//; s/^export /  /'
-empty=$(grep -E '^export (PKG_ROOT|DSSAT_EXE|HPC_PARTITION)=\s*(#|$)' hpc/config.env | sed 's/=.*//; s/export //' | tr '\n' ' ')
+empty=$(grep -E '^export (PKG_ROOT|HPC_PARTITION)=\s*(#|$)' hpc/config.env | sed 's/=.*//; s/export //' | tr '\n' ' ')
 [[ -n "$empty" ]] && echo "still empty: $empty- edit hpc/config.env (and $F) by hand" || true
