@@ -14,7 +14,7 @@
 #        [--qos=<qos or empty>] [--cores=128] [--project-dir=<persistent folder>] [--dssat-exe=<folder>/dscsm048]
 #        [--r-module=R/4.3.2] [--gcc-module=gcc/13] [--cmake-module=cmake] [--gdal-module=..] [--proj-module=..]
 #        [--sqlite-module=..] [--geos-module=..] [--group=<unix group>] [--miroc-src=<folder>]
-#        [--container=<.sif file or docker image>] [--runtime=apptainer|singularity|docker|podman] [--scheduler=slurm|local]
+#        [--container=<.sif file or docker image>] [--runtime=apptainer|singularity|docker|podman] [--container-module=apptainer] [--scheduler=slurm|local]
 #        [--local-cores=N]            (container and local scheduler: docs/CONTAINER.md)
 #                                                               write hpc/sites/<new name>.env from TEMPLATE.env and use it
 # Afterwards: build the package (scripts/42_build_hpc_package.R), copy it to the cluster, and there run
@@ -36,6 +36,7 @@ for a in "$@"; do
     --sqlite-module=*) setv SQLITE_MODULE "${a#*=}" ;; --geos-module=*) setv GEOS_MODULE "${a#*=}" ;;
     --group=*) setv SHARE_GROUP "${a#*=}" ;;           --miroc-src=*) setv MIROC_SRC "${a#*=}" ;;
     --container=*) setv CONTAINER "${a#*=}" ;;        --runtime=*) setv CONTAINER_RUNTIME "${a#*=}" ;;
+    --container-module=*) setv CONTAINER_MODULE "${a#*=}" ;;
     --scheduler=*) setv SCHEDULER "${a#*=}" ;;        --local-cores=*) setv LOCAL_CORES "${a#*=}" ;;
     *) echo "unknown option $a"; sed -n '8,21p' "$0"; exit 2 ;;
   esac

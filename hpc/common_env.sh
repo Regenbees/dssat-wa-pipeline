@@ -65,3 +65,14 @@ set_group() {
   chgrp "${r[@]}" "$SHARE_GROUP" "$@" 2>/dev/null; chmod "${r[@]}" g+rwX "$@" 2>/dev/null; return 0
 }
 export -f load_modules set_group
+
+# the container runtime itself may be a module (module load apptainer): load it here, also inside batch jobs
+if [[ -n "${CONTAINER:-}" && -n "${CONTAINER_MODULE:-}" ]] && ! command -v "${CONTAINER_RUNTIME:-apptainer}" >/dev/null 2>&1; then
+  if ! type module >/dev/null 2>&1; then
+    [[ -f /etc/profile.d/modules.sh ]] && source /etc/profile.d/modules.sh
+    [[ -f /usr/share/lmod/lmod/init/bash ]] && source /usr/share/lmod/lmod/init/bash
+  fi
+  type module >/dev/null 2>&1 && module load "$CONTAINER_MODULE"
+  # module load may have put other folders first: the container wrappers must stay in front
+  _cb="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/container_bin"; export PATH="$_cb:${PATH//$_cb:/}"; unset _cb
+fi
