@@ -1,14 +1,15 @@
 #!/bin/bash
 # =============================================================================
 # Created by : Ponraj
-# Dated on   : 2026-12-02
+# Dated on   : 2026-12-03 (last updated)
 # Project    : DSSAT West Africa calibration and climate-scenario pipeline
 # File       : hpc/menu.sh   (slurm/menu.sh in the package)
 # =============================================================================
-# INTERACTIVE LAUNCHER: choose what to run, the folders, the crops, the calibration table and the processors, with suggestions,
-# and look at the results, without remembering any script or option. Every choice ends in the same submit scripts and
-# workers as the documented commands (docs/HOW_TO_RUN.md); the menu prints each command before it runs it and keeps a
-# record of it in runs/<date>_<time>_<what>.txt, so every run can be repeated by hand.
+# INTERACTIVE LAUNCHER in four connected steps: 1 smoke test, 2 calibration, 3 best calibration (best run per province and
+# grid -> table of the final run), 4 final run with validation and rasters. It shows where each crop stands and the next
+# step (runs/STATUS.txt), logs every step in runs/pipeline_log.csv, and never repeats finished work.
+# Every choice ends in the same submit scripts and workers as the documented commands (docs/HOW_TO_RUN.md); the menu
+# prints each command before it runs it and keeps it in runs/<date>_<time>_<what>.txt, so a run can be repeated by hand.
 #
 #   cd <package> && bash slurm/menu.sh             the menu
 #   bash slurm/menu.sh --dry-run                   the same, but print the commands instead of running or submitting them
@@ -17,7 +18,7 @@
 # jobs run on this machine instead of SLURM. Needs nothing beyond bash and the package.
 set -uo pipefail
 PKG="$(cd "$(dirname "$0")/.." && pwd)"
-DRY=0; for a in "$@"; do case "$a" in --dry-run) DRY=1 ;; -h|--help) sed -n 8,17p "$0"; exit 0 ;; *) echo "unknown option $a"; exit 2 ;; esac; done
+DRY=0; for a in "$@"; do case "$a" in --dry-run) DRY=1 ;; -h|--help) sed -n 8,18p "$0"; exit 0 ;; *) echo "unknown option $a"; exit 2 ;; esac; done
 
 CROPS_ALL="Maize Rice Sorghum PearlMillet Cassava"
 # core-hours of ONE calibration run (one coefficient set, all 2359 cells, 41 seasons) on one core; same numbers as
@@ -30,7 +31,8 @@ target_of() { case "$1" in Cassava) echo 8 ;; *) echo 2.5 ;; esac; }
 B=$(tput bold 2>/dev/null || true); N=$(tput sgr0 2>/dev/null || true)
 hr()   { printf '%s\n' "------------------------------------------------------------------------------------------"; }
 say()  { printf '%s\n' "$*"; }
-ask()  { local p="$1" d="${2:-}" v; read -r -p "$p${d:+ [$d]}: " v || exit 0; echo "${v:-$d}"; }   # ask "question" default
+ask()  { local p="$1" d="${2:-}" v; read -r -p "$p${d:+ [$d]}: " v || { echo >&2; kill -TERM "$MAIN_PID" 2>/dev/null; exit 0; }; echo "${v:-$d}"; }   # ask "question" default; input ended (Ctrl-D) = quit
+MAIN_PID=$$; trap 'exit 0' TERM
 confirm() { local v; v=$(ask "$1 (y/n)" "${2:-y}"); [[ "$v" == y* || "$v" == Y* ]]; }
 pick() {  # pick "question" default item1 item2 ... -> echoes the chosen item
   local q="$1" d="$2"; shift 2; local i=1 it
@@ -48,9 +50,191 @@ note() { [[ -n "$RECORD" ]] && echo "# $*" >> "$RECORD"; }
 run() {  # run "command"  : print, record, then run (or only print with --dry-run)
   say "${B}\$ $*${N}"; [[ -n "$RECORD" ]] && echo "$*" >> "$RECORD"
   if [[ "$DRY" == 1 ]]; then say "  (dry run: not executed)"; return 0; fi
-  ( cd "$PKG" && eval "$*" )
+  local tmp; tmp=$(mktemp); ( cd "$PKG" && eval "$*" ) 2>&1 | tee "$tmp"; local rc=${PIPESTATUS[0]}
+  # job ids printed by the submit scripts ("job 123", "Submitted batch job 123", "job 123 submitted", --parsable "123")
+  LAST_JOBS=$(grep -oE '(job|Job) +[0-9]+|^[0-9]+$' "$tmp" | grep -oE '[0-9]+' | sort -u | tr '\n' ' '); rm -f "$tmp"
+  [[ -n "$LAST_JOBS" ]] && note "jobs: $LAST_JOBS"
+  return $rc
+}
+
+# ---- follow submitted jobs until they end ----------------------------------------------------------------------------------------
+# ---- progress in per cent, shown while following ------------------------------------------------------------------------------
+pct() { awk -v a="$1" -v b="$2" 'BEGIN { p = (b > 0) ? 100 * a / b : 0; if (p > 100) p = 100; printf "%d%%", p }'; }
+summary_lines() {  # simulated seasons so far: data lines of every Summary.OUT under a folder (DSSAT appends one per season)
+  [[ -d "$1" ]] || { echo 0; return; }
+  find "$1" -name Summary.OUT -exec grep -hcE '^ +[0-9]' {} + 2>/dev/null | awk '{ s += $1 } END { print s + 0 }'
+}
+SMOKE_CROPS=""
+prog_smoke() {  # per crop: seasons simulated of the 312 grid-years (8 cells x 39 years) the reference holds
+  local out="" all=0 tot=0 cr n e
+  for cr in ${SMOKE_CROPS:-$CROPS_ALL}; do
+    e=$(awk -F, -v c="$cr" 'NR > 1 && $1 == c' "$PKG/tests/reference/smoke_reference_w5e5.csv" 2>/dev/null | wc -l | tr -d ' '); [[ "$e" -gt 0 ]] || e=312
+    if ls "$PKG/results_smoke/$cr/"*simulated_grid_year* >/dev/null 2>&1; then n=$e
+    else n=$(summary_lines "${SCRATCH_DIR:-$PKG/scratch}/smoke_$cr"); (( n > e )) && n=$e; fi
+    out="$out $cr $(pct "$n" "$e")"; all=$(( all + n )); tot=$(( tot + e ))
+  done
+  echo "$(pct "$all" "$tot") done ($out )"
+}
+CALIB_OUT=""; CALIB_TOTAL=0
+prog_calib() {  # calibration runs finished (rows of the summary tables) of the runs submitted
+  local fl n=0 nf; fl=$(ls "$PKG/$CALIB_OUT"/*/summary_task/summary_task*.csv "$PKG/$CALIB_OUT"/*/summary_task*.csv 2>/dev/null)
+  if [[ -n "$fl" ]]; then nf=$(printf '%s\n' "$fl" | grep -c .); n=$(( $(cat $fl | wc -l) - nf )); fi
+  echo "$(pct "$n" "$CALIB_TOTAL") done ($n of $CALIB_TOTAL runs)"
+}
+prog_tasks() {  # array tasks finished of all tasks of the followed jobs
+  command -v sacct >/dev/null || return 0
+  sacct -j "$(echo $1 | tr ' ' ',')" -n -o 'JobID%30,State%12' 2>/dev/null | awk '$1 !~ /\./ && $1 !~ /\[/ { t++; if ($2 ~ /COMPLETED|FAILED|TIMEOUT|CANCELLED|OUT_OF/) d++ }
+    END { if (t) printf "%d%% of tasks done (%d of %d)", 100 * d / t, d, t }'
+}
+
+jobs_alive() {  # jobs_alive "id id ..." -> the ids still waiting or running
+  [[ -z "${1// /}" ]] && return 0
+  command -v squeue >/dev/null || return 0
+  squeue -h -j "$(echo $1 | tr ' ' ',')" -o '%A' 2>/dev/null | sort -u | tr '\n' ' '
+}
+follow() {  # follow "ids" "what" [function to call when they have ended] [function printing the progress]
+  local ids="$1" what="$2" after="${3:-}" prog="${4:-}"
+  [[ "$DRY" == 1 || -z "${ids// /}" ]] && return 0
+  if [[ "${SCHEDULER:-slurm}" != local ]]; then
+    confirm "Wait here and follow $what until it ends (Ctrl-C stops waiting, the job keeps running)" y || {
+      say "Not waiting. Choose 6 (status) or 7 (results) later; the menu also shows at the top whether it is still running."; return 0; }
+    local stop=0 t0=$SECONDS alive line log
+    trap 'stop=1' INT
+    while [[ $stop == 0 ]]; do
+      alive=$(jobs_alive "$ids"); [[ -z "${alive// /}" ]] && break
+      line=$(squeue -h -j "$(echo $alive | tr ' ' ',')" -o '%T' 2>/dev/null | sort | uniq -c | awk '{ printf "%s%d %s", (NR > 1 ? ", " : ""), $1, tolower($2) }')
+      if [[ -n "$prog" ]]; then log=$("$prog" "$ids"); else log=$(prog_tasks "$ids"); fi
+      printf '\r\033[K  %s | %s | waited %d min | %s' "$what" "${log:-starting}" $(( (SECONDS - t0) / 60 )) "${line:-ending}"
+      for _ in $(seq 1 "${MENU_POLL:-30}"); do [[ $stop == 1 ]] && break; sleep 1; done
+    done
+    trap - INT; echo
+    if [[ $stop == 1 ]]; then say "Stopped waiting; $what is still running (choose 6 for its status)."; return 0; fi
+    if command -v sacct >/dev/null; then
+      say "${B}$what ended:${N}"; sacct -j "$(echo $ids | tr ' ' ',')" -X -n -o 'JobID%18,JobName%22,State%12,Elapsed' 2>/dev/null | head -20
+    fi
+  fi
+  [[ -n "$after" ]] && "$after"
 }
 rows_of() { [[ -f "$1" ]] && echo $(( $(wc -l < "$1") - 1 )) || echo 0; }
+
+# ---- where each crop stands -----------------------------------------------------------------------------------------------------
+# Read from the files every step leaves behind, so there is nothing extra to keep up to date and work done by hand counts too:
+#   1 smoke test   results_smoke/SMOKE_RESULT.csv                      needs calibration_db/<Crop>_final_run_db.csv
+#   3 calibration  <folder>/<Crop>/summary_task*.csv (one row a run)   needs <Crop>_calibration_db.csv (smoke test PASS first)
+#   7 ranking      <folder>/<Crop>_best_per_region.csv                 needs the finished calibration
+#     finalizing   calibration_db/<Crop>_<table>_best_per_region.csv   outside the menu (the project's literature step)
+#   4 final run    results_finalrun/<Crop>/summary_out/<run>/          needs a finalized table or the copied final_run_db
+#   4 validation   results_finalrun/validation/                        starts by itself after the final run
+#   5 scenarios    results_scen*/<Crop>/                               needs final_run_db; best after the validation
+smoke_of() {  # PASS / FAIL / - for a crop
+  local f="$PKG/results_smoke/SMOKE_RESULT.csv"; [[ -f "$f" ]] || { echo "-"; return; }
+  tr -d '"' < "$f" | awk -F, -v c="$1" 'NR == 1 { for (i = 1; i <= NF; i++) h[$i] = i; next } $h["crop"] == c { r = $h["result"] } END { print (r == "") ? "-" : r }'
+}
+task_files() { ls "$PKG/$1/$2"/summary_task/summary_task*.csv "$PKG/$1/$2"/summary_task*.csv 2>/dev/null; }   # task_files folder crop
+runs_done() {  # runs_done folder crop -> distinct runs with a result (run_id is the first column)
+  local fl; fl=$(task_files "$1" "$2"); [[ -z "$fl" ]] && { echo 0; return; }
+  awk -F, 'FNR > 1 { d[$1] = 1 } END { n = 0; for (k in d) n++; print n }' $fl
+}
+missing_rows() {  # missing_rows folder crop db -> row ranges a:b of the database with no result yet (for --rows=a:b)
+  local fl; fl=$(task_files "$1" "$2")
+  awk -F, -v db="$PKG/$3" 'FILENAME != db { if (FNR > 1) done[$1] = 1; next }
+    FNR > 1 { n++; if (!($1 in done)) { if (s && n == p + 1) p = n; else { if (s) out = out " " s ":" p; s = n; p = n } } }
+    END { if (s) out = out " " s ":" p; print substr(out, 2) }' $fl "$PKG/$3"
+}
+calib_of() {  # calib_of crop -> "folder db" of the newest calibration of this crop (the menu notes it in runs/.calib_<Crop>)
+  local c="$1" l d; l=$(cat "$PKG/runs/.calib_$c" 2>/dev/null)
+  if [[ -n "$l" && -d "$PKG/${l%% *}/$c" ]]; then echo "$l"; return; fi
+  for d in $(ls -td "$PKG"/results*/"$c" 2>/dev/null); do
+    d=${d#$PKG/}; d=${d%/$c}
+    case "$d" in results_finalrun|results_smoke|results_scen*|results_test) continue ;; esac
+    [[ -n "$(task_files "$d" "$c")" ]] && { echo "$d calibration_db/${c}_calibration_db.csv"; return; }
+  done
+}
+tables_of() {  # finalized tables of a crop (names), not the final run's own winner table
+  ls "$PKG"/calibration_db/"$1"_*_best_per_region.csv "$PKG"/calibration_db/lit/"$1"_*_best_per_region.csv 2>/dev/null \
+    | sed -E "s#.*/$1_(.*)_best_per_region.csv#\1#" | grep -v '^finalrun$' | sort -u | tr '\n' ' ' | sed 's/ $//'
+}
+final_done() { if [[ -d "$PKG/results_finalrun/$1/summary_out" ]]; then ls "$PKG/results_finalrun/$1/summary_out" | wc -l | tr -d " "; else echo 0; fi; }
+valid_of() {  # date of the validation that holds this crop, or -
+  local f; f=$(ls -t "$PKG"/results_finalrun/validation/validation_country_*.csv 2>/dev/null | head -1)
+  [[ -n "$f" ]] && grep -q "$1" "$f" && date -r "$f" '+%m-%d' 2>/dev/null || echo "-"
+}
+scen_of() { local n; n=$(ls -d "$PKG"/results_scen*/"$1" 2>/dev/null | grep -c .); [[ "$n" -gt 0 ]] && echo "$n folder(s)" || echo "-"; }
+QJOBS=""
+queue_now() {  # job names of this user in the queue, once per menu screen
+  QJOBS=""; [[ "${SCHEDULER:-slurm}" == local ]] && return 0; command -v squeue >/dev/null || return 0
+  QJOBS=" $(squeue -u "$USER" -h -o '%j' 2>/dev/null | sort -u | tr '\n' ' ') "
+}
+busy() { [[ "$QJOBS" == *" $1 "* ]]; }   # busy <job name>
+# NEXT_<crop>: the step to do next, worked out in board(); "wait" while the step it needs is in the queue
+board() {
+  queue_now
+  say "  ${B}Where each crop stands${N}  (step: 1 smoke test, 2 calibration, 3 best calibration, 4 final run with validation and rasters)"
+  printf '  %-12s %-6s %-30s %-24s %-18s %-10s %s\n' crop "1" "2 calibration (runs done)" "3 best table" "4 final run" validation scenarios
+  local c sm cl dir db tot dn bt btf tn fr nf ft va sc nx own
+  NEXT_LIST=""
+  for c in $CROPS_ALL; do
+    sm=$(smoke_of "$c"); busy dssat_smoke && sm="run.."
+    cl=$(calib_of "$c"); dir=${cl%% *}; db=${cl#* }; own=0; bt="-"; btf=""
+    if [[ -n "$cl" ]]; then
+      own=1; tot=$(rows_of "$PKG/$db"); dn=$(runs_done "$dir" "$c"); cl="$dir $dn/$tot"
+      busy "dssat_$c" && cl="$cl run.."
+      tn=$(table_of_dir "$dir"); btf="$PKG/calibration_db/${c}_${tn}_best_per_region.csv"
+      newest_vtable "$c" "$tn" && btf="$PKG/calibration_db/${c}_${VT}_best_per_region.csv" && tn=$VT
+      if [[ -f "$btf" ]]; then bt="$tn"; [[ -n "$(find "$PKG/$dir/$c" -name 'summary_task*.csv' -newer "$btf" 2>/dev/null | head -1)" ]] && bt="$bt (new runs)"
+      else bt="no"; fi
+      busy dssat_best && bt="run.."
+    else cl="from the project"; tot=0; dn=0; bt="project: $(tables_of "$c" | tr ' ' ',')"; [[ "$bt" == "project: " ]] && bt="-"; fi
+    nf=$(rows_of "$PKG/calibration_db/${c}_final_run_db.csv"); fr=$(final_done "$c"); ft=$(cat "$PKG/runs/.final_$c" 2>/dev/null)
+    if [[ "$nf" -gt 0 ]]; then fr="$fr/$nf${ft:+ $ft}"; else fr="no run db"; fi
+    busy dssat_finalrun && fr="run.."
+    va=$(valid_of "$c"); busy dssat_finalpost && va="run.."
+    sc=$(scen_of "$c"); busy dssat_scen && sc="$sc run.."
+    printf '  %-12s %-6s %-30s %-24s %-18s %-10s %s\n' "$c" "$sm" "$cl" "$bt" "$fr" "$va" "$sc"
+    # the next step: the first one in the order whose result is missing or older than the step before it
+    if [[ "$sm" == run.. ]]; then nx="wait: smoke test running"
+    elif [[ "$sm" != PASS && "$nf" -gt 0 ]]; then nx="1) smoke test"
+    elif [[ "$own" == 1 ]] && busy "dssat_$c"; then nx="wait: calibration running"
+    elif [[ "$bt" == run.. ]]; then nx="wait: best calibration running"
+    elif [[ "$own" == 1 && ( "$bt" == no || "$bt" == *"(new runs)" ) ]]; then
+      if [[ "$dn" -lt "$tot" ]]; then nx="2) calibration ($(( tot - dn )) runs left) or 3) best of the $dn done"; else nx="3) best calibration"; fi
+    elif [[ "$own" == 1 && "$ft" != "$bt" ]]; then nx="4) final run with table $bt"
+    elif [[ "$own" == 0 && "$nf" -eq 0 && "$bt" == "-" ]]; then nx="2) calibration (no table and no run database)"
+    elif [[ "$fr" == run.. ]]; then nx="wait: final run running"
+    elif [[ "$nf" -eq 0 || "$(final_done "$c")" -lt "$nf" ]]; then nx="4) final run"
+    elif [[ "$va" == run.. ]]; then nx="wait: validation and rasters running"
+    elif [[ "$va" == "-" ]]; then nx="4) validation and rasters only"
+    elif [[ "$sc" == "-" ]]; then nx="5) climate scenarios"
+    else nx="done: 7) results"; fi
+    NEXT_LIST="$NEXT_LIST$nx|$c"$'\n'
+  done
+  say "  ${B}Next:${N} $(printf '%s' "$NEXT_LIST" | awk -F'|' 'NF == 2 { if (!($1 in c)) o[++n] = $1; c[$1] = c[$1] " " $2 }
+    END { for (i = 1; i <= n; i++) printf "%s%s:%s", (i > 1 ? "  |  " : ""), o[i], c[o[i]] }')"
+  return 0
+}
+table_of_dir() { local t; t=$(basename "$1"); t=${t#results}; t=${t#_}; echo "${t:-calib}"; }   # results_calib_x -> calib_x
+VT=""
+newest_vtable() {  # newest_vtable crop table -> VT = table_vN with the highest N that exists (a later best calibration), else false
+  local n=2 last=""; while [[ -f "$PKG/calibration_db/$1_$2_v${n}_best_per_region.csv" ]]; do last="$2_v$n"; n=$((n + 1)); done
+  VT="$last"; [[ -n "$last" ]]
+}
+newest_table() { ls -t "$PKG"/calibration_db/"$1"_*_best_per_region.csv "$PKG"/calibration_db/lit/"$1"_*_best_per_region.csv 2>/dev/null | grep -v '_finalrun_best' | head -1 | sed -E "s#.*/$1_(.*)_best_per_region.csv#\1#"; }
+plog() {  # plog step crops details [jobs] -> runs/pipeline_log.csv: what was started from this package, by whom and when
+  [[ "$DRY" == 1 ]] && return 0; mkdir -p "$PKG/runs"; local f="$PKG/runs/pipeline_log.csv"
+  [[ -f "$f" ]] || echo "time,step,crops,details,jobs,user" > "$f"
+  printf '%s,%s,"%s","%s","%s",%s\n' "$(date '+%F %T')" "$1" "$(echo $2)" "$3" "$(echo ${4:-})" "$USER" >> "$f"
+}
+show_db() {  # show_db crop : what a calibration database holds (fixed; change it by editing the file)
+  local f="$PKG/calibration_db/$1_calibration_db.csv"
+  [[ -f "$f" ]] || { printf '  %-12s no calibration_db/%s_calibration_db.csv\n' "$1" "$1"; return 1; }
+  tr -d '"' < "$f" | awk -F, -v c="$1" '
+    NR == 1 { for (i = 1; i <= NF; i++) { h[i] = $i; if ($i == "cultivar_name") a = i + 1; if ($i == "fert_level") z = i - 1
+                if ($i ~ /^(fert_factor|sow_offset|density_pct|rue_pct|harvest_dap|fert_abs_kg)$/) m[i] = 1 }; nf = NF; next }
+    { n++; for (i = 1; i <= nf; i++) if ((i >= a && i <= z) || (i in m)) { v = $i; if (v == "" || v == "NA") continue
+        if (!((i, v) in s)) { s[i, v] = 1; k[i]++ }; if (!(i in lo) || v + 0 < lo[i]) lo[i] = v + 0; if (!(i in hi) || v + 0 > hi[i]) hi[i] = v + 0 } }
+    END { printf "  %-12s %d runs   coefficients:", c, n; for (i = a; i <= z; i++) if (i in k) printf " %s %g-%g (%d)", h[i], lo[i], hi[i], k[i]
+          printf "\n  %-12s        management:", ""; for (i in m) if (i in k) printf " %s %g-%g", h[i], lo[i], hi[i]; print "" }'
+}
 
 # ---- the package and its site file ---------------------------------------------------------------------------------------------
 load_site() {
@@ -59,6 +243,7 @@ load_site() {
   source "$PKG/slurm/config.env"
   CORES="${CORES_PER_NODE:-$(nproc 2>/dev/null || echo 4)}"
   [[ "${SCHEDULER:-slurm}" == local ]] && CORES="${LOCAL_CORES:-$CORES}"
+  return 0
 }
 show_site() {
   hr; say "${B}Package (main simulation folder):${N} $PKG"
@@ -125,32 +310,20 @@ do_smoke() {
   newrecord smoke_test
   say "Simulates one province per crop with the final parameters and compares every grid-year with the project's yields."
   say "Needs calibration_db/<Crop>_final_run_db.csv. About 30-60 minutes; 1 node, 5 cores."
-  local crops; crops=$(choose_crops all); [[ -z "$crops" ]] && return
-  local opt=""; [[ "$crops" != "$CROPS_ALL" ]] && opt="--crops=${crops// /,}"
-  run "bash slurm/smoke_test.sh --submit $opt"
-  say "Result when done: menu 7 (results), or: cat results_smoke/SMOKE_RESULT.csv"
+  local c todo="" ok=""; for c in $CROPS_ALL; do [[ "$(smoke_of "$c")" == PASS ]] && ok="$ok $c" || todo="$todo $c"; done
+  [[ -n "$ok" ]] && say "  passed already (results_smoke/SMOKE_RESULT.csv):$ok"
+  if [[ -z "$todo" ]]; then confirm "  Every crop has passed. Run it again" n || return; todo="$CROPS_ALL"; fi
+  local crops; crops=$(choose_crops "$(echo $todo)"); [[ -z "$crops" ]] && return
+  local opt=""; [[ "$crops" != "$CROPS_ALL" ]] && opt="--crops=${crops// /,}"; SMOKE_CROPS="$crops"
+  run "bash slurm/smoke_test.sh --submit $opt" && plog "smoke test" "$crops" "" "$LAST_JOBS"
+  follow "$LAST_JOBS" "the smoke test" show_smoke prog_smoke
 }
 
-# ---- 2. quick test of a few rows -----------------------------------------------------------------------------------------------
-do_quick() {
-  newrecord quick_test
-  local crop db n rows out
-  crop=$(pick "Crop" 1 $CROPS_ALL)
-  db=$(choose_db "$crop") || return
-  n=$(rows_of "$PKG/$db"); say "  $db has $n rows"
-  rows=$(ask "Rows to run (a:b)" "1:3")
-  out=$(ask "Results folder (inside the package)" "results_test")
-  local a=${rows%%:*} b=${rows##*:} k; k=$(( b - a + 1 )); (( k < 1 )) && k=1
-  local c=$(( k < CORES ? k : CORES ))
-  local t; t=$(hms "$(awk -v k="$(cost_of "$crop")" -v r="$(ceil "$k" "$c")" 'BEGIN { print r * k * 1.5 + 0.25 }')")
-  say "Suggested: one task, $c cores (one per row), time $t"
-  write_job "quick_$crop" "$crop" "$db" "$a" "$b" "$k" 1 1 "$c" "$t" "$out"
-  confirm "Submit it" && submit_job "quick_$crop"
-  say "Each finished row writes results in $out/$crop/; log in logs/quick_${crop}_<job>.out"
-}
+# ---- the calibration job (one array task = a block of rows on one node) -------------------------------------------------------
 
 # write_job name crop db a b per tasks at_once cores time out  -> slurm/.menu_<name>.sbatch (and a copy next to the record)
 write_job() {
+  mkdir -p "$PKG/runs"
   local name="$1" crop="$2" db="$3" a="$4" b="$5" per="$6" tasks="$7" at="$8" cores="$9" tm="${10}" out="${11}" job="slurm/.menu_$1.sbatch"
   note "$name: crop=$crop db=$db rows=$a:$b runs_per_task=$per tasks=$tasks at_once=$at cores=$cores time=$tm results=$out"
   if [[ "$DRY" == 1 ]]; then say "  (dry run: would write $job: --array=1-$tasks%$at, $cores cores, $tm, rows $a:$b of $db -> $out/)"; return; fi
@@ -171,89 +344,198 @@ load_modules "\$R_MODULE" "\$DSSAT_MODULE"
 cd "$PKG"
 A=\$(( $a + (SLURM_ARRAY_TASK_ID - 1) * $per )); Z=\$(( A + $per - 1 )); (( Z > $b )) && Z=$b
 export RESULTS_DIR="$out"
-\$R_BIN scripts/hpc_run_iterations.R $crop --rows=\$A:\$Z --cores=\${SLURM_CPUS_PER_TASK:-$cores} --db=$db --task=\$SLURM_ARRAY_TASK_ID
+\$R_BIN scripts/hpc_run_iterations.R $crop --rows=\$A:\$Z --cores=\${SLURM_CPUS_PER_TASK:-$cores} --db=$db --task=\$SLURM_ARRAY_TASK_ID --skip-done
+echo "\$(date '+%F %T'),calibration task ended,$crop,\"task \$SLURM_ARRAY_TASK_ID rows \$A:\$Z in $out\",\${SLURM_ARRAY_JOB_ID:-},\$USER" >> runs/pipeline_log.csv
 EOF
   [[ -n "$RECORD" ]] && cp "$PKG/$job" "${RECORD%.txt}_$name.sbatch"
 }
-submit_job() {  # submit_job name
-  local job="slurm/.menu_$1.sbatch"; mkdir -p "$PKG/logs"
-  say "${B}\$ sbatch $job${N}"; [[ -n "$RECORD" ]] && echo "sbatch $job" >> "$RECORD"
+submit_job() {  # submit_job name [extra sbatch options, e.g. --dependency=afterany:123]
+  local job="slurm/.menu_$1.sbatch" x="${2:-}"; mkdir -p "$PKG/logs"
+  say "${B}\$ sbatch $x${x:+ }$job${N}"; [[ -n "$RECORD" ]] && echo "sbatch $x${x:+ }$job" >> "$RECORD"
   [[ "$DRY" == 1 ]] && { say "  (dry run: not submitted)"; return; }
-  local j; j=$(cd "$PKG" && sbatch --parsable "$job") && { say "  job $j   (logs/$1_${j}_<task>.out)"; note "$1 job $j"; }
+  local j; j=$(cd "$PKG" && sbatch --parsable $x "$job") && { j=${j%%;*}; say "  job $j   (logs/$1_${j}_<task>.out)"; note "$1 job $j"; LAST_JOBS="$LAST_JOBS $j"; }
 }
 
-choose_db() {  # choose_db crop -> relative path of a database in calibration_db/
-  local crop="$1" list=() f
-  for f in "$PKG"/calibration_db/"${crop}"_*.csv; do [[ -f "$f" ]] && list+=("calibration_db/$(basename "$f")"); done
-  [[ ${#list[@]} -eq 0 ]] && { say "No calibration_db/${crop}_*.csv in the package." >&2; return 1; }
-  local d=1 i=1; for f in "${list[@]}"; do [[ "$f" == *"${crop}_calibration_db.csv" ]] && d=$i; i=$((i + 1)); done
-  say "Calibration table for $crop (calibration_db/):" >&2
-  pick "Table" "$d" "${list[@]}"
-}
 
-# ---- 3. calibration ------------------------------------------------------------------------------------------------------------
+
+# ---- 2. calibration (a few rows to test, or all) -------------------------------------------------------------------------------
+missing_in() {  # missing_in folder crop db a b -> "left first last": rows of a:b with no result yet, and their span
+  missing_rows "$1" "$2" "$3" | tr ' ' '\n' | awk -F: -v a="$4" -v b="$5" 'NF == 2 { s = ($1 > a) ? $1 : a; e = ($2 < b) ? $2 : b
+    if (e >= s) { n += e - s + 1; if (!f || s < f) f = s; if (e > l) l = e } } END { print n + 0, f + 0, l + 0 }'
+}
 do_calibration() {
   newrecord calibration
+  say "Simulates rows of each crop's calibration database (one row = one coefficient set on all cells and seasons) and scores"
+  say "every run against the observed yields. The databases are fixed: to add crops, coefficients or rows, edit"
+  say "calibration_db/<Crop>_calibration_db.csv first. Runs that already have a result in the folder are skipped."
+  hr; local c; for c in $CROPS_ALL; do show_db "$c"; done; hr
   local crops out; crops=$(choose_crops all); [[ -z "$crops" ]] && return
-  out=$(ask "Results folder for this calibration (inside the package; 'results' = the main one)" "results_calib_$(date +%Y%m%d)")
-  [[ -d "$PKG/$out" ]] && say "  note: $PKG/$out exists; rows already done there are skipped, new rows are added."
-  local idle; idle=$(idle_nodes)
-  say "Cores per node: $CORES.  Idle nodes in ${HPC_PARTITION:-the partition} now: $idle."
-  local crop db rows sel ids=""
+  local prev; prev=$(calib_of "${crops%% *}"); prev=${prev%% *}
+  out=$(ask "Results folder (inside the package; the same folder continues a calibration)" "${prev:-results_calib}")
+  local sel; sel=$(ask "Rows: 'all', or a:b (e.g. 1:50 to test first)" all)
+  say "Cores per node: $CORES.  Idle nodes in ${HPC_PARTITION:-the partition} now: $(idle_nodes)."
+  local crop db rows a b left f l span ids=""; CALIB_OUT="$out"; CALIB_TOTAL=0
   for crop in $crops; do
-    hr; say "${B}$crop${N}"
-    db=$(choose_db "$crop") || continue
-    rows=$(rows_of "$PKG/$db")
-    sel=$(ask "Rows of $db to run: 'all' ($rows), or a:b for a part" all)
-    local a=1 b=$rows; if [[ "$sel" == *:* ]]; then a=${sel%%:*}; b=${sel##*:}; fi
-    local n=$(( b - a + 1 ))
-    suggest "$crop" "$n"
-    local corehours; corehours=$(awk -v n="$n" -v k="$(cost_of "$crop")" 'BEGIN { printf "%.0f", n * k }')
-    say "  $n runs x $(cost_of "$crop") core-h = about $corehours core-hours"
-    say "  ${B}Suggestion:${N} $S_TASKS array tasks of $S_PER runs, 1 node ($CORES cores) each, time $(hms "$S_TIME") per task,"
-    say "              $S_NODES nodes at once -> about $(awk -v t="$S_TASKS" -v p="$S_NODES" -v h="$S_TIME" 'BEGIN { printf "%.1f", (int((t + p - 1) / p)) * h }') hours in all once running"
-    local per nodes tm cores
-    per=$(ask "  Runs per task" "$S_PER"); cores=$(ask "  Cores per task" "$CORES")
-    nodes=$(ask "  Tasks (nodes) at once" "$S_NODES"); tm=$(ask "  Time per task (HH:MM:SS)" "$(hms "$S_TIME")")
-    local tasks; tasks=$(ceil "$n" "$per")
-    write_job "$crop" "$crop" "$db" "$a" "$b" "$per" "$tasks" "$nodes" "$cores" "$tm" "$out"
+    db="calibration_db/${crop}_calibration_db.csv"; [[ -f "$PKG/$db" ]] || { say "$crop: no $db (skipped)"; continue; }
+    rows=$(rows_of "$PKG/$db"); a=1; b=$rows; [[ "$sel" == *:* ]] && { a=${sel%%:*}; b=${sel##*:}; (( b > rows )) && b=$rows; }
+    read -r left f l <<< "$(missing_in "$out" "$crop" "$db" "$a" "$b")"
+    hr; say "${B}$crop${N}  rows $a:$b, $(( b - a + 1 - left )) already done in $out/, $left to run"
+    (( left == 0 )) && { say "  nothing left to run"; continue; }
+    span=$(( l - f + 1 ))
+    suggest "$crop" "$left"
+    # runs are skipped inside the tasks, so a task covers enough rows of the span to hold about S_PER missing runs
+    local per=$(( S_PER * span / left )); (( per < 1 )) && per=1
+    local tasks; tasks=$(ceil "$span" "$per"); (( S_NODES > tasks )) && S_NODES=$tasks
+    say "  $left runs x $(cost_of "$crop") core-h = about $(awk -v n="$left" -v k="$(cost_of "$crop")" 'BEGIN { printf "%.0f", n * k }') core-hours"
+    say "  ${B}Suggestion:${N} $tasks tasks (rows $f:$l, $per rows each), $CORES cores and $(hms "$S_TIME") per task, $S_NODES at once"
+    local nodes=$S_NODES tm; tm=$(hms "$S_TIME"); local cores=$CORES
+    if ! confirm "  Use it" y; then
+      per=$(ask "  Rows per task" "$per"); cores=$(ask "  Cores per task" "$CORES")
+      nodes=$(ask "  Tasks at once" "$S_NODES"); tm=$(ask "  Time per task (HH:MM:SS)" "$tm"); tasks=$(ceil "$span" "$per")
+    fi
+    write_job "$crop" "$crop" "$db" "$f" "$l" "$per" "$tasks" "$nodes" "$cores" "$tm" "$out"; CALIB_TOTAL=$(( CALIB_TOTAL + left ))
     ids="$ids $crop"
   done
   [[ -z "$ids" ]] && return
   hr; confirm "Submit the calibration of:$ids" || { say "Nothing submitted (job files are in slurm/.menu_<Crop>.sbatch)."; return; }
-  for crop in $ids; do submit_job "$crop"; done
-  say "Follow with menu 6 (status). Rank the runs when they are done: menu 7 > calibration ranking (results folder $out)."
+  LAST_JOBS=""; for crop in $ids; do submit_job "$crop"; done
+  local cjobs="$LAST_JOBS"
+  if [[ "$DRY" != 1 ]]; then mkdir -p "$PKG/runs"; for crop in $ids; do echo "$out calibration_db/${crop}_calibration_db.csv" > "$PKG/runs/.calib_$crop"; done; fi
+  plog calibration "$ids" "rows $sel into $out" "$cjobs"
+  if [[ -n "${cjobs// /}" ]] && confirm "Then find the best calibration (step 3) by itself when these runs have ended" y; then
+    submit_best "$out" "$ids" "--dependency=afterany:$(echo $cjobs | tr ' ' ':')"
+  fi
+  follow "$cjobs" "the calibration ($ids )" "" prog_calib
+}
+
+# ---- 3. best calibration -------------------------------------------------------------------------------------------------------
+# One job: rank every run on the validation (hpc_collect.R: eligibility, composite of d, r, MAE, nRMSE), pick the best run
+# per province and per grid cell (hpc_rasterize_best.R --by=grid, with the rasters of that mosaic), and write the best run
+# per province with its coefficients as the table of the final run (hpc_finalize_best.R).
+best_table_name() {  # best_table_name folder "crops" -> a table name no chosen crop has yet (calib_x, calib_x_v2, ...)
+  local t; t=$(table_of_dir "$1"); local n=1 name="$t" c clash
+  while :; do clash=0; for c in $2; do [[ -f "$PKG/calibration_db/${c}_${name}_best_per_region.csv" ]] && clash=1; done
+    (( clash == 0 )) && break; n=$((n + 1)); name="${t}_v$n"; done
+  echo "$name"
+}
+submit_best() {  # submit_best folder "crops" [sbatch options]
+  local out="$1" crops; crops=$(echo $2); local cl="${crops// /,}" tn; tn=$(best_table_name "$out" "$crops") job="slurm/.menu_best.sbatch"
+  note "best: results=$out crops=$crops table=$tn"
+  if [[ "$DRY" != 1 ]]; then cat > "$PKG/$job" <<EOB
+#!/bin/bash
+#SBATCH --job-name=dssat_best
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=$CORES
+#SBATCH --time=06:00:00
+#SBATCH --output=logs/best_%j.out
+#SBATCH --error=logs/best_%j.err
+# written by slurm/menu.sh $(date '+%F %T'): best calibration of $crops in $out/ -> table $tn
+set -euo pipefail
+source "\${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
+load_modules "\$R_MODULE" "\$DSSAT_MODULE"
+cd "$PKG"
+export RESULTS_DIR="$out"
+echo "== 1/3 rank every run on the validation"; \$R_BIN scripts/hpc_collect.R $cl composite
+echo "== 2/3 best run per grid cell, and its rasters"; \$R_BIN scripts/hpc_rasterize_best.R $cl --by=grid || echo "WARNING: best per grid failed (the table for the final run is still made)"
+echo "== 3/3 best run per province -> calibration_db/<Crop>_${tn}_best_per_region.csv"; \$R_BIN scripts/hpc_finalize_best.R $out $cl --table=$tn
+echo "\$(date '+%F %T'),best calibration ended,\"$crops\",\"table $tn from $out\",\${SLURM_JOB_ID:-},\$USER" >> runs/pipeline_log.csv
+EOB
+    [[ -n "$RECORD" ]] && cp "$PKG/$job" "${RECORD%.txt}_best.sbatch"; fi
+  submit_job best "${3:-}"
+  plog "best calibration" "$crops" "table $tn from $out" "${LAST_JOBS##* }"
+  say "  The final run (step 4) will offer table $tn when this has ended."
+}
+do_best() {
+  newrecord best
+  say "Ranks every calibration run on the validation, picks the best run per province and per grid cell (with rasters),"
+  say "and makes the best run per province, with its coefficients, the table of the final run."
+  local c crops="" prev=""; for c in $CROPS_ALL; do [[ -n "$(calib_of "$c")" ]] && { crops="$crops $c"; [[ -z "$prev" ]] && prev=$(calib_of "$c") && prev=${prev%% *}; }; done
+  [[ -z "$crops" ]] && { say "No calibration in this package yet: step 2 first."; return; }
+  local out; out=$(ask "Results folder of the calibration" "$prev")
+  crops=$(choose_crops "$(echo $crops)"); [[ -z "$crops" ]] && return
+  local keep="" tn btf; tn=$(table_of_dir "$out")
+  for c in $crops; do
+    [[ -n "$(task_files "$out" "$c")" ]] || { say "  $c: no runs in $out/$c (skipped)"; continue; }
+    btf="$PKG/calibration_db/${c}_${tn}_best_per_region.csv"; newest_vtable "$c" "$tn" && btf="$PKG/calibration_db/${c}_${VT}_best_per_region.csv"
+    if [[ -f "$btf" && -z "$(find "$PKG/$out/$c" -name 'summary_task*.csv' -newer "$btf" 2>/dev/null | head -1)" ]]; then
+      say "  $c: already done on $(date -r "$btf" '+%F %H:%M' 2>/dev/null) ($(basename "$btf")), no new runs since: skipped"; continue; fi
+    keep="$keep $c"
+  done
+  [[ -z "$keep" ]] && { say "Nothing new to rank (menu 7 shows the best calibration)."; return; }
+  local dep="" j; for c in $keep; do j=$(squeue -u "$USER" -h -n "dssat_$c" -o '%A' 2>/dev/null | sort -u | tr '\n' ':'); dep="$dep$j"; done
+  [[ -n "$dep" ]] && { say "  calibration jobs still in the queue: this starts when they have ended"; dep="--dependency=afterany:${dep%:}"; }
+  confirm "Submit the best calibration of:$keep" y || return
+  LAST_JOBS=""; submit_best "$out" "$keep" "$dep"
+  follow "$LAST_JOBS" "the best calibration" show_best
+}
+show_best() {  # the best tables of each crop: provinces, distinct winning runs, and how well the winners fit
+  local c t f; for c in $CROPS_ALL; do
+    t=$(newest_table "$c"); f="$PKG/calibration_db/${c}_${t}_best_per_region.csv"; [[ -n "$t" && -f "$f" ]] || continue
+    tr -d '"' < "$f" | awk -F, -v c="$c" -v t="$t" 'NR == 1 { for (i = 1; i <= NF; i++) h[$i] = i; next }
+      { n++; r[$h["final_run_id"]] = 1; sd += $h["d"]; sr += $h["r"] }
+      END { k = 0; for (x in r) k++; printf "  %-12s table %-22s %3d provinces, %3d distinct runs, mean d %.2f, mean r %.2f\n", c, t, n, k, sd / n, sr / n }'
+  done
+  local g; for g in $(ls "$PKG"/results*/*_best_per_grid.csv 2>/dev/null); do
+    printf '  %s: %s grid cells, %s distinct runs\n' "${g#$PKG/}" "$(( $(wc -l < "$g") - 1 ))" "$(tail -n +2 "$g" | cut -d, -f1 | sort -u | wc -l | tr -d ' ')"; done
 }
 
 # ---- 4. final run and validation -----------------------------------------------------------------------------------------------
+table_for() {  # table_for crop -> the table the final run should use: the newest best calibration of this package, else the project's
+  local cl t; cl=$(calib_of "$1")
+  if [[ -n "$cl" ]]; then t=$(table_of_dir "${cl%% *}"); newest_vtable "$1" "$t" && t=$VT
+    [[ -f "$PKG/calibration_db/$1_${t}_best_per_region.csv" ]] && { echo "$t"; return; }; fi
+  local d="$PKG/calibration_db"
+  [[ "$1" == Rice && ( -f "$d/Rice_litirr_best_per_region.csv" || -f "$d/lit/Rice_litirr_best_per_region.csv" ) ]] && { echo litirr; return; }
+  [[ -f "$d/$1_litfinal_best_per_region.csv" || -f "$d/lit/$1_litfinal_best_per_region.csv" ]] && { echo litfinal; return; }
+  echo ""
+}
 do_final() {
   newrecord final_run
-  say "Simulates every province with its final coefficient set (W5E5, 1979-2017), then rasters, validation and the package."
-  say "Results in results_finalrun/ (validation in results_finalrun/validation/). One node per crop, about 1-6 hours."
-  local mode; mode=$(pick "What" 1 "simulate and validate" "validation only again (no simulation)")
+  say "Simulates every province with its best coefficient set (W5E5, 1979-2017), then the validation and the rasters, in one"
+  say "chain of jobs. Results in results_finalrun/ (validation in results_finalrun/validation/). One node per crop, 1-6 hours."
   local crops; crops=$(choose_crops all); [[ -z "$crops" ]] && return
-  local opt="--crops=${crops// /,}"
-  if [[ "$mode" == validation* ]]; then run "bash slurm/submit_final_run.sh $opt --post-only"; return; fi
-  # the run databases: rebuild from a finalized table (calibration_db/<Crop>_<table>_best_per_region.csv), or use the ones there
-  local tabs have=1 c; tabs=$(ls "$PKG"/calibration_db/*_best_per_region.csv 2>/dev/null | sed -E 's#.*/[A-Za-z]+_(.*)_best_per_region.csv#\1#' | sort -u | tr '\n' ' ')
-  for c in $crops; do [[ -f "$PKG/calibration_db/${c}_final_run_db.csv" ]] || have=0; done
-  say "Final run databases (calibration_db/<Crop>_final_run_db.csv) for every chosen crop: $([[ $have == 1 ]] && echo yes || echo no)"
-  say "Finalized tables (calibration_db/<Crop>_<table>_best_per_region.csv): ${tabs:-none}"
-  local how=rebuild; [[ $have == 1 ]] && how=$(pick "Run databases" 1 "use the ones there (as copied)" "rebuild from a finalized table")
-  local tab="" extra=""
-  if [[ "$how" == use* ]]; then extra="--keep-db"
-  else
-    [[ -z "$tabs" ]] && { say "No finalized tables: copy calibration_db/ from the live package first."; return; }
-    tab="--table=$(ask "Table" litfinal)"
-    [[ " $crops " == *" Rice "* ]] && confirm "Rice with its water-practice table litirr (as in the project)" y && extra="--table-for=Rice:litirr"
+  local c t nf todo="" post="" notab="" first="" extra=""
+  for c in $crops; do
+    t=$(table_for "$c"); nf=$(rows_of "$PKG/calibration_db/${c}_final_run_db.csv")
+    if [[ -z "$t" ]]; then say "  $c: no table; the run database there ($nf provinces) would be simulated as it is"; notab="$notab $c"; todo="$todo $c"; continue; fi
+    local src="the project's"; [[ "$t" != lit* ]] && src="best calibration of this package"
+    if [[ "$(cat "$PKG/runs/.final_$c" 2>/dev/null)" == "$t" && "$nf" -gt 0 && "$(final_done "$c")" -ge "$nf" ]]; then
+      if [[ "$(valid_of "$c")" == "-" ]]; then say "  $c: final run with table $t done; validation and rasters missing"; post="$post $c"
+      else say "  $c: already done with table $t ($src), validation $(valid_of "$c"): skipped"; fi
+      continue
+    fi
+    say "  $c: table $t ($src)"; todo="$todo $c"
+    if [[ -z "$first" ]]; then first="$t"; elif [[ "$t" != "$first" ]]; then extra="$extra --table-for=$c:$t"; fi
+  done
+  if [[ -n "$post" ]] && confirm "Make the validation and rasters of:$post" y; then
+    run "bash slurm/submit_final_run.sh --crops=$(echo $post | tr ' ' ',') --post-only" && plog "validation and rasters" "$post" "" "$LAST_JOBS" && follow "$LAST_JOBS" "the validation and rasters"
   fi
-  run "bash slurm/submit_final_run.sh $opt $tab $extra --dry-run"
-  confirm "Submit it" n && run "bash slurm/submit_final_run.sh $opt $tab $extra"
+  [[ -z "$todo" ]] && return
+  local old=""; for c in $todo; do [[ "$(final_done "$c")" -gt 0 ]] && old="$old $c"; done
+  if [[ -n "$old" ]]; then
+    say "  ${B}results_finalrun/ already holds a final run of:$old${N}. Simulating again adds the runs a second time to it:"
+    say "  rename results_finalrun first (by hand)."
+    confirm "  Simulate again anyway" n || return
+  fi
+  local opt="--crops=$(echo $todo | tr ' ' ',')" tab
+  if [[ -n "$notab" ]]; then
+    [[ -n "$first" ]] && { say "  Some crops have a table and some not: run them in two rounds (choose the crops)."; return; }
+    tab="--keep-db"
+  else tab="--table=$first$extra"; fi
+  run "bash slurm/submit_final_run.sh $opt $tab --dry-run"
+  confirm "Submit it" y || return
+  run "bash slurm/submit_final_run.sh $opt $tab" || return
+  if [[ "$DRY" != 1 ]]; then for c in $todo; do t=$(table_for "$c"); echo "${t:-copied}" > "$PKG/runs/.final_$c"; done; fi
+  plog "final run" "$todo" "$tab" "$LAST_JOBS"
+  follow "$LAST_JOBS" "the final run, validation and rasters" "" prog_tasks
 }
 
 # ---- 5. climate scenarios ------------------------------------------------------------------------------------------------------
 do_scen() {
   newrecord scenarios
+  local c2 nov=""; for c2 in $CROPS_ALL; do [[ "$(valid_of "$c2")" == "-" ]] && nov="$nov $c2"; done
+  [[ -n "$nov" ]] && say "  note: no validation yet for:$nov (menu 4). Scenarios run anyway, but check the validation before using them."
   local kind; kind=$(pick "Which run" 1 "MIROC6 hist-nat and historical" "CO2 fixed at 284 ppm" "adaptation: irrigation / nitrogen / both" "sowing date shifted" "automatic sowing (adaptation)")
   case "$kind" in
     MIROC6*)
@@ -294,12 +576,18 @@ do_status() {
 
 # ---- 7. results ----------------------------------------------------------------------------------------------------------------
 table() { column -t -s, 2>/dev/null || cat; }
+show_smoke() {
+  local f="$PKG/results_smoke/SMOKE_RESULT.csv"
+  if [[ -f "$f" ]]; then say "${B}Smoke test result${N} ($(date -r "$f" '+%F %H:%M' 2>/dev/null))"; tr -d '"' < "$f" | table
+    say "PASS = 99 % of the grid-years within 1 kg/ha of the project's final run."
+    grep -q FAIL "$f" && say "A FAIL: see logs/smoke_<Crop>.log and docs/PORTING.md ('If the smoke test fails')."
+  else say "No results_smoke/SMOKE_RESULT.csv: the smoke test has not finished (or failed early: newest logs/smoke_test_*.out)."
+    local l; l=$(ls -t "$PKG"/logs/smoke_test_*.out 2>/dev/null | head -1); [[ -n "$l" ]] && tail -n 8 "$l"; fi
+}
 do_results() {
-  local what; what=$(pick "Show" 1 "reproduction check (smoke test)" "validation of the final run" "calibration ranking (best runs)" "progress of a calibration")
+  local what; what=$(pick "Show" 1 "reproduction check (smoke test)" "validation of the final run" "best calibration (step 3)" "progress of a calibration" "log of this package")
   case "$what" in
-    reproduction*)
-      [[ -f "$PKG/results_smoke/SMOKE_RESULT.csv" ]] && tr -d '"' < "$PKG/results_smoke/SMOKE_RESULT.csv" | table || say "No results_smoke/SMOKE_RESULT.csv yet."
-      say "PASS = 99 % of the grid-years within 1 kg/ha of the project's final run." ;;
+    reproduction*) show_smoke ;;
     validation*)
       local v="$PKG/results_finalrun/validation"; [[ -d "$v" ]] || { say "No $v yet: run menu 4 first."; return; }
       local k; k=$(pick "Yields" 1 detrended actual)
@@ -318,17 +606,16 @@ do_results() {
             for (c in n) printf "%s,%d,%.2f,%.2f,%.0f\n", c, n[c], med(r, c, n[c]), med(d, c, n[c]), med(w, c, n[c]) }' | table
       fi
       say; say "Files: $v/ (also per grid-year: <Crop>_grid_year_sim_obs.csv)" ;;
-    calibration\ ranking*)
-      local out crops; out=$(ask "Results folder of the calibration" results); crops=$(choose_crops all)
-      local obj; obj=$(pick "Ranking by" 1 composite d R2 RMSE NSE)
-      newrecord ranking; run "RESULTS_DIR=$out Rscript scripts/hpc_collect.R ${crops// /,} $obj" ;;
+    best*) show_best ;;
+    log*) local lf="$PKG/runs/pipeline_log.csv"; [[ -f "$lf" ]] && tail -n 30 "$lf" | table || say "No runs/pipeline_log.csv yet." ;;
     progress*)
-      local out c; out=$(ask "Results folder of the calibration" results)
+      local out c p0; p0=$(calib_of Maize); [[ -z "$p0" ]] && for c in $CROPS_ALL; do p0=$(calib_of "$c"); [[ -n "$p0" ]] && break; done
+      out=$(ask "Results folder of the calibration" "${p0%% *}")
       for c in $CROPS_ALL; do
         [[ -d "$PKG/$out/$c" ]] || continue
         local fl nf nl; fl=$(ls "$PKG/$out/$c"/summary_task/summary_task*.csv "$PKG/$out/$c"/summary_task*.csv 2>/dev/null)
         nf=$(printf '%s\n' "$fl" | grep -c . || true); nl=$( [[ -n "$fl" ]] && cat $fl | wc -l || echo 0); local done=$(( nl - nf ))
-        printf '  %-12s %6s runs finished of %s\n' "$c" "$done" "$(rows_of "$PKG/calibration_db/${c}_calibration_db.csv")"
+        printf '  %-12s %6s runs finished of %s   rows still missing: %s\n' "$c" "$done" "$(rows_of "$PKG/calibration_db/${c}_calibration_db.csv")" "$(missing_rows "$out" "$c" "calibration_db/${c}_calibration_db.csv" | cut -c1-60)"
       done ;;
   esac
 }
@@ -352,9 +639,11 @@ ${B}Rules of thumb on the PIK cluster${N}
   - aim for tasks of 2-3 hours (cereals) and about 8 hours (cassava); the queue starts short tasks sooner
   - many tasks at once is fine for calibration (each task has its own scratch folder); scenarios: at most 30 at once and
     at most two scenario runs at the same time (file-count limit of /p/tmp)
-  - test first: menu 2 with 3 rows tells you the real time of one run on this cluster; adjust "runs per task" from it
+  - test first: menu 2 with rows 1:50 tells you the real time of one run on this cluster; then menu 2 with 'all' runs
+    the rest (the 50 done are skipped)
   - idle nodes now ($(idle_nodes)) are a hint only; SLURM starts the rest when nodes free up
-  - a task killed at its time limit loses only the runs it had not finished: submitting again skips finished runs
+  - a task killed at its time limit keeps the runs it finished; finished runs are NOT skipped when you submit again,
+    so rerun only the missing rows (menu 3 suggests them when the results folder exists)
 EOF
 }
 
@@ -362,22 +651,31 @@ EOF
 load_site || exit 1
 [[ "$DRY" == 1 ]] && say "${B}DRY RUN: commands are printed, nothing is run or submitted.${N}"
 show_site
+now_line() {
+  if [[ "${SCHEDULER:-slurm}" != local ]] && command -v squeue >/dev/null; then
+    local r; r=$(squeue -u "$USER" -h -o '%j %T %M' 2>/dev/null | grep -E '^dssat|^wrap' | awk '{ c[$1 " " tolower($2)]++; t[$1 " " tolower($2)] = $3 } END { for (k in c) printf "%s%s x%d (%s)", (n++ ? ", " : ""), k, c[k], t[k] }')
+    say "  ${B}Running now:${N} ${r:-nothing of this pipeline}"
+  fi
+  local tmp; tmp=$(mktemp); board > "$tmp"; cat "$tmp"
+  # the same board, kept in the package: what has been done here, readable without the menu
+  if [[ "$DRY" != 1 ]]; then mkdir -p "$PKG/runs"; { echo "Status of $PKG at $(date '+%F %T')"; sed 's/\x1b\[[0-9;]*m//g; s/\x1b(B//g' "$tmp"; echo; echo "Log of what was run: runs/pipeline_log.csv"; } > "$PKG/runs/STATUS.txt"; fi
+  rm -f "$tmp"
+}
+LAST_JOBS=""
 while true; do
-  say; say "${B}DSSAT West Africa: what do you want to do?${N}"
-  say "   1) check that this cluster reproduces the project (smoke test)"
-  say "   2) quick test: a few calibration rows of one crop"
-  say "   3) calibration: choose crops, table, results folder and processors"
-  say "   4) final run and validation"
+  say; now_line
+  say "${B}DSSAT West Africa: what do you want to do?${N}"
+  say "   1) smoke test: does this cluster reproduce the project"
+  say "   2) calibration: rows of the calibration databases (a few to test, or all); finished runs are skipped"
+  say "   3) best calibration: rank the runs on the validation, best run per province and per grid, table for step 4"
+  say "   4) final run: simulate the best set of every province, then validation and rasters"
   say "   5) climate scenarios and adaptation runs"
-  say "   6) status of my jobs"
-  say "   7) results: reproduction, validation, calibration ranking, progress"
-  say "   8) check the site file (slurm/config.env)"
-  say "   9) change the package folder      h) how to allocate processors      s) show the setup      q) quit"
+  say "   6) status of my jobs   7) results and log   8) check the site file   s) setup   h) help   q) quit"
   c=$(ask "Choice" q)
   RECORD=""
   case "$c" in
-    1) do_smoke ;; 2) do_quick ;; 3) do_calibration ;; 4) do_final ;; 5) do_scen ;; 6) do_status ;; 7) do_results ;;
-    8) do_check ;; 9) change_pkg; show_site ;; h|H) do_help ;; s|S) show_site ;; q|Q) exit 0 ;; *) say "?" ;;
+    1) do_smoke ;; 2) do_calibration ;; 3) do_best ;; 4) do_final ;; 5) do_scen ;; 6) do_status ;; 7) do_results ;;
+    8) do_check ;; p|P) change_pkg; show_site ;; h|H) do_help ;; s|S) show_site; for c in $CROPS_ALL; do show_db "$c"; done ;; q|Q) exit 0 ;; *) say "?" ;;
   esac
   [[ -n "$RECORD" ]] && say "(record: ${RECORD#$PKG/})"
 done

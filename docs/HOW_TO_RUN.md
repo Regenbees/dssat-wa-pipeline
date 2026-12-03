@@ -24,13 +24,43 @@ a menu instead of typed:
 cd <PKG_ROOT> && bash slurm/menu.sh            # bash slurm/menu.sh --dry-run prints the commands without running them
 ```
 
-It shows the setup (folder, scheduler, account, container, which databases are there) and offers: the reproduction check,
-a quick test of a few rows, a calibration (crops, calibration table, results folder, rows, and the processors with a
-suggestion from the number of runs, the cost of one run and the cores of a node), the final run and validation (with the
-copied run databases, `--keep-db`, or rebuilt from a finalized table), the climate and adaptation runs (always the
-`--verify` step first), the status of the jobs, and the results (smoke test, validation by domain, country and province,
-calibration ranking and progress). `h` explains how to choose the processors. Every command it runs is printed and kept
-with its job files in `runs/<date>_<time>_<what>.txt`, so a run can be repeated by hand.
+It has four connected steps, each starting from what the step before left:
+
+1. **Smoke test**: does this cluster reproduce the project (crops that passed are not run again).
+2. **Calibration**: simulates rows of `calibration_db/<Crop>_calibration_db.csv` and scores every run against the
+   observed yields. The menu shows what each database holds (runs, coefficients with their ranges, management factors);
+   the databases are fixed, so to add crops, coefficients or rows edit those files first. Choose `1:50` to test, then
+   `all`: runs that already have a result in the results folder are skipped (`hpc_run_iterations.R --skip-done`), so a
+   calibration can be continued, or a task that hit its time limit resubmitted, without repeating finished runs. The
+   processors are suggested from the number of runs left, the cost of one run and the cores of a node (`h` explains it).
+3. **Best calibration**: one job that ranks every run on the validation (`hpc_collect.R`), picks the best run per
+   province and per grid cell with the rasters of that mosaic (`hpc_rasterize_best.R --by=grid`), and writes the best run
+   of every province with its coefficients as the table of the final run, `calibration_db/<Crop>_<table>_best_per_region.csv`
+   (`hpc_finalize_best.R`; the table is named after the results folder, `results_calib` -> `calib`, never overwritten).
+   Step 2 can submit it to start by itself when the calibration has ended. Crops with no new runs since are skipped.
+4. **Final run**: simulates every province with the newest table of step 3 (else the project's `litfinal`, rice
+   `litirr`), then the validation and the rasters, in one chain of jobs. A crop already run with the same table is skipped;
+   one with a final run but no validation gets only the validation and rasters.
+
+Then 5 (climate scenarios and adaptation, always the `--verify` step first), 6 (jobs), 7 (results and log).
+
+**What has been done in this package.** Above the choices the menu shows a row per crop (smoke test, calibration with runs
+done out of all, best table, final run and its table, validation, scenarios), marks what is in the queue, and prints the
+next step for each crop. It reads this from the files the steps leave, so work done by hand counts too. The same board is
+written to `runs/STATUS.txt` each time, and every step started from the menu, and every calibration task and best
+calibration that ends, adds a line to `runs/pipeline_log.csv` (time, step, crops, details, jobs, user). Each command is
+also kept with its job files in `runs/<date>_<time>_<what>.txt`, so a run can be repeated by hand.
+
+| Step | Needs | Leaves |
+|---|---|---|
+| 1 smoke test | `calibration_db/<Crop>_final_run_db.csv` | `results_smoke/SMOKE_RESULT.csv` |
+| 2 calibration | `calibration_db/<Crop>_calibration_db.csv`; the smoke test passed | `<folder>/<Crop>/summary_task*.csv` (one row per run) |
+| 3 best calibration | runs of step 2 | `<folder>/<Crop>_best_per_region.csv`, `_best_per_grid.csv`, rasters, `calibration_db/<Crop>_<table>_best_per_region.csv` |
+| 4 final run | a table of step 3 or the project's | `results_finalrun/<Crop>/`, `results_finalrun/validation/`, `results_finalrun/rasters_final/` |
+| 5 scenarios | the run database; best after the validation | `results_scen*/<Crop>/` |
+
+The package already holds the project's tables and run databases, so on a new cluster 1, 4, 5 is enough; 2 and 3 are for
+recalibrating.
 
 ## 1. Set up the laptop
 

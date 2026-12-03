@@ -53,5 +53,5 @@ for (( i = 0; i < ${#KEYS[@]}; i++ )); do      # set KEY=value in the site file,
 done
 sed "s#^\(\# File       : \).*#\1hpc/config.env  (active copy of hpc/sites/$SITE.env)#" "$F" > hpc/config.env
 echo "hpc/config.env now = $F"; grep -E '^export (PKG_ROOT|HPC_ACCOUNT|HPC_PARTITION|HPC_QOS|DSSAT_EXE|R_MODULE)=' hpc/config.env | sed 's/  *#.*//; s/^export /  /'
-empty=$(grep -E '^export (PKG_ROOT|HPC_PARTITION)=\s*(#|$)' hpc/config.env | sed 's/=.*//; s/export //' | tr '\n' ' ')
+empty=$(grep -E '^export (PKG_ROOT|HPC_PARTITION)=\s*(#|$)' hpc/config.env | sed 's/=.*//; s/export //' | tr '\n' ' ' || true)
 [[ -n "$empty" ]] && echo "still empty: $empty- edit hpc/config.env (and $F) by hand" || true

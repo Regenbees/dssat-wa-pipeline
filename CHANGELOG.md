@@ -3,6 +3,24 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-03: menu in four connected steps
+
+- `hpc/menu.sh`: 1 smoke test, 2 calibration, 3 best calibration, 4 final run with validation and rasters (the quick test
+  is now step 2 with rows such as `1:50`). The calibration step shows what each database holds and uses
+  `calibration_db/<Crop>_calibration_db.csv` as it is.
+- A board above the choices with each crop's state and next step, read from the files the steps leave; also written to
+  `runs/STATUS.txt`. `runs/pipeline_log.csv` records every step started and every calibration task and best calibration
+  that ends.
+- Nothing is repeated: `hpc_run_iterations.R --skip-done` leaves out runs that already have a result; step 1 skips crops
+  that passed, step 3 crops with no new runs, step 4 crops already run with the same table.
+- New `hpc/hpc_finalize_best.R`: the best run per province of a calibration, with its coefficients, as the table the
+  final run reads (`calibration_db/<Crop>_<table>_best_per_region.csv`). Step 3 runs `hpc_collect.R`,
+  `hpc_rasterize_best.R --by=grid` and this script in one job, which step 2 can chain after the calibration.
+- Fixed: the menu said finished runs are skipped when submitted again (they were not; now they are); the menu looped when
+  its input ended (Ctrl-D).
+- `hpc/smoke_compare.R --crops`: the smoke test compares only the crops it simulated. Percentage progress while
+  following a job.
+
 ## 2026-12-02: interactive menu
 - `slurm/menu.sh`: one menu for the reproduction check, quick test, calibration (crops, table, results folder, rows,
   processors with a suggestion), final run and validation, scenarios, job status and results; `--dry-run`; a record of every

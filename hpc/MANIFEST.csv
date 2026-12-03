@@ -36,6 +36,7 @@ hpc,export_filex_all.sh,slurm
 hpc,get_sowing_checks.sh,transfer
 hpc,hpc_benchmark_maize.R,scripts
 hpc,hpc_collect.R,scripts
+hpc,hpc_finalize_best.R,scripts
 hpc,hpc_common.R,scripts
 hpc,hpc_export_yields_xlsx.R,scripts
 hpc,hpc_ranking.R,scripts

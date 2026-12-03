@@ -55,6 +55,7 @@
 #
 #   Rscript scripts/hpc_run_iterations.R <Crop> --task=N --runs-per-task=M [--cores=128]
 #                                        [--rows=a:b]   (explicit range, overrides --task)
+#                                        [--skip-done]  (leave out rows that already have a result)
 
 args <- commandArgs(trailingOnly = TRUE)
 CROP <- args[1]
@@ -106,6 +107,15 @@ sel <- if (!is.na(ROWS)) {
   from <- (TASK - 1L) * PER + 1L; seq(from, min(from + PER - 1L, nrow(db)))
 }
 sel <- sel[sel >= 1 & sel <= nrow(db)]
+# --skip-done (2026-12-03, slurm/menu.sh): leave out the rows whose run_id already has a result in this results folder
+# (summary_task/summary_task*.csv, one row per scored run), so a calibration submitted again, or a task that hit its
+# time limit, only runs what is missing instead of adding finished runs a second time. Failed runs have no row and run again.
+if ("--skip-done" %in% args) {
+  done_f <- list.files(c(file.path(res_dir, "summary_task"), res_dir), pattern = "^summary_task.*[.]csv$", full.names = TRUE)
+  done_ids <- unique(unlist(lapply(done_f, function(f) tryCatch(utils::read.csv(f, stringsAsFactors = FALSE)$run_id, error = function(e) NULL))))
+  n0 <- length(sel); sel <- sel[!db$run_id[sel] %in% done_ids]
+  if (n0 > length(sel)) message(sprintf("%s task %d: %d of %d rows already have a result here - skipped (--skip-done)", CROP, TASK, n0 - length(sel), n0))
+}
 if (!length(sel)) { message("task ", TASK, ": no rows - nothing to do"); quit(save = "no") }
 message(sprintf("%s task %d: rows %d-%d (%d iterations) on %d cores - one iteration per core",
                 CROP, TASK, min(sel), max(sel), length(sel), CORES))

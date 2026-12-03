@@ -61,7 +61,8 @@ where they are kept.
    data, build the package, then on the cluster `bash slurm/check_site.sh`, `bash slurm/build_dssat.sh`,
    `Rscript scripts/00_install_deps.R --pinned` and `bash slurm/smoke_test.sh --submit` (reproduces the project's yields).
 3. Then run the pipeline steps of `docs/HOW_TO_RUN.md`, or let the menu guide you: `bash slurm/menu.sh` on the cluster
-   (smoke test, quick test, calibration with suggested processors, final run and validation, scenarios, status, results).
+   (1 smoke test, 2 calibration, 3 best calibration, 4 final run with validation and rasters, 5 scenarios); it shows
+   what each crop has done and what comes next, and keeps a log in `runs/pipeline_log.csv`.
 
 ## Guides
 

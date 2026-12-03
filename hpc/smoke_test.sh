@@ -45,5 +45,5 @@ for cr in "${CL[@]}"; do
   pids+=($!)
 done
 for p in "${pids[@]}"; do wait "$p"; done
-$R_BIN scripts/smoke_compare.R . --results=results_smoke; rc=$?
+$R_BIN scripts/smoke_compare.R . --results=results_smoke --crops="$CROPS"; rc=$?
 echo "=== done $(date '+%F %T')"; exit $rc
