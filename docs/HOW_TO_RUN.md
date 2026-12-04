@@ -42,6 +42,12 @@ It has four connected steps, each starting from what the step before left:
    `litirr`), then the validation and the rasters, in one chain of jobs. A crop already run with the same table is skipped;
    one with a final run but no validation gets only the validation and rasters.
 
+Each step starts only when the one before is complete. Step 3 needs every run of the rows asked for in step 2 to have
+a result (the menu records the rows in `runs/.calib_<Crop>`; when step 3 was chained after step 2, its job checks this
+again when it starts and stops if a run is missing). Step 4 needs the table of step 3, made after the last calibration
+run; while step 3 is running, step 4 waits. A crop that was never calibrated in the package uses the project's table, or
+the copied run database only after an explicit yes.
+
 Then 5 (climate scenarios and adaptation, always the `--verify` step first), 6 (jobs), 7 (results and log).
 
 **What has been done in this package.** Above the choices the menu shows a row per crop (smoke test, calibration with runs

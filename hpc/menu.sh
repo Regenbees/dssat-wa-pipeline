@@ -141,7 +141,13 @@ missing_rows() {  # missing_rows folder crop db -> row ranges a:b of the databas
     FNR > 1 { n++; if (!($1 in done)) { if (s && n == p + 1) p = n; else { if (s) out = out " " s ":" p; s = n; p = n } } }
     END { if (s) out = out " " s ":" p; print substr(out, 2) }' $fl "$PKG/$3"
 }
-calib_of() {  # calib_of crop -> "folder db" of the newest calibration of this crop (the menu notes it in runs/.calib_<Crop>)
+calib_state() {  # calib_state crop -> CS_DIR CS_DB CS_A CS_B (rows asked for) CS_LEFT (runs of them with no result yet); fails if none
+  local l n; l=$(calib_of "$1"); [[ -z "$l" ]] && return 1
+  CS_A=""; CS_B=""; read -r CS_DIR CS_DB CS_A CS_B <<< "$l"
+  n=$(rows_of "$PKG/$CS_DB"); [[ -z "$CS_A" ]] && CS_A=1; [[ -z "$CS_B" || "$CS_B" -gt "$n" ]] && CS_B=$n
+  read -r CS_LEFT _ _ <<< "$(missing_in "$CS_DIR" "$1" "$CS_DB" "$CS_A" "$CS_B")"
+}
+calib_of() {  # calib_of crop -> "folder db [a b]" of the newest calibration of this crop (runs/.calib_<Crop>: folder, database, rows asked for)
   local c="$1" l d; l=$(cat "$PKG/runs/.calib_$c" 2>/dev/null)
   if [[ -n "$l" && -d "$PKG/${l%% *}/$c" ]]; then echo "$l"; return; fi
   for d in $(ls -td "$PKG"/results*/"$c" 2>/dev/null); do
@@ -175,9 +181,10 @@ board() {
   NEXT_LIST=""
   for c in $CROPS_ALL; do
     sm=$(smoke_of "$c"); busy dssat_smoke && sm="run.."
-    cl=$(calib_of "$c"); dir=${cl%% *}; db=${cl#* }; own=0; bt="-"; btf=""
+    cl=$(calib_of "$c"); own=0; bt="-"; btf=""; local left=0
     if [[ -n "$cl" ]]; then
-      own=1; tot=$(rows_of "$PKG/$db"); dn=$(runs_done "$dir" "$c"); cl="$dir $dn/$tot"
+      calib_state "$c"; dir=$CS_DIR; db=$CS_DB; left=$CS_LEFT
+      own=1; tot=$(( CS_B - CS_A + 1 )); dn=$(( tot - left )); cl="$dir $dn/$tot"; [[ "$tot" -lt "$(rows_of "$PKG/$db")" ]] && cl="$cl (rows $CS_A:$CS_B)"
       busy "dssat_$c" && cl="$cl run.."
       tn=$(table_of_dir "$dir"); btf="$PKG/calibration_db/${c}_${tn}_best_per_region.csv"
       newest_vtable "$c" "$tn" && btf="$PKG/calibration_db/${c}_${VT}_best_per_region.csv" && tn=$VT
@@ -196,8 +203,8 @@ board() {
     elif [[ "$sm" != PASS && "$nf" -gt 0 ]]; then nx="1) smoke test"
     elif [[ "$own" == 1 ]] && busy "dssat_$c"; then nx="wait: calibration running"
     elif [[ "$bt" == run.. ]]; then nx="wait: best calibration running"
-    elif [[ "$own" == 1 && ( "$bt" == no || "$bt" == *"(new runs)" ) ]]; then
-      if [[ "$dn" -lt "$tot" ]]; then nx="2) calibration ($(( tot - dn )) runs left) or 3) best of the $dn done"; else nx="3) best calibration"; fi
+    elif [[ "$own" == 1 && "$left" -gt 0 ]]; then nx="2) complete the calibration ($left runs left; finished runs are skipped)"
+    elif [[ "$own" == 1 && ( "$bt" == no || "$bt" == *"(new runs)" ) ]]; then nx="3) best calibration"
     elif [[ "$own" == 1 && "$ft" != "$bt" ]]; then nx="4) final run with table $bt"
     elif [[ "$own" == 0 && "$nf" -eq 0 && "$bt" == "-" ]]; then nx="2) calibration (no table and no run database)"
     elif [[ "$fr" == run.. ]]; then nx="wait: final run running"
@@ -211,6 +218,13 @@ board() {
   say "  ${B}Next:${N} $(printf '%s' "$NEXT_LIST" | awk -F'|' 'NF == 2 { if (!($1 in c)) o[++n] = $1; c[$1] = c[$1] " " $2 }
     END { for (i = 1; i <= n; i++) printf "%s%s:%s", (i > 1 ? "  |  " : ""), o[i], c[o[i]] }')"
   return 0
+}
+inpkg() {  # inpkg folder -> the folder relative to the package (results are always written as <package>/<folder>), or fails
+  local d="${1%/}"
+  [[ -d "$PKG/$d" ]] && { echo "$d"; return 0; }                       # an existing folder as it was given (also an old one)
+  [[ "$d" == "$PKG/"* ]] && { echo "${d#$PKG/}"; return 0; }           # an absolute path inside the package
+  [[ "$d" == /* || "$d" == *..* || -z "$d" ]] && { say "  '$1' is not a folder inside the package: give a name such as results_calib" >&2; return 1; }
+  echo "$d"
 }
 table_of_dir() { local t; t=$(basename "$1"); t=${t#results}; t=${t#_}; echo "${t:-calib}"; }   # results_calib_x -> calib_x
 VT=""
@@ -372,6 +386,7 @@ do_calibration() {
   local crops out; crops=$(choose_crops all); [[ -z "$crops" ]] && return
   local prev; prev=$(calib_of "${crops%% *}"); prev=${prev%% *}
   out=$(ask "Results folder (inside the package; the same folder continues a calibration)" "${prev:-results_calib}")
+  out=$(inpkg "$out") || return
   local sel; sel=$(ask "Rows: 'all', or a:b (e.g. 1:50 to test first)" all)
   say "Cores per node: $CORES.  Idle nodes in ${HPC_PARTITION:-the partition} now: $(idle_nodes)."
   local crop db rows a b left f l span ids=""; CALIB_OUT="$out"; CALIB_TOTAL=0
@@ -400,7 +415,13 @@ do_calibration() {
   hr; confirm "Submit the calibration of:$ids" || { say "Nothing submitted (job files are in slurm/.menu_<Crop>.sbatch)."; return; }
   LAST_JOBS=""; for crop in $ids; do submit_job "$crop"; done
   local cjobs="$LAST_JOBS"
-  if [[ "$DRY" != 1 ]]; then mkdir -p "$PKG/runs"; for crop in $ids; do echo "$out calibration_db/${crop}_calibration_db.csv" > "$PKG/runs/.calib_$crop"; done; fi
+  if [[ "$DRY" != 1 ]]; then mkdir -p "$PKG/runs"; local ra rb o1 o2 o3 o4
+    for crop in $ids; do
+      ra=1; rb=$(rows_of "$PKG/calibration_db/${crop}_calibration_db.csv"); [[ "$sel" == *:* ]] && { ra=${sel%%:*}; (( ${sel##*:} < rb )) && rb=${sel##*:}; }
+      o1=""; o3=""; o4=""; [[ -f "$PKG/runs/.calib_$crop" ]] && read -r o1 o2 o3 o4 < "$PKG/runs/.calib_$crop"
+      if [[ "${o1:-}" == "$out" && -n "${o3:-}" ]]; then (( o3 < ra )) && ra=$o3; (( o4 > rb )) && rb=$o4; fi
+      echo "$out calibration_db/${crop}_calibration_db.csv $ra $rb" > "$PKG/runs/.calib_$crop"
+    done; fi
   plog calibration "$ids" "rows $sel into $out" "$cjobs"
   if [[ -n "${cjobs// /}" ]] && confirm "Then find the best calibration (step 3) by itself when these runs have ended" y; then
     submit_best "$out" "$ids" "--dependency=afterany:$(echo $cjobs | tr ' ' ':')"
@@ -417,6 +438,23 @@ best_table_name() {  # best_table_name folder "crops" -> a table name no chosen 
   while :; do clash=0; for c in $2; do [[ -f "$PKG/calibration_db/${c}_${name}_best_per_region.csv" ]] && clash=1; done
     (( clash == 0 )) && break; n=$((n + 1)); name="${t}_v$n"; done
   echo "$name"
+}
+best_checks() {  # best_checks folder "crops" -> lines for the best job: stop if a calibration run of the rows asked for has no result
+  local out="$1" c; echo 'missing=""'
+  for c in $2; do
+    calib_state "$c" || { CS_DB="calibration_db/${c}_calibration_db.csv"; CS_A=1; CS_B=$(rows_of "$PKG/$CS_DB"); }
+    cat <<EOC
+n=\$(awk -F, -v db="$PKG/$CS_DB" -v a=$CS_A -v b=$CS_B 'FILENAME != db { if (FNR > 1) d[\$1] = 1; next } FNR > 1 { k++; if (k >= a && k <= b && !(\$1 in d)) m++ } END { print m + 0 }' \$(ls "$PKG/$out/$c"/summary_task/summary_task*.csv "$PKG/$out/$c"/summary_task*.csv 2>/dev/null) "$PKG/$CS_DB")
+[[ "\$n" -gt 0 ]] && missing="\$missing $c (\$n runs)"
+EOC
+  done
+  cat <<'EOC'
+if [[ -n "$missing" ]]; then
+  echo "STOP: step 2 is not complete, runs without a result:$missing. Run step 2 again (finished runs are skipped), then step 3."
+  echo "$(date '+%F %T'),best calibration not started,\"$missing\",\"calibration not complete\",${SLURM_JOB_ID:-},$USER" >> runs/pipeline_log.csv
+  exit 1
+fi
+EOC
 }
 submit_best() {  # submit_best folder "crops" [sbatch options]
   local out="$1" crops; crops=$(echo $2); local cl="${crops// /,}" tn; tn=$(best_table_name "$out" "$crops") job="slurm/.menu_best.sbatch"
@@ -436,6 +474,7 @@ source "\${SLURM_SUBMIT_DIR:-.}/slurm/config.env"
 load_modules "\$R_MODULE" "\$DSSAT_MODULE"
 cd "$PKG"
 export RESULTS_DIR="$out"
+$(best_checks "$out" "$crops")
 echo "== 1/3 rank every run on the validation"; \$R_BIN scripts/hpc_collect.R $cl composite
 echo "== 2/3 best run per grid cell, and its rasters"; \$R_BIN scripts/hpc_rasterize_best.R $cl --by=grid || echo "WARNING: best per grid failed (the table for the final run is still made)"
 echo "== 3/3 best run per province -> calibration_db/<Crop>_${tn}_best_per_region.csv"; \$R_BIN scripts/hpc_finalize_best.R $out $cl --table=$tn
@@ -452,11 +491,15 @@ do_best() {
   say "and makes the best run per province, with its coefficients, the table of the final run."
   local c crops="" prev=""; for c in $CROPS_ALL; do [[ -n "$(calib_of "$c")" ]] && { crops="$crops $c"; [[ -z "$prev" ]] && prev=$(calib_of "$c") && prev=${prev%% *}; }; done
   [[ -z "$crops" ]] && { say "No calibration in this package yet: step 2 first."; return; }
-  local out; out=$(ask "Results folder of the calibration" "$prev")
+  local out; out=$(ask "Results folder of the calibration" "$prev"); out=$(inpkg "$out") || return
   crops=$(choose_crops "$(echo $crops)"); [[ -z "$crops" ]] && return
   local keep="" tn btf; tn=$(table_of_dir "$out")
   for c in $crops; do
     [[ -n "$(task_files "$out" "$c")" ]] || { say "  $c: no runs in $out/$c (skipped)"; continue; }
+    if calib_state "$c" && [[ "$CS_DIR" == "$out" && "$CS_LEFT" -gt 0 ]] && [[ -z "$(squeue -u "$USER" -h -n "dssat_$c" -o '%A' 2>/dev/null)" ]]; then
+      say "  $c: ${B}step 2 is not complete${N}: $CS_LEFT of $(( CS_B - CS_A + 1 )) runs (rows $CS_A:$CS_B) have no result. Run step 2 again"
+      say "       (finished runs are skipped); step 3 can then start by itself. Skipped."; continue
+    fi
     btf="$PKG/calibration_db/${c}_${tn}_best_per_region.csv"; newest_vtable "$c" "$tn" && btf="$PKG/calibration_db/${c}_${VT}_best_per_region.csv"
     if [[ -f "$btf" && -z "$(find "$PKG/$out/$c" -name 'summary_task*.csv' -newer "$btf" 2>/dev/null | head -1)" ]]; then
       say "  $c: already done on $(date -r "$btf" '+%F %H:%M' 2>/dev/null) ($(basename "$btf")), no new runs since: skipped"; continue; fi
@@ -464,7 +507,7 @@ do_best() {
   done
   [[ -z "$keep" ]] && { say "Nothing new to rank (menu 7 shows the best calibration)."; return; }
   local dep="" j; for c in $keep; do j=$(squeue -u "$USER" -h -n "dssat_$c" -o '%A' 2>/dev/null | sort -u | tr '\n' ':'); dep="$dep$j"; done
-  [[ -n "$dep" ]] && { say "  calibration jobs still in the queue: this starts when they have ended"; dep="--dependency=afterany:${dep%:}"; }
+  [[ -n "$dep" ]] && { say "  calibration jobs still in the queue: this starts when they have ended, and only if every run has a result"; dep="--dependency=afterany:${dep%:}"; }
   confirm "Submit the best calibration of:$keep" y || return
   LAST_JOBS=""; submit_best "$out" "$keep" "$dep"
   follow "$LAST_JOBS" "the best calibration" show_best
@@ -491,14 +534,21 @@ table_for() {  # table_for crop -> the table the final run should use: the newes
   echo ""
 }
 do_final() {
-  newrecord final_run
+  newrecord final_run; queue_now
   say "Simulates every province with its best coefficient set (W5E5, 1979-2017), then the validation and the rasters, in one"
   say "chain of jobs. Results in results_finalrun/ (validation in results_finalrun/validation/). One node per crop, 1-6 hours."
   local crops; crops=$(choose_crops all); [[ -z "$crops" ]] && return
   local c t nf todo="" post="" notab="" first="" extra=""
   for c in $crops; do
     t=$(table_for "$c"); nf=$(rows_of "$PKG/calibration_db/${c}_final_run_db.csv")
-    if [[ -z "$t" ]]; then say "  $c: no table; the run database there ($nf provinces) would be simulated as it is"; notab="$notab $c"; todo="$todo $c"; continue; fi
+    if busy dssat_best && [[ -n "$(calib_of "$c")" ]]; then say "  $c: ${B}step 3 (best calibration) is still running${N}: the final run of $c waits for its table (skipped)"; continue; fi
+    if [[ -z "$t" && -n "$(calib_of "$c")" ]]; then say "  $c: calibrated in this package but no best table yet: run step 3 first (skipped)"; continue; fi
+    if [[ -n "$t" && "$t" != lit* ]] && calib_state "$c"; then
+      if [[ "$CS_LEFT" -gt 0 ]]; then say "  $c: step 2 is not complete ($CS_LEFT runs left): complete it, then step 3 (skipped)"; continue; fi
+      if [[ -n "$(find "$PKG/$CS_DIR/$c" -name 'summary_task*.csv' -newer "$PKG/calibration_db/${c}_${t}_best_per_region.csv" 2>/dev/null | head -1)" ]]; then
+        say "  $c: new calibration runs since table $t: run step 3 again first (skipped)"; continue; fi
+    fi
+    if [[ -z "$t" ]]; then say "  $c: no table; it would simulate the copied run database (the project's final coefficients, $nf provinces)"; notab="$notab $c"; todo="$todo $c"; continue; fi
     local src="the project's"; [[ "$t" != lit* ]] && src="best calibration of this package"
     if [[ "$(cat "$PKG/runs/.final_$c" 2>/dev/null)" == "$t" && "$nf" -gt 0 && "$(final_done "$c")" -ge "$nf" ]]; then
       if [[ "$(valid_of "$c")" == "-" ]]; then say "  $c: final run with table $t done; validation and rasters missing"; post="$post $c"
@@ -521,6 +571,7 @@ do_final() {
   local opt="--crops=$(echo $todo | tr ' ' ',')" tab
   if [[ -n "$notab" ]]; then
     [[ -n "$first" ]] && { say "  Some crops have a table and some not: run them in two rounds (choose the crops)."; return; }
+    confirm "  Simulate the project's final coefficients (copied run databases), not a new calibration" n || return
     tab="--keep-db"
   else tab="--table=$first$extra"; fi
   run "bash slurm/submit_final_run.sh $opt $tab --dry-run"

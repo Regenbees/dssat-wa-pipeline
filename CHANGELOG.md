@@ -20,6 +20,9 @@ short version, newest first.
   its input ended (Ctrl-D).
 - `hpc/smoke_compare.R --crops`: the smoke test compares only the crops it simulated. Percentage progress while
   following a job.
+- Later the same day: each step starts only when the one before is complete (step 3 after every run of step 2 has a
+  result, also checked inside the chained job; step 4 after a current table of step 3, never while step 3 runs). Results
+  folders must be inside the package.
 
 ## 2026-12-02: interactive menu
 - `slurm/menu.sh`: one menu for the reproduction check, quick test, calibration (crops, table, results folder, rows,

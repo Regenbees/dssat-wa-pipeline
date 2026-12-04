@@ -31,6 +31,24 @@ sacctmgr show qos format=name,maxwall        # qualities of service, if the clus
 module avail R gcc cmake gdal proj geos sqlite
 ```
 
+Which folders to use: every cluster has a home folder (small, backed up), a large fast work or scratch file system
+(where the package, its results and the DSSAT run folders belong) and often a persistent project storage. Their names
+differ per cluster; find them with:
+
+```bash
+echo "home=$HOME  scratch=${SCRATCH:-}  work=${WORK:-}  project=${PROJECT:-}"   # many clusters set some of these
+df -h $HOME /scratch /work /p/tmp 2>/dev/null                                  # which file systems exist, and how large
+lfs quota -u $USER /scratch 2>/dev/null || quota -s                            # your space and file-count limits
+```
+
+or in the cluster's user documentation ("file systems", "storage"). Then set `PKG_ROOT` to a new folder on the large work
+or scratch file system (e.g. `/scratch/<you>/dssat_wa`), `SCRATCH_DIR` to a folder next to it on the same fast file system
+(e.g. `/scratch/<you>/dssat_scratch`; one per package when two packages run at the same time), `PROJECT_DIR` to the
+persistent storage, and `CONTAINER` to where the `.sif` file will be pulled (inside `PKG_ROOT` is fine, about 610 MB).
+The folders need not exist yet: `bash slurm/check_site.sh` on the cluster creates the missing ones and says for each
+whether it is writable and how much space is free (FAIL means: choose another folder). Calibration writes many files (tens of thousands per crop), so mind the
+file-count limit, not only the space.
+
 Then, from the repository root (a new name writes `hpc/sites/<name>.env` from `hpc/sites/TEMPLATE.env` and makes it the
 active `hpc/config.env`):
 
