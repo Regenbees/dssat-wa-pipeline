@@ -5,6 +5,13 @@ short version, newest first.
 
 ## 2026-12-04: set up directly on the cluster
 
+- `setup_cluster.sh` marks the required answers and asks again while one is empty; the site file name has no
+  suggestion. After writing the site file it asks SLURM whether it would accept a job with the account, partition, QOS
+  and wall time (`sbatch --test-only`, nothing is submitted) and asks these again until it does (an empty QOS on PIK gave
+  "Invalid qos specification" at the first calibration). `check_site.sh` runs the same test.
+- New user manual in LaTeX: `docs/manual/DSSAT_WA_User_Manual_v1.tex` (and its PDF): how to start working on a cluster,
+  the four steps, the site file, adding a new crop, troubleshooting.
+
 - `setup_cluster.sh` explains above each question what the folder or value is for, asks again when the site file to
   copy does not exist, and at the end prints the site file with how to edit it (offers to open it in `$EDITOR`/vi).
 - `hpc/sites/pik_hpc2024.env` has no personal folders: they use `$USER`, and the weather folder is asked at setup.

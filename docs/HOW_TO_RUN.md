@@ -30,13 +30,17 @@ anything:
 
 | Question | What it is for | Suggestion | Goes into |
 |---|---|---|---|
-| name of your site file | the one text file that holds all your settings, written in this clone on the cluster (nothing is needed on your own computer) | `<your user name>_test1` | `hpc/sites/<name>.env` |
+| name of your site file | the one text file that holds all your settings, written in this clone on the cluster (nothing is needed on your own computer) | none: type your own (letters, digits, `_`, `-`) | `hpc/sites/<name>.env` |
 | cluster settings to copy | the SLURM account, partition, QOS, cores and modules of a cluster that has a site file already; asked again if the name does not exist. `none` on another cluster, which then asks for the SLURM values (suggested from `sacctmgr` and `sinfo`) | the first site file in `hpc/sites/` | account, partition, QOS, modules |
 | package folder | your working copy: code, inputs, databases and every result and log (tens of GB); a new folder on the large file system, not your home folder | `<your scratch or work folder>/dssat_wa_test1` (from `$SCRATCH`, `$WORK`, `/p/tmp/<user>`, `/scratch/<user>` ...) | `PKG_ROOT` |
 | scratch folder | temporary DSSAT run folders of many small files, deleted after each task; a fast file system | `dssat_scratch_<package name>` next to it | `SCRATCH_DIR` |
 | container file | one file (about 610 MB) with R, DSSAT and all R packages, so the cluster needs no R; downloaded there if missing | `<package folder>/containers/dssat_wa.sif` | `CONTAINER` |
 | apptainer module | apptainer runs the container; the module that provides it (empty when the command `apptainer` already works) | the newest `apptainer` module | `CONTAINER_MODULE` |
 | weather folder | the W5E5 weather (2,359 `.WTH` files, 1.3 GB), sent separately; copy it to the cluster and give the folder. The package links to it; asked again until the folder holds `*.WTH` files | none | `W5E5_DIR` |
+
+Every answer except the apptainer module is required. On a cluster without a site file the SLURM account, partition
+and QOS are required when the cluster uses them: after step 1 the setup tests them with `sbatch --test-only` (nothing is
+submitted) and asks again until SLURM accepts a job. On PIK every job needs a QOS (`short`).
 
 After step 1 the script prints every value of your site file and offers to open it in an editor. To change a value later,
 open it in any editor on the cluster and run the setup again:

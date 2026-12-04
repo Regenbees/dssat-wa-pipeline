@@ -58,6 +58,7 @@ mods() { type module >/dev/null 2>&1 && return 0
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 # ---- questions: run in a terminal, every value not given as an option is asked, with a suggestion found on this cluster ----
 ask() { local p="$1" d="${2:-}" v; read -r -p "$p${d:+ [$d]}: " v || exit 1; echo "${v:-$d}"; }
+need() { local v; while :; do v=$(ask "$1 (required)" "${2:-}"); [[ -n "$v" ]] && { echo "$v"; return; }; echo "  this value is required" >&2; done; }
 optv() { local a; for a in ${SET[@]+"${SET[@]}"} ${CONF[@]+"${CONF[@]}"}; do [[ "$a" == "$1="* ]] && { echo "${a#*=}"; return 0; }; done; return 1; }
 add() { SET+=("$1=$2"); [[ "$1" != --scratch ]] && CONF+=("$1=$2"); return 0; }
 info() { local l; echo; for l in "$@"; do echo "  $l"; done; }   # the explanation shown above a question
@@ -70,7 +71,8 @@ if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: 
   if [[ -z "$SITE" ]]; then
     info "Site file name: any short name for your setup, e.g. <cluster>_<your name>. A name that exists already" \
          "(here: $(sites)) changes that file."
-    SITE=$(ask "Name of your site file" "${USER}_test1")
+    while :; do SITE=$(ask "Name of your site file (required; letters, digits, _ or -)" "")
+      [[ "$SITE" =~ ^[A-Za-z0-9_-]+$ && "$SITE" != TEMPLATE ]] && break; echo "  give a name such as mycluster_test1"; done
   fi
   if [[ ! -f "hpc/sites/$SITE.env" && -z "$LIKE" ]]; then
     info "Cluster settings: the SLURM account, partition, QOS, cores per node and software modules. If a site file of" \
@@ -87,17 +89,17 @@ if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: 
     info "Package folder: your working copy of the pipeline. It holds the code, inputs and calibration databases, and" \
          "every result, log and record of the menu (it grows to tens of GB). Give a NEW folder on the cluster's large" \
          "file system (not your small home folder); it is created."
-    pk=$(ask "Package folder" "$base/dssat_wa_test1"); add --pkg-root "$pk"
+    pk=$(need "Package folder" "$base/dssat_wa_test1"); add --pkg-root "$pk"
   fi
   if ! optv --scratch >/dev/null; then
     info "Scratch folder: where DSSAT runs each simulation, in temporary folders of many small files that are deleted" \
          "after each task. Use a fast file system with room for many files; it is created."
-    add --scratch "$(ask "Scratch folder" "$(dirname "$pk")/dssat_scratch_$(basename "$pk")")"
+    add --scratch "$(need "Scratch folder" "$(dirname "$pk")/dssat_scratch_$(basename "$pk")")"
   fi
   if ! optv --container >/dev/null; then
     info "Container file: one file (about 610 MB) holding R, DSSAT and every R package the pipeline uses, so the" \
          "cluster needs no R of its own. It is downloaded to this place if it is not there yet."
-    add --container "$(ask "Container file" "$pk/containers/dssat_wa.sif")"
+    add --container "$(need "Container file" "$pk/containers/dssat_wa.sif")"
   fi
   if ! optv --container-module >/dev/null; then
     m=""; if ! command -v apptainer >/dev/null && ! command -v singularity >/dev/null; then
@@ -111,18 +113,20 @@ if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: 
     info "SLURM values of your cluster: the account your jobs are charged to, the partition (queue) of CPU nodes," \
          "the QOS (time limit class, if any) and the cores of one node. Suggestions come from sacctmgr and sinfo."
     acc=$(sacctmgr -nP show assoc where user="$USER" format=account 2>/dev/null | sort -u | tr '\n' ' ' || true)
-    optv --account >/dev/null || add --account "$(ask "SLURM account (yours: ${acc:-not found})" "${acc%% *}")"
+    optv --account >/dev/null || add --account "$(ask "SLURM account (yours: ${acc:-not found}; required if your cluster uses accounts)" "${acc%% *}")"
     parts=$(sinfo -h -o %P 2>/dev/null | tr '\n' ' ' || true)
     p=$(optv --partition) || { p=$(ask "Partition (here: ${parts:-not found}; * = default)" "$(tr ' ' '\n' <<< "$parts" | grep '\*' | tr -d '*' | head -1 || true)"); add --partition "$p"; }
-    optv --qos >/dev/null || add --qos "$(ask "QOS (empty if the cluster has none; list: sacctmgr show qos format=name,maxwall)" "")"
-    optv --cores >/dev/null || add --cores "$(ask "Cores of one compute node" "$(sinfo -h -p "$p" -o %c 2>/dev/null | head -1 || true)")"
+    qa=$(sacctmgr -nP show assoc where user="$USER" account="$(optv --account || true)" format=qos 2>/dev/null | tr ',' '\n' | grep . | sort -u | tr '\n' ' ' || true)
+    q0=""; for q in short normal standard; do grep -qw "$q" <<< "$qa" && { q0=$q; break; }; done
+    optv --qos >/dev/null || add --qos "$(ask "QOS (time limit class; yours: ${qa:-none found}; required if your cluster uses QOS, empty if not)" "$q0")"
+    optv --cores >/dev/null || add --cores "$(need "Cores of one compute node" "$(sinfo -h -p "$p" -o %c 2>/dev/null | head -1 || true)")"
   fi
   if [[ -z "$WEATHER" ]]; then
     w0=$( [[ -f "hpc/sites/$SITE.env" ]] && grep -E '^export W5E5_DIR=' "hpc/sites/$SITE.env" | tail -1 | sed -E 's/^export W5E5_DIR=//; s/[[:space:]]+#.*$//; s/"//g' || true)
     info "Weather folder: the daily W5E5 weather, one .WTH file per grid cell (2,359 files, 1.3 GB). It is not in git;" \
          "it is sent to you separately. Copy it to a folder on this cluster and give that folder here: the package" \
          "links to it, nothing is copied."
-    while :; do WEATHER=$(ask "Folder with the W5E5 weather files (*.WTH)" "$w0")
+    while :; do WEATHER=$(ask "Folder with the W5E5 weather files (*.WTH; required)" "$w0")
       n=$(ls "$WEATHER" 2>/dev/null | grep -c '\.WTH$' || true); [[ "$n" -gt 0 ]] && { echo "  $n weather files found"; break; }
       echo "  no *.WTH files in '$WEATHER'"; done
   fi
@@ -159,6 +163,26 @@ say "your site file hpc/sites/$SITE.env (here on the cluster; the package gets a
 grep -E '^export ' "hpc/sites/$SITE.env" | sed -E 's/^export //; s/[[:space:]]+#.*$//; s/^/  /'
 echo "  To change a value later: open the file in any editor, e.g.  vi hpc/sites/$SITE.env  (or nano), save, and run"
 echo "  bash tools/setup_cluster.sh --site=$SITE  again (or --code-only once the package exists). TEMPLATE.env explains each value."
+# ---- does SLURM accept a job with this account, partition and QOS? (sbatch --test-only: nothing is submitted) ----
+slurm_test() { local a=() v; command -v sbatch >/dev/null && [[ "$(getv SCHEDULER)" != local ]] || return 0
+  v=$(getv HPC_ACCOUNT); [[ -n "$v" ]] && a+=(--account="$v"); v=$(getv HPC_PARTITION); [[ -n "$v" ]] && a+=(--partition="$v")
+  v=$(getv HPC_QOS); [[ -n "$v" ]] && a+=(--qos="$v"); v=$(getv HPC_TIME); a+=(--time="${v:-01:00:00}")
+  SLURM_ERR=$(sbatch --test-only ${a[@]+"${a[@]}"} --nodes=1 --ntasks=1 --wrap=true 2>&1); }
+if [[ "$CODE" == 0 ]]; then
+  say "SLURM test: account $(getv HPC_ACCOUNT | grep . || echo '(none)'), partition $(getv HPC_PARTITION | grep . || echo '(default)'), QOS $(getv HPC_QOS | grep . || echo '(none)'), time $(getv HPC_TIME)"
+  while ! slurm_test; do
+    echo "  SLURM refuses a job with these values: $(tr '\n' ' ' <<< "$SLURM_ERR")"
+    [[ -t 0 || -n "${SETUP_ASK:-}" ]] || die "correct HPC_ACCOUNT / HPC_PARTITION / HPC_QOS / HPC_TIME in hpc/sites/$SITE.env and run again"
+    acc=$(sacctmgr -nP show assoc where user="$USER" format=account 2>/dev/null | sort -u | tr '\n' ' ' || true)
+    v=$(ask "SLURM account (yours: ${acc:-not found})" "$(getv HPC_ACCOUNT)"); setv HPC_ACCOUNT "$v"
+    v=$(ask "Partition (here: $(sinfo -h -o %P 2>/dev/null | tr '\n' ' '))" "$(getv HPC_PARTITION)"); setv HPC_PARTITION "$v"
+    qa=$(sacctmgr -nP show assoc where user="$USER" account="$(getv HPC_ACCOUNT)" format=qos 2>/dev/null | tr ',' '\n' | grep . | sort -u | tr '\n' ' ' || true)
+    v=$(ask "QOS (yours: ${qa:-none found}; limits: sacctmgr show qos format=name,maxwall)" "$(getv HPC_QOS)"); setv HPC_QOS "$v"
+    v=$(ask "Wall time of the long tasks (at most the limit of the QOS)" "$(getv HPC_TIME)"); setv HPC_TIME "$v"
+    bash tools/configure.sh --site="$SITE" >/dev/null
+  done
+  echo "  OK: SLURM accepts a job with these values (tested with sbatch --test-only; nothing was submitted)"
+fi
 if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]] && [[ "$(ask "Open it in an editor now to change a value (y/n)" n)" == y* ]]; then
   "${EDITOR:-vi}" "hpc/sites/$SITE.env"; bash tools/configure.sh --site="$SITE" >/dev/null; echo "  site file saved"
 fi

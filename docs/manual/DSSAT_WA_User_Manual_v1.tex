@@ -1,0 +1,460 @@
+% =============================================================================
+% Created by : Ponraj
+% Dated on   : 2026-12-04
+% Project    : DSSAT West Africa calibration and climate-scenario pipeline
+% File       : docs/manual/DSSAT_WA_User_Manual_v1.tex
+% =============================================================================
+% User manual: how to start working with the pipeline on a cluster, and how to add a crop.
+% Build: tectonic DSSAT_WA_User_Manual_v1.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Menlo}[Scale=0.85]
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+
+\definecolor{accent}{RGB}{20,90,140}
+\definecolor{boxbg}{RGB}{243,246,249}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small DSSAT West Africa pipeline: user manual}\rhead{\small v1, 4 December 2026}
+\cfoot{\small\thepage}
+
+% a shell command block: grey background, wraps long lines
+\DefineVerbatimEnvironment{cmd}{Verbatim}{breaklines=true,breakanywhere=true,frame=single,framerule=0pt,
+  framesep=6pt,rulecolor=\color{boxbg},fillcolor=\color{boxbg},fontsize=\small}
+\usepackage{url}
+\urlstyle{tt}
+\def\UrlBreaks{\do\/\do\_\do-\do.\do=\do,}
+\DeclareUrlCommand\file{\urlstyle{tt}}
+\newcommand{\note}[1]{\par\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{3cm}
+{\Huge\bfseries\color{accent} DSSAT West Africa pipeline\par}
+\vspace{0.5cm}
+{\LARGE User manual: how to start working\par}
+\vspace{1.2cm}
+{\large Calibration, final runs and climate scenarios of the DSSAT crop model for maize, rice, sorghum, pearl millet
+and cassava on 2,359 grid cells in West Africa, run on a SLURM cluster\par}
+\vfill
+{\large Ponraj\par}
+{\large Version 1, 4 December 2026\par}
+\vspace{0.5cm}
+{\small Repository: \url{https://github.com/Regenbees/dssat-wa-pipeline}\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{What the pipeline does}
+
+The pipeline runs the DSSAT crop model (version 4.8.5) on 2,359 grid cells of 0.5 degree in 16 West African countries.
+Every cell has its own soil, weather and management. The model is calibrated against reported yields per province with
+W5E5 weather for 1979 to 2017, and the calibrated model is then used for climate, CO$_2$, adaptation and sowing-date
+scenarios.
+
+Everything runs on a computing cluster with the SLURM job system. You do not need R or DSSAT on your own computer:
+R, DSSAT and every R package come in one container file that the cluster runs with \texttt{apptainer}.
+
+The work is done in four connected steps, started from one menu:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Step} & \textbf{What it does} \\
+\midrule
+1. Smoke test & One province per crop is simulated and compared with the project's reference yields. It shows that your
+cluster reproduces the project. \\
+2. Calibration & Runs the parameter sets (rows) of the calibration database of a crop: a few rows to test, or all of
+them. Finished runs are never run again. \\
+3. Best calibration & Ranks all calibration runs on the validation against reported yields and picks the best set per
+province and per grid cell. It writes the table used by step 4. \\
+4. Final run & Simulates every province with its best set, then writes the validation and the yield rasters (maps). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The steps must be done in order: step 3 starts only when step 2 is complete for that crop, and step 4 only when step 3
+has written its table. The menu checks this for you and says what to do next.
+
+% -----------------------------------------------------------------------------
+\section{What you need before you start}
+
+\begin{enumerate}
+\item \textbf{An account on a cluster with SLURM}, and a SLURM account (project) your jobs are charged to. Ask your
+cluster's support if you do not know it.
+\item \textbf{Room on the cluster's large file system}: about 50 GB for a package with results. Use the scratch or work
+file system (on PIK: \file{/p/tmp/<your user>}), not your small home folder.
+\item \textbf{apptainer} (or singularity) on the cluster, usually loaded as a module. Check with
+\file{module avail apptainer}.
+\item \textbf{The W5E5 weather files}: 2,359 files \file{*.WTH}, 1.3 GB. They are not in the repository because of
+their size; they are sent to you separately. Copy them to a folder on the cluster's large file system, for example:
+\begin{cmd}
+mkdir -p /p/tmp/<your user>/weather_W5E5
+rsync -av <where you received them>/ <your user>@<cluster login host>:/p/tmp/<your user>/weather_W5E5/
+\end{cmd}
+Remember this folder: setup asks for it.
+\item \textbf{git} on the cluster (it is on almost every cluster).
+\end{enumerate}
+
+Everything else (the code, the input data, the observed yields and the calibration databases) comes from the
+repository.
+
+% -----------------------------------------------------------------------------
+\section{Start working, step by step}
+
+All of this happens on the cluster's login node. Nothing has to be done on your own computer except logging in.
+
+\subsection{Log in and get the code}
+
+\begin{cmd}
+ssh <your user>@<cluster login host>
+git clone https://github.com/Regenbees/dssat-wa-pipeline.git
+cd dssat-wa-pipeline
+\end{cmd}
+
+On the PIK cluster the login host is \file{hpc.pik-potsdam.de}; from outside PIK the connection goes through the
+gateway \file{ts01.pik-potsdam.de}.
+
+\subsection{Run the setup}
+
+\begin{cmd}
+bash tools/setup_cluster.sh
+\end{cmd}
+
+The setup asks a few questions. Above every question it explains what the value is for, and most questions have a
+suggestion in square brackets that it found on your cluster: press Enter to take it, or type your own answer. Nothing
+is done before you have seen all your answers and said yes.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}Xp{1.5cm}p{2.6cm}@{}}
+\toprule
+\textbf{Question} & \textbf{What it is for and what to answer} & \textbf{Required} & \textbf{Written as} \\
+\midrule
+Name of your site file & The site file is one text file that holds all your settings. Give any short name, with
+letters, digits, \texttt{\_} or \texttt{-}, for example \texttt{pik\_anna}. There is no suggestion: choose your own. & yes &
+\file{hpc/sites/<name>.env} \\
+Cluster settings to copy & The SLURM account, partition, QOS (time limit class), cores per node and software modules of
+a cluster. If a site file of your cluster exists already (on PIK: \texttt{pik\_hpc2024}), give its name: its settings
+are copied and only your folders change. Type \texttt{none} for a cluster that has no site file yet; you are then
+asked for the SLURM values. & yes & account, partition, QOS, modules \\
+Package folder & Your working copy of the pipeline: code, inputs, calibration databases, and every result, log and
+record of the menu. It grows to tens of GB. Give a new folder on the large file system. & yes & \texttt{PKG\_ROOT} \\
+Scratch folder & Temporary folders in which DSSAT runs each simulation; they hold many small files and are deleted
+after each task. Use a fast file system. & yes & \texttt{SCRATCH\_DIR} \\
+Container file & One file (about 610 MB) with R, DSSAT and all R packages. It is downloaded to this place if it is
+not there yet. & yes & \texttt{CONTAINER} \\
+Apptainer module & The module that provides apptainer, the program that runs the container. Leave it empty if the
+command \texttt{apptainer} already works. & no & \texttt{CONTAINER\_MODULE} \\
+Weather folder & The folder to which you copied the W5E5 weather. It is asked again until the folder holds
+\file{*.WTH} files. The package links to it; nothing is copied. & yes & \texttt{W5E5\_DIR} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+On a cluster without a site file (answer \texttt{none}) the setup also asks for:
+\begin{itemize}
+\item \textbf{SLURM account} (suggested from \file{sacctmgr}): required if your cluster charges jobs to accounts;
+\item \textbf{partition} (from \file{sinfo}): the queue of CPU nodes; required on most clusters;
+\item \textbf{QOS}, the time limit class: required if your cluster uses QOS. On PIK every job needs one
+(\texttt{short}, up to 24 hours); the setup lists the QOS of your account;
+\item \textbf{cores of one compute node}: required.
+\end{itemize}
+
+You do not have to know which of these your cluster demands: after writing the site file the setup asks SLURM
+whether it would accept a job with your values (\file{sbatch --test-only}; nothing is submitted). If SLURM refuses,
+the setup shows SLURM's message and asks the account, partition, QOS and wall time again until a test job is accepted.
+
+The setup then does four things and prints each one:
+\begin{enumerate}
+\item writes your site file and prints every value in it (see section \ref{sec:sitefile});
+\item downloads the container if it is not there yet;
+\item builds the package in your package folder: code, inputs and calibration databases from the clone, and the
+weather linked from your weather folder;
+\item checks the site: every value is tested on the cluster and marked \texttt{OK}, \texttt{WARN} or \texttt{FAIL}.
+\end{enumerate}
+
+If a line says \texttt{FAIL}, correct that value in your site file and run the setup again.
+
+\subsection{Your site file}\label{sec:sitefile}
+
+The site file is a plain text file, \file{hpc/sites/<name>.env}, in your clone on the cluster. You do not create it on
+your own computer: the setup writes it from your answers. The package keeps a copy as \file{slurm/config.env}. Each line
+is one value, for example:
+
+\begin{cmd}
+export HPC_ACCOUNT=agrica                 # SLURM account your jobs are charged to
+export HPC_PARTITION=standard             # partition (queue) of CPU nodes
+export HPC_QOS=short                      # time limit class
+export PKG_ROOT=/p/tmp/anna/dssat_wa_test1
+export SCRATCH_DIR=/p/tmp/anna/dssat_scratch_test1
+export W5E5_DIR=/p/tmp/anna/weather_W5E5
+export CONTAINER=/p/tmp/anna/dssat_wa_test1/containers/dssat_wa.sif
+\end{cmd}
+
+At the end of its first step the setup shows all values and offers to open the file in an editor. To change a value
+later, open the file in any editor on the cluster, save it, and run the setup again with the same name:
+
+\begin{cmd}
+vi hpc/sites/<name>.env
+bash tools/setup_cluster.sh --site=<name>
+\end{cmd}
+
+\note{\textbf{Editing with vi in four keys.} Move to the line with the arrow keys, press \texttt{i} to start typing,
+change the value, press \texttt{Esc}, then type \texttt{:wq} and Enter to save and quit (\texttt{:q!} quits without
+saving). If you prefer, use \texttt{nano hpc/sites/<name>.env}: it shows its keys at the bottom (\texttt{Ctrl+O} saves,
+\texttt{Ctrl+X} quits). The file \file{hpc/sites/TEMPLATE.env} explains every value.}
+
+\subsection{Open the menu}
+
+\begin{cmd}
+cd <your package folder>
+bash slurm/menu.sh
+\end{cmd}
+
+Above the choices the menu shows a board with the state of every crop and its next step. The same board is written to
+\file{runs/STATUS.txt} in the package, and every step started is recorded in \file{runs/pipeline_log.csv}.
+
+\begin{cmd}
+   1) smoke test: does this cluster reproduce the project
+   2) calibration: rows of the calibration databases (a few to test, or all); finished runs are skipped
+   3) best calibration: rank the runs on the validation, best run per province and per grid, table for step 4
+   4) final run: simulate the best set of every province, then validation and rasters
+   5) climate scenarios and adaptation runs
+   6) status of my jobs   7) results and log   8) check the site file   s) setup   h) help   q) quit
+\end{cmd}
+
+% -----------------------------------------------------------------------------
+\section{Working with the four steps}
+
+\subsection{Step 1: smoke test}
+Run it once on a new cluster. One province per crop (8 grid cells, W5E5 1979 to 2017, final parameters of the project)
+is simulated and compared with \file{tests/reference/smoke_reference_w5e5.csv}. When the yields agree, your cluster
+reproduces the project and you can go on.
+
+\subsection{Step 2: calibration}
+The menu first shows what the calibration database of each crop holds: how many parameter sets (rows), and which
+parameters are varied. The databases are \file{calibration_db/<Crop>_calibration_db.csv} and are used as they are.
+Then you choose the crops and the rows:
+\begin{itemize}
+\item a few rows to test, for example \texttt{1:10} (rows 1 to 10);
+\item or all rows of the crop.
+\end{itemize}
+Every row becomes one SLURM task. Rows that already have a result are skipped, so you can run step 2 again after an
+interruption and only the missing rows are run. The menu records which rows were run in \file{runs/.calib_<Crop>}.
+
+\subsection{Step 3: best calibration}
+When step 2 of a crop is complete, step 3 ranks its runs on the validation against reported yields (agreement index
+$d$, correlation $r$, MAE and nRMSE), and picks the best set of every province and of every grid cell. It writes
+\file{calibration_db/<Crop>_<table>_best_per_region.csv}, the table used by step 4. The best set is chosen only among
+the rows you ran in step 2: if you ran rows \texttt{1:10}, the best values come from those 10 runs only.
+
+Step 3 can start by itself when step 2 ends: the menu offers this when you start step 2.
+
+\subsection{Step 4: final run, validation and rasters}
+Step 4 simulates every province with its best set, then writes the validation tables and the yield rasters. It refuses
+a crop when step 2 is not complete, when step 3 is still running, or when there are calibration runs newer than the
+table of step 3; it tells you which step to run first.
+
+\subsection{Where the results are}
+All results stay in your package folder: \file{results_*} folders (one per step), \file{logs/} (the output of every
+job) and \file{runs/} (the board, the log and the records of the menu). Choose 7 in the menu to see them.
+
+\note{\textbf{Scratch storage is not backed up.} Folders such as \file{/p/tmp} on PIK may be cleaned after a long time
+without use. Copy results that must be kept to a project folder or to your own computer.}
+
+\subsection{Taking new code from GitHub}
+When the code in the repository changes, take it into your package without touching its inputs, databases or results:
+\begin{cmd}
+cd ~/dssat-wa-pipeline
+git pull
+bash tools/setup_cluster.sh --site=<name> --code-only
+\end{cmd}
+
+% -----------------------------------------------------------------------------
+\section{Adding a new crop}\label{sec:newcrop}
+
+The weather, the soil, the grid and the provinces are shared by all crops, so they are already there. A new crop needs
+its own DSSAT files, management, sowing calendar, observed yields and calibration database, and its name in the few
+lists of the code that name the crops. Use an existing crop as the example to copy from (for a cereal, Sorghum; for a
+root crop, Cassava). Do this work in your clone, test it, then commit it so others get the crop too.
+
+\subsection{What is shared and already there}
+\begin{itemize}
+\item Weather: the W5E5 folder of your site file, one \file{.WTH} file per grid cell.
+\item Soil: \file{inputs/soil/WAF.SOL} (one profile per cell) and \file{inputs/soil/initial_conditions_layers.csv}.
+\item Grid and provinces: \file{inputs/lookup/grid_admin_lookup.csv} (GridID, longitude, latitude, country, province).
+\end{itemize}
+
+\subsection{Input files to prepare}
+\begin{enumerate}
+\item \textbf{Check that DSSAT has a model for the crop.} DSSAT 4.8 includes CERES (cereals), CROPGRO (legumes such as
+groundnut, cowpea and soybean), SUBSTOR (potato), MANIHOT (cassava) and others. Note the model code, for example
+\texttt{PNGRO048} for groundnut, and the two-letter crop code, for example \texttt{PN}.
+\item \textbf{Genotype files} in \file{inputs/genotype/}: the cultivar file (\file{.CUL}), the species file
+(\file{.SPE}) and, if the model has one, the ecotype file (\file{.ECO}), from the DSSAT \file{Genotype} folder.
+\item \textbf{Template experiment file} in \file{inputs/templates/}: one DSSAT experiment file (FileX) of the crop from
+the DSSAT data folder of that crop. The pipeline copies its structure and fills in each cell's values. Choose one that
+runs in DSSAT and harvests the way you need (at maturity for grain crops, at a fixed age for root crops).
+\item \textbf{Register the crop} with one row in \file{config/crops.csv}:
+\begin{cmd}
+crop,cr,ext,run_module,cultivar_file,template
+Groundnut,PN,PNX,PNGRO048,inputs/genotype/PNGRO048.CUL,inputs/templates/<template>.PNX
+\end{cmd}
+\item \textbf{Per-cell management} in a new folder \file{inputs/project/<Crop>/}, copied from an existing crop, with one
+row per grid cell in every file:
+\begin{itemize}
+\item \file{grid_main.csv}: GridID, soil profile, weather station, coordinates and starting cultivar;
+\item \file{planting.csv}: sowing day, plant population, row spacing, sowing depth and method;
+\item \file{fertilizer.csv}: nitrogen amount, timing and type of every application;
+\item \file{irrigation.csv}: rainfed or irrigated, and irrigation events if any;
+\item \file{automatic_management.csv}: sowing window and soil conditions for automatic sowing, and harvest settings;
+\item \file{simulation_controls.csv}: start year, number of years and the model options;
+\item \file{initial_conditions.csv}, \file{tillage.csv}, \file{organic.csv}, \file{chemical.csv}: starting conditions
+and other operations (\texttt{-99} where not applied);
+\item \file{cultivars_initial.csv} and \file{coefficient_ranges.csv}: the starting cultivars and the minimum and maximum
+of every genetic coefficient.
+\end{itemize}
+\item \textbf{Sowing calendar}: add rows for the crop to \file{inputs/sowing/sowing_window_fao_2026.csv} with GridID,
+Country, Lon, Lat, crop, sowing\_doy, first\_doy, last\_doy, window\_days and source (days of the year). The FAO crop
+calendar and the ISIMIP crop calendar are the usual sources.
+\item \textbf{Observed yields}: add rows to \file{inputs/obs/observations_dedup.csv} with GridID, Year, Crop, country,
+Lon, Lat, yield (kg per ha) and Source, then make the detrended version
+\file{observations_dedup_detrended.csv} with \file{scripts/48_detrend_observations.R}.
+\item \textbf{Coefficients to calibrate}: add the crop to \file{config/sensitive_coefficients.csv} (the coefficients
+that matter for yield, with a source), collect published West African values in
+\file{data/coefficients/literature_cultivars.csv} with the source of every value, and write the range of each
+coefficient into \file{config/revised_coefficient_intervals.csv}.
+\item \textbf{Calibration database}: build \file{calibration_db/<Crop>_calibration_db.csv} with
+\file{scripts/36_build_calibration_db.R}, \file{scripts/45_build_full_permutation.R} and
+\file{scripts/47_biophysical_filter.R}. It must have the same columns as the existing databases: \texttt{run\_id}
+(a unique id per row), \texttt{crop}, \texttt{model}, \texttt{yield\_col} (\texttt{HWAM} for grain, \texttt{HWAHF} for
+a fresh root harvest), \texttt{source}, \texttt{cultivar\_code}, \texttt{cultivar\_name}, then one column per genetic
+coefficient named exactly as in the \file{.CUL} header, then the management columns from \texttt{fert\_level} on.
+\end{enumerate}
+
+\subsection{Lists in the code that name the crops}
+The five crops are named in a few lists. Add the new crop to each one, with the same spelling as in
+\file{config/crops.csv}:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}X@{}}
+\toprule
+\textbf{File} & \textbf{What to add} \\
+\midrule
+\file{scripts/42_build_hpc_package.R} & the crop to \texttt{CROPS}, and its two-letter code to \texttt{CR}. The builder
+then writes the job file \file{slurm/job_<Crop>.sbatch} by itself. \\
+\file{hpc/menu.sh} & the crop to \texttt{CROPS\_ALL}. \\
+\file{hpc/hpc_collect.R} & the crop to \texttt{CROPS} (ranking of step 3). \\
+\file{hpc/hpc_rasterize_best.R} & the crop to the list of crops (rasters of step 3). \\
+\file{scripts/77_build_final_run.R} & the crop to \texttt{CROPS}, its model code to \texttt{MODEL} and its yield column to
+\texttt{YIELD\_COL} (final run, step 4). \\
+\file{hpc/hpc_common.R} & the crop name used in the observation file to \texttt{OBS\_CROP} (for example
+\texttt{PearlMillet = "Millet"}); for the adaptation runs also its nitrogen levels in \texttt{ADAPT\_N\_LEVELS}. \\
+\file{hpc/hpc_ranking.R} & the allowed days from flowering to maturity (\texttt{A2M\_RANGE}) and from emergence to
+flowering (\texttt{E2A\_RANGE}), so that implausible runs are not ranked best. \\
+\file{hpc/smoke_test.sh} & the crop to \texttt{CROPS} only after you have added its reference yields to
+\file{tests/reference/smoke_reference_w5e5.csv}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+To find any list that is still missing the crop, search for an existing crop name:
+\begin{cmd}
+grep -rn "PearlMillet" hpc scripts R | grep -v "^.*#"
+\end{cmd}
+
+\subsection{Test and run the new crop}
+\begin{enumerate}
+\item Build a new package from your clone (a new package folder, so the existing results stay as they are):
+\begin{cmd}
+bash tools/setup_cluster.sh --site=<name> --pkg-root=<new package folder>
+\end{cmd}
+\item In the menu, run step 2 for the new crop with a few rows (for example \texttt{1:10}) and look at the yields and the
+dates of flowering and maturity. If DSSAT stops, rerun one row with \file{slurm/repro_one_run.sh} and read the
+\file{ERROR.OUT} and \file{WARNING.OUT} files it keeps.
+\item When the test looks right, run step 2 with all rows, then steps 3 and 4.
+\item Commit the new files and the changed lists and push them, so the crop is in the repository for everyone:
+\begin{cmd}
+git add config/crops.csv inputs calibration_db hpc scripts
+git commit -m "Add <Crop>"
+git push
+\end{cmd}
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{Using another cluster}
+\begin{itemize}
+\item Answer \texttt{none} to ``cluster settings to copy''. The setup then asks for the SLURM account, partition, QOS and
+cores per node, with suggestions from \file{sacctmgr} and \file{sinfo}.
+\item If your cluster has no apptainer, R and DSSAT can come from modules instead: leave the container empty and fill in
+\texttt{R\_MODULE} and \texttt{DSSAT\_EXE} in the site file (\file{docs/PORTING.md} explains this).
+\item Once it works, you may commit your site file so colleagues on the same cluster can copy its settings.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{When something goes wrong}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{5.5cm}X@{}}
+\toprule
+\textbf{Message} & \textbf{What to do} \\
+\midrule
+\texttt{hpc/sites/<x>.env does not exist} & You named a site file to copy that is not in \file{hpc/sites/}. Choose one of
+the names listed, or \texttt{none}. \\
+\texttt{no *.WTH files in <folder>} & The weather folder is wrong or empty. Give the folder that holds the
+\file{.WTH} files themselves. \\
+Container download asks for a login & The container image is private. Ask Ponraj to make it public, or log in with
+\file{apptainer registry login -u <github user> docker://ghcr.io} and a GitHub token with \texttt{read:packages}. \\
+\texttt{FAIL} lines in the site check & Correct that value in your site file and run the setup again. \\
+\texttt{Invalid qos specification} (or \texttt{Invalid account}, \texttt{invalid partition}) when jobs are submitted &
+The QOS, account or partition of your site file is missing or not allowed for you. List yours with
+\file{sacctmgr show assoc where user=$USER format=account,qos}, set \texttt{HPC\_QOS} (on PIK: \texttt{short}) in your
+site file, and refresh the package: \file{bash tools/setup_cluster.sh --site=<name> --code-only}. \\
+\texttt{holds results or menu records} & The package folder is already in use. Use \texttt{--code-only} to refresh its
+code, or give a new package folder. \\
+\texttt{step 2 is not complete} & Run step 2 again: finished runs are skipped and only the missing ones run. \\
+Jobs fail with exit code \texttt{0:53} & Too many files on the scratch file system. Delete scratch folders of finished
+runs. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Rules that avoid problems}
+\begin{itemize}
+\item Use your own package folder and result folder names, so runs of different people never mix.
+\item Never use \texttt{rsync --delete} on a package folder: it removes results.
+\item Run long waiting loops inside \texttt{tmux}, so they keep running when you disconnect.
+\item Before deleting anything in a shared folder, ask its owner.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{More detail and contact}
+The repository's \file{docs} folder has more detail: \file{HOW_TO_RUN.md} (every step and script),
+\file{PORTING.md} (another cluster), \file{DATA.md} (what each data set is) and \file{SCRIPT_INDEX.md} (all scripts).
+The changes of each version are in \file{CHANGELOG.md}.
+
+Questions about the pipeline: Ponraj.
+
+\end{document}

@@ -31,6 +31,12 @@ if [[ -n "${HPC_PARTITION:-}" ]]; then sinfo -h -p "$HPC_PARTITION" >/dev/null 2
 else warn "no partition set: jobs go to the default partition"; fi
 if [[ -n "${HPC_QOS:-}" ]]; then sacctmgr -nP show qos format=name 2>/dev/null | grep -qx "$HPC_QOS" && ok "QOS $HPC_QOS exists" || fail "QOS $HPC_QOS not found"
 else ok "no QOS set (sbatch gets none)"; fi
+if command -v sbatch >/dev/null; then   # the real test: does SLURM accept a job with these values? (nothing is submitted)
+  _o=$(sbatch --test-only --nodes=1 --ntasks=1 --time="${HPC_TIME:-01:00:00}" --wrap=true 2>&1) \
+    && ok "SLURM accepts a job with account ${HPC_ACCOUNT:-(none)}, partition ${HPC_PARTITION:-(default)}, QOS ${HPC_QOS:-(none)}, time ${HPC_TIME:-01:00:00}" \
+    || fail "SLURM refuses a job with these values: $(tr '\n' ' ' <<< "$_o")(set HPC_ACCOUNT / HPC_PARTITION / HPC_QOS / HPC_TIME; your QOS: $(sacctmgr -nP show assoc where user=$USER account=${HPC_ACCOUNT:-x} format=qos 2>/dev/null | sort -u | tr '\n' ' '))"
+  unset _o
+fi
 fi
 [[ "${CORES_PER_NODE:-0}" -ge 1 ]] && ok "CORES_PER_NODE=$CORES_PER_NODE" || fail "CORES_PER_NODE not set"
 
