@@ -89,7 +89,12 @@ if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: 
     info "Package folder: your working copy of the pipeline. It holds the code, inputs and calibration databases, and" \
          "every result, log and record of the menu (it grows to tens of GB). Give a NEW folder on the cluster's large" \
          "file system (not your small home folder); it is created."
-    pk=$(need "Package folder" "$base/dssat_wa_test1"); add --pkg-root "$pk"
+    n=1; while [[ -e "$base/dssat_wa_test$n" ]]; do n=$((n + 1)); done        # suggest a folder that does not exist yet
+    while :; do pk=$(need "Package folder" "$base/dssat_wa_test$n")
+      ls -d "$pk"/results_* "$pk"/results/* "$pk"/runs/* >/dev/null 2>&1 || break
+      echo "  $pk is a package in use (it holds results or menu records): give a NEW folder" \
+           "(or refresh its code: bash tools/setup_cluster.sh --site=<name> --code-only)"; done
+    add --pkg-root "$pk"
   fi
   if ! optv --scratch >/dev/null; then
     info "Scratch folder: where DSSAT runs each simulation, in temporary folders of many small files that are deleted" \
