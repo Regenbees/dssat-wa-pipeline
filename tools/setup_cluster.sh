@@ -50,7 +50,8 @@ for a in "$@"; do
   esac
 done
 say() { printf '\n=== %s\n' "$*"; }
-getv() { grep -E "^export $1=" hpc/config.env | tail -1 | sed -E "s/^export $1=//; s/[[:space:]]+#.*$//; s/^\"(.*)\"$/\\1/"; }   # a value of the site file
+getv() { grep -E "^export $1=" hpc/config.env | tail -1 | sed -E "s/^export $1=//; s/[[:space:]]+#.*$//; s/^\"(.*)\"$/\\1/" \
+  | sed -E "s#\\\$\\{?USER\\}?#$USER#g; s#\\\$\\{?HOME\\}?#$HOME#g"; }   # a value of the site file ($USER, $HOME read as the shell would)
 mods() { type module >/dev/null 2>&1 && return 0
   [[ -f /etc/profile.d/modules.sh ]] && source /etc/profile.d/modules.sh
   [[ -f /usr/share/lmod/lmod/init/bash ]] && source /usr/share/lmod/lmod/init/bash; return 0; }
@@ -59,28 +60,56 @@ die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 ask() { local p="$1" d="${2:-}" v; read -r -p "$p${d:+ [$d]}: " v || exit 1; echo "${v:-$d}"; }
 optv() { local a; for a in ${SET[@]+"${SET[@]}"} ${CONF[@]+"${CONF[@]}"}; do [[ "$a" == "$1="* ]] && { echo "${a#*=}"; return 0; }; done; return 1; }
 add() { SET+=("$1=$2"); [[ "$1" != --scratch ]] && CONF+=("$1=$2"); return 0; }
-if [[ -t 0 && "$CODE" == 0 ]]; then
-  say "setup questions: Enter takes the suggestion in [ ]; every answer goes into your own site file hpc/sites/<name>.env"
+info() { local l; echo; for l in "$@"; do echo "  $l"; done; }   # the explanation shown above a question
+sites() { ls hpc/sites/*.env 2>/dev/null | xargs -n1 basename | sed 's/\.env$//' | grep -v '^TEMPLATE$' | tr '\n' ' '; }
+if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: answers from a pipe (tests)
+  say "setup questions (Enter takes the suggestion in [ ])"
+  info "All your answers are written to ONE text file, your site file hpc/sites/<name>.env, here in this clone on the" \
+       "cluster (nothing is needed on your own computer). It holds every setting of your cluster and your folders; the" \
+       "package keeps a copy as slurm/config.env. At the end it is shown, and you can open it in an editor to change any value."
   if [[ -z "$SITE" ]]; then
-    echo "site files here: $(ls hpc/sites/*.env | xargs -n1 basename | sed 's/\.env$//' | grep -v TEMPLATE | tr '\n' ' ')"
-    SITE=$(ask "Name of your site file (new name = new file; an existing name changes that file)" "${USER}_test1")
+    info "Site file name: any short name for your setup, e.g. <cluster>_<your name>. A name that exists already" \
+         "(here: $(sites)) changes that file."
+    SITE=$(ask "Name of your site file" "${USER}_test1")
   fi
   if [[ ! -f "hpc/sites/$SITE.env" && -z "$LIKE" ]]; then
-    LIKE=$(ask "Copy the cluster settings (account, partition, QOS, modules) of which site file? 'none' = another cluster" pik_hpc2024)
+    info "Cluster settings: the SLURM account, partition, QOS, cores per node and software modules. If a site file of" \
+         "YOUR cluster exists already (here: $(sites)), its settings are copied and only your folders are changed." \
+         "Type 'none' if your cluster has no site file yet: you are then asked for the SLURM values."
+    while :; do LIKE=$(ask "Copy the cluster settings of which site file ('none' = my cluster has none)" "$(sites | awk '{print $1}')")
+      [[ "$LIKE" == none || -f "hpc/sites/$LIKE.env" ]] && break
+      echo "  hpc/sites/$LIKE.env does not exist; choose one of: $(sites), or none"; done
     [[ "$LIKE" == none ]] && LIKE=""
   fi
   base=""; for d in "${SCRATCH:-}" "${WORK:-}" "/p/tmp/$USER" "/scratch/$USER" "/work/$USER" "$HOME"; do
     [[ -n "$d" && -d "$d" && -w "$d" ]] && { base="$d"; break; }; done
-  pk=$(optv --pkg-root) || { pk=$(ask "Package folder (a NEW folder on the large fast file system)" "$base/dssat_wa_test1"); add --pkg-root "$pk"; }
-  optv --scratch >/dev/null || add --scratch "$(ask "Scratch folder for the DSSAT run folders" "$(dirname "$pk")/dssat_scratch_$(basename "$pk")")"
-  optv --container >/dev/null || add --container "$(ask "Container file (pulled there if it is not there yet)" "$pk/containers/dssat_wa.sif")"
+  if ! pk=$(optv --pkg-root); then
+    info "Package folder: your working copy of the pipeline. It holds the code, inputs and calibration databases, and" \
+         "every result, log and record of the menu (it grows to tens of GB). Give a NEW folder on the cluster's large" \
+         "file system (not your small home folder); it is created."
+    pk=$(ask "Package folder" "$base/dssat_wa_test1"); add --pkg-root "$pk"
+  fi
+  if ! optv --scratch >/dev/null; then
+    info "Scratch folder: where DSSAT runs each simulation, in temporary folders of many small files that are deleted" \
+         "after each task. Use a fast file system with room for many files; it is created."
+    add --scratch "$(ask "Scratch folder" "$(dirname "$pk")/dssat_scratch_$(basename "$pk")")"
+  fi
+  if ! optv --container >/dev/null; then
+    info "Container file: one file (about 610 MB) holding R, DSSAT and every R package the pipeline uses, so the" \
+         "cluster needs no R of its own. It is downloaded to this place if it is not there yet."
+    add --container "$(ask "Container file" "$pk/containers/dssat_wa.sif")"
+  fi
   if ! optv --container-module >/dev/null; then
     m=""; if ! command -v apptainer >/dev/null && ! command -v singularity >/dev/null; then
       mods; m=$( { module -t avail apptainer 2>&1 || true; } | grep -E '^apptainer' | tail -1 || true)
       [[ -z "$m" ]] && m=$( { module -t avail singularity 2>&1 || true; } | grep -E '^singularity' | tail -1 || true); fi
-    add --container-module "$(ask "Module that provides apptainer (empty if apptainer is already on the PATH)" "$m")"
+    info "Apptainer module: apptainer is the program that runs the container. On most clusters it is loaded with" \
+         "'module load <name>' (see: module avail apptainer). Leave it empty if the command apptainer already works."
+    add --container-module "$(ask "Module that provides apptainer" "$m")"
   fi
   if [[ -z "$LIKE" && ! -f "hpc/sites/$SITE.env" ]]; then   # another cluster: the SLURM values, found with sacctmgr and sinfo
+    info "SLURM values of your cluster: the account your jobs are charged to, the partition (queue) of CPU nodes," \
+         "the QOS (time limit class, if any) and the cores of one node. Suggestions come from sacctmgr and sinfo."
     acc=$(sacctmgr -nP show assoc where user="$USER" format=account 2>/dev/null | sort -u | tr '\n' ' ' || true)
     optv --account >/dev/null || add --account "$(ask "SLURM account (yours: ${acc:-not found})" "${acc%% *}")"
     parts=$(sinfo -h -o %P 2>/dev/null | tr '\n' ' ' || true)
@@ -90,8 +119,10 @@ if [[ -t 0 && "$CODE" == 0 ]]; then
   fi
   if [[ -z "$WEATHER" ]]; then
     w0=$( [[ -f "hpc/sites/$SITE.env" ]] && grep -E '^export W5E5_DIR=' "hpc/sites/$SITE.env" | tail -1 | sed -E 's/^export W5E5_DIR=//; s/[[:space:]]+#.*$//; s/"//g' || true)
-    [[ -z "$w0" && -n "$LIKE" && -f "hpc/sites/$LIKE.env" ]] && w0=$(grep -E '^export W5E5_DIR=' "hpc/sites/$LIKE.env" | tail -1 | sed -E 's/^export W5E5_DIR=//; s/[[:space:]]+#.*$//; s/"//g' || true)
-    while :; do WEATHER=$(ask "Folder with the W5E5 weather files (*.WTH; sent separately, copy them to this cluster first)" "$w0")
+    info "Weather folder: the daily W5E5 weather, one .WTH file per grid cell (2,359 files, 1.3 GB). It is not in git;" \
+         "it is sent to you separately. Copy it to a folder on this cluster and give that folder here: the package" \
+         "links to it, nothing is copied."
+    while :; do WEATHER=$(ask "Folder with the W5E5 weather files (*.WTH)" "$w0")
       n=$(ls "$WEATHER" 2>/dev/null | grep -c '\.WTH$' || true); [[ "$n" -gt 0 ]] && { echo "  $n weather files found"; break; }
       echo "  no *.WTH files in '$WEATHER'"; done
   fi
@@ -123,6 +154,13 @@ else
   for a in ${SET[@]+"${SET[@]}"}; do [[ "$a" == --scratch=* ]] && setv SCRATCH_DIR "${a#*=}"; done
   [[ -n "$WEATHER" ]] && setv W5E5_DIR "$WEATHER"
   bash tools/configure.sh --site="$SITE" >/dev/null
+fi
+say "your site file hpc/sites/$SITE.env (here on the cluster; the package gets a copy as slurm/config.env)"
+grep -E '^export ' "hpc/sites/$SITE.env" | sed -E 's/^export //; s/[[:space:]]+#.*$//; s/^/  /'
+echo "  To change a value later: open the file in any editor, e.g.  vi hpc/sites/$SITE.env  (or nano), save, and run"
+echo "  bash tools/setup_cluster.sh --site=$SITE  again (or --code-only once the package exists). TEMPLATE.env explains each value."
+if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]] && [[ "$(ask "Open it in an editor now to change a value (y/n)" n)" == y* ]]; then
+  "${EDITOR:-vi}" "hpc/sites/$SITE.env"; bash tools/configure.sh --site="$SITE" >/dev/null; echo "  site file saved"
 fi
 # read only the values needed here (sourcing the site file would put the container wrappers first on the PATH)
 PKG_ROOT=$(getv PKG_ROOT); CONTAINER=$(getv CONTAINER); CONTAINER_MODULE=$(getv CONTAINER_MODULE)

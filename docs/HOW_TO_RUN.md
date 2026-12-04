@@ -24,18 +24,27 @@ git clone https://github.com/Regenbees/dssat-wa-pipeline.git && cd dssat-wa-pipe
 bash tools/setup_cluster.sh
 ```
 
-Run without options, it asks for every value that belongs to you, each with a suggestion found on the cluster (Enter
-takes it), shows your answers and asks before doing anything:
+Run without options, it asks for every value that belongs to you. Above each question it explains what the folder or
+value is for; each has a suggestion found on the cluster (Enter takes it). It shows your answers and asks before doing
+anything:
 
-| Question | Suggestion | Goes into |
-|---|---|---|
-| name of your site file | `<user>_test1` | `hpc/sites/<name>.env` (yours; an existing name changes that file) |
-| cluster settings to copy | `pik_hpc2024`; `none` on another cluster, which then asks for the SLURM account (from `sacctmgr`), partition (from `sinfo`), QOS and cores per node | account, partition, QOS, modules |
-| package folder | `<your scratch or work folder>/dssat_wa_test1` (from `$SCRATCH`, `$WORK`, `/p/tmp/<user>`, `/scratch/<user>` ...) | `PKG_ROOT` |
-| scratch folder | `dssat_scratch_<package name>` next to it | `SCRATCH_DIR` |
-| container file | `<package folder>/containers/dssat_wa.sif` | `CONTAINER` |
-| apptainer module | the newest `apptainer` module (empty when apptainer is on the PATH) | `CONTAINER_MODULE` |
-| weather folder | the `W5E5_DIR` of the copied site file (on PIK `/p/tmp/ponraj/dssat_wa/inputs/weather/W5E5`); the answer must hold `*.WTH` files | `W5E5_DIR` |
+| Question | What it is for | Suggestion | Goes into |
+|---|---|---|---|
+| name of your site file | the one text file that holds all your settings, written in this clone on the cluster (nothing is needed on your own computer) | `<your user name>_test1` | `hpc/sites/<name>.env` |
+| cluster settings to copy | the SLURM account, partition, QOS, cores and modules of a cluster that has a site file already; asked again if the name does not exist. `none` on another cluster, which then asks for the SLURM values (suggested from `sacctmgr` and `sinfo`) | the first site file in `hpc/sites/` | account, partition, QOS, modules |
+| package folder | your working copy: code, inputs, databases and every result and log (tens of GB); a new folder on the large file system, not your home folder | `<your scratch or work folder>/dssat_wa_test1` (from `$SCRATCH`, `$WORK`, `/p/tmp/<user>`, `/scratch/<user>` ...) | `PKG_ROOT` |
+| scratch folder | temporary DSSAT run folders of many small files, deleted after each task; a fast file system | `dssat_scratch_<package name>` next to it | `SCRATCH_DIR` |
+| container file | one file (about 610 MB) with R, DSSAT and all R packages, so the cluster needs no R; downloaded there if missing | `<package folder>/containers/dssat_wa.sif` | `CONTAINER` |
+| apptainer module | apptainer runs the container; the module that provides it (empty when the command `apptainer` already works) | the newest `apptainer` module | `CONTAINER_MODULE` |
+| weather folder | the W5E5 weather (2,359 `.WTH` files, 1.3 GB), sent separately; copy it to the cluster and give the folder. The package links to it; asked again until the folder holds `*.WTH` files | none | `W5E5_DIR` |
+
+After step 1 the script prints every value of your site file and offers to open it in an editor. To change a value later,
+open it in any editor on the cluster and run the setup again:
+
+```bash
+vi hpc/sites/<name>.env        # or nano; TEMPLATE.env explains each value
+bash tools/setup_cluster.sh --site=<name>                 # or --code-only once the package exists
+```
 
 The same values can be given as options instead, for scripts (no questions then):
 
@@ -43,7 +52,7 @@ The same values can be given as options instead, for scripts (no questions then)
 bash tools/setup_cluster.sh --site=<name> --like=pik_hpc2024 \
      --pkg-root=/p/tmp/<you>/dssat_wa_test1 --scratch=/p/tmp/<you>/dssat_scratch_test1 \
      --container=/p/tmp/<you>/dssat_wa_test1/containers/dssat_wa.sif --container-module=apptainer/1.3.4 \
-     --weather=/p/tmp/ponraj/dssat_wa/inputs/weather/W5E5
+     --weather=<folder of the W5E5 *.WTH files>
 cd /p/tmp/<you>/dssat_wa_test1 && bash slurm/menu.sh
 ```
 

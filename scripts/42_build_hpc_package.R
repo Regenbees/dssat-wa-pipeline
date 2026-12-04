@@ -125,11 +125,13 @@ if (any(grepl("^--(target-hours|max-concurrent)=", args)))
 # so once a crop's calibration finishes, copy ONLY the final selected
 # results back to /p/projects/climakid/dssat_wa for permanent storage;
 # don't leave the full working tree here indefinitely.
+site_expand <- function(v) {   # $USER / ${USER} / $HOME in a site file value, as the shell would read it
+  v <- gsub("\\$\\{?USER\\}?", Sys.getenv("USER"), v); gsub("\\$\\{?HOME\\}?", Sys.getenv("HOME"), v) }
 PKG_ROOT_ABS <- local({   # 2026-12-02: the package folder on the cluster, read from the site file hpc/config.env
   l <- grep("^export PKG_ROOT=", readLines(file.path(root, "hpc", "config.env"), warn = FALSE), value = TRUE)[1]
   v <- if (is.na(l)) "" else trimws(sub("#.*$", "", sub("^export PKG_ROOT=", "", l)))
   if (!nzchar(v)) stop("PKG_ROOT is empty in hpc/config.env: fill in the site file first (hpc/sites/TEMPLATE.env, tools/configure.sh)")
-  v })
+  site_expand(v) })
 
 CROPS <- c("Maize", "Rice", "Cassava", "PearlMillet", "Sorghum")
 CR    <- c(Maize = "MZ", Rice = "RI", Cassava = "CS", PearlMillet = "ML", Sorghum = "SG")
@@ -235,7 +237,7 @@ local({ m <- utils::read.csv(file.path(root, "hpc", "MANIFEST.csv"), stringsAsFa
 W5E5_SITE <- local({   # W5E5_DIR of the site file: the weather is linked from there, never copied
   f <- file.path(root, "hpc", "config.env")
   l <- if (file.exists(f)) grep("^export W5E5_DIR=", readLines(f, warn = FALSE), value = TRUE) else character()
-  if (length(l)) trimws(gsub('"', "", sub("#.*$", "", sub("^export W5E5_DIR=", "", l[length(l)])))) else ""
+  if (length(l)) site_expand(trimws(gsub('"', "", sub("#.*$", "", sub("^export W5E5_DIR=", "", l[length(l)]))))) else ""
 })
 cp_inputs <- function(src, weather) {   # every folder of src/inputs, the weather only when asked
   for (d in list.dirs(file.path(src, "inputs"), recursive = FALSE, full.names = FALSE))

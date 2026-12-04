@@ -5,6 +5,10 @@ short version, newest first.
 
 ## 2026-12-04: set up directly on the cluster
 
+- `setup_cluster.sh` explains above each question what the folder or value is for, asks again when the site file to
+  copy does not exist, and at the end prints the site file with how to edit it (offers to open it in `$EDITOR`/vi).
+- `hpc/sites/pik_hpc2024.env` has no personal folders: they use `$USER`, and the weather folder is asked at setup.
+
 - The input data is now in git: `inputs/` (soils, genotype files, templates, lookups, sowing tables, observations),
   `shp/` and the project's run databases in `calibration_db/`. A clone builds a complete package without `--data-from`.
 - The W5E5 weather is not in git (1.3 GB, sent separately). `setup_cluster.sh` asks for its folder on the cluster
