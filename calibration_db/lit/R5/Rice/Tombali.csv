@@ -1,0 +1,2 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P2R","P5","G1","G2","fert_abs_kg","density_pct","sow_offset","fert_factor","rue_pct","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ri_L5_Tombali_00001","Rice","RICER048","HWAM","lit_refinement_R5","L50001","literature round 5 Tombali combination 1",380,50,264,40,0.0164,NA,NA,0,1.25,NA,NA,"plus",25,"nominal","Tombali","ERQC,IMMR"

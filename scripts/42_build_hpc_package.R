@@ -43,6 +43,17 @@
 # cassava tasks (144 nodes) instead of 1 node x 12 tasks.
 #
 #   Rscript scripts/42_build_hpc_package.R [dest] [--with-weather] [--max-total-nodes=N]
+#                                          [--data-from=<folder>] [--code-only]
+#
+# 2026-12-04, building on the cluster from a git clone (tools/setup_cluster.sh): the code and the calibration databases
+# come from the repository; the input data (inputs/: weather, soils, genotype files, templates, observations, lookups; shp/;
+# and calibration_db/<Crop>_final_run_db.csv, autoplant/, lit/) from --data-from=<folder>, a folder laid out like a package
+# (an existing package, or the unpacked data bundle).
+# 2026-12-04, later: the input data is in the repository itself (inputs/ without weather, shp/, calibration_db/ with the
+# project's run databases), so without --data-from a clone builds a complete package. Only the W5E5 weather (1.3 GB) is
+# not in git: inputs/weather/W5E5 is made a link to W5E5_DIR of the site file (the folder of *.WTH files each user keeps
+# on the cluster). Without inputs/ in the repository and without --data-from, the laptop project folders are used. --code-only refreshes only the code of an existing package (R/, scripts/, slurm/,
+# config/, tests/ and the site file): inputs/, calibration_db/ and every result stay as they are.
 #
 # --max-total-nodes is the ceiling the 5 crops' node counts must sum to.
 # Default 20 is a LEFTOVER Levante value (its documented 20-concurrent-job
@@ -60,6 +71,9 @@ root <- normalizePath(file.path(this_dir, "..")); repo <- normalizePath(file.pat
 DEST <- if (length(args) >= 1 && !startsWith(args[1], "--")) args[1] else
           file.path(repo, "hpc_pik")
 WITH_WEATHER <- "--with-weather" %in% args
+dfa <- grep("^--data-from=", args, value = TRUE)
+DATA_FROM <- if (length(dfa)) normalizePath(sub("^--data-from=", "", dfa[1]), mustWork = TRUE) else NA_character_
+CODE_ONLY <- "--code-only" %in% args
 maxn_arg <- grep("^--max-total-nodes=", args, value = TRUE)
 MAXN_ARG <- if (length(maxn_arg)) as.integer(sub("^--max-total-nodes=", "", maxn_arg[1])) else NA
 cpn_arg <- grep("^--cores-per-node=", args, value = TRUE)
@@ -159,7 +173,10 @@ cp <- function(from, to_rel, rec = FALSE, quiet = FALSE) {
   else file.copy(from, to, overwrite = TRUE)
 }
 
-unlink(file.path(DEST, c("R", "scripts", "slurm", "config", "calibration_db")), recursive = TRUE)
+# a package that has been used (results, records of the menu) is never rebuilt over: only its code is refreshed (--code-only)
+if (!CODE_ONLY && length(c(Sys.glob(file.path(DEST, "results_*")), Sys.glob(file.path(DEST, "results", "*")), Sys.glob(file.path(DEST, "runs", "*")))))
+  stop(DEST, " holds results or menu records: refresh only its code with --code-only, or build into a new folder")
+unlink(file.path(DEST, c("R", "scripts", "slurm", "config", if (!CODE_ONLY) "calibration_db")), recursive = TRUE)
 for (d in c("inputs", "calibration_db", "R", "scripts", "slurm", "transfer", "results", "logs")) mk(d)
 
 # ---- 1. R library + the scripts the HPC actually needs ----------------------
@@ -204,7 +221,7 @@ Sys.chmod(file.path("scripts", "run_regional_maps.sh"), "0755")
 # to draw country/region borders (2026-08-25: user chose to run the mapping
 # script ON the cluster and copy the resulting PNGs back, rather than
 # running it locally against a pulled-back CSV).
-cp(file.path(repo, "shp"), "shp", rec = TRUE)
+if (!CODE_ONLY) cp(if (!is.na(DATA_FROM)) file.path(DATA_FROM, "shp") else if (dir.exists(file.path(root, "shp"))) file.path(root, "shp") else file.path(repo, "shp"), "shp", rec = TRUE)
 
 # 2026-12-02: every cluster file listed in hpc/MANIFEST.csv (source folder of the repository, file, folder of the package), so
 # that scripts added after this builder was written are never left out. Overwrites the copies made above with the same files.
@@ -215,6 +232,33 @@ local({ m <- utils::read.csv(file.path(root, "hpc", "MANIFEST.csv"), stringsAsFa
   message(sprintf("  %d files of hpc/MANIFEST.csv staged", nrow(m))) })
 
 # ---- 2. inputs --------------------------------------------------------------
+W5E5_SITE <- local({   # W5E5_DIR of the site file: the weather is linked from there, never copied
+  f <- file.path(root, "hpc", "config.env")
+  l <- if (file.exists(f)) grep("^export W5E5_DIR=", readLines(f, warn = FALSE), value = TRUE) else character()
+  if (length(l)) trimws(gsub('"', "", sub("#.*$", "", sub("^export W5E5_DIR=", "", l[length(l)])))) else ""
+})
+cp_inputs <- function(src, weather) {   # every folder of src/inputs, the weather only when asked
+  for (d in list.dirs(file.path(src, "inputs"), recursive = FALSE, full.names = FALSE))
+    if (d != "weather" || weather) cp(file.path(src, "inputs", d), file.path("inputs", d), rec = TRUE)
+}
+if (CODE_ONLY) {
+  message("  --code-only: inputs/ and calibration_db/ left as they are")
+} else if (is.na(DATA_FROM) && dir.exists(file.path(root, "inputs", "soil"))) {
+  # from the repository: inputs/ (no weather), the project's run databases and parameter tables
+  message("  inputs from the repository")
+  cp_inputs(root, weather = FALSE)
+  for (f in Sys.glob(file.path(root, "calibration_db", c("*_final_run_db.csv", "*_litfinal_best_per_region.csv", "*_litirr_best_per_region.csv"))))
+    cp(f, file.path("calibration_db", basename(f)))
+  for (d in c("autoplant", "lit")) cp(file.path(root, "calibration_db", d), file.path("calibration_db", d), rec = TRUE, quiet = TRUE)
+} else if (!is.na(DATA_FROM)) {
+  # from a folder laid out like a package: inputs/ (its weather only when the site file names no W5E5_DIR), and the
+  # calibrated parameters of the project
+  message("  inputs from ", DATA_FROM)
+  cp_inputs(DATA_FROM, weather = !nzchar(W5E5_SITE))
+  for (f in Sys.glob(file.path(DATA_FROM, "calibration_db", c("*_final_run_db.csv", "*_litfinal_best_per_region.csv", "*_litirr_best_per_region.csv"))))
+    cp(f, file.path("calibration_db", basename(f)))
+  for (d in c("autoplant", "lit")) cp(file.path(DATA_FROM, "calibration_db", d), file.path("calibration_db", d), rec = TRUE, quiet = TRUE)
+} else {
 for (crop in CROPS) cp(file.path(repo, "project", crop), file.path("inputs", "project", crop), rec = TRUE)
 cp(file.path(repo, "Soil_DSSAT", "WAF.SOL"), "inputs/soil/WAF.SOL")
 cp(file.path(repo, "Soil_DSSAT", "initial_conditions_layers.csv"), "inputs/soil/initial_conditions_layers.csv")
@@ -251,11 +295,24 @@ for (crop in CROPS) {
 }
 # weather is 1.3 GB: copied only on request, otherwise rsync'd directly
 if (WITH_WEATHER) cp(file.path(repo, "Weather", "W5E5"), "inputs/weather/W5E5", rec = TRUE)
+}
+# the W5E5 weather: a link to the folder named in the site file (W5E5_DIR), unless the package already has the files
+local({
+  w <- W5E5_SITE
+  dst <- file.path(DEST, "inputs", "weather", "W5E5")
+  if (nzchar(w) && !(dir.exists(dst) && length(list.files(dst, pattern = "[.]WTH$")) && !nzchar(Sys.readlink(dst)))) {
+    dir.create(dirname(dst), recursive = TRUE, showWarnings = FALSE)
+    if (nzchar(Sys.readlink(dst)) || file.exists(dst)) unlink(dst)
+    file.symlink(w, dst)
+    message(sprintf("  inputs/weather/W5E5 -> %s (%s)", w, if (dir.exists(w)) sprintf("%d .WTH files", length(list.files(w, pattern = "[.]WTH$"))) else "NOT FOUND here"))
+  } else if (!dir.exists(dst)) message("  no weather: set W5E5_DIR in the site file to the folder of the W5E5 *.WTH files")
+})
 
 # ---- 3. calibration databases + the work plan -------------------------------
 plan <- list()
 for (crop in CROPS) {
   f <- file.path(repo, "Outputs", "calibration", sprintf("%s_calibration_db.csv", crop))
+  if (!file.exists(f)) f <- file.path(root, "calibration_db", sprintf("%s_calibration_db.csv", crop))   # the copy kept in the repository
   if (!file.exists(f)) next
   cp(f, file.path("calibration_db", basename(f)))
   n <- length(readLines(f, warn = FALSE)) - 1L

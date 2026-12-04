@@ -49,10 +49,22 @@ management are calibrated per province against detrended subnational yield stati
 | `tools/` | `configure.sh`: choose or write the site file of your cluster |
 | `app.R`, `app_inputs.R` | Optional Shiny apps: calibration viewer and the map-based input editor |
 
-Large inputs (weather, soils, observations) and results are not in the repository; `docs/DATA.md` says what they are and
-where they are kept.
+The input data is in the repository: `inputs/` (soils, genotype files, templates, grid and sowing tables, observations),
+`shp/` and `calibration_db/`. Only the W5E5 weather (1.3 GB) is not: it is sent separately, and `tools/setup_cluster.sh`
+asks for the folder you copied it to on the cluster. Results stay on the cluster; `docs/DATA.md` says where.
 
 ## Quick start
+
+Everything happens on the cluster, from a git clone (no laptop step):
+
+```bash
+git clone https://github.com/Regenbees/dssat-wa-pipeline.git && cd dssat-wa-pipeline
+bash tools/setup_cluster.sh                 # asks for your folders, container, module and weather folder, with suggestions
+cd <your package folder> && bash slurm/menu.sh
+```
+
+`setup_cluster.sh` writes your own site file from your answers, pulls the container, builds the package and checks it
+(`docs/HOW_TO_RUN.md`, "Set up on the cluster"). Later, after `git pull`: `bash tools/setup_cluster.sh --site=<name> --code-only`.
 
 1. Read `docs/HOW_TO_RUN.md` from the top. It walks through the whole pipeline with the exact commands.
 2. Easiest on any machine: the container (`docs/CONTAINER.md`): `apptainer pull dssat_wa.sif docker://ghcr.io/regenbees/dssat-wa-pipeline:<tag>`,

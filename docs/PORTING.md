@@ -78,19 +78,29 @@ Anything not covered by the options: edit `hpc/sites/<name>.env` and run `bash t
 
 ## 2. Get the data (once)
 
-The repository holds the code and the small tables. The large and the restricted data are copied from the PIK package
-(`/p/tmp/ponraj/dssat_wa` on the PIK cluster), one folder per command, never with `--delete`:
+The repository holds the code and the data: `inputs/` (soils, genotype files, templates, grid and sowing tables,
+observations), `shp/`, and `calibration_db/` (calibration databases, the final parameters of every province, the
+automatic-sowing settings). Only the weather is not in git; it is sent separately:
 
-| Folder | What it is | Needed for |
-|---|---|---|
-| `inputs/` | W5E5 weather (`.WTH` per cell), soils (`WAF.SOL`), genotype files, grid and sowing tables, observations | everything |
-| `calibration_db/<Crop>_final_run_db.csv` | the final calibrated parameters of every province | final run, scenarios, smoke test |
-| `calibration_db/autoplant/` | the automatic-sowing setting of every cell | runs with automatic sowing |
-| MIROC6 weather (`MIROC_SRC`) | 50 realizations, hist-nat and historical | climate scenarios only |
+| Folder | What it is | Site file value | Needed for |
+|---|---|---|---|
+| W5E5 weather | one `.WTH` file per cell, 1979-2017 (1.3 GB) | `W5E5_DIR` | everything |
+| MIROC6 weather | 50 realizations, hist-nat and historical | `MIROC_SRC` | climate scenarios only |
 
-Observed yields are not in the repository (`data/observations/*.csv` is excluded on purpose); they travel inside `inputs/`.
+Copy the W5E5 files to a folder on the cluster's large file system and give that folder when `setup_cluster.sh` asks
+(or `--weather=<folder>`).
 
-## 3. Build and copy the package (laptop)
+## 3. Build the package
+
+On the cluster, from the clone (recommended; it also pulls the container and runs step 4):
+
+```bash
+bash tools/setup_cluster.sh --site=<name> --weather=<folder of the W5E5 *.WTH files>
+```
+
+Inputs come from the clone; the weather is linked from `--weather`. Or, from a laptop that holds the project folders,
+build and copy:
+
 
 ```bash
 Rscript scripts/42_build_hpc_package.R <package folder>

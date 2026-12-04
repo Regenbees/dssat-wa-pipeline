@@ -1,0 +1,4 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ma_L3_SaintLouis_00001","Maize","MZCER048","HWAM","lit_refinement_R3","L30001","literature round 3 Saint-Louis combination 1",215,832,736,6.2,NA,NA,NA,10,1.25,NA,"plus",25,"nominal +10d","Saint-Louis","OHRH,ULOE,WXZA,DTXU,PFCX,REHX,IDOQ"
+"Ma_L3_SaintLouis_00002","Maize","MZCER048","HWAM","lit_refinement_R3","L30002","literature round 3 Saint-Louis combination 2",215,832,736,6.2,NA,NA,NA,18,1.25,NA,"plus",25,"nominal +18d","Saint-Louis","OHRH,ULOE,WXZA,DTXU,PFCX,REHX,IDOQ"
+"Ma_L3_SaintLouis_00003","Maize","MZCER048","HWAM","lit_refinement_R3","L30003","literature round 3 Saint-Louis combination 3",215,832,736,6.2,NA,NA,NA,26,1.25,NA,"plus",25,"nominal +26d","Saint-Louis","OHRH,ULOE,WXZA,DTXU,PFCX,REHX,IDOQ"

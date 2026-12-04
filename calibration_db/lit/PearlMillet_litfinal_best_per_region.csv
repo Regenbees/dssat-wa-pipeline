@@ -1,0 +1,149 @@
+"crop","region","final_round","final_run_id","d","r","MAE","nRMSE","summary_out_dir","P1","P5","G1","G4","P2R","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor"
+"PearlMillet","Adamaoua","lit_R3","Pe_L3_Adamaoua_00001",0.4867,0.2419,418.2293,40.1418,"results_lit/R3/PearlMillet/Adamaoua/PearlMillet/summary_out",240,115,2.5,3.5,10,NA,NA,NA,-30,0.75
+"PearlMillet","Adamawa","lit_R3","Pe_L3_Adamawa_00001",0.3871,0.1775,433.7351,54.1028,"results_lit/R3/PearlMillet/Adamawa/PearlMillet/summary_out",325,115,0.5,1.66,60,NA,NA,NA,-30,0.75
+"PearlMillet","Agadez","lit_R3","Pe_L3_Agadez_00024",0.5974,0.4479,364.9568,63.5662,"results_lit/R3/PearlMillet/Agadez/PearlMillet/summary_out",340,314,2.5,5.5,240,NA,NA,NA,30,1.25
+"PearlMillet","Ahafo","round1_inrange","Pe_04439",0.2796,0.9819,1093.4169,352.2365,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,10,1
+"PearlMillet","Akwa Ibom","lit_R3","Pe_L3_AkwaIbom_00001",0.1885,0.0977,328.7247,342.7527,"results_lit/R3/PearlMillet/Akwa_Ibom/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-10,1.25
+"PearlMillet","Alibori","lit_R4","Pe_L4_Alibori_00023",0.4296,0.2304,238.4244,34.9471,"results_lit/R4/PearlMillet/Alibori/PearlMillet/summary_out",325,115,0.5,1.66,60,NA,NA,NA,30,0.75
+"PearlMillet","Ashanti","round1_inrange","Pe_01259",0.252,0.8122,1155.645,281.4959,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,-20,0.75
+"PearlMillet","Assaba","round1_inrange","Pe_03883",0.7403,0.6456,207.5208,58.2931,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,10,0.75
+"PearlMillet","Atakora","lit_R5","Pe_L5_Atakora_00003",0.5246,0.3589,310.5664,42.705,"results_lit/R5/PearlMillet/Atakora/PearlMillet/summary_out",325,115,1.7,1.66,60,NA,NA,NA,-30,0.75
+"PearlMillet","Bafatá","round1_inrange","Pe_02470",0.6945,0.8935,286.6229,36.5265,"results/PearlMillet/summary_out",320,300,2.1,10.5,160,NA,NA,NA,-10,1
+"PearlMillet","Bas-Sassandra","lit_R3","Pe_L3_BasSassandra_00001",0.3875,0.2796,308.9717,149.3452,"results_lit/R3/PearlMillet/Bas-Sassandra/PearlMillet/summary_out",180,115,0.5,1.5,10,NA,NA,NA,0,0.75
+"PearlMillet","Bauchi","round1_inrange","Pe_00067",0.1953,0.1142,368.9042,47.6053,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,-30,0.75
+"PearlMillet","Bayelsa","lit_R3","Pe_L3_Bayelsa_00001",0.4343,0.1112,246.7473,110.6249,"results_lit/R3/PearlMillet/Bayelsa/PearlMillet/summary_out",180,115,2.5,1.66,10,NA,NA,NA,10,0.75
+"PearlMillet","Benue","lit_R3","Pe_L3_Benue_00014",0.408,0.0138,333.4207,38.3324,"results_lit/R3/PearlMillet/Benue/PearlMillet/summary_out",220,115,0.5,7.444,260,NA,NA,NA,-20,0.75
+"PearlMillet","Boké","round1_inrange","Pe_04757",0.3931,0.1721,609.973,65.3279,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,10,1.25
+"PearlMillet","Bolama","round1_inrange","Pe_02692",0.5638,0.3314,291.1223,76.4255,"results/PearlMillet/summary_out",180,160,1.9,9.5,210,NA,NA,NA,-10,1.25
+"PearlMillet","Bong","lit_R3","Pe_L3_Bong_00004",0.4442,0.6557,493.267,154.52,"results_lit/R3/PearlMillet/Bong/PearlMillet/summary_out",360,160,2.1,0.56,210,NA,NA,NA,-30,1.25
+"PearlMillet","Bono","round1_inrange","Pe_00066",0.199,0.617,1917.1486,388.324,"results/PearlMillet/summary_out",400,120.8,2.5,12,460,NA,NA,NA,-30,0.75
+"PearlMillet","Bono East","lit_R4","Pe_L4_BonoEast_00001",0.308,0.4495,1044.7106,230.7028,"results_lit/R4/PearlMillet/Bono_East/PearlMillet/summary_out",180,115,0.5,1.5,10,NA,NA,NA,-6,0.75
+"PearlMillet","Borgou","lit_R3","Pe_L3_Borgou_00025",0.3593,0.1617,225.0685,35.4536,"results_lit/R3/PearlMillet/Borgou/PearlMillet/summary_out",325,115,1.7,1.66,60,NA,NA,NA,30,1.25
+"PearlMillet","Borno","round1_inrange","Pe_01975",0.6111,0.4995,287.289,37.0538,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,-10,0.75
+"PearlMillet","Boucle du Mouhoun","round1_inrange","Pe_06246",0.3369,0.1021,291.5607,45.3923,"results/PearlMillet/summary_out",280,260,2.1,4.5,760,NA,NA,NA,30,1
+"PearlMillet","Brakna","round1_inrange","Pe_05150",0.4988,0.1652,166.1669,69.2437,"results/PearlMillet/summary_out",310,210,1.2,1.9,710,NA,NA,NA,20,1
+"PearlMillet","Cacheu","round1_inrange","Pe_01759",0.5824,0.4679,356.2078,47.8701,"results/PearlMillet/summary_out",220,120,1.3,10.5,260,NA,NA,NA,-20,1.25
+"PearlMillet","Cascades","lit_R3","Pe_L3_Cascades_00025",0.3784,0.2084,481.7908,75.9842,"results_lit/R3/PearlMillet/Cascades/PearlMillet/summary_out",240,115,1.7,11.5,660,NA,NA,NA,30,0.75
+"PearlMillet","Central","lit_R3","Pe_L3_Central_00006",0.7262,0.8232,84.5624,40.6008,"results_lit/R3/PearlMillet/Central/PearlMillet/summary_out",200,120,0.5,1.5,7,NA,NA,NA,17,1
+"PearlMillet","Centre","lit_R4","Pe_L4_Centre_00008",0.3576,0.238,574.9964,114.0126,"results_lit/R4/PearlMillet/Centre/PearlMillet/summary_out",200,115,2.1,1.5,10,NA,NA,NA,-22,0.75
+"PearlMillet","Centre-Est","round1_inrange","Pe_04025",0.4063,0.2854,415.61,62.1524,"results/PearlMillet/summary_out",240,120,2.1,11.5,660,NA,NA,NA,10,0.75
+"PearlMillet","Centre-Nord","lit_R3","Pe_L3_CentreNord_00001",0.4657,0.4131,362.708,68.2673,"results_lit/R3/PearlMillet/Centre-Nord/PearlMillet/summary_out",240,115,0.5,3.5,10,NA,NA,NA,-30,0.75
+"PearlMillet","Centre-Ouest","lit_R3","Pe_L3_CentreOuest_00025",0.3802,0.2659,330.306,54.9753,"results_lit/R3/PearlMillet/Centre-Ouest/PearlMillet/summary_out",200,115,1.7,1.5,10,NA,NA,NA,30,0.75
+"PearlMillet","Centre-Sud","lit_R3","Pe_L3_CentreSud_00025",0.2885,0.2117,382.1757,52.6582,"results_lit/R3/PearlMillet/Centre-Sud/PearlMillet/summary_out",200,115,1.7,1.5,10,NA,NA,NA,30,0.75
+"PearlMillet","Collines","lit_R4","Pe_L4_Collines_00006",0.2916,0.8637,927.7821,138.5374,"results_lit/R4/PearlMillet/Collines/PearlMillet/summary_out",325,115,0.9,3.6,60,NA,NA,NA,-20,0.75
+"PearlMillet","Comoé","lit_R3","Pe_L3_Como_00001",0.5688,0.661,530.2588,128.863,"results_lit/R3/PearlMillet/Como_/PearlMillet/summary_out",180,115,0.5,1.5,10,NA,NA,NA,-10,0.75
+"PearlMillet","Cross River","lit_R4","Pe_L4_CrossRiver_00011",0.7396,0.6996,132.4767,76.4121,"results_lit/R4/PearlMillet/Cross_River/PearlMillet/summary_out",200,120,0.5,1.5,5,NA,NA,NA,-16,0.75
+"PearlMillet","Dakar","round1_inrange","Pe_05711",0.575,0.3452,264.7753,81.9811,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,20,1.25
+"PearlMillet","Delta","lit_R3","Pe_L3_Delta_00001",0.3791,0.0511,355.7433,141.3671,"results_lit/R3/PearlMillet/Delta/PearlMillet/summary_out",240,115,0.5,3.5,10,NA,NA,NA,-30,0.75
+"PearlMillet","Denguélé","lit_R4","Pe_L4_Dengul_00023",0.3362,0.3858,494.3386,58.6234,"results_lit/R4/PearlMillet/Dengu_l_/PearlMillet/summary_out",325,115,0.5,1.66,60,NA,NA,NA,30,0.75
+"PearlMillet","Diffa","lit_R3","Pe_L3_Diffa_00014",0.661,0.4421,153.5928,57.1363,"results_lit/R3/PearlMillet/Diffa/PearlMillet/summary_out",290,120,0.5,0.56,260,NA,NA,NA,6,1.25
+"PearlMillet","Diourbel","lit_R3","Pe_L3_Diourbel_00014",0.5052,0.2803,321.3271,73.7834,"results_lit/R3/PearlMillet/Diourbel/PearlMillet/summary_out",325,115,2.5,1.66,10,NA,NA,NA,6,0.75
+"PearlMillet","Donga","lit_R5","Pe_L5_Donga_00005",0.9064,0.8421,113.1609,16.0128,"results_lit/R5/PearlMillet/Donga/PearlMillet/summary_out",198,124,0.6,0.56,10,NA,NA,NA,-10,0.75
+"PearlMillet","Dosso","lit_R4","Pe_L4_Dosso_00006",0.353,0.2986,252.6227,66.6185,"results_lit/R4/PearlMillet/Dosso/PearlMillet/summary_out",240,115,0.9,11.5,140,NA,NA,NA,-10,0.75
+"PearlMillet","Eastern","lit_R3","Pe_L3_Eastern_00001",0.4622,0.39,312.9983,126.8395,"results_lit/R3/PearlMillet/Eastern/PearlMillet/summary_out",325,115,2.5,0.61,60,NA,NA,NA,-30,1
+"PearlMillet","Ebonyi","round1_inrange","Pe_04040",0.6037,0.6359,306.5094,40.3201,"results/PearlMillet/summary_out",220,140,0.5,5.5,310,NA,NA,NA,10,0.75
+"PearlMillet","Edo","lit_R3","Pe_L3_Edo_00025",0.3257,0.5312,546.7013,216.38,"results_lit/R3/PearlMillet/Edo/PearlMillet/summary_out",220,115,1.7,10.5,260,NA,NA,NA,30,0.75
+"PearlMillet","Ekiti","lit_R3","Pe_L3_Ekiti_00014",0.3373,-0.0988,301.5564,54.6132,"results_lit/R3/PearlMillet/Ekiti/PearlMillet/summary_out",240,115,2.5,3.5,10,NA,NA,NA,6,1
+"PearlMillet","Enugu","lit_R3","Pe_L3_Enugu_00014",0.3676,0.3386,591.5691,212.0054,"results_lit/R3/PearlMillet/Enugu/PearlMillet/summary_out",220,115,0.5,10.5,260,NA,NA,NA,-6,0.75
+"PearlMillet","Est","lit_R3","Pe_L3_Est_00006",0.3139,0.3704,655.0174,98.5672,"results_lit/R3/PearlMillet/Est/PearlMillet/summary_out",200,115,0.9,3.6,10,NA,NA,NA,-10,0.75
+"PearlMillet","Extrême-Nord","lit_R3","Pe_L3_ExtrmeNord_00018",0.5874,0.3312,340.5635,59.1077,"results_lit/R3/PearlMillet/Extr_me-Nord/PearlMillet/summary_out",290,206,0.5,0.56,760,NA,NA,NA,6,0.75
+"PearlMillet","Faranah","round1_inrange","Pe_04837",0.5207,0.3133,453.55,65.6715,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,20,0.75
+"PearlMillet","Fatick","lit_R3","Pe_L3_Fatick_00014",0.519,0.2225,205.9725,34.3135,"results_lit/R3/PearlMillet/Fatick/PearlMillet/summary_out",180,115,0.5,0.61,10,NA,NA,NA,6,0.75
+"PearlMillet","Federal Capital Territory","round1_inrange","Pe_06156",0.4122,-0.0168,134.9815,13.9301,"results/PearlMillet/summary_out",380,200,1.1,6.5,560,NA,NA,NA,30,1
+"PearlMillet","Gabú","round1_inrange","Pe_01202",0.6401,0.5854,338.1921,36.8456,"results/PearlMillet/summary_out",340,260,2.5,5.5,260,NA,NA,NA,-20,0.75
+"PearlMillet","Gao","round1_inrange","Pe_02391",0.4794,0.1251,216.844,59.0066,"results/PearlMillet/summary_out",220,280,2.5,1.5,560,NA,NA,NA,-10,1
+"PearlMillet","Gôh-Djiboua","lit_R3","Pe_L3_GhDjiboua_00001",0.2692,0.3917,737.9873,358.7428,"results_lit/R3/PearlMillet/G_h-Djiboua/PearlMillet/summary_out",180,115,0.5,1.5,10,NA,NA,NA,-10,0.75
+"PearlMillet","Gombe","round1_inrange","Pe_06594",0.3544,0.0727,349.4667,42.2207,"results/PearlMillet/summary_out",320,140,1.1,6.5,60,NA,NA,NA,30,1.25
+"PearlMillet","Gorgol","lit_R3","Pe_L3_Gorgol_00005",0.5185,0.2082,142.444,57.0774,"results_lit/R3/PearlMillet/Gorgol/PearlMillet/summary_out",290,115,0.5,0.56,610,NA,NA,NA,6,0.75
+"PearlMillet","Grand Gedeh","lit_R3","Pe_L3_GrandGedeh_00001",0.2732,0.9334,623.7886,289.2995,"results_lit/R3/PearlMillet/Grand_Gedeh/PearlMillet/summary_out",220,115,0.5,10.5,260,NA,NA,NA,-30,1.25
+"PearlMillet","Greater Accra","round1_inrange","Pe_05075",0.4726,0.0973,410.9665,98.9967,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,20,0.75
+"PearlMillet","Guidimaka","lit_R3","Pe_L3_Guidimaka_00004",0.6697,0.4411,182.4166,53.8066,"results_lit/R3/PearlMillet/Guidimaka/PearlMillet/summary_out",180,157,0.5,0.61,490,NA,NA,NA,-30,0.75
+"PearlMillet","Haut-Bassins","lit_R3","Pe_L3_HautBassins_00025",0.3184,0.1546,340.8527,51.5904,"results_lit/R3/PearlMillet/Haut-Bassins/PearlMillet/summary_out",240,115,1.7,11.5,660,NA,NA,NA,30,0.75
+"PearlMillet","Hodh ech Chargui","lit_R3","Pe_L3_HodhechCharg_00007",0.4319,0.1452,190.8056,84.2304,"results_lit/R3/PearlMillet/Hodh_ech_Chargui/PearlMillet/summary_out",365,205,0.6,0.73,290,NA,NA,NA,-18,0.75
+"PearlMillet","Hodh el Gharbi","lit_R4","Pe_L4_HodhelGharbi_00027",0.5296,0.3547,108.8101,63.8561,"results_lit/R4/PearlMillet/Hodh_el_Gharbi/PearlMillet/summary_out",365,295,0.6,0.73,760,NA,NA,NA,30,0.75
+"PearlMillet","Imo","round1_inrange","Pe_06029",0.3518,0.3717,378.1824,174.8265,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,30,0.75
+"PearlMillet","Jigawa","round1_inrange","Pe_01975",0.3445,0.1728,286.8795,37.1305,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,-10,0.75
+"PearlMillet","Kaduna","round1_inrange","Pe_01188",0.4101,0.1557,215.234,26.8505,"results/PearlMillet/summary_out",320,140,1.1,6.5,60,NA,NA,NA,-20,0.75
+"PearlMillet","Kaffrine","round1_inrange","Pe_00603",0.492,0.3439,295.2287,54.7799,"results/PearlMillet/summary_out",360,340,0.9,11.5,110,NA,NA,NA,-30,1
+"PearlMillet","Kankan","lit_R4","Pe_L4_Kankan_00023",0.371,-0.0215,267.8819,39.4036,"results_lit/R4/PearlMillet/Kankan/PearlMillet/summary_out",325,157,2.5,0.61,60,NA,NA,NA,30,0.75
+"PearlMillet","Kano","lit_R3","Pe_L3_Kano_00025",0.4604,0.0971,286.6586,34.9266,"results_lit/R3/PearlMillet/Kano/PearlMillet/summary_out",325,115,1.7,12,60,NA,NA,NA,-10,0.75
+"PearlMillet","Kaolack","round1_inrange","Pe_03167",0.5774,0.4329,260.9469,48.11,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,0,0.75
+"PearlMillet","Kara","lit_R4","Pe_L4_Kara_00023",0.3872,0.2695,513.4028,141.0406,"results_lit/R4/PearlMillet/Kara/PearlMillet/summary_out",325,115,0.5,1.66,60,NA,NA,NA,30,0.75
+"PearlMillet","Katsina","lit_R3","Pe_L3_Katsina_00001",0.2593,0.0939,374.6756,50.004,"results_lit/R3/PearlMillet/Katsina/PearlMillet/summary_out",220,115,0.5,10.5,260,NA,NA,NA,-20,1
+"PearlMillet","Kayes","lit_R3","Pe_L3_Kayes_00025",0.2946,0.0478,589.5559,99.825,"results_lit/R3/PearlMillet/Kayes/PearlMillet/summary_out",240,115,1.7,11.5,660,NA,NA,NA,30,0.75
+"PearlMillet","Kebbi","lit_R6","Pe_L6_Kebbi_00003",0.3056,0.1098,272.8807,33.5559,"results_lit/R6/PearlMillet/Kebbi/PearlMillet/summary_out",325,115,1.7,1.66,10,NA,NA,NA,0,0.75
+"PearlMillet","Kédougou","round1_inrange","Pe_01895",0.4669,0.1694,280.7844,47.295,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,-20,1.25
+"PearlMillet","Kidal","lit_R3","Pe_L3_Kidal_00011",0.5069,0.1835,167.1498,46.8469,"results_lit/R3/PearlMillet/Kidal/PearlMillet/summary_out",250,340,1.3,2.964,388.1,NA,NA,NA,-6,1
+"PearlMillet","Kindia","lit_R3","Pe_L3_Kindia_00006",0.3146,0.0796,410.5214,48.9836,"results_lit/R3/PearlMillet/Kindia/PearlMillet/summary_out",220,340,2.5,5.5,10,NA,NA,NA,-18,1.25
+"PearlMillet","Kogi","lit_R3","Pe_L3_Kogi_00001",0.1617,-0.2923,358.733,46.9071,"results_lit/R3/PearlMillet/Kogi/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,10,1.25
+"PearlMillet","Kolda","lit_R3","Pe_L3_Kolda_00001",0.4242,0.1131,219.2631,30.3999,"results_lit/R3/PearlMillet/Kolda/PearlMillet/summary_out",220,115,0.5,5.5,310,NA,NA,NA,-30,0.75
+"PearlMillet","Kouffo","lit_R3","Pe_L3_Kouffo_00025",0.2951,-0.4083,622.5094,161.1135,"results_lit/R3/PearlMillet/Kouffo/PearlMillet/summary_out",240,115,1.7,3.5,60,NA,NA,NA,30,1.25
+"PearlMillet","Koulikoro","lit_R3","Pe_L3_Koulikoro_00014",0.3473,-0.0026,246.056,38.7273,"results_lit/R3/PearlMillet/Koulikoro/PearlMillet/summary_out",396,115,0.6,0.8,60,NA,NA,NA,6,1
+"PearlMillet","Kwara","lit_R3","Pe_L3_Kwara_00014",0.2531,0.0042,313.6103,39.277,"results_lit/R3/PearlMillet/Kwara/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-6,1
+"PearlMillet","Labé","round1_inrange","Pe_01259",0.4796,0.2255,537.2146,87.0331,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,-20,0.75
+"PearlMillet","Lacs","lit_R3","Pe_L3_Lacs_00001",0.3507,0.3337,665.5744,180.1116,"results_lit/R3/PearlMillet/Lacs/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,30,0.75
+"PearlMillet","Lagunes","lit_R3","Pe_L3_Lagunes_00001",0.2657,0.3973,646.1745,243.6437,"results_lit/R3/PearlMillet/Lagunes/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-20,1.25
+"PearlMillet","Littoral","lit_R3","Pe_L3_Littoral_00001",0.5227,0.3974,249.8508,98.0837,"results_lit/R3/PearlMillet/Littoral/PearlMillet/summary_out",180,115,0.5,1.5,10,NA,NA,NA,-10,0.75
+"PearlMillet","Lofa","lit_R3","Pe_L3_Lofa_00001",0.4302,0.991,389.6076,117.6675,"results_lit/R3/PearlMillet/Lofa/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-30,1.25
+"PearlMillet","Louga","lit_R4","Pe_L4_Louga_00001",0.4384,0.1083,219.8155,66.8197,"results_lit/R4/PearlMillet/Louga/PearlMillet/summary_out",400,160,2.5,0.56,460,NA,NA,NA,-30,0.75
+"PearlMillet","Maccarthy Island","round1_inrange","Pe_01144",0.3121,0.3161,366.3508,58.6879,"results/PearlMillet/summary_out",400,220,2.5,5.5,60,NA,NA,NA,-20,0.75
+"PearlMillet","Mamou","round1_inrange","Pe_00068",0.7199,0.5094,135.21,15.8139,"results/PearlMillet/summary_out",290,342,0.5,0.56,610,NA,NA,NA,-30,0.75
+"PearlMillet","Maradi","lit_R3","Pe_L3_Maradi_00009",0.5328,0.5349,310.1136,81.3222,"results_lit/R3/PearlMillet/Maradi/PearlMillet/summary_out",240,115,2.1,11.5,660,NA,NA,NA,-10,0.75
+"PearlMillet","Maritime","lit_R3","Pe_L3_Maritime_00001",0.3141,0.5057,767.1279,103.0284,"results_lit/R3/PearlMillet/Maritime/PearlMillet/summary_out",325,115,2.5,0.61,10,NA,NA,NA,-10,1
+"PearlMillet","Maryland","lit_R3","Pe_L3_Maryland_00014",0.1773,0.7094,1157.0617,481.4437,"results_lit/R3/PearlMillet/Maryland/PearlMillet/summary_out",325,115,0.5,7.444,60,NA,NA,NA,10,1
+"PearlMillet","Matam","lit_R5","Pe_L5_Matam_00002",0.4661,0.0941,246.9098,70.0752,"results_lit/R5/PearlMillet/Matam/PearlMillet/summary_out",400,297,2.5,12,140,NA,NA,NA,-30,0.75
+"PearlMillet","Montagnes","lit_R3","Pe_L3_Montagnes_00025",0.1591,0.1581,926.7774,449.2042,"results_lit/R3/PearlMillet/Montagnes/PearlMillet/summary_out",240,115,1.7,3.5,60,NA,NA,NA,30,1
+"PearlMillet","Mopti","lit_R5","Pe_L5_Mopti_00006",0.4442,0.1936,260.6103,49.7369,"results_lit/R5/PearlMillet/Mopti/PearlMillet/summary_out",290,164,0.5,0.56,480,NA,NA,NA,-10,1
+"PearlMillet","Nasarawa","lit_R3","Pe_L3_Nasarawa_00014",0.4432,0.0884,226.0239,24.7482,"results_lit/R3/PearlMillet/Nasarawa/PearlMillet/summary_out",220,115,0.5,10.5,400,NA,NA,NA,-30,1.25
+"PearlMillet","Niger","lit_R3","Pe_L3_Niger_00001",0.4277,0.0776,232.1475,31.9851,"results_lit/R3/PearlMillet/Niger/PearlMillet/summary_out",220,115,0.5,10.5,260,NA,NA,NA,-10,1.25
+"PearlMillet","Nimba","lit_R3","Pe_L3_Nimba_00001",0.3517,0.9999,548.4471,128.639,"results_lit/R3/PearlMillet/Nimba/PearlMillet/summary_out",360,115,0.5,2.5,210,NA,NA,NA,-30,1.25
+"PearlMillet","Nord","round1_inrange","Pe_05520",0.7449,0.558,431.9244,47.3971,"results/PearlMillet/summary_out",380,200,1.1,6.5,560,NA,NA,NA,20,1.25
+"PearlMillet","Nord-Ouest","lit_R3","Pe_L3_NordOuest_00020",0.8066,0.734,431.7048,49.2465,"results_lit/R3/PearlMillet/Nord-Ouest/PearlMillet/summary_out",400,120,2.5,12,459,NA,NA,NA,29,1
+"PearlMillet","North East","round1_inrange","Pe_00169",0.4916,0.3385,293.5968,36.3905,"results/PearlMillet/summary_out",220,120,1.3,10.5,260,NA,NA,NA,-30,0.75
+"PearlMillet","Northern","round1_inrange","Pe_00169",0.4737,0.239,396.3374,47.1464,"results/PearlMillet/summary_out",220,120,1.3,10.5,260,NA,NA,NA,-30,0.75
+"PearlMillet","Nzérékoré","lit_R3","Pe_L3_Nzrkor_00023",0.4703,0.1408,279.6381,48.8166,"results_lit/R3/PearlMillet/Nz_r_kor_/PearlMillet/summary_out",266,115,2.5,3.5,60,NA,NA,NA,-30,0.75
+"PearlMillet","Ogun","round1_inrange","Pe_02849",0.3058,-0.2195,582.5606,217.8658,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,-10,1.25
+"PearlMillet","Oio","round1_inrange","Pe_04007",0.9962,0.9992,27.0419,2.704,"results/PearlMillet/summary_out",300,320,1.7,3.5,60,NA,NA,NA,10,0.75
+"PearlMillet","Ondo","lit_R3","Pe_L3_Ondo_00025",0.1253,0.0508,816.2148,632.8805,"results_lit/R3/PearlMillet/Ondo/PearlMillet/summary_out",220,115,1.7,10.5,260,NA,NA,NA,30,0.75
+"PearlMillet","Osun","lit_R3","Pe_L3_Osun_00025",0.37,-0.0676,263.1967,107.7623,"results_lit/R3/PearlMillet/Osun/PearlMillet/summary_out",180,115,1.7,0.61,160,NA,NA,NA,30,0.75
+"PearlMillet","Oti","lit_R4","Pe_L4_Oti_00001",0.1806,0.1298,845.3171,136.8135,"results_lit/R4/PearlMillet/Oti/PearlMillet/summary_out",180,115,0.5,1.5,10,NA,NA,NA,10,0.75
+"PearlMillet","Ouest","round1_inrange","Pe_05791",0.3484,-0.2938,480.2285,97.0584,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,30,0.75
+"PearlMillet","Oyo","round1_inrange","Pe_06347",0.6307,0.4142,260.3136,49.6437,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,30,1
+"PearlMillet","Plateau","lit_R3","Pe_L3_Plateau_00001",0.421,0.3362,255.5375,41.7442,"results_lit/R3/PearlMillet/Plateau/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,0,1
+"PearlMillet","Plateau-Central","round1_inrange","Pe_05865",0.5629,0.422,163.8993,28.6776,"results/PearlMillet/summary_out",300,340,1.5,1.5,710,NA,NA,NA,30,0.75
+"PearlMillet","Plateaux","round1_inrange","Pe_00702",0.4486,0.1821,1569.5441,137.7186,"results/PearlMillet/summary_out",400,120.8,2.5,12,460,NA,NA,NA,-30,1.25
+"PearlMillet","Quinara","round1_inrange","Pe_03246",0.6517,0.9605,793.6239,46.5457,"results/PearlMillet/summary_out",400,120.8,2.5,12,460,NA,NA,NA,0,1
+"PearlMillet","Rivers","lit_R3","Pe_L3_Rivers_00014",0.2414,0.032,374.9014,263.548,"results_lit/R3/PearlMillet/Rivers/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,14,0.75
+"PearlMillet","Sahel","lit_R3","Pe_L3_Sahel_00007",0.716,0.5472,170.4742,38.9587,"results_lit/R3/PearlMillet/Sahel/PearlMillet/summary_out",290,209,0.5,0.56,530,NA,NA,NA,-10,1
+"PearlMillet","Saint-Louis","round1_inrange","Pe_01985",0.5791,0.3308,191.6124,72.6218,"results/PearlMillet/summary_out",220,180,1.3,9.5,10,NA,NA,NA,-10,0.75
+"PearlMillet","Sassandra-Marahoué","lit_R3","Pe_L3_SassandraMar_00014",0.4448,0.3322,408.7191,163.8951,"results_lit/R3/PearlMillet/Sassandra-Marahou_/PearlMillet/summary_out",200,115,0.5,0.61,10,NA,NA,NA,10,0.75
+"PearlMillet","Savanes","lit_R3","Pe_L3_Savanes_00001",0.3442,0.3486,732.7303,96.5311,"results_lit/R3/PearlMillet/Savanes/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-20,0.75
+"PearlMillet","Savannah","lit_R4","Pe_L4_Savannah_00001",0.4694,0.1528,251.6061,29.5969,"results_lit/R4/PearlMillet/Savannah/PearlMillet/summary_out",200,157,0.5,0.61,10,NA,NA,NA,-30,0.75
+"PearlMillet","Sédhiou","lit_R3","Pe_L3_Sdhiou_00014",0.4086,0.1421,351.6822,49.5059,"results_lit/R3/PearlMillet/S_dhiou/PearlMillet/summary_out",220,115,1.3,10.5,10,NA,NA,NA,-12,0.75
+"PearlMillet","Ségou","lit_R3","Pe_L3_Sgou_00019",0.4915,0.3227,288.1803,46.9673,"results_lit/R3/PearlMillet/S_gou/PearlMillet/summary_out",396,342,0.6,0.8,410,NA,NA,NA,26,1.25
+"PearlMillet","Sikasso","lit_R3","Pe_L3_Sikasso_00014",0.2976,0.0494,303.7128,40.6739,"results_lit/R3/PearlMillet/Sikasso/PearlMillet/summary_out",220,115,0.5,10.5,260,NA,NA,NA,14,1.25
+"PearlMillet","Sokoto","lit_R3","Pe_L3_Sokoto_00001",0.4246,0.0241,465.9109,57.198,"results_lit/R3/PearlMillet/Sokoto/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,10,1.25
+"PearlMillet","Southern","lit_R3","Pe_L3_Southern_00025",0.3041,0.3556,1227.8717,269.8325,"results_lit/R3/PearlMillet/Southern/PearlMillet/summary_out",240,115,1.7,11.5,660,NA,NA,NA,30,0.75
+"PearlMillet","Sud","lit_R3","Pe_L3_Sud_00001",0.3665,0.5052,551.0755,186.5131,"results_lit/R3/PearlMillet/Sud/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,10,0.75
+"PearlMillet","Sud-Ouest","lit_R3","Pe_L3_SudOuest_00001",0.3617,0.6468,680.3481,118.1214,"results_lit/R3/PearlMillet/Sud-Ouest/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-10,0.75
+"PearlMillet","Tahoua","lit_R4","Pe_L4_Tahoua_00009",0.5998,0.3803,144.9383,52.7189,"results_lit/R4/PearlMillet/Tahoua/PearlMillet/summary_out",290,164,2.5,0.56,350,NA,NA,NA,-20,1.25
+"PearlMillet","Tambacounda","round1_inrange","Pe_01975",0.3982,0.1353,390.0416,63.4993,"results/PearlMillet/summary_out",325,114.8,2.5,1.66,60,NA,NA,NA,-10,0.75
+"PearlMillet","Taraba","round1_inrange","Pe_06665",0.3493,0.0696,270.732,32.3405,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,30,1.25
+"PearlMillet","Thiès","lit_R3","Pe_L3_This_00002",0.4447,0.0679,284.4623,64.7258,"results_lit/R3/PearlMillet/Thi_s/PearlMillet/summary_out",320,199,1.1,6.5,140,NA,NA,NA,-30,0.75
+"PearlMillet","Tillabéry","lit_R3","Pe_L3_Tillabry_00026",0.6652,0.5616,157.8085,52.8831,"results_lit/R3/PearlMillet/Tillab_ry/PearlMillet/summary_out",280,251,2.1,9.712,760,NA,NA,NA,30,0.75
+"PearlMillet","Timbuktu","round1_inrange","Pe_01972",0.5189,0.2965,265.5227,66.4063,"results/PearlMillet/summary_out",240,260,0.7,1.9,560,NA,NA,NA,-10,0.75
+"PearlMillet","Tombali","round1_inrange","Pe_02891",0.5788,0.6693,553.1632,59.9883,"results/PearlMillet/summary_out",365,285,0.6,0.73,260,NA,NA,NA,0,0.75
+"PearlMillet","Trarza","round1_inrange","Pe_01738",0.4256,-0.1076,255.2929,88.4317,"results/PearlMillet/summary_out",180,160,1.9,9.5,210,NA,NA,NA,-20,1.25
+"PearlMillet","Upper East","lit_R3","Pe_L3_UpperEast_00001",0.2181,-0.066,458.4731,63.5221,"results_lit/R3/PearlMillet/Upper_East/PearlMillet/summary_out",220,115,0.5,10.5,10,NA,NA,NA,-30,0.75
+"PearlMillet","Upper River","round1_inrange","Pe_01441",0.4958,0.3291,244.9553,33.4662,"results/PearlMillet/summary_out",220,120,1.3,10.5,260,NA,NA,NA,-20,1
+"PearlMillet","Upper West","lit_R3","Pe_L3_UpperWest_00009",0.5844,0.383,317.8375,41.481,"results_lit/R3/PearlMillet/Upper_West/PearlMillet/summary_out",200,115,2.5,1.5,10,NA,NA,NA,-24,0.75
+"PearlMillet","Vallée du Bandama","lit_R3","Pe_L3_ValleduBanda_00001",0.3252,-0.058,521.1636,65.3105,"results_lit/R3/PearlMillet/Vall_e_du_Bandama/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,-30,1
+"PearlMillet","Volta","round1_inrange","Pe_05075",0.5527,0.8808,530.2967,117.9547,"results/PearlMillet/summary_out",200,120,0.5,1.5,10,NA,NA,NA,20,0.75
+"PearlMillet","Western","lit_R4","Pe_L4_Western_00001",0.4358,-0.1664,346.1244,76.0115,"results_lit/R4/PearlMillet/Western/PearlMillet/summary_out",220,157,1.3,10.5,10,NA,NA,NA,-30,0.75
+"PearlMillet","Woroba","lit_R3","Pe_L3_Woroba_00001",0.3495,0.1069,571.9473,77.9826,"results_lit/R3/PearlMillet/Woroba/PearlMillet/summary_out",325,115,0.5,1.66,60,NA,NA,NA,-30,0.75
+"PearlMillet","Yobe","lit_R3","Pe_L3_Yobe_00001",0.4551,0.1689,267.7316,34.4162,"results_lit/R3/PearlMillet/Yobe/PearlMillet/summary_out",200,115,0.5,1.5,10,NA,NA,NA,0,0.75
+"PearlMillet","Zamfara","round1_inrange","Pe_00701",0.4318,0.022,459.7999,49.0633,"results/PearlMillet/summary_out",180,326,0.5,0.61,160,NA,NA,NA,-30,1.25
+"PearlMillet","Zanzan","lit_R4","Pe_L4_Zanzan_00001",0.3584,0.1679,720.1817,97.6689,"results_lit/R4/PearlMillet/Zanzan/PearlMillet/summary_out",200,115,1.7,1.5,60,NA,NA,NA,-30,0.75
+"PearlMillet","Ziguinchor","round1_inrange","Pe_01163",0.2286,0.0808,1628.8371,258.5769,"results/PearlMillet/summary_out",240,120,2.1,11.5,660,NA,NA,NA,-20,0.75
+"PearlMillet","Zinder","lit_R3","Pe_L3_Zinder_00027",0.52,0.2879,117.0688,53.0386,"results_lit/R3/PearlMillet/Zinder/PearlMillet/summary_out",365,342,0.6,0.73,660,NA,NA,NA,30,0.75
+"PearlMillet","Zou","round1_inrange","Pe_05790",0.3895,0.7032,796.2201,168.2879,"results/PearlMillet/summary_out",400,120.8,2.5,12,460,NA,NA,NA,30,0.75

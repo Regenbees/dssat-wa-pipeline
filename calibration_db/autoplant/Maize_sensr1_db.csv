@@ -1,0 +1,759 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_level","fert_factor","fert_scale_pct","sow_offset","sow_label","density_pct","fert_abs_kg","rue_pct","harvest_dap","set_id","origin_run_id","mode","auto_plant","auto_ph2ol","auto_ph2ou","auto_ph2od","auto_pstmn","auto_pstmx","auto_window_half","win_shift"
+"S1F_00001","Maize","MZCER048","HWAM","existing_cultivar","PC0001","2500-2600 GDD",160,780,750,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,1,"Ma_00001","fixed","",20,100,5,10,40,10,0
+"S1F_00002","Maize","MZCER048","HWAM","existing_cultivar","PC0002","2600-2650 GDD",185,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,2,"Ma_00002","fixed","",20,100,5,10,40,10,0
+"S1F_00003","Maize","MZCER048","HWAM","existing_cultivar","PC0003","2650-2700 GDD",212,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,3,"Ma_00003","fixed","",20,100,5,10,40,10,0
+"S1F_00004","Maize","MZCER048","HWAM","existing_cultivar","PC0004","2700-2750 GDD",240,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,4,"Ma_00004","fixed","",20,100,5,10,40,10,0
+"S1F_00005","Maize","MZCER048","HWAM","existing_cultivar","PC0005","2750-2800 GDD",260,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,5,"Ma_00005","fixed","",20,100,5,10,40,10,0
+"S1F_00006","Maize","MZCER048","HWAM","existing_cultivar","990001","LONG SEASON",320,940,620,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,6,"Ma_00006","fixed","",20,100,5,10,40,10,0
+"S1F_00007","Maize","MZCER048","HWAM","existing_cultivar","990002","MEDIUM SEASON",200,800,700,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,7,"Ma_00007","fixed","",20,100,5,10,40,10,0
+"S1F_00008","Maize","MZCER048","HWAM","existing_cultivar","990003","SHORT SEASON",110,680,820.4,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,8,"Ma_00008","fixed","",20,100,5,10,40,10,0
+"S1F_00009","Maize","MZCER048","HWAM","existing_cultivar","990004","V.SHORT SEASON",5,680,820.4,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,9,"Ma_00009","fixed","",20,100,5,10,40,10,0
+"S1F_00010","Maize","MZCER048","HWAM","existing_cultivar","IB0001","CORNL281",110,685,907.9,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,10,"Ma_00010","fixed","",20,100,5,10,40,10,0
+"S1F_00011","Maize","MZCER048","HWAM","existing_cultivar","IB0002","CP170",120,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,11,"Ma_00011","fixed","",20,100,5,10,40,10,0
+"S1F_00012","Maize","MZCER048","HWAM","existing_cultivar","IB0003","LG11",125,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,12,"Ma_00012","fixed","",20,100,5,10,40,10,0
+"S1F_00013","Maize","MZCER048","HWAM","existing_cultivar","IB0005","PIO 3995",130,685,907.9,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,13,"Ma_00014","fixed","",20,100,5,10,40,10,0
+"S1F_00014","Maize","MZCER048","HWAM","existing_cultivar","IB0006","INRA",135,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,14,"Ma_00015","fixed","",20,100,5,10,40,10,0
+"S1F_00015","Maize","MZCER048","HWAM","existing_cultivar","IB0007","EDO",135,685,907.9,10.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,15,"Ma_00016","fixed","",20,100,5,10,40,10,0
+"S1F_00016","Maize","MZCER048","HWAM","existing_cultivar","IB0009","DEKALB XL71",140,685,907.9,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,16,"Ma_00018","fixed","",20,100,5,10,40,10,0
+"S1F_00017","Maize","MZCER048","HWAM","existing_cultivar","IB0010","F478 X W705A",140,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,17,"Ma_00019","fixed","",20,100,5,10,40,10,0
+"S1F_00018","Maize","MZCER048","HWAM","existing_cultivar","IB0011","DEKALBXL45",150,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,18,"Ma_00020","fixed","",20,100,5,10,40,10,0
+"S1F_00019","Maize","MZCER048","HWAM","existing_cultivar","IB0012","PIO 3382",160,950,845,8.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,19,"Ma_00021","fixed","",20,100,5,10,40,10,0
+"S1F_00020","Maize","MZCER048","HWAM","existing_cultivar","IB0013","B59*OH43",162,685,862.4,6.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,20,"Ma_00022","fixed","",20,100,5,10,40,10,0
+"S1F_00021","Maize","MZCER048","HWAM","existing_cultivar","IB0014","F16 X F19",165,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,21,"Ma_00023","fixed","",20,100,5,10,40,10,0
+"S1F_00022","Maize","MZCER048","HWAM","existing_cultivar","IB0015","WASHINGTON",165,715,825,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,22,"Ma_00024","fixed","",20,100,5,10,40,10,0
+"S1F_00023","Maize","MZCER048","HWAM","existing_cultivar","IB0016","B14XOH43",172,685,907.9,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,23,"Ma_00025","fixed","",20,100,5,10,40,10,0
+"S1F_00024","Maize","MZCER048","HWAM","existing_cultivar","IB0017","R1*(N32*B14)",172,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,24,"Ma_00026","fixed","",20,100,5,10,40,10,0
+"S1F_00025","Maize","MZCER048","HWAM","existing_cultivar","IB0018","B60*R71",172,685,781.4,7.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,25,"Ma_00027","fixed","",20,100,5,10,40,10,0
+"S1F_00026","Maize","MZCER048","HWAM","existing_cultivar","IB0021","Garst 8702",175,960,855.8,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,26,"Ma_00030","fixed","",20,100,5,10,40,10,0
+"S1F_00027","Maize","MZCER048","HWAM","existing_cultivar","IB0022","B14*C103",180,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,27,"Ma_00031","fixed","",20,100,5,10,40,10,0
+"S1F_00028","Maize","MZCER048","HWAM","existing_cultivar","IB0024","PIO 3720",180,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,28,"Ma_00033","fixed","",20,100,5,10,40,10,0
+"S1F_00029","Maize","MZCER048","HWAM","existing_cultivar","IB0025","WASH/GRAIN-1",185,775,836,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,29,"Ma_00034","fixed","",20,100,5,10,40,10,0
+"S1F_00030","Maize","MZCER048","HWAM","existing_cultivar","IB0026","A632 X W117",187,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,30,"Ma_00035","fixed","",20,100,5,10,40,10,0
+"S1F_00031","Maize","MZCER048","HWAM","existing_cultivar","IB0027","Garst 8750",190,930,891,6.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,31,"Ma_00036","fixed","",20,100,5,10,40,10,0
+"S1F_00032","Maize","MZCER048","HWAM","existing_cultivar","IB0028","TAINAN-11",200,670,803,6.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,32,"Ma_00037","fixed","",20,100,5,10,40,10,0
+"S1F_00033","Maize","MZCER048","HWAM","existing_cultivar","IB0029","PIO 3541",200,800,770,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,33,"Ma_00038","fixed","",20,100,5,10,40,10,0
+"S1F_00034","Maize","MZCER048","HWAM","existing_cultivar","IB0030","PIO 3707",200,800,649,6.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,34,"Ma_00039","fixed","",20,100,5,10,40,10,0
+"S1F_00035","Maize","MZCER048","HWAM","existing_cultivar","IB0031","PIO 3475*",200,800,797.5,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,35,"Ma_00040","fixed","",20,100,5,10,40,10,0
+"S1F_00036","Maize","MZCER048","HWAM","existing_cultivar","IB0032","PIO 3382*",200,800,715,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,36,"Ma_00041","fixed","",20,100,5,10,40,10,0
+"S1F_00037","Maize","MZCER048","HWAM","existing_cultivar","IB0033","PIO 3780",200,685,660,9.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,37,"Ma_00042","fixed","",20,100,5,10,40,10,0
+"S1F_00038","Maize","MZCER048","HWAM","existing_cultivar","IB0034","PIO 3780*",200,685,797.5,9.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,38,"Ma_00043","fixed","",20,100,5,10,40,10,0
+"S1F_00039","Maize","MZCER048","HWAM","existing_cultivar","IB0035","McCurdy 84aa",259,947.1,924.3,8.168,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,39,"Ma_00044","fixed","",20,100,5,10,40,10,0
+"S1F_00040","Maize","MZCER048","HWAM","existing_cultivar","IB0036","C281",202,685,907.9,5.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,40,"Ma_00045","fixed","",20,100,5,10,40,10,0
+"S1F_00041","Maize","MZCER048","HWAM","existing_cultivar","IB0037","SWEET CORN",210,625,907.5,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,41,"Ma_00046","fixed","",20,100,5,10,40,10,0
+"S1F_00042","Maize","MZCER048","HWAM","existing_cultivar","IB0038","Garst 8555",215,890,880,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,42,"Ma_00047","fixed","",20,100,5,10,40,10,0
+"S1F_00043","Maize","MZCER048","HWAM","existing_cultivar","IB0039","PIO 3901",215,600,616,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,43,"Ma_00048","fixed","",20,100,5,10,40,10,0
+"S1F_00044","Maize","MZCER048","HWAM","existing_cultivar","IB0040","B8*153R",218,760,632.5,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,44,"Ma_00049","fixed","",20,100,5,10,40,10,0
+"S1F_00045","Maize","MZCER048","HWAM","existing_cultivar","IB0041","Garst 8808",220,780,858,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,45,"Ma_00050","fixed","",20,100,5,10,40,10,0
+"S1F_00046","Maize","MZCER048","HWAM","existing_cultivar","IB0042","B73 X MO17",220,880,803,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,46,"Ma_00051","fixed","",20,100,5,10,40,10,0
+"S1F_00047","Maize","MZCER048","HWAM","existing_cultivar","IB0043","PIO 511A",220,685,709.5,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,47,"Ma_00052","fixed","",20,100,5,10,40,10,0
+"S1F_00048","Maize","MZCER048","HWAM","existing_cultivar","IB0044","W69A X F546",240,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,48,"Ma_00053","fixed","",20,100,5,10,40,10,0
+"S1F_00049","Maize","MZCER048","HWAM","existing_cultivar","IB0046","W64A X W117",245,685,907.9,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,49,"Ma_00055","fixed","",20,100,5,10,40,10,0
+"S1F_00050","Maize","MZCER048","HWAM","existing_cultivar","IB0047","PIO 3147",255,685,917.4,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,50,"Ma_00056","fixed","",20,100,5,10,40,10,0
+"S1F_00051","Maize","MZCER048","HWAM","existing_cultivar","IB0048","WF9*B37",260,710,907.9,6.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,51,"Ma_00057","fixed","",20,100,5,10,40,10,0
+"S1F_00052","Maize","MZCER048","HWAM","existing_cultivar","IB0049","NEB 611",260,720,907.5,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,52,"Ma_00058","fixed","",20,100,5,10,40,10,0
+"S1F_00053","Maize","MZCER048","HWAM","existing_cultivar","IB0050","PV82S",260,750,660,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,53,"Ma_00059","fixed","",20,100,5,10,40,10,0
+"S1F_00054","Maize","MZCER048","HWAM","existing_cultivar","IB0053","CESDA-28",260,669,858,7.1,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,54,"Ma_00062","fixed","",20,100,5,10,40,10,0
+"S1F_00055","Maize","MZCER048","HWAM","existing_cultivar","IB0054","B14*OH43",265,665,858,6.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,55,"Ma_00063","fixed","",20,100,5,10,40,10,0
+"S1F_00056","Maize","MZCER048","HWAM","existing_cultivar","IB0055","MCCURDY 6714",265,825,907.9,9.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,56,"Ma_00064","fixed","",20,100,5,10,40,10,0
+"S1F_00057","Maize","MZCER048","HWAM","existing_cultivar","IB0056","FM 6",276,867,677.6,10.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,57,"Ma_00065","fixed","",20,100,5,10,40,10,0
+"S1F_00058","Maize","MZCER048","HWAM","existing_cultivar","IB0057","TOCORON-3",276,867,660,8.12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,58,"Ma_00066","fixed","",20,100,5,10,40,10,0
+"S1F_00059","Maize","MZCER048","HWAM","existing_cultivar","IB0058","NC+59",280,750,907.5,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,59,"Ma_00067","fixed","",20,100,5,10,40,10,0
+"S1F_00060","Maize","MZCER048","HWAM","existing_cultivar","IB0059","H6",310,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,60,"Ma_00068","fixed","",20,100,5,10,40,10,0
+"S1F_00061","Maize","MZCER048","HWAM","existing_cultivar","IB0060","H610(UH)",314.4,944.4,648.9,6.362,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,61,"Ma_00069","fixed","",20,100,5,10,40,10,0
+"S1F_00062","Maize","MZCER048","HWAM","existing_cultivar","IB0061","PB 8",300,990,440,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,62,"Ma_00070","fixed","",20,100,5,10,40,10,0
+"S1F_00063","Maize","MZCER048","HWAM","existing_cultivar","IB0062","B56*C131A",318,700,885.5,6.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,63,"Ma_00071","fixed","",20,100,5,10,40,10,0
+"S1F_00064","Maize","MZCER048","HWAM","existing_cultivar","IB0063","PIO X 304C",342.4,944.5,756.6,5.497,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,64,"Ma_00072","fixed","",20,100,5,10,40,10,0
+"S1F_00065","Maize","MZCER048","HWAM","existing_cultivar","IB0064","H.OBREGON",360,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,65,"Ma_00073","fixed","",20,100,5,10,40,10,0
+"S1F_00066","Maize","MZCER048","HWAM","existing_cultivar","IB0065","SUWAN-1",380,780,825,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,66,"Ma_00074","fixed","",20,100,5,10,40,10,0
+"S1F_00067","Maize","MZCER048","HWAM","existing_cultivar","IB0066","PIO 3165",320,940,625,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,67,"Ma_00075","fixed","",20,100,5,10,40,10,0
+"S1F_00068","Maize","MZCER048","HWAM","existing_cultivar","IB0068","PIO 3475",200,750,907,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,68,"Ma_00077","fixed","",20,100,5,10,40,10,0
+"S1F_00069","Maize","MZCER048","HWAM","existing_cultivar","IB0168","PIO 3475 orig",220,850,907,9.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,69,"Ma_00078","fixed","",20,100,5,10,40,10,0
+"S1F_00070","Maize","MZCER048","HWAM","existing_cultivar","IB0069","PIO 3790",212.4,792.8,625,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,70,"Ma_00079","fixed","",20,100,5,10,40,10,0
+"S1F_00071","Maize","MZCER048","HWAM","existing_cultivar","IB0070","CARGILL 111S",303.4,996.9,329.3,9.301,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,71,"Ma_00080","fixed","",20,100,5,10,40,10,0
+"S1F_00072","Maize","MZCER048","HWAM","existing_cultivar","IB0071","PIO 31G98",165,680,820.4,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,72,"Ma_00081","fixed","",20,100,5,10,40,10,0
+"S1F_00073","Maize","MZCER048","HWAM","existing_cultivar","IB0089","GL 582",200,750,750,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,73,"Ma_00082","fixed","",20,100,5,10,40,10,0
+"S1F_00074","Maize","MZCER048","HWAM","existing_cultivar","IB0090","GL 482",240,990,907,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,74,"Ma_00083","fixed","",20,100,5,10,40,10,0
+"S1F_00075","Maize","MZCER048","HWAM","existing_cultivar","IB0091","GL 450",200,850,700,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,75,"Ma_00084","fixed","",20,100,5,10,40,10,0
+"S1F_00076","Maize","MZCER048","HWAM","existing_cultivar","IB0092","LAURENT 3733",200,680,725,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,76,"Ma_00085","fixed","",20,100,5,10,40,10,0
+"S1F_00077","Maize","MZCER048","HWAM","existing_cultivar","IB0093","GL 582 MOD KBS",180,750,750,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,77,"Ma_00086","fixed","",20,100,5,10,40,10,0
+"S1F_00078","Maize","MZCER048","HWAM","existing_cultivar","IB0099","AGETI76",325,625,580,7.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,78,"Ma_00087","fixed","",20,100,5,10,40,10,0
+"S1F_00079","Maize","MZCER048","HWAM","existing_cultivar","IB0100","PARTAP1",450,580,600,16.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,79,"Ma_00088","fixed","",20,100,5,10,40,10,0
+"S1F_00080","Maize","MZCER048","HWAM","existing_cultivar","IB1051","AS 740",215,850,700,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,80,"Ma_00089","fixed","",20,100,5,10,40,10,0
+"S1F_00081","Maize","MZCER048","HWAM","existing_cultivar","IB1052","DK 611",260,800,980,5.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,81,"Ma_00090","fixed","",20,100,5,10,40,10,0
+"S1F_00082","Maize","MZCER048","HWAM","existing_cultivar","IB1053","LH198XLH185",205,850,731,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,82,"Ma_00091","fixed","",20,100,5,10,40,10,0
+"S1F_00083","Maize","MZCER048","HWAM","existing_cultivar","IB0154","PIO 3192",215,990,660,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,83,"Ma_00092","fixed","",20,100,5,10,40,10,0
+"S1F_00084","Maize","MZCER048","HWAM","existing_cultivar","IB0155","DEA",165,476,442,5.35,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,84,"Ma_00093","fixed","",20,100,5,10,40,10,0
+"S1F_00085","Maize","MZCER048","HWAM","existing_cultivar","IB0171","AG9010",196,758,830,5.1,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,85,"Ma_00094","fixed","",20,100,5,10,40,10,0
+"S1F_00086","Maize","MZCER048","HWAM","existing_cultivar","IB0172","DAS CO32",220,747.8,1100,5.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,86,"Ma_00095","fixed","",20,100,5,10,40,10,0
+"S1F_00087","Maize","MZCER048","HWAM","existing_cultivar","IB0173","DKB 333B",250,842,920,4.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,87,"Ma_00096","fixed","",20,100,5,10,40,10,0
+"S1F_00088","Maize","MZCER048","HWAM","existing_cultivar","IB0174","EXCELER",210,770,1170,5.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,88,"Ma_00097","fixed","",20,100,5,10,40,10,0
+"S1F_00089","Maize","MZCER048","HWAM","existing_cultivar","IB0185","JACKSON HYBRI",200,950,980,7.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,89,"Ma_00098","fixed","",20,100,5,10,40,10,0
+"S1F_00090","Maize","MZCER048","HWAM","existing_cultivar","IB1065","PIO 33Y09",245,905,780,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,90,"Ma_00099","fixed","",20,100,5,10,40,10,0
+"S1F_00091","Maize","MZCER048","HWAM","existing_cultivar","IB1066","PIO 3489",225,895,875,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,91,"Ma_00100","fixed","",20,100,5,10,40,10,0
+"S1F_00092","Maize","MZCER048","HWAM","existing_cultivar","IB1067","PIO 3394",240,900,820,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,92,"Ma_00101","fixed","",20,100,5,10,40,10,0
+"S1F_00093","Maize","MZCER048","HWAM","existing_cultivar","IB1069","PIO 3563",216,830,860,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,93,"Ma_00102","fixed","",20,100,5,10,40,10,0
+"S1F_00094","Maize","MZCER048","HWAM","existing_cultivar","IB1072","DEKALB 485",215,785,750,8.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,94,"Ma_00103","fixed","",20,100,5,10,40,10,0
+"S1F_00095","Maize","MZCER048","HWAM","existing_cultivar","IB1068","DEKALB 521",215,795,890,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,95,"Ma_00104","fixed","",20,100,5,10,40,10,0
+"S1F_00096","Maize","MZCER048","HWAM","existing_cultivar","IB1168","DEKALB 591",225,895,880,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,96,"Ma_00105","fixed","",20,100,5,10,40,10,0
+"S1F_00097","Maize","MZCER048","HWAM","existing_cultivar","LL0499","C/LOL 499",182,650,750,8.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,97,"Ma_00106","fixed","",20,100,5,10,40,10,0
+"S1F_00098","Maize","MZCER048","HWAM","existing_cultivar","LL0564","C/LOL 564",210,670,880,11.25,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,98,"Ma_00107","fixed","",20,100,5,10,40,10,0
+"S1F_00099","Maize","MZCER048","HWAM","existing_cultivar","LL0581","C/LOL 581",200,668,850,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,99,"Ma_00108","fixed","",20,100,5,10,40,10,0
+"S1F_00100","Maize","MZCER048","HWAM","existing_cultivar","LL0599","C/LOL 599",200,670,850,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,100,"Ma_00109","fixed","",20,100,5,10,40,10,0
+"S1F_00101","Maize","MZCER048","HWAM","existing_cultivar","LL0542","C/LOL 542",185,700,835,8.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,101,"Ma_00110","fixed","",20,100,5,10,40,10,0
+"S1F_00102","Maize","MZCER048","HWAM","existing_cultivar","LL0661","C/LOL 661",200,670,850,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,102,"Ma_00111","fixed","",20,100,5,10,40,10,0
+"S1F_00103","Maize","MZCER048","HWAM","existing_cultivar","LL0674","C/LOL 674",200,670,800,8.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,103,"Ma_00112","fixed","",20,100,5,10,40,10,0
+"S1F_00104","Maize","MZCER048","HWAM","existing_cultivar","ZA0001","Prisma (FAO 700)",280,850,750,6.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,104,"Ma_00113","fixed","",20,100,5,10,40,10,0
+"S1F_00105","Maize","MZCER048","HWAM","existing_cultivar","ZA0002","Prisma GC Avg",280,789,700,6.05,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,105,"Ma_00114","fixed","",20,100,5,10,40,10,0
+"S1F_00106","Maize","MZCER048","HWAM","existing_cultivar","IF0001","OBA SUPER 2",270,780,840,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,106,"Ma_00115","fixed","",20,100,5,10,40,10,0
+"S1F_00107","Maize","MZCER048","HWAM","existing_cultivar","IF0002","EV8728-SR",265,800,900,7.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,107,"Ma_00116","fixed","",20,100,5,10,40,10,0
+"S1F_00108","Maize","MZCER048","HWAM","existing_cultivar","IF0003","Mokwa 87TZPB-SR",305,765,810,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,108,"Ma_00117","fixed","",20,100,5,10,40,10,0
+"S1F_00109","Maize","MZCER048","HWAM","existing_cultivar","IF0004","SPL (semi-prol)",270,740,920,7.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,109,"Ma_00118","fixed","",20,100,5,10,40,10,0
+"S1F_00110","Maize","MZCER048","HWAM","existing_cultivar","IF0005","TZB-SR (open p)",290,775,990,6.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,110,"Ma_00119","fixed","",20,100,5,10,40,10,0
+"S1F_00111","Maize","MZCER048","HWAM","existing_cultivar","IF0006","EV 8449-SR",385,860,700,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,111,"Ma_00120","fixed","",20,100,5,10,40,10,0
+"S1F_00112","Maize","MZCER048","HWAM","existing_cultivar","IF0007","EV 8449-SRx",385,860,945.4,7.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,112,"Ma_00121","fixed","",20,100,5,10,40,10,0
+"S1F_00113","Maize","MZCER048","HWAM","existing_cultivar","IF0008","AG-KADUNA",220,780,845,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,113,"Ma_00122","fixed","",20,100,5,10,40,10,0
+"S1F_00114","Maize","MZCER048","HWAM","existing_cultivar","IF0009","OBA S2 Benin",170,760,800,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,114,"Ma_00123","fixed","",20,100,5,10,40,10,0
+"S1F_00115","Maize","MZCER048","HWAM","existing_cultivar","IF0010","EV-8449_TG",260,630,900,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,115,"Ma_00124","fixed","",20,100,5,10,40,10,0
+"S1F_00116","Maize","MZCER048","HWAM","existing_cultivar","IF0011","EV-8443_TG",300,850,850,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,116,"Ma_00125","fixed","",20,100,5,10,40,10,0
+"S1F_00117","Maize","MZCER048","HWAM","existing_cultivar","AC0001","TOHONO O'odham",200,610,248,9.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,117,"Ma_00126","fixed","",20,100,5,10,40,10,0
+"S1F_00118","Maize","MZCER048","HWAM","existing_cultivar","VI0001","LVN 10",350,980,760,9.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,118,"Ma_00127","fixed","",20,100,5,10,40,10,0
+"S1F_00119","Maize","MZCER048","HWAM","existing_cultivar","IM0001","SOTUBAKA",300,930,500,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,119,"Ma_00128","fixed","",20,100,5,10,40,10,0
+"S1F_00120","Maize","MZCER048","HWAM","existing_cultivar","IM0002","NIELENI",232,688,540,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,120,"Ma_00129","fixed","",20,100,5,10,40,10,0
+"S1F_00121","Maize","MZCER048","HWAM","existing_cultivar","IM0003","APPOLO",216,530,455,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,121,"Ma_00130","fixed","",20,100,5,10,40,10,0
+"S1F_00122","Maize","MZCER048","HWAM","existing_cultivar","IF0018","TZE C0MP4C2",210,660,850,9.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,122,"Ma_00131","fixed","",20,100,5,10,40,10,0
+"S1F_00123","Maize","MZCER048","HWAM","existing_cultivar","IF0019","TZESRW X GUA 314",170,660,780,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,123,"Ma_00132","fixed","",20,100,5,10,40,10,0
+"S1F_00124","Maize","MZCER048","HWAM","existing_cultivar","IF0020","AB-11-TG",250,620,920,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,124,"Ma_00133","fixed","",20,100,5,10,40,10,0
+"S1F_00125","Maize","MZCER048","HWAM","existing_cultivar","IF0021","TZEEY-SRBC5",130,600,850,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,125,"Ma_00134","fixed","",20,100,5,10,40,10,0
+"S1F_00126","Maize","MZCER048","HWAM","existing_cultivar","IF0022","IKENNE",280,630,900,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,126,"Ma_00135","fixed","",20,100,5,10,40,10,0
+"S1F_00127","Maize","MZCER048","HWAM","existing_cultivar","IB0067","TEST",130,720,380,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,127,"Ma_00136","fixed","",20,100,5,10,40,10,0
+"S1F_00128","Maize","MZCER048","HWAM","existing_cultivar","EM0001","H512",130,720,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,128,"Ma_00138","fixed","",20,100,5,10,40,10,0
+"S1F_00129","Maize","MZCER048","HWAM","existing_cultivar","KY0001","H622",358.5,616.1,550,7.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,129,"Ma_00139","fixed","",20,100,5,10,40,10,0
+"S1F_00130","Maize","MZCER048","HWAM","existing_cultivar","KY0002","H511",317.6,530.4,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,130,"Ma_00140","fixed","",20,100,5,10,40,10,0
+"S1F_00131","Maize","MZCER048","HWAM","existing_cultivar","KY0003","CCOMP",366.2,611.3,600,6.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,131,"Ma_00141","fixed","",20,100,5,10,40,10,0
+"S1F_00132","Maize","MZCER048","HWAM","existing_cultivar","KY0004","MAKUCOMP",183.6,611,380,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,132,"Ma_00142","fixed","",20,100,5,10,40,10,0
+"S1F_00133","Maize","MZCER048","HWAM","existing_cultivar","KY0005","H625",341.1,612,700,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,133,"Ma_00143","fixed","",20,100,5,10,40,10,0
+"S1F_00134","Maize","MZCER048","HWAM","existing_cultivar","KY0006","KCB",125,500.3,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,134,"Ma_00144","fixed","",20,100,5,10,40,10,0
+"S1F_00135","Maize","MZCER048","HWAM","existing_cultivar","KY0007","PWANI",182.4,616,720,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,135,"Ma_00145","fixed","",20,100,5,10,40,10,0
+"S1F_00136","Maize","MZCER048","HWAM","existing_cultivar","KY0008","H613",182.4,616,825,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,136,"Ma_00146","fixed","",20,100,5,10,40,10,0
+"S1F_00137","Maize","MZCER048","HWAM","existing_cultivar","KY0009","CUZCO",182.4,616,380,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,137,"Ma_00147","fixed","",20,100,5,10,40,10,0
+"S1F_00138","Maize","MZCER048","HWAM","existing_cultivar","KY0010","H512",332.9,601.6,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,138,"Ma_00148","fixed","",20,100,5,10,40,10,0
+"S1F_00139","Maize","MZCER048","HWAM","existing_cultivar","KY0011","H614",396.9,623.6,825,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,139,"Ma_00149","fixed","",20,100,5,10,40,10,0
+"S1F_00140","Maize","MZCER048","HWAM","existing_cultivar","KY0012","H5012",351.7,859,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,140,"Ma_00150","fixed","",20,100,5,10,40,10,0
+"S1F_00141","Maize","MZCER048","HWAM","existing_cultivar","KY0013","H626",458,429,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,141,"Ma_00151","fixed","",20,100,5,10,40,10,0
+"S1F_00142","Maize","MZCER048","HWAM","existing_cultivar","KY0014","KATUMANICOMPI",238.6,654,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,142,"Ma_00152","fixed","",20,100,5,10,40,10,0
+"S1F_00143","Maize","MZCER048","HWAM","existing_cultivar","KY0015","PH 1",234.5,429,720,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,143,"Ma_00153","fixed","",20,100,5,10,40,10,0
+"S1F_00144","Maize","MZCER048","HWAM","existing_cultivar","KY0016","HAC",245,825,750,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,144,"Ma_00154","fixed","",20,100,5,10,40,10,0
+"S1F_00145","Maize","MZCER048","HWAM","existing_cultivar","KY0017","H612",130,390,825,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,145,"Ma_00155","fixed","",20,100,5,10,40,10,0
+"S1F_00146","Maize","MZCER048","HWAM","existing_cultivar","KY0018","KATUMANICOMP-II",125,660,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,146,"Ma_00156","fixed","",20,100,5,10,40,10,0
+"S1F_00147","Maize","MZCER048","HWAM","existing_cultivar","GH0010","OBATANPA",280,750,540,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,147,"Ma_00157","fixed","",20,100,5,10,40,10,0
+"S1F_00148","Maize","MZCER048","HWAM","existing_cultivar","GF0001","Base Garst808-wh403",250,730,800,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,148,"Ma_00158","fixed","",20,100,5,10,40,10,0
+"S1F_00149","Maize","MZCER048","HWAM","existing_cultivar","GF0101","Baseline 10%shorter",215,650,800,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,149,"Ma_00159","fixed","",20,100,5,10,40,10,0
+"S1F_00150","Maize","MZCER048","HWAM","existing_cultivar","GF0201","Baseline 10%longer",285,810,800,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,150,"Ma_00160","fixed","",20,100,5,10,40,10,0
+"S1F_00151","Maize","MZCER048","HWAM","existing_cultivar","GF0301","Yield norm cycle",250,730,840,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,151,"Ma_00161","fixed","",20,100,5,10,40,10,0
+"S1F_00152","Maize","MZCER048","HWAM","existing_cultivar","GF0401","Yield 10%shorter",215,650,840,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,152,"Ma_00162","fixed","",20,100,5,10,40,10,0
+"S1F_00153","Maize","MZCER048","HWAM","existing_cultivar","GF0501","Yield 10%longer",285,810,840,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,153,"Ma_00163","fixed","",20,100,5,10,40,10,0
+"S1F_00154","Maize","MZCER048","HWAM","existing_cultivar","CYMA01","wh403",265,685,760,7.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,154,"Ma_00164","fixed","",20,100,5,10,40,10,0
+"S1F_00155","Maize","MZCER048","HWAM","existing_cultivar","EBSL06","BRS1030-SL2009",263.8,1034,700,5.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,155,"Ma_00165","fixed","",20,100,5,10,40,10,0
+"S1F_00156","Maize","MZCER048","HWAM","existing_cultivar","IB0200","32P55",215,650,740,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,156,"Ma_00166","fixed","",20,100,5,10,40,10,0
+"S1F_00157","Maize","MZCER048","HWAM","literature_cultivar","LIT001","SAMMAZ-15",274.3,840.5,816.3,6.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,157,"Ma_00167","fixed","",20,100,5,10,40,10,0
+"S1F_00158","Maize","MZCER048","HWAM","literature_cultivar","LIT002","SAMMAZ-16",253.3,794.9,743.3,6.25,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,158,"Ma_00168","fixed","",20,100,5,10,40,10,0
+"S1F_00159","Maize","MZCER048","HWAM","literature_cultivar","LIT003","Brico",176.1,780.5,689.1,6.46,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,159,"Ma_00169","fixed","",20,100,5,10,40,10,0
+"S1F_00160","Maize","MZCER048","HWAM","literature_cultivar","LIT004","2014TZEY",215.2,832.3,736,6.18,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,160,"Ma_00170","fixed","",20,100,5,10,40,10,0
+"S1F_00161","Maize","MZCER048","HWAM","literature_cultivar","LIT005","TZEEY-SRBC5",250,720,850,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,161,"Ma_00171","fixed","",20,100,5,10,40,10,0
+"S1F_00162","Maize","MZCER048","HWAM","literature_cultivar","LIT006","Obatanpa",280,837,540,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,162,"Ma_00172","fixed","",20,100,5,10,40,10,0
+"S1F_00163","Maize","MZCER048","HWAM","literature_cultivar","LIT007","Obatanpa",210,600,520,9.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,163,"Ma_00173","fixed","",20,100,5,10,40,10,0
+"S1F_00164","Maize","MZCER048","HWAM","literature_cultivar","LIT008","Obatanpa",280,750,591,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,164,"Ma_00174","fixed","",20,100,5,10,40,10,0
+"S1F_00165","Maize","MZCER048","HWAM","literature_cultivar","LIT009","Pioneer",260,900,900,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,165,"Ma_00175","fixed","",20,100,5,10,40,10,0
+"S1F_00166","Maize","MZCER048","HWAM","grid_sample","GRD0001","grid-combination sample 1",225,780,938,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,166,"Ma_00176","fixed","",20,100,5,10,40,10,0
+"S1F_00167","Maize","MZCER048","HWAM","grid_sample","GRD0002","grid-combination sample 2",145,860,428,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,167,"Ma_00177","fixed","",20,100,5,10,40,10,0
+"S1F_00168","Maize","MZCER048","HWAM","grid_sample","GRD0003","grid-combination sample 3",65,800,398,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,168,"Ma_00178","fixed","",20,100,5,10,40,10,0
+"S1F_00169","Maize","MZCER048","HWAM","grid_sample","GRD0004","grid-combination sample 4",405,740,518,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,169,"Ma_00179","fixed","",20,100,5,10,40,10,0
+"S1F_00170","Maize","MZCER048","HWAM","grid_sample","GRD0005","grid-combination sample 5",25,760,638,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,170,"Ma_00180","fixed","",20,100,5,10,40,10,0
+"S1F_00171","Maize","MZCER048","HWAM","grid_sample","GRD0006","grid-combination sample 6",85,880,668,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,171,"Ma_00181","fixed","",20,100,5,10,40,10,0
+"S1F_00172","Maize","MZCER048","HWAM","grid_sample","GRD0007","grid-combination sample 7",245,900,698,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,172,"Ma_00182","fixed","",20,100,5,10,40,10,0
+"S1F_00173","Maize","MZCER048","HWAM","grid_sample","GRD0008","grid-combination sample 8",125,800,398,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,173,"Ma_00183","fixed","",20,100,5,10,40,10,0
+"S1F_00174","Maize","MZCER048","HWAM","grid_sample","GRD0009","grid-combination sample 9",125,600,728,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,174,"Ma_00184","fixed","",20,100,5,10,40,10,0
+"S1F_00175","Maize","MZCER048","HWAM","grid_sample","GRD0010","grid-combination sample 10",25,900,278,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,175,"Ma_00185","fixed","",20,100,5,10,40,10,0
+"S1F_00176","Maize","MZCER048","HWAM","grid_sample","GRD0011","grid-combination sample 11",425,760,698,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,176,"Ma_00186","fixed","",20,100,5,10,40,10,0
+"S1F_00177","Maize","MZCER048","HWAM","grid_sample","GRD0012","grid-combination sample 12",125,800,788,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,177,"Ma_00187","fixed","",20,100,5,10,40,10,0
+"S1F_00178","Maize","MZCER048","HWAM","grid_sample","GRD0013","grid-combination sample 13",265,840,548,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,178,"Ma_00188","fixed","",20,100,5,10,40,10,0
+"S1F_00179","Maize","MZCER048","HWAM","grid_sample","GRD0014","grid-combination sample 14",165,780,458,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,179,"Ma_00189","fixed","",20,100,5,10,40,10,0
+"S1F_00180","Maize","MZCER048","HWAM","grid_sample","GRD0015","grid-combination sample 15",445,600,368,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,180,"Ma_00190","fixed","",20,100,5,10,40,10,0
+"S1F_00181","Maize","MZCER048","HWAM","grid_sample","GRD0016","grid-combination sample 16",5,660,608,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,181,"Ma_00191","fixed","",20,100,5,10,40,10,0
+"S1F_00182","Maize","MZCER048","HWAM","grid_sample","GRD0017","grid-combination sample 17",385,900,548,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,182,"Ma_00192","fixed","",20,100,5,10,40,10,0
+"S1F_00183","Maize","MZCER048","HWAM","grid_sample","GRD0018","grid-combination sample 18",365,760,758,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,183,"Ma_00193","fixed","",20,100,5,10,40,10,0
+"S1F_00184","Maize","MZCER048","HWAM","grid_sample","GRD0019","grid-combination sample 19",245,940,698,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,184,"Ma_00194","fixed","",20,100,5,10,40,10,0
+"S1F_00185","Maize","MZCER048","HWAM","grid_sample","GRD0020","grid-combination sample 20",425,700,578,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,185,"Ma_00195","fixed","",20,100,5,10,40,10,0
+"S1F_00186","Maize","MZCER048","HWAM","grid_sample","GRD0021","grid-combination sample 21",145,620,878,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,186,"Ma_00196","fixed","",20,100,5,10,40,10,0
+"S1F_00187","Maize","MZCER048","HWAM","grid_sample","GRD0022","grid-combination sample 22",265,960,728,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,187,"Ma_00197","fixed","",20,100,5,10,40,10,0
+"S1F_00188","Maize","MZCER048","HWAM","grid_sample","GRD0023","grid-combination sample 23",65,620,548,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,188,"Ma_00198","fixed","",20,100,5,10,40,10,0
+"S1F_00189","Maize","MZCER048","HWAM","grid_sample","GRD0024","grid-combination sample 24",45,680,608,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,189,"Ma_00199","fixed","",20,100,5,10,40,10,0
+"S1F_00190","Maize","MZCER048","HWAM","grid_sample","GRD0025","grid-combination sample 25",265,800,728,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,190,"Ma_00200","fixed","",20,100,5,10,40,10,0
+"S1F_00191","Maize","MZCER048","HWAM","grid_sample","GRD0026","grid-combination sample 26",5,880,548,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,191,"Ma_00201","fixed","",20,100,5,10,40,10,0
+"S1F_00192","Maize","MZCER048","HWAM","grid_sample","GRD0027","grid-combination sample 27",265,680,848,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,192,"Ma_00202","fixed","",20,100,5,10,40,10,0
+"S1F_00193","Maize","MZCER048","HWAM","grid_sample","GRD0028","grid-combination sample 28",145,820,308,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,193,"Ma_00203","fixed","",20,100,5,10,40,10,0
+"S1F_00194","Maize","MZCER048","HWAM","grid_sample","GRD0029","grid-combination sample 29",185,900,458,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,194,"Ma_00204","fixed","",20,100,5,10,40,10,0
+"S1F_00195","Maize","MZCER048","HWAM","grid_sample","GRD0030","grid-combination sample 30",385,920,548,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,195,"Ma_00205","fixed","",20,100,5,10,40,10,0
+"S1F_00196","Maize","MZCER048","HWAM","grid_sample","GRD0031","grid-combination sample 31",385,820,278,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,196,"Ma_00206","fixed","",20,100,5,10,40,10,0
+"S1F_00197","Maize","MZCER048","HWAM","grid_sample","GRD0032","grid-combination sample 32",65,900,758,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,197,"Ma_00207","fixed","",20,100,5,10,40,10,0
+"S1F_00198","Maize","MZCER048","HWAM","grid_sample","GRD0033","grid-combination sample 33",125,680,668,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,198,"Ma_00208","fixed","",20,100,5,10,40,10,0
+"S1F_00199","Maize","MZCER048","HWAM","grid_sample","GRD0034","grid-combination sample 34",365,580,248,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,199,"Ma_00209","fixed","",20,100,5,10,40,10,0
+"S1F_00200","Maize","MZCER048","HWAM","grid_sample","GRD0035","grid-combination sample 35",85,880,848,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,200,"Ma_00210","fixed","",20,100,5,10,40,10,0
+"S1F_00201","Maize","MZCER048","HWAM","grid_sample","GRD0036","grid-combination sample 36",345,880,728,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,201,"Ma_00211","fixed","",20,100,5,10,40,10,0
+"S1F_00202","Maize","MZCER048","HWAM","grid_sample","GRD0037","grid-combination sample 37",325,640,518,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,202,"Ma_00212","fixed","",20,100,5,10,40,10,0
+"S1F_00203","Maize","MZCER048","HWAM","grid_sample","GRD0038","grid-combination sample 38",265,960,578,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,203,"Ma_00213","fixed","",20,100,5,10,40,10,0
+"S1F_00204","Maize","MZCER048","HWAM","grid_sample","GRD0039","grid-combination sample 39",125,600,338,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,204,"Ma_00214","fixed","",20,100,5,10,40,10,0
+"S1F_00205","Maize","MZCER048","HWAM","grid_sample","GRD0040","grid-combination sample 40",65,700,818,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,205,"Ma_00215","fixed","",20,100,5,10,40,10,0
+"S1F_00206","Maize","MZCER048","HWAM","grid_sample","GRD0041","grid-combination sample 41",25,980,308,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,206,"Ma_00216","fixed","",20,100,5,10,40,10,0
+"S1F_00207","Maize","MZCER048","HWAM","grid_sample","GRD0042","grid-combination sample 42",365,580,818,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,207,"Ma_00217","fixed","",20,100,5,10,40,10,0
+"S1F_00208","Maize","MZCER048","HWAM","grid_sample","GRD0043","grid-combination sample 43",445,700,788,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,208,"Ma_00218","fixed","",20,100,5,10,40,10,0
+"S1F_00209","Maize","MZCER048","HWAM","grid_sample","GRD0044","grid-combination sample 44",105,880,938,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,209,"Ma_00219","fixed","",20,100,5,10,40,10,0
+"S1F_00210","Maize","MZCER048","HWAM","grid_sample","GRD0045","grid-combination sample 45",125,700,548,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,210,"Ma_00220","fixed","",20,100,5,10,40,10,0
+"S1F_00211","Maize","MZCER048","HWAM","grid_sample","GRD0046","grid-combination sample 46",185,940,398,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,211,"Ma_00221","fixed","",20,100,5,10,40,10,0
+"S1F_00212","Maize","MZCER048","HWAM","grid_sample","GRD0047","grid-combination sample 47",285,900,938,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,212,"Ma_00222","fixed","",20,100,5,10,40,10,0
+"S1F_00213","Maize","MZCER048","HWAM","grid_sample","GRD0048","grid-combination sample 48",105,860,368,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,213,"Ma_00223","fixed","",20,100,5,10,40,10,0
+"S1F_00214","Maize","MZCER048","HWAM","grid_sample","GRD0049","grid-combination sample 49",425,580,938,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,214,"Ma_00224","fixed","",20,100,5,10,40,10,0
+"S1F_00215","Maize","MZCER048","HWAM","grid_sample","GRD0050","grid-combination sample 50",385,900,668,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,215,"Ma_00225","fixed","",20,100,5,10,40,10,0
+"S1F_00216","Maize","MZCER048","HWAM","grid_sample","GRD0051","grid-combination sample 51",325,600,668,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,216,"Ma_00226","fixed","",20,100,5,10,40,10,0
+"S1F_00217","Maize","MZCER048","HWAM","grid_sample","GRD0052","grid-combination sample 52",245,940,338,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,217,"Ma_00227","fixed","",20,100,5,10,40,10,0
+"S1F_00218","Maize","MZCER048","HWAM","grid_sample","GRD0053","grid-combination sample 53",405,960,458,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,218,"Ma_00228","fixed","",20,100,5,10,40,10,0
+"S1F_00219","Maize","MZCER048","HWAM","grid_sample","GRD0054","grid-combination sample 54",105,940,818,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,219,"Ma_00229","fixed","",20,100,5,10,40,10,0
+"S1F_00220","Maize","MZCER048","HWAM","grid_sample","GRD0055","grid-combination sample 55",145,740,908,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,220,"Ma_00230","fixed","",20,100,5,10,40,10,0
+"S1F_00221","Maize","MZCER048","HWAM","grid_sample","GRD0056","grid-combination sample 56",225,820,728,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,221,"Ma_00231","fixed","",20,100,5,10,40,10,0
+"S1F_00222","Maize","MZCER048","HWAM","grid_sample","GRD0057","grid-combination sample 57",385,580,728,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,222,"Ma_00232","fixed","",20,100,5,10,40,10,0
+"S1F_00223","Maize","MZCER048","HWAM","grid_sample","GRD0058","grid-combination sample 58",125,820,368,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,223,"Ma_00233","fixed","",20,100,5,10,40,10,0
+"S1F_00224","Maize","MZCER048","HWAM","grid_sample","GRD0059","grid-combination sample 59",305,720,698,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,224,"Ma_00234","fixed","",20,100,5,10,40,10,0
+"S1F_00225","Maize","MZCER048","HWAM","grid_sample","GRD0060","grid-combination sample 60",5,800,728,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,225,"Ma_00235","fixed","",20,100,5,10,40,10,0
+"S1F_00226","Maize","MZCER048","HWAM","grid_sample","GRD0061","grid-combination sample 61",125,700,548,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,226,"Ma_00236","fixed","",20,100,5,10,40,10,0
+"S1F_00227","Maize","MZCER048","HWAM","grid_sample","GRD0062","grid-combination sample 62",205,920,638,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,227,"Ma_00237","fixed","",20,100,5,10,40,10,0
+"S1F_00228","Maize","MZCER048","HWAM","grid_sample","GRD0063","grid-combination sample 63",85,620,428,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,228,"Ma_00238","fixed","",20,100,5,10,40,10,0
+"S1F_00229","Maize","MZCER048","HWAM","grid_sample","GRD0064","grid-combination sample 64",405,960,398,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,229,"Ma_00239","fixed","",20,100,5,10,40,10,0
+"S1F_00230","Maize","MZCER048","HWAM","grid_sample","GRD0065","grid-combination sample 65",225,680,728,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,230,"Ma_00240","fixed","",20,100,5,10,40,10,0
+"S1F_00231","Maize","MZCER048","HWAM","grid_sample","GRD0066","grid-combination sample 66",425,920,308,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,231,"Ma_00241","fixed","",20,100,5,10,40,10,0
+"S1F_00232","Maize","MZCER048","HWAM","grid_sample","GRD0067","grid-combination sample 67",165,960,278,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,232,"Ma_00242","fixed","",20,100,5,10,40,10,0
+"S1F_00233","Maize","MZCER048","HWAM","grid_sample","GRD0068","grid-combination sample 68",185,660,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,233,"Ma_00243","fixed","",20,100,5,10,40,10,0
+"S1F_00234","Maize","MZCER048","HWAM","grid_sample","GRD0069","grid-combination sample 69",45,660,818,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,234,"Ma_00244","fixed","",20,100,5,10,40,10,0
+"S1F_00235","Maize","MZCER048","HWAM","grid_sample","GRD0070","grid-combination sample 70",45,660,638,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,235,"Ma_00245","fixed","",20,100,5,10,40,10,0
+"S1F_00236","Maize","MZCER048","HWAM","grid_sample","GRD0071","grid-combination sample 71",165,960,668,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,236,"Ma_00246","fixed","",20,100,5,10,40,10,0
+"S1F_00237","Maize","MZCER048","HWAM","grid_sample","GRD0072","grid-combination sample 72",405,580,848,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,237,"Ma_00247","fixed","",20,100,5,10,40,10,0
+"S1F_00238","Maize","MZCER048","HWAM","grid_sample","GRD0073","grid-combination sample 73",245,620,638,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,238,"Ma_00248","fixed","",20,100,5,10,40,10,0
+"S1F_00239","Maize","MZCER048","HWAM","grid_sample","GRD0074","grid-combination sample 74",325,960,638,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,239,"Ma_00249","fixed","",20,100,5,10,40,10,0
+"S1F_00240","Maize","MZCER048","HWAM","grid_sample","GRD0075","grid-combination sample 75",405,700,668,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,240,"Ma_00250","fixed","",20,100,5,10,40,10,0
+"S1F_00241","Maize","MZCER048","HWAM","grid_sample","GRD0076","grid-combination sample 76",185,900,848,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,241,"Ma_00251","fixed","",20,100,5,10,40,10,0
+"S1F_00242","Maize","MZCER048","HWAM","grid_sample","GRD0077","grid-combination sample 77",85,960,698,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,242,"Ma_00252","fixed","",20,100,5,10,40,10,0
+"S1F_00243","Maize","MZCER048","HWAM","grid_sample","GRD0078","grid-combination sample 78",85,840,428,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,243,"Ma_00253","fixed","",20,100,5,10,40,10,0
+"S1F_00244","Maize","MZCER048","HWAM","grid_sample","GRD0079","grid-combination sample 79",185,720,248,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,244,"Ma_00254","fixed","",20,100,5,10,40,10,0
+"S1F_00245","Maize","MZCER048","HWAM","grid_sample","GRD0080","grid-combination sample 80",65,980,878,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,245,"Ma_00255","fixed","",20,100,5,10,40,10,0
+"S1F_00246","Maize","MZCER048","HWAM","grid_sample","GRD0081","grid-combination sample 81",245,900,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,246,"Ma_00256","fixed","",20,100,5,10,40,10,0
+"S1F_00247","Maize","MZCER048","HWAM","grid_sample","GRD0082","grid-combination sample 82",305,600,608,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,247,"Ma_00257","fixed","",20,100,5,10,40,10,0
+"S1F_00248","Maize","MZCER048","HWAM","grid_sample","GRD0083","grid-combination sample 83",85,600,968,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,248,"Ma_00258","fixed","",20,100,5,10,40,10,0
+"S1F_00249","Maize","MZCER048","HWAM","grid_sample","GRD0084","grid-combination sample 84",125,880,338,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,249,"Ma_00259","fixed","",20,100,5,10,40,10,0
+"S1F_00250","Maize","MZCER048","HWAM","grid_sample","GRD0085","grid-combination sample 85",105,600,608,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,250,"Ma_00260","fixed","",20,100,5,10,40,10,0
+"S1F_00251","Maize","MZCER048","HWAM","grid_sample","GRD0086","grid-combination sample 86",265,820,938,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,251,"Ma_00261","fixed","",20,100,5,10,40,10,0
+"S1F_00252","Maize","MZCER048","HWAM","grid_sample","GRD0087","grid-combination sample 87",25,800,518,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,252,"Ma_00262","fixed","",20,100,5,10,40,10,0
+"S1F_00253","Maize","MZCER048","HWAM","grid_sample","GRD0088","grid-combination sample 88",305,660,698,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,253,"Ma_00263","fixed","",20,100,5,10,40,10,0
+"S1F_00254","Maize","MZCER048","HWAM","grid_sample","GRD0089","grid-combination sample 89",365,880,908,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,254,"Ma_00264","fixed","",20,100,5,10,40,10,0
+"S1F_00255","Maize","MZCER048","HWAM","grid_sample","GRD0090","grid-combination sample 90",25,680,638,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,255,"Ma_00265","fixed","",20,100,5,10,40,10,0
+"S1F_00256","Maize","MZCER048","HWAM","grid_sample","GRD0091","grid-combination sample 91",65,960,698,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,256,"Ma_00266","fixed","",20,100,5,10,40,10,0
+"S1F_00257","Maize","MZCER048","HWAM","grid_sample","GRD0092","grid-combination sample 92",325,980,458,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,257,"Ma_00267","fixed","",20,100,5,10,40,10,0
+"S1F_00258","Maize","MZCER048","HWAM","grid_sample","GRD0093","grid-combination sample 93",45,840,548,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,258,"Ma_00268","fixed","",20,100,5,10,40,10,0
+"S1F_00259","Maize","MZCER048","HWAM","grid_sample","GRD0094","grid-combination sample 94",145,860,518,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,259,"Ma_00269","fixed","",20,100,5,10,40,10,0
+"S1F_00260","Maize","MZCER048","HWAM","grid_sample","GRD0095","grid-combination sample 95",305,940,578,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,260,"Ma_00270","fixed","",20,100,5,10,40,10,0
+"S1F_00261","Maize","MZCER048","HWAM","grid_sample","GRD0096","grid-combination sample 96",145,860,818,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,261,"Ma_00271","fixed","",20,100,5,10,40,10,0
+"S1F_00262","Maize","MZCER048","HWAM","grid_sample","GRD0097","grid-combination sample 97",365,620,608,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,262,"Ma_00272","fixed","",20,100,5,10,40,10,0
+"S1F_00263","Maize","MZCER048","HWAM","grid_sample","GRD0098","grid-combination sample 98",405,640,638,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,263,"Ma_00273","fixed","",20,100,5,10,40,10,0
+"S1F_00264","Maize","MZCER048","HWAM","grid_sample","GRD0099","grid-combination sample 99",265,700,908,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,264,"Ma_00274","fixed","",20,100,5,10,40,10,0
+"S1F_00265","Maize","MZCER048","HWAM","grid_sample","GRD0100","grid-combination sample 100",105,780,908,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,265,"Ma_00275","fixed","",20,100,5,10,40,10,0
+"S1F_00266","Maize","MZCER048","HWAM","grid_sample","GRD0101","grid-combination sample 101",265,620,848,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,266,"Ma_00276","fixed","",20,100,5,10,40,10,0
+"S1F_00267","Maize","MZCER048","HWAM","grid_sample","GRD0102","grid-combination sample 102",25,720,668,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,267,"Ma_00277","fixed","",20,100,5,10,40,10,0
+"S1F_00268","Maize","MZCER048","HWAM","grid_sample","GRD0103","grid-combination sample 103",425,940,818,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,268,"Ma_00278","fixed","",20,100,5,10,40,10,0
+"S1F_00269","Maize","MZCER048","HWAM","grid_sample","GRD0104","grid-combination sample 104",225,600,818,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,269,"Ma_00279","fixed","",20,100,5,10,40,10,0
+"S1F_00270","Maize","MZCER048","HWAM","grid_sample","GRD0105","grid-combination sample 105",85,740,518,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,270,"Ma_00280","fixed","",20,100,5,10,40,10,0
+"S1F_00271","Maize","MZCER048","HWAM","grid_sample","GRD0106","grid-combination sample 106",325,740,758,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,271,"Ma_00281","fixed","",20,100,5,10,40,10,0
+"S1F_00272","Maize","MZCER048","HWAM","grid_sample","GRD0107","grid-combination sample 107",345,620,248,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,272,"Ma_00282","fixed","",20,100,5,10,40,10,0
+"S1F_00273","Maize","MZCER048","HWAM","grid_sample","GRD0108","grid-combination sample 108",145,700,788,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,273,"Ma_00283","fixed","",20,100,5,10,40,10,0
+"S1F_00274","Maize","MZCER048","HWAM","grid_sample","GRD0109","grid-combination sample 109",365,740,908,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,274,"Ma_00284","fixed","",20,100,5,10,40,10,0
+"S1F_00275","Maize","MZCER048","HWAM","grid_sample","GRD0110","grid-combination sample 110",285,720,908,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,275,"Ma_00285","fixed","",20,100,5,10,40,10,0
+"S1F_00276","Maize","MZCER048","HWAM","grid_sample","GRD0111","grid-combination sample 111",345,760,908,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,276,"Ma_00286","fixed","",20,100,5,10,40,10,0
+"S1F_00277","Maize","MZCER048","HWAM","grid_sample","GRD0112","grid-combination sample 112",225,700,548,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,277,"Ma_00287","fixed","",20,100,5,10,40,10,0
+"S1F_00278","Maize","MZCER048","HWAM","grid_sample","GRD0113","grid-combination sample 113",85,940,458,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,278,"Ma_00288","fixed","",20,100,5,10,40,10,0
+"S1F_00279","Maize","MZCER048","HWAM","grid_sample","GRD0114","grid-combination sample 114",45,820,698,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,279,"Ma_00289","fixed","",20,100,5,10,40,10,0
+"S1F_00280","Maize","MZCER048","HWAM","grid_sample","GRD0115","grid-combination sample 115",85,700,638,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,280,"Ma_00290","fixed","",20,100,5,10,40,10,0
+"S1F_00281","Maize","MZCER048","HWAM","grid_sample","GRD0116","grid-combination sample 116",245,940,548,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,281,"Ma_00291","fixed","",20,100,5,10,40,10,0
+"S1F_00282","Maize","MZCER048","HWAM","grid_sample","GRD0117","grid-combination sample 117",305,740,668,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,282,"Ma_00292","fixed","",20,100,5,10,40,10,0
+"S1F_00283","Maize","MZCER048","HWAM","grid_sample","GRD0118","grid-combination sample 118",365,800,938,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,283,"Ma_00293","fixed","",20,100,5,10,40,10,0
+"S1F_00284","Maize","MZCER048","HWAM","grid_sample","GRD0119","grid-combination sample 119",25,640,668,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,284,"Ma_00294","fixed","",20,100,5,10,40,10,0
+"S1F_00285","Maize","MZCER048","HWAM","grid_sample","GRD0120","grid-combination sample 120",405,580,518,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,285,"Ma_00295","fixed","",20,100,5,10,40,10,0
+"S1F_00286","Maize","MZCER048","HWAM","grid_sample","GRD0121","grid-combination sample 121",65,860,728,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,286,"Ma_00296","fixed","",20,100,5,10,40,10,0
+"S1F_00287","Maize","MZCER048","HWAM","grid_sample","GRD0122","grid-combination sample 122",25,860,578,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,287,"Ma_00297","fixed","",20,100,5,10,40,10,0
+"S1F_00288","Maize","MZCER048","HWAM","grid_sample","GRD0123","grid-combination sample 123",265,600,698,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,288,"Ma_00298","fixed","",20,100,5,10,40,10,0
+"S1F_00289","Maize","MZCER048","HWAM","grid_sample","GRD0124","grid-combination sample 124",25,620,848,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,289,"Ma_00299","fixed","",20,100,5,10,40,10,0
+"S1F_00290","Maize","MZCER048","HWAM","grid_sample","GRD0125","grid-combination sample 125",145,600,428,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,290,"Ma_00300","fixed","",20,100,5,10,40,10,0
+"S1F_00291","Maize","MZCER048","HWAM","grid_sample","GRD0126","grid-combination sample 126",445,660,428,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,291,"Ma_00301","fixed","",20,100,5,10,40,10,0
+"S1F_00292","Maize","MZCER048","HWAM","grid_sample","GRD0127","grid-combination sample 127",345,720,728,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,292,"Ma_00302","fixed","",20,100,5,10,40,10,0
+"S1F_00293","Maize","MZCER048","HWAM","grid_sample","GRD0128","grid-combination sample 128",385,580,278,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,293,"Ma_00303","fixed","",20,100,5,10,40,10,0
+"S1F_00294","Maize","MZCER048","HWAM","grid_sample","GRD0129","grid-combination sample 129",325,640,368,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,294,"Ma_00304","fixed","",20,100,5,10,40,10,0
+"S1F_00295","Maize","MZCER048","HWAM","grid_sample","GRD0130","grid-combination sample 130",205,760,308,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,295,"Ma_00305","fixed","",20,100,5,10,40,10,0
+"S1F_00296","Maize","MZCER048","HWAM","grid_sample","GRD0131","grid-combination sample 131",185,980,518,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,296,"Ma_00306","fixed","",20,100,5,10,40,10,0
+"S1F_00297","Maize","MZCER048","HWAM","grid_sample","GRD0132","grid-combination sample 132",165,760,548,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,297,"Ma_00307","fixed","",20,100,5,10,40,10,0
+"S1F_00298","Maize","MZCER048","HWAM","grid_sample","GRD0133","grid-combination sample 133",5,600,968,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,298,"Ma_00308","fixed","",20,100,5,10,40,10,0
+"S1F_00299","Maize","MZCER048","HWAM","grid_sample","GRD0134","grid-combination sample 134",345,960,368,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,299,"Ma_00309","fixed","",20,100,5,10,40,10,0
+"S1F_00300","Maize","MZCER048","HWAM","grid_sample","GRD0135","grid-combination sample 135",45,820,548,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,300,"Ma_00310","fixed","",20,100,5,10,40,10,0
+"S1F_00301","Maize","MZCER048","HWAM","grid_sample","GRD0136","grid-combination sample 136",25,980,428,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,301,"Ma_00311","fixed","",20,100,5,10,40,10,0
+"S1F_00302","Maize","MZCER048","HWAM","grid_sample","GRD0137","grid-combination sample 137",405,960,878,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,302,"Ma_00312","fixed","",20,100,5,10,40,10,0
+"S1F_00303","Maize","MZCER048","HWAM","grid_sample","GRD0138","grid-combination sample 138",225,600,878,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,303,"Ma_00313","fixed","",20,100,5,10,40,10,0
+"S1F_00304","Maize","MZCER048","HWAM","grid_sample","GRD0139","grid-combination sample 139",225,800,368,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,304,"Ma_00314","fixed","",20,100,5,10,40,10,0
+"S1F_00305","Maize","MZCER048","HWAM","grid_sample","GRD0140","grid-combination sample 140",145,900,578,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,305,"Ma_00315","fixed","",20,100,5,10,40,10,0
+"S1F_00306","Maize","MZCER048","HWAM","grid_sample","GRD0141","grid-combination sample 141",185,900,788,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,306,"Ma_00316","fixed","",20,100,5,10,40,10,0
+"S1F_00307","Maize","MZCER048","HWAM","grid_sample","GRD0142","grid-combination sample 142",385,660,368,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,307,"Ma_00317","fixed","",20,100,5,10,40,10,0
+"S1F_00308","Maize","MZCER048","HWAM","grid_sample","GRD0143","grid-combination sample 143",205,740,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,308,"Ma_00318","fixed","",20,100,5,10,40,10,0
+"S1F_00309","Maize","MZCER048","HWAM","grid_sample","GRD0144","grid-combination sample 144",105,600,488,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,309,"Ma_00319","fixed","",20,100,5,10,40,10,0
+"S1F_00310","Maize","MZCER048","HWAM","grid_sample","GRD0145","grid-combination sample 145",345,680,548,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,310,"Ma_00320","fixed","",20,100,5,10,40,10,0
+"S1F_00311","Maize","MZCER048","HWAM","grid_sample","GRD0146","grid-combination sample 146",25,940,488,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,311,"Ma_00321","fixed","",20,100,5,10,40,10,0
+"S1F_00312","Maize","MZCER048","HWAM","grid_sample","GRD0147","grid-combination sample 147",345,620,728,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,312,"Ma_00322","fixed","",20,100,5,10,40,10,0
+"S1F_00313","Maize","MZCER048","HWAM","grid_sample","GRD0148","grid-combination sample 148",185,820,578,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,313,"Ma_00323","fixed","",20,100,5,10,40,10,0
+"S1F_00314","Maize","MZCER048","HWAM","grid_sample","GRD0149","grid-combination sample 149",305,660,488,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,314,"Ma_00324","fixed","",20,100,5,10,40,10,0
+"S1F_00315","Maize","MZCER048","HWAM","grid_sample","GRD0150","grid-combination sample 150",145,620,278,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,315,"Ma_00325","fixed","",20,100,5,10,40,10,0
+"S1F_00316","Maize","MZCER048","HWAM","grid_sample","GRD0151","grid-combination sample 151",345,800,488,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,316,"Ma_00326","fixed","",20,100,5,10,40,10,0
+"S1F_00317","Maize","MZCER048","HWAM","grid_sample","GRD0152","grid-combination sample 152",385,660,638,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,317,"Ma_00327","fixed","",20,100,5,10,40,10,0
+"S1F_00318","Maize","MZCER048","HWAM","grid_sample","GRD0153","grid-combination sample 153",345,880,458,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,318,"Ma_00328","fixed","",20,100,5,10,40,10,0
+"S1F_00319","Maize","MZCER048","HWAM","grid_sample","GRD0154","grid-combination sample 154",425,840,398,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,319,"Ma_00329","fixed","",20,100,5,10,40,10,0
+"S1F_00320","Maize","MZCER048","HWAM","grid_sample","GRD0155","grid-combination sample 155",105,840,578,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,320,"Ma_00330","fixed","",20,100,5,10,40,10,0
+"S1F_00321","Maize","MZCER048","HWAM","grid_sample","GRD0156","grid-combination sample 156",145,660,578,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,321,"Ma_00331","fixed","",20,100,5,10,40,10,0
+"S1F_00322","Maize","MZCER048","HWAM","grid_sample","GRD0157","grid-combination sample 157",245,960,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,322,"Ma_00332","fixed","",20,100,5,10,40,10,0
+"S1F_00323","Maize","MZCER048","HWAM","grid_sample","GRD0158","grid-combination sample 158",305,700,308,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,323,"Ma_00333","fixed","",20,100,5,10,40,10,0
+"S1F_00324","Maize","MZCER048","HWAM","grid_sample","GRD0159","grid-combination sample 159",105,680,908,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,324,"Ma_00334","fixed","",20,100,5,10,40,10,0
+"S1F_00325","Maize","MZCER048","HWAM","grid_sample","GRD0160","grid-combination sample 160",185,820,248,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,325,"Ma_00335","fixed","",20,100,5,10,40,10,0
+"S1F_00326","Maize","MZCER048","HWAM","grid_sample","GRD0161","grid-combination sample 161",5,840,338,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,326,"Ma_00336","fixed","",20,100,5,10,40,10,0
+"S1F_00327","Maize","MZCER048","HWAM","grid_sample","GRD0162","grid-combination sample 162",345,800,428,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,327,"Ma_00337","fixed","",20,100,5,10,40,10,0
+"S1F_00328","Maize","MZCER048","HWAM","grid_sample","GRD0163","grid-combination sample 163",285,940,368,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,328,"Ma_00338","fixed","",20,100,5,10,40,10,0
+"S1F_00329","Maize","MZCER048","HWAM","grid_sample","GRD0164","grid-combination sample 164",45,900,578,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,329,"Ma_00339","fixed","",20,100,5,10,40,10,0
+"S1F_00330","Maize","MZCER048","HWAM","grid_sample","GRD0165","grid-combination sample 165",365,960,638,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,330,"Ma_00340","fixed","",20,100,5,10,40,10,0
+"S1F_00331","Maize","MZCER048","HWAM","grid_sample","GRD0166","grid-combination sample 166",5,820,428,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,331,"Ma_00341","fixed","",20,100,5,10,40,10,0
+"S1F_00332","Maize","MZCER048","HWAM","grid_sample","GRD0167","grid-combination sample 167",345,800,878,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,332,"Ma_00342","fixed","",20,100,5,10,40,10,0
+"S1F_00333","Maize","MZCER048","HWAM","grid_sample","GRD0168","grid-combination sample 168",105,820,848,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,333,"Ma_00343","fixed","",20,100,5,10,40,10,0
+"S1F_00334","Maize","MZCER048","HWAM","grid_sample","GRD0169","grid-combination sample 169",365,980,578,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,334,"Ma_00344","fixed","",20,100,5,10,40,10,0
+"S1F_00335","Maize","MZCER048","HWAM","grid_sample","GRD0170","grid-combination sample 170",305,780,548,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,335,"Ma_00345","fixed","",20,100,5,10,40,10,0
+"S1F_00336","Maize","MZCER048","HWAM","grid_sample","GRD0171","grid-combination sample 171",305,960,398,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,336,"Ma_00346","fixed","",20,100,5,10,40,10,0
+"S1F_00337","Maize","MZCER048","HWAM","grid_sample","GRD0172","grid-combination sample 172",385,840,668,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,337,"Ma_00347","fixed","",20,100,5,10,40,10,0
+"S1F_00338","Maize","MZCER048","HWAM","grid_sample","GRD0173","grid-combination sample 173",25,600,788,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,338,"Ma_00348","fixed","",20,100,5,10,40,10,0
+"S1F_00339","Maize","MZCER048","HWAM","grid_sample","GRD0174","grid-combination sample 174",265,780,878,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,339,"Ma_00349","fixed","",20,100,5,10,40,10,0
+"S1F_00340","Maize","MZCER048","HWAM","grid_sample","GRD0175","grid-combination sample 175",185,820,338,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,340,"Ma_00350","fixed","",20,100,5,10,40,10,0
+"S1F_00341","Maize","MZCER048","HWAM","grid_sample","GRD0176","grid-combination sample 176",385,600,938,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,341,"Ma_00351","fixed","",20,100,5,10,40,10,0
+"S1F_00342","Maize","MZCER048","HWAM","grid_sample","GRD0177","grid-combination sample 177",405,980,608,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,342,"Ma_00352","fixed","",20,100,5,10,40,10,0
+"S1F_00343","Maize","MZCER048","HWAM","grid_sample","GRD0178","grid-combination sample 178",85,780,848,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,343,"Ma_00353","fixed","",20,100,5,10,40,10,0
+"S1F_00344","Maize","MZCER048","HWAM","grid_sample","GRD0179","grid-combination sample 179",285,900,938,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,344,"Ma_00354","fixed","",20,100,5,10,40,10,0
+"S1F_00345","Maize","MZCER048","HWAM","grid_sample","GRD0180","grid-combination sample 180",45,740,848,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,345,"Ma_00355","fixed","",20,100,5,10,40,10,0
+"S1F_00346","Maize","MZCER048","HWAM","grid_sample","GRD0181","grid-combination sample 181",265,860,398,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,346,"Ma_00356","fixed","",20,100,5,10,40,10,0
+"S1F_00347","Maize","MZCER048","HWAM","grid_sample","GRD0182","grid-combination sample 182",225,700,818,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,347,"Ma_00357","fixed","",20,100,5,10,40,10,0
+"S1F_00348","Maize","MZCER048","HWAM","grid_sample","GRD0183","grid-combination sample 183",185,740,908,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,348,"Ma_00358","fixed","",20,100,5,10,40,10,0
+"S1F_00349","Maize","MZCER048","HWAM","grid_sample","GRD0184","grid-combination sample 184",205,780,608,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,349,"Ma_00359","fixed","",20,100,5,10,40,10,0
+"S1F_00350","Maize","MZCER048","HWAM","grid_sample","GRD0185","grid-combination sample 185",405,620,548,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,350,"Ma_00360","fixed","",20,100,5,10,40,10,0
+"S1F_00351","Maize","MZCER048","HWAM","grid_sample","GRD0186","grid-combination sample 186",5,720,518,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,351,"Ma_00361","fixed","",20,100,5,10,40,10,0
+"S1F_00352","Maize","MZCER048","HWAM","grid_sample","GRD0187","grid-combination sample 187",145,860,608,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,352,"Ma_00362","fixed","",20,100,5,10,40,10,0
+"S1F_00353","Maize","MZCER048","HWAM","grid_sample","GRD0188","grid-combination sample 188",125,600,308,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,353,"Ma_00363","fixed","",20,100,5,10,40,10,0
+"S1F_00354","Maize","MZCER048","HWAM","grid_sample","GRD0189","grid-combination sample 189",385,720,338,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,354,"Ma_00364","fixed","",20,100,5,10,40,10,0
+"S1F_00355","Maize","MZCER048","HWAM","grid_sample","GRD0190","grid-combination sample 190",245,880,578,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,355,"Ma_00365","fixed","",20,100,5,10,40,10,0
+"S1F_00356","Maize","MZCER048","HWAM","grid_sample","GRD0191","grid-combination sample 191",245,700,428,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,356,"Ma_00366","fixed","",20,100,5,10,40,10,0
+"S1F_00357","Maize","MZCER048","HWAM","grid_sample","GRD0192","grid-combination sample 192",125,640,248,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,357,"Ma_00367","fixed","",20,100,5,10,40,10,0
+"S1F_00358","Maize","MZCER048","HWAM","grid_sample","GRD0193","grid-combination sample 193",205,920,968,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,358,"Ma_00368","fixed","",20,100,5,10,40,10,0
+"S1F_00359","Maize","MZCER048","HWAM","grid_sample","GRD0194","grid-combination sample 194",5,740,818,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,359,"Ma_00369","fixed","",20,100,5,10,40,10,0
+"S1F_00360","Maize","MZCER048","HWAM","grid_sample","GRD0195","grid-combination sample 195",5,660,518,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,360,"Ma_00370","fixed","",20,100,5,10,40,10,0
+"S1F_00361","Maize","MZCER048","HWAM","grid_sample","GRD0196","grid-combination sample 196",145,840,578,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,361,"Ma_00371","fixed","",20,100,5,10,40,10,0
+"S1F_00362","Maize","MZCER048","HWAM","grid_sample","GRD0197","grid-combination sample 197",45,600,818,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,362,"Ma_00372","fixed","",20,100,5,10,40,10,0
+"S1F_00363","Maize","MZCER048","HWAM","grid_sample","GRD0198","grid-combination sample 198",425,820,398,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,363,"Ma_00373","fixed","",20,100,5,10,40,10,0
+"S1F_00364","Maize","MZCER048","HWAM","grid_sample","GRD0199","grid-combination sample 199",245,720,278,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,364,"Ma_00374","fixed","",20,100,5,10,40,10,0
+"S1F_00365","Maize","MZCER048","HWAM","grid_sample","GRD0200","grid-combination sample 200",365,700,758,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,365,"Ma_00375","fixed","",20,100,5,10,40,10,0
+"S1F_00366","Maize","MZCER048","HWAM","full_permutation","PERM00013","full-permutation combination 13",116,790,619,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,366,"Ma_PERM00013","fixed","",20,100,5,10,40,10,0
+"S1F_00367","Maize","MZCER048","HWAM","full_permutation","PERM00014","full-permutation combination 14",228,790,619,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,367,"Ma_PERM00014","fixed","",20,100,5,10,40,10,0
+"S1F_00368","Maize","MZCER048","HWAM","full_permutation","PERM00017","full-permutation combination 17",228,999,619,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,368,"Ma_PERM00017","fixed","",20,100,5,10,40,10,0
+"S1F_00369","Maize","MZCER048","HWAM","full_permutation","PERM00022","full-permutation combination 22",116,790,990,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,369,"Ma_PERM00022","fixed","",20,100,5,10,40,10,0
+"S1F_00370","Maize","MZCER048","HWAM","full_permutation","PERM00023","full-permutation combination 23",228,790,990,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,370,"Ma_PERM00023","fixed","",20,100,5,10,40,10,0
+"S1F_00371","Maize","MZCER048","HWAM","full_permutation","PERM00026","full-permutation combination 26",228,999,990,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,371,"Ma_PERM00026","fixed","",20,100,5,10,40,10,0
+"S1F_00372","Maize","MZCER048","HWAM","full_permutation","PERM00037","full-permutation combination 37",116,580,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,372,"Ma_PERM00037","fixed","",20,100,5,10,40,10,0
+"S1F_00373","Maize","MZCER048","HWAM","full_permutation","PERM00038","full-permutation combination 38",228,580,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,373,"Ma_PERM00038","fixed","",20,100,5,10,40,10,0
+"S1F_00374","Maize","MZCER048","HWAM","full_permutation","PERM00040","full-permutation combination 40",116,790,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,374,"Ma_PERM00040","fixed","",20,100,5,10,40,10,0
+"S1F_00375","Maize","MZCER048","HWAM","full_permutation","PERM00041","full-permutation combination 41",228,790,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,375,"Ma_PERM00041","fixed","",20,100,5,10,40,10,0
+"S1F_00376","Maize","MZCER048","HWAM","full_permutation","PERM00046","full-permutation combination 46",116,580,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,376,"Ma_PERM00046","fixed","",20,100,5,10,40,10,0
+"S1F_00377","Maize","MZCER048","HWAM","full_permutation","PERM00047","full-permutation combination 47",228,580,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,377,"Ma_PERM00047","fixed","",20,100,5,10,40,10,0
+"S1F_00378","Maize","MZCER048","HWAM","full_permutation","PERM00049","full-permutation combination 49",116,790,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,378,"Ma_PERM00049","fixed","",20,100,5,10,40,10,0
+"S1F_00379","Maize","MZCER048","HWAM","full_permutation","PERM00050","full-permutation combination 50",228,790,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,379,"Ma_PERM00050","fixed","",20,100,5,10,40,10,0
+"S1A_00001","Maize","MZCER048","HWAM","existing_cultivar","PC0001","2500-2600 GDD",160,780,750,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,1,"Ma_00001","auto","F",20,100,5,10,40,10,0
+"S1A_00002","Maize","MZCER048","HWAM","existing_cultivar","PC0002","2600-2650 GDD",185,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,2,"Ma_00002","auto","F",20,100,5,10,40,10,0
+"S1A_00003","Maize","MZCER048","HWAM","existing_cultivar","PC0003","2650-2700 GDD",212,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,3,"Ma_00003","auto","F",20,100,5,10,40,10,0
+"S1A_00004","Maize","MZCER048","HWAM","existing_cultivar","PC0004","2700-2750 GDD",240,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,4,"Ma_00004","auto","F",20,100,5,10,40,10,0
+"S1A_00005","Maize","MZCER048","HWAM","existing_cultivar","PC0005","2750-2800 GDD",260,850,800,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,5,"Ma_00005","auto","F",20,100,5,10,40,10,0
+"S1A_00006","Maize","MZCER048","HWAM","existing_cultivar","990001","LONG SEASON",320,940,620,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,6,"Ma_00006","auto","F",20,100,5,10,40,10,0
+"S1A_00007","Maize","MZCER048","HWAM","existing_cultivar","990002","MEDIUM SEASON",200,800,700,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,7,"Ma_00007","auto","F",20,100,5,10,40,10,0
+"S1A_00008","Maize","MZCER048","HWAM","existing_cultivar","990003","SHORT SEASON",110,680,820.4,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,8,"Ma_00008","auto","F",20,100,5,10,40,10,0
+"S1A_00009","Maize","MZCER048","HWAM","existing_cultivar","990004","V.SHORT SEASON",5,680,820.4,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,9,"Ma_00009","auto","F",20,100,5,10,40,10,0
+"S1A_00010","Maize","MZCER048","HWAM","existing_cultivar","IB0001","CORNL281",110,685,907.9,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,10,"Ma_00010","auto","F",20,100,5,10,40,10,0
+"S1A_00011","Maize","MZCER048","HWAM","existing_cultivar","IB0002","CP170",120,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,11,"Ma_00011","auto","F",20,100,5,10,40,10,0
+"S1A_00012","Maize","MZCER048","HWAM","existing_cultivar","IB0003","LG11",125,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,12,"Ma_00012","auto","F",20,100,5,10,40,10,0
+"S1A_00013","Maize","MZCER048","HWAM","existing_cultivar","IB0005","PIO 3995",130,685,907.9,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,13,"Ma_00014","auto","F",20,100,5,10,40,10,0
+"S1A_00014","Maize","MZCER048","HWAM","existing_cultivar","IB0006","INRA",135,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,14,"Ma_00015","auto","F",20,100,5,10,40,10,0
+"S1A_00015","Maize","MZCER048","HWAM","existing_cultivar","IB0007","EDO",135,685,907.9,10.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,15,"Ma_00016","auto","F",20,100,5,10,40,10,0
+"S1A_00016","Maize","MZCER048","HWAM","existing_cultivar","IB0009","DEKALB XL71",140,685,907.9,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,16,"Ma_00018","auto","F",20,100,5,10,40,10,0
+"S1A_00017","Maize","MZCER048","HWAM","existing_cultivar","IB0010","F478 X W705A",140,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,17,"Ma_00019","auto","F",20,100,5,10,40,10,0
+"S1A_00018","Maize","MZCER048","HWAM","existing_cultivar","IB0011","DEKALBXL45",150,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,18,"Ma_00020","auto","F",20,100,5,10,40,10,0
+"S1A_00019","Maize","MZCER048","HWAM","existing_cultivar","IB0012","PIO 3382",160,950,845,8.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,19,"Ma_00021","auto","F",20,100,5,10,40,10,0
+"S1A_00020","Maize","MZCER048","HWAM","existing_cultivar","IB0013","B59*OH43",162,685,862.4,6.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,20,"Ma_00022","auto","F",20,100,5,10,40,10,0
+"S1A_00021","Maize","MZCER048","HWAM","existing_cultivar","IB0014","F16 X F19",165,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,21,"Ma_00023","auto","F",20,100,5,10,40,10,0
+"S1A_00022","Maize","MZCER048","HWAM","existing_cultivar","IB0015","WASHINGTON",165,715,825,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,22,"Ma_00024","auto","F",20,100,5,10,40,10,0
+"S1A_00023","Maize","MZCER048","HWAM","existing_cultivar","IB0016","B14XOH43",172,685,907.9,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,23,"Ma_00025","auto","F",20,100,5,10,40,10,0
+"S1A_00024","Maize","MZCER048","HWAM","existing_cultivar","IB0017","R1*(N32*B14)",172,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,24,"Ma_00026","auto","F",20,100,5,10,40,10,0
+"S1A_00025","Maize","MZCER048","HWAM","existing_cultivar","IB0018","B60*R71",172,685,781.4,7.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,25,"Ma_00027","auto","F",20,100,5,10,40,10,0
+"S1A_00026","Maize","MZCER048","HWAM","existing_cultivar","IB0021","Garst 8702",175,960,855.8,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,26,"Ma_00030","auto","F",20,100,5,10,40,10,0
+"S1A_00027","Maize","MZCER048","HWAM","existing_cultivar","IB0022","B14*C103",180,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,27,"Ma_00031","auto","F",20,100,5,10,40,10,0
+"S1A_00028","Maize","MZCER048","HWAM","existing_cultivar","IB0024","PIO 3720",180,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,28,"Ma_00033","auto","F",20,100,5,10,40,10,0
+"S1A_00029","Maize","MZCER048","HWAM","existing_cultivar","IB0025","WASH/GRAIN-1",185,775,836,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,29,"Ma_00034","auto","F",20,100,5,10,40,10,0
+"S1A_00030","Maize","MZCER048","HWAM","existing_cultivar","IB0026","A632 X W117",187,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,30,"Ma_00035","auto","F",20,100,5,10,40,10,0
+"S1A_00031","Maize","MZCER048","HWAM","existing_cultivar","IB0027","Garst 8750",190,930,891,6.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,31,"Ma_00036","auto","F",20,100,5,10,40,10,0
+"S1A_00032","Maize","MZCER048","HWAM","existing_cultivar","IB0028","TAINAN-11",200,670,803,6.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,32,"Ma_00037","auto","F",20,100,5,10,40,10,0
+"S1A_00033","Maize","MZCER048","HWAM","existing_cultivar","IB0029","PIO 3541",200,800,770,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,33,"Ma_00038","auto","F",20,100,5,10,40,10,0
+"S1A_00034","Maize","MZCER048","HWAM","existing_cultivar","IB0030","PIO 3707",200,800,649,6.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,34,"Ma_00039","auto","F",20,100,5,10,40,10,0
+"S1A_00035","Maize","MZCER048","HWAM","existing_cultivar","IB0031","PIO 3475*",200,800,797.5,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,35,"Ma_00040","auto","F",20,100,5,10,40,10,0
+"S1A_00036","Maize","MZCER048","HWAM","existing_cultivar","IB0032","PIO 3382*",200,800,715,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,36,"Ma_00041","auto","F",20,100,5,10,40,10,0
+"S1A_00037","Maize","MZCER048","HWAM","existing_cultivar","IB0033","PIO 3780",200,685,660,9.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,37,"Ma_00042","auto","F",20,100,5,10,40,10,0
+"S1A_00038","Maize","MZCER048","HWAM","existing_cultivar","IB0034","PIO 3780*",200,685,797.5,9.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,38,"Ma_00043","auto","F",20,100,5,10,40,10,0
+"S1A_00039","Maize","MZCER048","HWAM","existing_cultivar","IB0035","McCurdy 84aa",259,947.1,924.3,8.168,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,39,"Ma_00044","auto","F",20,100,5,10,40,10,0
+"S1A_00040","Maize","MZCER048","HWAM","existing_cultivar","IB0036","C281",202,685,907.9,5.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,40,"Ma_00045","auto","F",20,100,5,10,40,10,0
+"S1A_00041","Maize","MZCER048","HWAM","existing_cultivar","IB0037","SWEET CORN",210,625,907.5,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,41,"Ma_00046","auto","F",20,100,5,10,40,10,0
+"S1A_00042","Maize","MZCER048","HWAM","existing_cultivar","IB0038","Garst 8555",215,890,880,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,42,"Ma_00047","auto","F",20,100,5,10,40,10,0
+"S1A_00043","Maize","MZCER048","HWAM","existing_cultivar","IB0039","PIO 3901",215,600,616,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,43,"Ma_00048","auto","F",20,100,5,10,40,10,0
+"S1A_00044","Maize","MZCER048","HWAM","existing_cultivar","IB0040","B8*153R",218,760,632.5,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,44,"Ma_00049","auto","F",20,100,5,10,40,10,0
+"S1A_00045","Maize","MZCER048","HWAM","existing_cultivar","IB0041","Garst 8808",220,780,858,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,45,"Ma_00050","auto","F",20,100,5,10,40,10,0
+"S1A_00046","Maize","MZCER048","HWAM","existing_cultivar","IB0042","B73 X MO17",220,880,803,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,46,"Ma_00051","auto","F",20,100,5,10,40,10,0
+"S1A_00047","Maize","MZCER048","HWAM","existing_cultivar","IB0043","PIO 511A",220,685,709.5,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,47,"Ma_00052","auto","F",20,100,5,10,40,10,0
+"S1A_00048","Maize","MZCER048","HWAM","existing_cultivar","IB0044","W69A X F546",240,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,48,"Ma_00053","auto","F",20,100,5,10,40,10,0
+"S1A_00049","Maize","MZCER048","HWAM","existing_cultivar","IB0046","W64A X W117",245,685,907.9,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,49,"Ma_00055","auto","F",20,100,5,10,40,10,0
+"S1A_00050","Maize","MZCER048","HWAM","existing_cultivar","IB0047","PIO 3147",255,685,917.4,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,50,"Ma_00056","auto","F",20,100,5,10,40,10,0
+"S1A_00051","Maize","MZCER048","HWAM","existing_cultivar","IB0048","WF9*B37",260,710,907.9,6.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,51,"Ma_00057","auto","F",20,100,5,10,40,10,0
+"S1A_00052","Maize","MZCER048","HWAM","existing_cultivar","IB0049","NEB 611",260,720,907.5,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,52,"Ma_00058","auto","F",20,100,5,10,40,10,0
+"S1A_00053","Maize","MZCER048","HWAM","existing_cultivar","IB0050","PV82S",260,750,660,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,53,"Ma_00059","auto","F",20,100,5,10,40,10,0
+"S1A_00054","Maize","MZCER048","HWAM","existing_cultivar","IB0053","CESDA-28",260,669,858,7.1,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,54,"Ma_00062","auto","F",20,100,5,10,40,10,0
+"S1A_00055","Maize","MZCER048","HWAM","existing_cultivar","IB0054","B14*OH43",265,665,858,6.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,55,"Ma_00063","auto","F",20,100,5,10,40,10,0
+"S1A_00056","Maize","MZCER048","HWAM","existing_cultivar","IB0055","MCCURDY 6714",265,825,907.9,9.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,56,"Ma_00064","auto","F",20,100,5,10,40,10,0
+"S1A_00057","Maize","MZCER048","HWAM","existing_cultivar","IB0056","FM 6",276,867,677.6,10.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,57,"Ma_00065","auto","F",20,100,5,10,40,10,0
+"S1A_00058","Maize","MZCER048","HWAM","existing_cultivar","IB0057","TOCORON-3",276,867,660,8.12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,58,"Ma_00066","auto","F",20,100,5,10,40,10,0
+"S1A_00059","Maize","MZCER048","HWAM","existing_cultivar","IB0058","NC+59",280,750,907.5,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,59,"Ma_00067","auto","F",20,100,5,10,40,10,0
+"S1A_00060","Maize","MZCER048","HWAM","existing_cultivar","IB0059","H6",310,685,907.9,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,60,"Ma_00068","auto","F",20,100,5,10,40,10,0
+"S1A_00061","Maize","MZCER048","HWAM","existing_cultivar","IB0060","H610(UH)",314.4,944.4,648.9,6.362,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,61,"Ma_00069","auto","F",20,100,5,10,40,10,0
+"S1A_00062","Maize","MZCER048","HWAM","existing_cultivar","IB0061","PB 8",300,990,440,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,62,"Ma_00070","auto","F",20,100,5,10,40,10,0
+"S1A_00063","Maize","MZCER048","HWAM","existing_cultivar","IB0062","B56*C131A",318,700,885.5,6.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,63,"Ma_00071","auto","F",20,100,5,10,40,10,0
+"S1A_00064","Maize","MZCER048","HWAM","existing_cultivar","IB0063","PIO X 304C",342.4,944.5,756.6,5.497,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,64,"Ma_00072","auto","F",20,100,5,10,40,10,0
+"S1A_00065","Maize","MZCER048","HWAM","existing_cultivar","IB0064","H.OBREGON",360,685,907.9,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,65,"Ma_00073","auto","F",20,100,5,10,40,10,0
+"S1A_00066","Maize","MZCER048","HWAM","existing_cultivar","IB0065","SUWAN-1",380,780,825,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,66,"Ma_00074","auto","F",20,100,5,10,40,10,0
+"S1A_00067","Maize","MZCER048","HWAM","existing_cultivar","IB0066","PIO 3165",320,940,625,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,67,"Ma_00075","auto","F",20,100,5,10,40,10,0
+"S1A_00068","Maize","MZCER048","HWAM","existing_cultivar","IB0068","PIO 3475",200,750,907,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,68,"Ma_00077","auto","F",20,100,5,10,40,10,0
+"S1A_00069","Maize","MZCER048","HWAM","existing_cultivar","IB0168","PIO 3475 orig",220,850,907,9.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,69,"Ma_00078","auto","F",20,100,5,10,40,10,0
+"S1A_00070","Maize","MZCER048","HWAM","existing_cultivar","IB0069","PIO 3790",212.4,792.8,625,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,70,"Ma_00079","auto","F",20,100,5,10,40,10,0
+"S1A_00071","Maize","MZCER048","HWAM","existing_cultivar","IB0070","CARGILL 111S",303.4,996.9,329.3,9.301,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,71,"Ma_00080","auto","F",20,100,5,10,40,10,0
+"S1A_00072","Maize","MZCER048","HWAM","existing_cultivar","IB0071","PIO 31G98",165,680,820.4,6.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,72,"Ma_00081","auto","F",20,100,5,10,40,10,0
+"S1A_00073","Maize","MZCER048","HWAM","existing_cultivar","IB0089","GL 582",200,750,750,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,73,"Ma_00082","auto","F",20,100,5,10,40,10,0
+"S1A_00074","Maize","MZCER048","HWAM","existing_cultivar","IB0090","GL 482",240,990,907,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,74,"Ma_00083","auto","F",20,100,5,10,40,10,0
+"S1A_00075","Maize","MZCER048","HWAM","existing_cultivar","IB0091","GL 450",200,850,700,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,75,"Ma_00084","auto","F",20,100,5,10,40,10,0
+"S1A_00076","Maize","MZCER048","HWAM","existing_cultivar","IB0092","LAURENT 3733",200,680,725,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,76,"Ma_00085","auto","F",20,100,5,10,40,10,0
+"S1A_00077","Maize","MZCER048","HWAM","existing_cultivar","IB0093","GL 582 MOD KBS",180,750,750,8.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,77,"Ma_00086","auto","F",20,100,5,10,40,10,0
+"S1A_00078","Maize","MZCER048","HWAM","existing_cultivar","IB0099","AGETI76",325,625,580,7.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,78,"Ma_00087","auto","F",20,100,5,10,40,10,0
+"S1A_00079","Maize","MZCER048","HWAM","existing_cultivar","IB0100","PARTAP1",450,580,600,16.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,79,"Ma_00088","auto","F",20,100,5,10,40,10,0
+"S1A_00080","Maize","MZCER048","HWAM","existing_cultivar","IB1051","AS 740",215,850,700,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,80,"Ma_00089","auto","F",20,100,5,10,40,10,0
+"S1A_00081","Maize","MZCER048","HWAM","existing_cultivar","IB1052","DK 611",260,800,980,5.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,81,"Ma_00090","auto","F",20,100,5,10,40,10,0
+"S1A_00082","Maize","MZCER048","HWAM","existing_cultivar","IB1053","LH198XLH185",205,850,731,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,82,"Ma_00091","auto","F",20,100,5,10,40,10,0
+"S1A_00083","Maize","MZCER048","HWAM","existing_cultivar","IB0154","PIO 3192",215,990,660,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,83,"Ma_00092","auto","F",20,100,5,10,40,10,0
+"S1A_00084","Maize","MZCER048","HWAM","existing_cultivar","IB0155","DEA",165,476,442,5.35,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,84,"Ma_00093","auto","F",20,100,5,10,40,10,0
+"S1A_00085","Maize","MZCER048","HWAM","existing_cultivar","IB0171","AG9010",196,758,830,5.1,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,85,"Ma_00094","auto","F",20,100,5,10,40,10,0
+"S1A_00086","Maize","MZCER048","HWAM","existing_cultivar","IB0172","DAS CO32",220,747.8,1100,5.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,86,"Ma_00095","auto","F",20,100,5,10,40,10,0
+"S1A_00087","Maize","MZCER048","HWAM","existing_cultivar","IB0173","DKB 333B",250,842,920,4.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,87,"Ma_00096","auto","F",20,100,5,10,40,10,0
+"S1A_00088","Maize","MZCER048","HWAM","existing_cultivar","IB0174","EXCELER",210,770,1170,5.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,88,"Ma_00097","auto","F",20,100,5,10,40,10,0
+"S1A_00089","Maize","MZCER048","HWAM","existing_cultivar","IB0185","JACKSON HYBRI",200,950,980,7.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,89,"Ma_00098","auto","F",20,100,5,10,40,10,0
+"S1A_00090","Maize","MZCER048","HWAM","existing_cultivar","IB1065","PIO 33Y09",245,905,780,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,90,"Ma_00099","auto","F",20,100,5,10,40,10,0
+"S1A_00091","Maize","MZCER048","HWAM","existing_cultivar","IB1066","PIO 3489",225,895,875,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,91,"Ma_00100","auto","F",20,100,5,10,40,10,0
+"S1A_00092","Maize","MZCER048","HWAM","existing_cultivar","IB1067","PIO 3394",240,900,820,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,92,"Ma_00101","auto","F",20,100,5,10,40,10,0
+"S1A_00093","Maize","MZCER048","HWAM","existing_cultivar","IB1069","PIO 3563",216,830,860,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,93,"Ma_00102","auto","F",20,100,5,10,40,10,0
+"S1A_00094","Maize","MZCER048","HWAM","existing_cultivar","IB1072","DEKALB 485",215,785,750,8.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,94,"Ma_00103","auto","F",20,100,5,10,40,10,0
+"S1A_00095","Maize","MZCER048","HWAM","existing_cultivar","IB1068","DEKALB 521",215,795,890,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,95,"Ma_00104","auto","F",20,100,5,10,40,10,0
+"S1A_00096","Maize","MZCER048","HWAM","existing_cultivar","IB1168","DEKALB 591",225,895,880,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,96,"Ma_00105","auto","F",20,100,5,10,40,10,0
+"S1A_00097","Maize","MZCER048","HWAM","existing_cultivar","LL0499","C/LOL 499",182,650,750,8.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,97,"Ma_00106","auto","F",20,100,5,10,40,10,0
+"S1A_00098","Maize","MZCER048","HWAM","existing_cultivar","LL0564","C/LOL 564",210,670,880,11.25,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,98,"Ma_00107","auto","F",20,100,5,10,40,10,0
+"S1A_00099","Maize","MZCER048","HWAM","existing_cultivar","LL0581","C/LOL 581",200,668,850,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,99,"Ma_00108","auto","F",20,100,5,10,40,10,0
+"S1A_00100","Maize","MZCER048","HWAM","existing_cultivar","LL0599","C/LOL 599",200,670,850,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,100,"Ma_00109","auto","F",20,100,5,10,40,10,0
+"S1A_00101","Maize","MZCER048","HWAM","existing_cultivar","LL0542","C/LOL 542",185,700,835,8.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,101,"Ma_00110","auto","F",20,100,5,10,40,10,0
+"S1A_00102","Maize","MZCER048","HWAM","existing_cultivar","LL0661","C/LOL 661",200,670,850,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,102,"Ma_00111","auto","F",20,100,5,10,40,10,0
+"S1A_00103","Maize","MZCER048","HWAM","existing_cultivar","LL0674","C/LOL 674",200,670,800,8.9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,103,"Ma_00112","auto","F",20,100,5,10,40,10,0
+"S1A_00104","Maize","MZCER048","HWAM","existing_cultivar","ZA0001","Prisma (FAO 700)",280,850,750,6.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,104,"Ma_00113","auto","F",20,100,5,10,40,10,0
+"S1A_00105","Maize","MZCER048","HWAM","existing_cultivar","ZA0002","Prisma GC Avg",280,789,700,6.05,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,105,"Ma_00114","auto","F",20,100,5,10,40,10,0
+"S1A_00106","Maize","MZCER048","HWAM","existing_cultivar","IF0001","OBA SUPER 2",270,780,840,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,106,"Ma_00115","auto","F",20,100,5,10,40,10,0
+"S1A_00107","Maize","MZCER048","HWAM","existing_cultivar","IF0002","EV8728-SR",265,800,900,7.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,107,"Ma_00116","auto","F",20,100,5,10,40,10,0
+"S1A_00108","Maize","MZCER048","HWAM","existing_cultivar","IF0003","Mokwa 87TZPB-SR",305,765,810,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,108,"Ma_00117","auto","F",20,100,5,10,40,10,0
+"S1A_00109","Maize","MZCER048","HWAM","existing_cultivar","IF0004","SPL (semi-prol)",270,740,920,7.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,109,"Ma_00118","auto","F",20,100,5,10,40,10,0
+"S1A_00110","Maize","MZCER048","HWAM","existing_cultivar","IF0005","TZB-SR (open p)",290,775,990,6.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,110,"Ma_00119","auto","F",20,100,5,10,40,10,0
+"S1A_00111","Maize","MZCER048","HWAM","existing_cultivar","IF0006","EV 8449-SR",385,860,700,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,111,"Ma_00120","auto","F",20,100,5,10,40,10,0
+"S1A_00112","Maize","MZCER048","HWAM","existing_cultivar","IF0007","EV 8449-SRx",385,860,945.4,7.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,112,"Ma_00121","auto","F",20,100,5,10,40,10,0
+"S1A_00113","Maize","MZCER048","HWAM","existing_cultivar","IF0008","AG-KADUNA",220,780,845,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,113,"Ma_00122","auto","F",20,100,5,10,40,10,0
+"S1A_00114","Maize","MZCER048","HWAM","existing_cultivar","IF0009","OBA S2 Benin",170,760,800,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,114,"Ma_00123","auto","F",20,100,5,10,40,10,0
+"S1A_00115","Maize","MZCER048","HWAM","existing_cultivar","IF0010","EV-8449_TG",260,630,900,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,115,"Ma_00124","auto","F",20,100,5,10,40,10,0
+"S1A_00116","Maize","MZCER048","HWAM","existing_cultivar","IF0011","EV-8443_TG",300,850,850,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,116,"Ma_00125","auto","F",20,100,5,10,40,10,0
+"S1A_00117","Maize","MZCER048","HWAM","existing_cultivar","AC0001","TOHONO O'odham",200,610,248,9.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,117,"Ma_00126","auto","F",20,100,5,10,40,10,0
+"S1A_00118","Maize","MZCER048","HWAM","existing_cultivar","VI0001","LVN 10",350,980,760,9.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,118,"Ma_00127","auto","F",20,100,5,10,40,10,0
+"S1A_00119","Maize","MZCER048","HWAM","existing_cultivar","IM0001","SOTUBAKA",300,930,500,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,119,"Ma_00128","auto","F",20,100,5,10,40,10,0
+"S1A_00120","Maize","MZCER048","HWAM","existing_cultivar","IM0002","NIELENI",232,688,540,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,120,"Ma_00129","auto","F",20,100,5,10,40,10,0
+"S1A_00121","Maize","MZCER048","HWAM","existing_cultivar","IM0003","APPOLO",216,530,455,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,121,"Ma_00130","auto","F",20,100,5,10,40,10,0
+"S1A_00122","Maize","MZCER048","HWAM","existing_cultivar","IF0018","TZE C0MP4C2",210,660,850,9.7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,122,"Ma_00131","auto","F",20,100,5,10,40,10,0
+"S1A_00123","Maize","MZCER048","HWAM","existing_cultivar","IF0019","TZESRW X GUA 314",170,660,780,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,123,"Ma_00132","auto","F",20,100,5,10,40,10,0
+"S1A_00124","Maize","MZCER048","HWAM","existing_cultivar","IF0020","AB-11-TG",250,620,920,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,124,"Ma_00133","auto","F",20,100,5,10,40,10,0
+"S1A_00125","Maize","MZCER048","HWAM","existing_cultivar","IF0021","TZEEY-SRBC5",130,600,850,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,125,"Ma_00134","auto","F",20,100,5,10,40,10,0
+"S1A_00126","Maize","MZCER048","HWAM","existing_cultivar","IF0022","IKENNE",280,630,900,8.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,126,"Ma_00135","auto","F",20,100,5,10,40,10,0
+"S1A_00127","Maize","MZCER048","HWAM","existing_cultivar","IB0067","TEST",130,720,380,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,127,"Ma_00136","auto","F",20,100,5,10,40,10,0
+"S1A_00128","Maize","MZCER048","HWAM","existing_cultivar","EM0001","H512",130,720,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,128,"Ma_00138","auto","F",20,100,5,10,40,10,0
+"S1A_00129","Maize","MZCER048","HWAM","existing_cultivar","KY0001","H622",358.5,616.1,550,7.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,129,"Ma_00139","auto","F",20,100,5,10,40,10,0
+"S1A_00130","Maize","MZCER048","HWAM","existing_cultivar","KY0002","H511",317.6,530.4,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,130,"Ma_00140","auto","F",20,100,5,10,40,10,0
+"S1A_00131","Maize","MZCER048","HWAM","existing_cultivar","KY0003","CCOMP",366.2,611.3,600,6.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,131,"Ma_00141","auto","F",20,100,5,10,40,10,0
+"S1A_00132","Maize","MZCER048","HWAM","existing_cultivar","KY0004","MAKUCOMP",183.6,611,380,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,132,"Ma_00142","auto","F",20,100,5,10,40,10,0
+"S1A_00133","Maize","MZCER048","HWAM","existing_cultivar","KY0005","H625",341.1,612,700,8.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,133,"Ma_00143","auto","F",20,100,5,10,40,10,0
+"S1A_00134","Maize","MZCER048","HWAM","existing_cultivar","KY0006","KCB",125,500.3,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,134,"Ma_00144","auto","F",20,100,5,10,40,10,0
+"S1A_00135","Maize","MZCER048","HWAM","existing_cultivar","KY0007","PWANI",182.4,616,720,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,135,"Ma_00145","auto","F",20,100,5,10,40,10,0
+"S1A_00136","Maize","MZCER048","HWAM","existing_cultivar","KY0008","H613",182.4,616,825,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,136,"Ma_00146","auto","F",20,100,5,10,40,10,0
+"S1A_00137","Maize","MZCER048","HWAM","existing_cultivar","KY0009","CUZCO",182.4,616,380,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,137,"Ma_00147","auto","F",20,100,5,10,40,10,0
+"S1A_00138","Maize","MZCER048","HWAM","existing_cultivar","KY0010","H512",332.9,601.6,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,138,"Ma_00148","auto","F",20,100,5,10,40,10,0
+"S1A_00139","Maize","MZCER048","HWAM","existing_cultivar","KY0011","H614",396.9,623.6,825,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,139,"Ma_00149","auto","F",20,100,5,10,40,10,0
+"S1A_00140","Maize","MZCER048","HWAM","existing_cultivar","KY0012","H5012",351.7,859,550,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,140,"Ma_00150","auto","F",20,100,5,10,40,10,0
+"S1A_00141","Maize","MZCER048","HWAM","existing_cultivar","KY0013","H626",458,429,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,141,"Ma_00151","auto","F",20,100,5,10,40,10,0
+"S1A_00142","Maize","MZCER048","HWAM","existing_cultivar","KY0014","KATUMANICOMPI",238.6,654,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,142,"Ma_00152","auto","F",20,100,5,10,40,10,0
+"S1A_00143","Maize","MZCER048","HWAM","existing_cultivar","KY0015","PH 1",234.5,429,720,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,143,"Ma_00153","auto","F",20,100,5,10,40,10,0
+"S1A_00144","Maize","MZCER048","HWAM","existing_cultivar","KY0016","HAC",245,825,750,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,144,"Ma_00154","auto","F",20,100,5,10,40,10,0
+"S1A_00145","Maize","MZCER048","HWAM","existing_cultivar","KY0017","H612",130,390,825,10.15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,145,"Ma_00155","auto","F",20,100,5,10,40,10,0
+"S1A_00146","Maize","MZCER048","HWAM","existing_cultivar","KY0018","KATUMANICOMP-II",125,660,450,10.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,146,"Ma_00156","auto","F",20,100,5,10,40,10,0
+"S1A_00147","Maize","MZCER048","HWAM","existing_cultivar","GH0010","OBATANPA",280,750,540,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,147,"Ma_00157","auto","F",20,100,5,10,40,10,0
+"S1A_00148","Maize","MZCER048","HWAM","existing_cultivar","GF0001","Base Garst808-wh403",250,730,800,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,148,"Ma_00158","auto","F",20,100,5,10,40,10,0
+"S1A_00149","Maize","MZCER048","HWAM","existing_cultivar","GF0101","Baseline 10%shorter",215,650,800,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,149,"Ma_00159","auto","F",20,100,5,10,40,10,0
+"S1A_00150","Maize","MZCER048","HWAM","existing_cultivar","GF0201","Baseline 10%longer",285,810,800,7.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,150,"Ma_00160","auto","F",20,100,5,10,40,10,0
+"S1A_00151","Maize","MZCER048","HWAM","existing_cultivar","GF0301","Yield norm cycle",250,730,840,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,151,"Ma_00161","auto","F",20,100,5,10,40,10,0
+"S1A_00152","Maize","MZCER048","HWAM","existing_cultivar","GF0401","Yield 10%shorter",215,650,840,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,152,"Ma_00162","auto","F",20,100,5,10,40,10,0
+"S1A_00153","Maize","MZCER048","HWAM","existing_cultivar","GF0501","Yield 10%longer",285,810,840,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,153,"Ma_00163","auto","F",20,100,5,10,40,10,0
+"S1A_00154","Maize","MZCER048","HWAM","existing_cultivar","CYMA01","wh403",265,685,760,7.6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,154,"Ma_00164","auto","F",20,100,5,10,40,10,0
+"S1A_00155","Maize","MZCER048","HWAM","existing_cultivar","EBSL06","BRS1030-SL2009",263.8,1034,700,5.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,155,"Ma_00165","auto","F",20,100,5,10,40,10,0
+"S1A_00156","Maize","MZCER048","HWAM","existing_cultivar","IB0200","32P55",215,650,740,8.19,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,156,"Ma_00166","auto","F",20,100,5,10,40,10,0
+"S1A_00157","Maize","MZCER048","HWAM","literature_cultivar","LIT001","SAMMAZ-15",274.3,840.5,816.3,6.3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,157,"Ma_00167","auto","F",20,100,5,10,40,10,0
+"S1A_00158","Maize","MZCER048","HWAM","literature_cultivar","LIT002","SAMMAZ-16",253.3,794.9,743.3,6.25,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,158,"Ma_00168","auto","F",20,100,5,10,40,10,0
+"S1A_00159","Maize","MZCER048","HWAM","literature_cultivar","LIT003","Brico",176.1,780.5,689.1,6.46,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,159,"Ma_00169","auto","F",20,100,5,10,40,10,0
+"S1A_00160","Maize","MZCER048","HWAM","literature_cultivar","LIT004","2014TZEY",215.2,832.3,736,6.18,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,160,"Ma_00170","auto","F",20,100,5,10,40,10,0
+"S1A_00161","Maize","MZCER048","HWAM","literature_cultivar","LIT005","TZEEY-SRBC5",250,720,850,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,161,"Ma_00171","auto","F",20,100,5,10,40,10,0
+"S1A_00162","Maize","MZCER048","HWAM","literature_cultivar","LIT006","Obatanpa",280,837,540,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,162,"Ma_00172","auto","F",20,100,5,10,40,10,0
+"S1A_00163","Maize","MZCER048","HWAM","literature_cultivar","LIT007","Obatanpa",210,600,520,9.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,163,"Ma_00173","auto","F",20,100,5,10,40,10,0
+"S1A_00164","Maize","MZCER048","HWAM","literature_cultivar","LIT008","Obatanpa",280,750,591,7.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,164,"Ma_00174","auto","F",20,100,5,10,40,10,0
+"S1A_00165","Maize","MZCER048","HWAM","literature_cultivar","LIT009","Pioneer",260,900,900,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,165,"Ma_00175","auto","F",20,100,5,10,40,10,0
+"S1A_00166","Maize","MZCER048","HWAM","grid_sample","GRD0001","grid-combination sample 1",225,780,938,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,166,"Ma_00176","auto","F",20,100,5,10,40,10,0
+"S1A_00167","Maize","MZCER048","HWAM","grid_sample","GRD0002","grid-combination sample 2",145,860,428,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,167,"Ma_00177","auto","F",20,100,5,10,40,10,0
+"S1A_00168","Maize","MZCER048","HWAM","grid_sample","GRD0003","grid-combination sample 3",65,800,398,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,168,"Ma_00178","auto","F",20,100,5,10,40,10,0
+"S1A_00169","Maize","MZCER048","HWAM","grid_sample","GRD0004","grid-combination sample 4",405,740,518,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,169,"Ma_00179","auto","F",20,100,5,10,40,10,0
+"S1A_00170","Maize","MZCER048","HWAM","grid_sample","GRD0005","grid-combination sample 5",25,760,638,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,170,"Ma_00180","auto","F",20,100,5,10,40,10,0
+"S1A_00171","Maize","MZCER048","HWAM","grid_sample","GRD0006","grid-combination sample 6",85,880,668,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,171,"Ma_00181","auto","F",20,100,5,10,40,10,0
+"S1A_00172","Maize","MZCER048","HWAM","grid_sample","GRD0007","grid-combination sample 7",245,900,698,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,172,"Ma_00182","auto","F",20,100,5,10,40,10,0
+"S1A_00173","Maize","MZCER048","HWAM","grid_sample","GRD0008","grid-combination sample 8",125,800,398,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,173,"Ma_00183","auto","F",20,100,5,10,40,10,0
+"S1A_00174","Maize","MZCER048","HWAM","grid_sample","GRD0009","grid-combination sample 9",125,600,728,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,174,"Ma_00184","auto","F",20,100,5,10,40,10,0
+"S1A_00175","Maize","MZCER048","HWAM","grid_sample","GRD0010","grid-combination sample 10",25,900,278,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,175,"Ma_00185","auto","F",20,100,5,10,40,10,0
+"S1A_00176","Maize","MZCER048","HWAM","grid_sample","GRD0011","grid-combination sample 11",425,760,698,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,176,"Ma_00186","auto","F",20,100,5,10,40,10,0
+"S1A_00177","Maize","MZCER048","HWAM","grid_sample","GRD0012","grid-combination sample 12",125,800,788,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,177,"Ma_00187","auto","F",20,100,5,10,40,10,0
+"S1A_00178","Maize","MZCER048","HWAM","grid_sample","GRD0013","grid-combination sample 13",265,840,548,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,178,"Ma_00188","auto","F",20,100,5,10,40,10,0
+"S1A_00179","Maize","MZCER048","HWAM","grid_sample","GRD0014","grid-combination sample 14",165,780,458,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,179,"Ma_00189","auto","F",20,100,5,10,40,10,0
+"S1A_00180","Maize","MZCER048","HWAM","grid_sample","GRD0015","grid-combination sample 15",445,600,368,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,180,"Ma_00190","auto","F",20,100,5,10,40,10,0
+"S1A_00181","Maize","MZCER048","HWAM","grid_sample","GRD0016","grid-combination sample 16",5,660,608,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,181,"Ma_00191","auto","F",20,100,5,10,40,10,0
+"S1A_00182","Maize","MZCER048","HWAM","grid_sample","GRD0017","grid-combination sample 17",385,900,548,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,182,"Ma_00192","auto","F",20,100,5,10,40,10,0
+"S1A_00183","Maize","MZCER048","HWAM","grid_sample","GRD0018","grid-combination sample 18",365,760,758,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,183,"Ma_00193","auto","F",20,100,5,10,40,10,0
+"S1A_00184","Maize","MZCER048","HWAM","grid_sample","GRD0019","grid-combination sample 19",245,940,698,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,184,"Ma_00194","auto","F",20,100,5,10,40,10,0
+"S1A_00185","Maize","MZCER048","HWAM","grid_sample","GRD0020","grid-combination sample 20",425,700,578,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,185,"Ma_00195","auto","F",20,100,5,10,40,10,0
+"S1A_00186","Maize","MZCER048","HWAM","grid_sample","GRD0021","grid-combination sample 21",145,620,878,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,186,"Ma_00196","auto","F",20,100,5,10,40,10,0
+"S1A_00187","Maize","MZCER048","HWAM","grid_sample","GRD0022","grid-combination sample 22",265,960,728,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,187,"Ma_00197","auto","F",20,100,5,10,40,10,0
+"S1A_00188","Maize","MZCER048","HWAM","grid_sample","GRD0023","grid-combination sample 23",65,620,548,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,188,"Ma_00198","auto","F",20,100,5,10,40,10,0
+"S1A_00189","Maize","MZCER048","HWAM","grid_sample","GRD0024","grid-combination sample 24",45,680,608,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,189,"Ma_00199","auto","F",20,100,5,10,40,10,0
+"S1A_00190","Maize","MZCER048","HWAM","grid_sample","GRD0025","grid-combination sample 25",265,800,728,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,190,"Ma_00200","auto","F",20,100,5,10,40,10,0
+"S1A_00191","Maize","MZCER048","HWAM","grid_sample","GRD0026","grid-combination sample 26",5,880,548,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,191,"Ma_00201","auto","F",20,100,5,10,40,10,0
+"S1A_00192","Maize","MZCER048","HWAM","grid_sample","GRD0027","grid-combination sample 27",265,680,848,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,192,"Ma_00202","auto","F",20,100,5,10,40,10,0
+"S1A_00193","Maize","MZCER048","HWAM","grid_sample","GRD0028","grid-combination sample 28",145,820,308,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,193,"Ma_00203","auto","F",20,100,5,10,40,10,0
+"S1A_00194","Maize","MZCER048","HWAM","grid_sample","GRD0029","grid-combination sample 29",185,900,458,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,194,"Ma_00204","auto","F",20,100,5,10,40,10,0
+"S1A_00195","Maize","MZCER048","HWAM","grid_sample","GRD0030","grid-combination sample 30",385,920,548,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,195,"Ma_00205","auto","F",20,100,5,10,40,10,0
+"S1A_00196","Maize","MZCER048","HWAM","grid_sample","GRD0031","grid-combination sample 31",385,820,278,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,196,"Ma_00206","auto","F",20,100,5,10,40,10,0
+"S1A_00197","Maize","MZCER048","HWAM","grid_sample","GRD0032","grid-combination sample 32",65,900,758,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,197,"Ma_00207","auto","F",20,100,5,10,40,10,0
+"S1A_00198","Maize","MZCER048","HWAM","grid_sample","GRD0033","grid-combination sample 33",125,680,668,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,198,"Ma_00208","auto","F",20,100,5,10,40,10,0
+"S1A_00199","Maize","MZCER048","HWAM","grid_sample","GRD0034","grid-combination sample 34",365,580,248,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,199,"Ma_00209","auto","F",20,100,5,10,40,10,0
+"S1A_00200","Maize","MZCER048","HWAM","grid_sample","GRD0035","grid-combination sample 35",85,880,848,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,200,"Ma_00210","auto","F",20,100,5,10,40,10,0
+"S1A_00201","Maize","MZCER048","HWAM","grid_sample","GRD0036","grid-combination sample 36",345,880,728,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,201,"Ma_00211","auto","F",20,100,5,10,40,10,0
+"S1A_00202","Maize","MZCER048","HWAM","grid_sample","GRD0037","grid-combination sample 37",325,640,518,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,202,"Ma_00212","auto","F",20,100,5,10,40,10,0
+"S1A_00203","Maize","MZCER048","HWAM","grid_sample","GRD0038","grid-combination sample 38",265,960,578,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,203,"Ma_00213","auto","F",20,100,5,10,40,10,0
+"S1A_00204","Maize","MZCER048","HWAM","grid_sample","GRD0039","grid-combination sample 39",125,600,338,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,204,"Ma_00214","auto","F",20,100,5,10,40,10,0
+"S1A_00205","Maize","MZCER048","HWAM","grid_sample","GRD0040","grid-combination sample 40",65,700,818,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,205,"Ma_00215","auto","F",20,100,5,10,40,10,0
+"S1A_00206","Maize","MZCER048","HWAM","grid_sample","GRD0041","grid-combination sample 41",25,980,308,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,206,"Ma_00216","auto","F",20,100,5,10,40,10,0
+"S1A_00207","Maize","MZCER048","HWAM","grid_sample","GRD0042","grid-combination sample 42",365,580,818,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,207,"Ma_00217","auto","F",20,100,5,10,40,10,0
+"S1A_00208","Maize","MZCER048","HWAM","grid_sample","GRD0043","grid-combination sample 43",445,700,788,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,208,"Ma_00218","auto","F",20,100,5,10,40,10,0
+"S1A_00209","Maize","MZCER048","HWAM","grid_sample","GRD0044","grid-combination sample 44",105,880,938,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,209,"Ma_00219","auto","F",20,100,5,10,40,10,0
+"S1A_00210","Maize","MZCER048","HWAM","grid_sample","GRD0045","grid-combination sample 45",125,700,548,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,210,"Ma_00220","auto","F",20,100,5,10,40,10,0
+"S1A_00211","Maize","MZCER048","HWAM","grid_sample","GRD0046","grid-combination sample 46",185,940,398,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,211,"Ma_00221","auto","F",20,100,5,10,40,10,0
+"S1A_00212","Maize","MZCER048","HWAM","grid_sample","GRD0047","grid-combination sample 47",285,900,938,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,212,"Ma_00222","auto","F",20,100,5,10,40,10,0
+"S1A_00213","Maize","MZCER048","HWAM","grid_sample","GRD0048","grid-combination sample 48",105,860,368,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,213,"Ma_00223","auto","F",20,100,5,10,40,10,0
+"S1A_00214","Maize","MZCER048","HWAM","grid_sample","GRD0049","grid-combination sample 49",425,580,938,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,214,"Ma_00224","auto","F",20,100,5,10,40,10,0
+"S1A_00215","Maize","MZCER048","HWAM","grid_sample","GRD0050","grid-combination sample 50",385,900,668,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,215,"Ma_00225","auto","F",20,100,5,10,40,10,0
+"S1A_00216","Maize","MZCER048","HWAM","grid_sample","GRD0051","grid-combination sample 51",325,600,668,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,216,"Ma_00226","auto","F",20,100,5,10,40,10,0
+"S1A_00217","Maize","MZCER048","HWAM","grid_sample","GRD0052","grid-combination sample 52",245,940,338,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,217,"Ma_00227","auto","F",20,100,5,10,40,10,0
+"S1A_00218","Maize","MZCER048","HWAM","grid_sample","GRD0053","grid-combination sample 53",405,960,458,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,218,"Ma_00228","auto","F",20,100,5,10,40,10,0
+"S1A_00219","Maize","MZCER048","HWAM","grid_sample","GRD0054","grid-combination sample 54",105,940,818,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,219,"Ma_00229","auto","F",20,100,5,10,40,10,0
+"S1A_00220","Maize","MZCER048","HWAM","grid_sample","GRD0055","grid-combination sample 55",145,740,908,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,220,"Ma_00230","auto","F",20,100,5,10,40,10,0
+"S1A_00221","Maize","MZCER048","HWAM","grid_sample","GRD0056","grid-combination sample 56",225,820,728,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,221,"Ma_00231","auto","F",20,100,5,10,40,10,0
+"S1A_00222","Maize","MZCER048","HWAM","grid_sample","GRD0057","grid-combination sample 57",385,580,728,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,222,"Ma_00232","auto","F",20,100,5,10,40,10,0
+"S1A_00223","Maize","MZCER048","HWAM","grid_sample","GRD0058","grid-combination sample 58",125,820,368,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,223,"Ma_00233","auto","F",20,100,5,10,40,10,0
+"S1A_00224","Maize","MZCER048","HWAM","grid_sample","GRD0059","grid-combination sample 59",305,720,698,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,224,"Ma_00234","auto","F",20,100,5,10,40,10,0
+"S1A_00225","Maize","MZCER048","HWAM","grid_sample","GRD0060","grid-combination sample 60",5,800,728,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,225,"Ma_00235","auto","F",20,100,5,10,40,10,0
+"S1A_00226","Maize","MZCER048","HWAM","grid_sample","GRD0061","grid-combination sample 61",125,700,548,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,226,"Ma_00236","auto","F",20,100,5,10,40,10,0
+"S1A_00227","Maize","MZCER048","HWAM","grid_sample","GRD0062","grid-combination sample 62",205,920,638,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,227,"Ma_00237","auto","F",20,100,5,10,40,10,0
+"S1A_00228","Maize","MZCER048","HWAM","grid_sample","GRD0063","grid-combination sample 63",85,620,428,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,228,"Ma_00238","auto","F",20,100,5,10,40,10,0
+"S1A_00229","Maize","MZCER048","HWAM","grid_sample","GRD0064","grid-combination sample 64",405,960,398,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,229,"Ma_00239","auto","F",20,100,5,10,40,10,0
+"S1A_00230","Maize","MZCER048","HWAM","grid_sample","GRD0065","grid-combination sample 65",225,680,728,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,230,"Ma_00240","auto","F",20,100,5,10,40,10,0
+"S1A_00231","Maize","MZCER048","HWAM","grid_sample","GRD0066","grid-combination sample 66",425,920,308,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,231,"Ma_00241","auto","F",20,100,5,10,40,10,0
+"S1A_00232","Maize","MZCER048","HWAM","grid_sample","GRD0067","grid-combination sample 67",165,960,278,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,232,"Ma_00242","auto","F",20,100,5,10,40,10,0
+"S1A_00233","Maize","MZCER048","HWAM","grid_sample","GRD0068","grid-combination sample 68",185,660,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,233,"Ma_00243","auto","F",20,100,5,10,40,10,0
+"S1A_00234","Maize","MZCER048","HWAM","grid_sample","GRD0069","grid-combination sample 69",45,660,818,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,234,"Ma_00244","auto","F",20,100,5,10,40,10,0
+"S1A_00235","Maize","MZCER048","HWAM","grid_sample","GRD0070","grid-combination sample 70",45,660,638,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,235,"Ma_00245","auto","F",20,100,5,10,40,10,0
+"S1A_00236","Maize","MZCER048","HWAM","grid_sample","GRD0071","grid-combination sample 71",165,960,668,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,236,"Ma_00246","auto","F",20,100,5,10,40,10,0
+"S1A_00237","Maize","MZCER048","HWAM","grid_sample","GRD0072","grid-combination sample 72",405,580,848,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,237,"Ma_00247","auto","F",20,100,5,10,40,10,0
+"S1A_00238","Maize","MZCER048","HWAM","grid_sample","GRD0073","grid-combination sample 73",245,620,638,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,238,"Ma_00248","auto","F",20,100,5,10,40,10,0
+"S1A_00239","Maize","MZCER048","HWAM","grid_sample","GRD0074","grid-combination sample 74",325,960,638,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,239,"Ma_00249","auto","F",20,100,5,10,40,10,0
+"S1A_00240","Maize","MZCER048","HWAM","grid_sample","GRD0075","grid-combination sample 75",405,700,668,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,240,"Ma_00250","auto","F",20,100,5,10,40,10,0
+"S1A_00241","Maize","MZCER048","HWAM","grid_sample","GRD0076","grid-combination sample 76",185,900,848,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,241,"Ma_00251","auto","F",20,100,5,10,40,10,0
+"S1A_00242","Maize","MZCER048","HWAM","grid_sample","GRD0077","grid-combination sample 77",85,960,698,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,242,"Ma_00252","auto","F",20,100,5,10,40,10,0
+"S1A_00243","Maize","MZCER048","HWAM","grid_sample","GRD0078","grid-combination sample 78",85,840,428,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,243,"Ma_00253","auto","F",20,100,5,10,40,10,0
+"S1A_00244","Maize","MZCER048","HWAM","grid_sample","GRD0079","grid-combination sample 79",185,720,248,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,244,"Ma_00254","auto","F",20,100,5,10,40,10,0
+"S1A_00245","Maize","MZCER048","HWAM","grid_sample","GRD0080","grid-combination sample 80",65,980,878,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,245,"Ma_00255","auto","F",20,100,5,10,40,10,0
+"S1A_00246","Maize","MZCER048","HWAM","grid_sample","GRD0081","grid-combination sample 81",245,900,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,246,"Ma_00256","auto","F",20,100,5,10,40,10,0
+"S1A_00247","Maize","MZCER048","HWAM","grid_sample","GRD0082","grid-combination sample 82",305,600,608,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,247,"Ma_00257","auto","F",20,100,5,10,40,10,0
+"S1A_00248","Maize","MZCER048","HWAM","grid_sample","GRD0083","grid-combination sample 83",85,600,968,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,248,"Ma_00258","auto","F",20,100,5,10,40,10,0
+"S1A_00249","Maize","MZCER048","HWAM","grid_sample","GRD0084","grid-combination sample 84",125,880,338,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,249,"Ma_00259","auto","F",20,100,5,10,40,10,0
+"S1A_00250","Maize","MZCER048","HWAM","grid_sample","GRD0085","grid-combination sample 85",105,600,608,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,250,"Ma_00260","auto","F",20,100,5,10,40,10,0
+"S1A_00251","Maize","MZCER048","HWAM","grid_sample","GRD0086","grid-combination sample 86",265,820,938,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,251,"Ma_00261","auto","F",20,100,5,10,40,10,0
+"S1A_00252","Maize","MZCER048","HWAM","grid_sample","GRD0087","grid-combination sample 87",25,800,518,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,252,"Ma_00262","auto","F",20,100,5,10,40,10,0
+"S1A_00253","Maize","MZCER048","HWAM","grid_sample","GRD0088","grid-combination sample 88",305,660,698,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,253,"Ma_00263","auto","F",20,100,5,10,40,10,0
+"S1A_00254","Maize","MZCER048","HWAM","grid_sample","GRD0089","grid-combination sample 89",365,880,908,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,254,"Ma_00264","auto","F",20,100,5,10,40,10,0
+"S1A_00255","Maize","MZCER048","HWAM","grid_sample","GRD0090","grid-combination sample 90",25,680,638,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,255,"Ma_00265","auto","F",20,100,5,10,40,10,0
+"S1A_00256","Maize","MZCER048","HWAM","grid_sample","GRD0091","grid-combination sample 91",65,960,698,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,256,"Ma_00266","auto","F",20,100,5,10,40,10,0
+"S1A_00257","Maize","MZCER048","HWAM","grid_sample","GRD0092","grid-combination sample 92",325,980,458,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,257,"Ma_00267","auto","F",20,100,5,10,40,10,0
+"S1A_00258","Maize","MZCER048","HWAM","grid_sample","GRD0093","grid-combination sample 93",45,840,548,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,258,"Ma_00268","auto","F",20,100,5,10,40,10,0
+"S1A_00259","Maize","MZCER048","HWAM","grid_sample","GRD0094","grid-combination sample 94",145,860,518,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,259,"Ma_00269","auto","F",20,100,5,10,40,10,0
+"S1A_00260","Maize","MZCER048","HWAM","grid_sample","GRD0095","grid-combination sample 95",305,940,578,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,260,"Ma_00270","auto","F",20,100,5,10,40,10,0
+"S1A_00261","Maize","MZCER048","HWAM","grid_sample","GRD0096","grid-combination sample 96",145,860,818,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,261,"Ma_00271","auto","F",20,100,5,10,40,10,0
+"S1A_00262","Maize","MZCER048","HWAM","grid_sample","GRD0097","grid-combination sample 97",365,620,608,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,262,"Ma_00272","auto","F",20,100,5,10,40,10,0
+"S1A_00263","Maize","MZCER048","HWAM","grid_sample","GRD0098","grid-combination sample 98",405,640,638,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,263,"Ma_00273","auto","F",20,100,5,10,40,10,0
+"S1A_00264","Maize","MZCER048","HWAM","grid_sample","GRD0099","grid-combination sample 99",265,700,908,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,264,"Ma_00274","auto","F",20,100,5,10,40,10,0
+"S1A_00265","Maize","MZCER048","HWAM","grid_sample","GRD0100","grid-combination sample 100",105,780,908,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,265,"Ma_00275","auto","F",20,100,5,10,40,10,0
+"S1A_00266","Maize","MZCER048","HWAM","grid_sample","GRD0101","grid-combination sample 101",265,620,848,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,266,"Ma_00276","auto","F",20,100,5,10,40,10,0
+"S1A_00267","Maize","MZCER048","HWAM","grid_sample","GRD0102","grid-combination sample 102",25,720,668,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,267,"Ma_00277","auto","F",20,100,5,10,40,10,0
+"S1A_00268","Maize","MZCER048","HWAM","grid_sample","GRD0103","grid-combination sample 103",425,940,818,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,268,"Ma_00278","auto","F",20,100,5,10,40,10,0
+"S1A_00269","Maize","MZCER048","HWAM","grid_sample","GRD0104","grid-combination sample 104",225,600,818,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,269,"Ma_00279","auto","F",20,100,5,10,40,10,0
+"S1A_00270","Maize","MZCER048","HWAM","grid_sample","GRD0105","grid-combination sample 105",85,740,518,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,270,"Ma_00280","auto","F",20,100,5,10,40,10,0
+"S1A_00271","Maize","MZCER048","HWAM","grid_sample","GRD0106","grid-combination sample 106",325,740,758,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,271,"Ma_00281","auto","F",20,100,5,10,40,10,0
+"S1A_00272","Maize","MZCER048","HWAM","grid_sample","GRD0107","grid-combination sample 107",345,620,248,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,272,"Ma_00282","auto","F",20,100,5,10,40,10,0
+"S1A_00273","Maize","MZCER048","HWAM","grid_sample","GRD0108","grid-combination sample 108",145,700,788,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,273,"Ma_00283","auto","F",20,100,5,10,40,10,0
+"S1A_00274","Maize","MZCER048","HWAM","grid_sample","GRD0109","grid-combination sample 109",365,740,908,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,274,"Ma_00284","auto","F",20,100,5,10,40,10,0
+"S1A_00275","Maize","MZCER048","HWAM","grid_sample","GRD0110","grid-combination sample 110",285,720,908,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,275,"Ma_00285","auto","F",20,100,5,10,40,10,0
+"S1A_00276","Maize","MZCER048","HWAM","grid_sample","GRD0111","grid-combination sample 111",345,760,908,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,276,"Ma_00286","auto","F",20,100,5,10,40,10,0
+"S1A_00277","Maize","MZCER048","HWAM","grid_sample","GRD0112","grid-combination sample 112",225,700,548,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,277,"Ma_00287","auto","F",20,100,5,10,40,10,0
+"S1A_00278","Maize","MZCER048","HWAM","grid_sample","GRD0113","grid-combination sample 113",85,940,458,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,278,"Ma_00288","auto","F",20,100,5,10,40,10,0
+"S1A_00279","Maize","MZCER048","HWAM","grid_sample","GRD0114","grid-combination sample 114",45,820,698,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,279,"Ma_00289","auto","F",20,100,5,10,40,10,0
+"S1A_00280","Maize","MZCER048","HWAM","grid_sample","GRD0115","grid-combination sample 115",85,700,638,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,280,"Ma_00290","auto","F",20,100,5,10,40,10,0
+"S1A_00281","Maize","MZCER048","HWAM","grid_sample","GRD0116","grid-combination sample 116",245,940,548,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,281,"Ma_00291","auto","F",20,100,5,10,40,10,0
+"S1A_00282","Maize","MZCER048","HWAM","grid_sample","GRD0117","grid-combination sample 117",305,740,668,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,282,"Ma_00292","auto","F",20,100,5,10,40,10,0
+"S1A_00283","Maize","MZCER048","HWAM","grid_sample","GRD0118","grid-combination sample 118",365,800,938,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,283,"Ma_00293","auto","F",20,100,5,10,40,10,0
+"S1A_00284","Maize","MZCER048","HWAM","grid_sample","GRD0119","grid-combination sample 119",25,640,668,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,284,"Ma_00294","auto","F",20,100,5,10,40,10,0
+"S1A_00285","Maize","MZCER048","HWAM","grid_sample","GRD0120","grid-combination sample 120",405,580,518,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,285,"Ma_00295","auto","F",20,100,5,10,40,10,0
+"S1A_00286","Maize","MZCER048","HWAM","grid_sample","GRD0121","grid-combination sample 121",65,860,728,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,286,"Ma_00296","auto","F",20,100,5,10,40,10,0
+"S1A_00287","Maize","MZCER048","HWAM","grid_sample","GRD0122","grid-combination sample 122",25,860,578,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,287,"Ma_00297","auto","F",20,100,5,10,40,10,0
+"S1A_00288","Maize","MZCER048","HWAM","grid_sample","GRD0123","grid-combination sample 123",265,600,698,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,288,"Ma_00298","auto","F",20,100,5,10,40,10,0
+"S1A_00289","Maize","MZCER048","HWAM","grid_sample","GRD0124","grid-combination sample 124",25,620,848,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,289,"Ma_00299","auto","F",20,100,5,10,40,10,0
+"S1A_00290","Maize","MZCER048","HWAM","grid_sample","GRD0125","grid-combination sample 125",145,600,428,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,290,"Ma_00300","auto","F",20,100,5,10,40,10,0
+"S1A_00291","Maize","MZCER048","HWAM","grid_sample","GRD0126","grid-combination sample 126",445,660,428,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,291,"Ma_00301","auto","F",20,100,5,10,40,10,0
+"S1A_00292","Maize","MZCER048","HWAM","grid_sample","GRD0127","grid-combination sample 127",345,720,728,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,292,"Ma_00302","auto","F",20,100,5,10,40,10,0
+"S1A_00293","Maize","MZCER048","HWAM","grid_sample","GRD0128","grid-combination sample 128",385,580,278,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,293,"Ma_00303","auto","F",20,100,5,10,40,10,0
+"S1A_00294","Maize","MZCER048","HWAM","grid_sample","GRD0129","grid-combination sample 129",325,640,368,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,294,"Ma_00304","auto","F",20,100,5,10,40,10,0
+"S1A_00295","Maize","MZCER048","HWAM","grid_sample","GRD0130","grid-combination sample 130",205,760,308,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,295,"Ma_00305","auto","F",20,100,5,10,40,10,0
+"S1A_00296","Maize","MZCER048","HWAM","grid_sample","GRD0131","grid-combination sample 131",185,980,518,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,296,"Ma_00306","auto","F",20,100,5,10,40,10,0
+"S1A_00297","Maize","MZCER048","HWAM","grid_sample","GRD0132","grid-combination sample 132",165,760,548,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,297,"Ma_00307","auto","F",20,100,5,10,40,10,0
+"S1A_00298","Maize","MZCER048","HWAM","grid_sample","GRD0133","grid-combination sample 133",5,600,968,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,298,"Ma_00308","auto","F",20,100,5,10,40,10,0
+"S1A_00299","Maize","MZCER048","HWAM","grid_sample","GRD0134","grid-combination sample 134",345,960,368,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,299,"Ma_00309","auto","F",20,100,5,10,40,10,0
+"S1A_00300","Maize","MZCER048","HWAM","grid_sample","GRD0135","grid-combination sample 135",45,820,548,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,300,"Ma_00310","auto","F",20,100,5,10,40,10,0
+"S1A_00301","Maize","MZCER048","HWAM","grid_sample","GRD0136","grid-combination sample 136",25,980,428,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,301,"Ma_00311","auto","F",20,100,5,10,40,10,0
+"S1A_00302","Maize","MZCER048","HWAM","grid_sample","GRD0137","grid-combination sample 137",405,960,878,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,302,"Ma_00312","auto","F",20,100,5,10,40,10,0
+"S1A_00303","Maize","MZCER048","HWAM","grid_sample","GRD0138","grid-combination sample 138",225,600,878,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,303,"Ma_00313","auto","F",20,100,5,10,40,10,0
+"S1A_00304","Maize","MZCER048","HWAM","grid_sample","GRD0139","grid-combination sample 139",225,800,368,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,304,"Ma_00314","auto","F",20,100,5,10,40,10,0
+"S1A_00305","Maize","MZCER048","HWAM","grid_sample","GRD0140","grid-combination sample 140",145,900,578,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,305,"Ma_00315","auto","F",20,100,5,10,40,10,0
+"S1A_00306","Maize","MZCER048","HWAM","grid_sample","GRD0141","grid-combination sample 141",185,900,788,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,306,"Ma_00316","auto","F",20,100,5,10,40,10,0
+"S1A_00307","Maize","MZCER048","HWAM","grid_sample","GRD0142","grid-combination sample 142",385,660,368,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,307,"Ma_00317","auto","F",20,100,5,10,40,10,0
+"S1A_00308","Maize","MZCER048","HWAM","grid_sample","GRD0143","grid-combination sample 143",205,740,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,308,"Ma_00318","auto","F",20,100,5,10,40,10,0
+"S1A_00309","Maize","MZCER048","HWAM","grid_sample","GRD0144","grid-combination sample 144",105,600,488,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,309,"Ma_00319","auto","F",20,100,5,10,40,10,0
+"S1A_00310","Maize","MZCER048","HWAM","grid_sample","GRD0145","grid-combination sample 145",345,680,548,13,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,310,"Ma_00320","auto","F",20,100,5,10,40,10,0
+"S1A_00311","Maize","MZCER048","HWAM","grid_sample","GRD0146","grid-combination sample 146",25,940,488,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,311,"Ma_00321","auto","F",20,100,5,10,40,10,0
+"S1A_00312","Maize","MZCER048","HWAM","grid_sample","GRD0147","grid-combination sample 147",345,620,728,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,312,"Ma_00322","auto","F",20,100,5,10,40,10,0
+"S1A_00313","Maize","MZCER048","HWAM","grid_sample","GRD0148","grid-combination sample 148",185,820,578,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,313,"Ma_00323","auto","F",20,100,5,10,40,10,0
+"S1A_00314","Maize","MZCER048","HWAM","grid_sample","GRD0149","grid-combination sample 149",305,660,488,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,314,"Ma_00324","auto","F",20,100,5,10,40,10,0
+"S1A_00315","Maize","MZCER048","HWAM","grid_sample","GRD0150","grid-combination sample 150",145,620,278,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,315,"Ma_00325","auto","F",20,100,5,10,40,10,0
+"S1A_00316","Maize","MZCER048","HWAM","grid_sample","GRD0151","grid-combination sample 151",345,800,488,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,316,"Ma_00326","auto","F",20,100,5,10,40,10,0
+"S1A_00317","Maize","MZCER048","HWAM","grid_sample","GRD0152","grid-combination sample 152",385,660,638,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,317,"Ma_00327","auto","F",20,100,5,10,40,10,0
+"S1A_00318","Maize","MZCER048","HWAM","grid_sample","GRD0153","grid-combination sample 153",345,880,458,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,318,"Ma_00328","auto","F",20,100,5,10,40,10,0
+"S1A_00319","Maize","MZCER048","HWAM","grid_sample","GRD0154","grid-combination sample 154",425,840,398,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,319,"Ma_00329","auto","F",20,100,5,10,40,10,0
+"S1A_00320","Maize","MZCER048","HWAM","grid_sample","GRD0155","grid-combination sample 155",105,840,578,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,320,"Ma_00330","auto","F",20,100,5,10,40,10,0
+"S1A_00321","Maize","MZCER048","HWAM","grid_sample","GRD0156","grid-combination sample 156",145,660,578,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,321,"Ma_00331","auto","F",20,100,5,10,40,10,0
+"S1A_00322","Maize","MZCER048","HWAM","grid_sample","GRD0157","grid-combination sample 157",245,960,698,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,322,"Ma_00332","auto","F",20,100,5,10,40,10,0
+"S1A_00323","Maize","MZCER048","HWAM","grid_sample","GRD0158","grid-combination sample 158",305,700,308,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,323,"Ma_00333","auto","F",20,100,5,10,40,10,0
+"S1A_00324","Maize","MZCER048","HWAM","grid_sample","GRD0159","grid-combination sample 159",105,680,908,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,324,"Ma_00334","auto","F",20,100,5,10,40,10,0
+"S1A_00325","Maize","MZCER048","HWAM","grid_sample","GRD0160","grid-combination sample 160",185,820,248,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,325,"Ma_00335","auto","F",20,100,5,10,40,10,0
+"S1A_00326","Maize","MZCER048","HWAM","grid_sample","GRD0161","grid-combination sample 161",5,840,338,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,326,"Ma_00336","auto","F",20,100,5,10,40,10,0
+"S1A_00327","Maize","MZCER048","HWAM","grid_sample","GRD0162","grid-combination sample 162",345,800,428,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,327,"Ma_00337","auto","F",20,100,5,10,40,10,0
+"S1A_00328","Maize","MZCER048","HWAM","grid_sample","GRD0163","grid-combination sample 163",285,940,368,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,328,"Ma_00338","auto","F",20,100,5,10,40,10,0
+"S1A_00329","Maize","MZCER048","HWAM","grid_sample","GRD0164","grid-combination sample 164",45,900,578,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,329,"Ma_00339","auto","F",20,100,5,10,40,10,0
+"S1A_00330","Maize","MZCER048","HWAM","grid_sample","GRD0165","grid-combination sample 165",365,960,638,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,330,"Ma_00340","auto","F",20,100,5,10,40,10,0
+"S1A_00331","Maize","MZCER048","HWAM","grid_sample","GRD0166","grid-combination sample 166",5,820,428,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,331,"Ma_00341","auto","F",20,100,5,10,40,10,0
+"S1A_00332","Maize","MZCER048","HWAM","grid_sample","GRD0167","grid-combination sample 167",345,800,878,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,332,"Ma_00342","auto","F",20,100,5,10,40,10,0
+"S1A_00333","Maize","MZCER048","HWAM","grid_sample","GRD0168","grid-combination sample 168",105,820,848,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,333,"Ma_00343","auto","F",20,100,5,10,40,10,0
+"S1A_00334","Maize","MZCER048","HWAM","grid_sample","GRD0169","grid-combination sample 169",365,980,578,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,334,"Ma_00344","auto","F",20,100,5,10,40,10,0
+"S1A_00335","Maize","MZCER048","HWAM","grid_sample","GRD0170","grid-combination sample 170",305,780,548,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,335,"Ma_00345","auto","F",20,100,5,10,40,10,0
+"S1A_00336","Maize","MZCER048","HWAM","grid_sample","GRD0171","grid-combination sample 171",305,960,398,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,336,"Ma_00346","auto","F",20,100,5,10,40,10,0
+"S1A_00337","Maize","MZCER048","HWAM","grid_sample","GRD0172","grid-combination sample 172",385,840,668,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,337,"Ma_00347","auto","F",20,100,5,10,40,10,0
+"S1A_00338","Maize","MZCER048","HWAM","grid_sample","GRD0173","grid-combination sample 173",25,600,788,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,338,"Ma_00348","auto","F",20,100,5,10,40,10,0
+"S1A_00339","Maize","MZCER048","HWAM","grid_sample","GRD0174","grid-combination sample 174",265,780,878,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,339,"Ma_00349","auto","F",20,100,5,10,40,10,0
+"S1A_00340","Maize","MZCER048","HWAM","grid_sample","GRD0175","grid-combination sample 175",185,820,338,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,340,"Ma_00350","auto","F",20,100,5,10,40,10,0
+"S1A_00341","Maize","MZCER048","HWAM","grid_sample","GRD0176","grid-combination sample 176",385,600,938,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,341,"Ma_00351","auto","F",20,100,5,10,40,10,0
+"S1A_00342","Maize","MZCER048","HWAM","grid_sample","GRD0177","grid-combination sample 177",405,980,608,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,342,"Ma_00352","auto","F",20,100,5,10,40,10,0
+"S1A_00343","Maize","MZCER048","HWAM","grid_sample","GRD0178","grid-combination sample 178",85,780,848,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,343,"Ma_00353","auto","F",20,100,5,10,40,10,0
+"S1A_00344","Maize","MZCER048","HWAM","grid_sample","GRD0179","grid-combination sample 179",285,900,938,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,344,"Ma_00354","auto","F",20,100,5,10,40,10,0
+"S1A_00345","Maize","MZCER048","HWAM","grid_sample","GRD0180","grid-combination sample 180",45,740,848,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,345,"Ma_00355","auto","F",20,100,5,10,40,10,0
+"S1A_00346","Maize","MZCER048","HWAM","grid_sample","GRD0181","grid-combination sample 181",265,860,398,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,346,"Ma_00356","auto","F",20,100,5,10,40,10,0
+"S1A_00347","Maize","MZCER048","HWAM","grid_sample","GRD0182","grid-combination sample 182",225,700,818,15,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,347,"Ma_00357","auto","F",20,100,5,10,40,10,0
+"S1A_00348","Maize","MZCER048","HWAM","grid_sample","GRD0183","grid-combination sample 183",185,740,908,9,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,348,"Ma_00358","auto","F",20,100,5,10,40,10,0
+"S1A_00349","Maize","MZCER048","HWAM","grid_sample","GRD0184","grid-combination sample 184",205,780,608,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,349,"Ma_00359","auto","F",20,100,5,10,40,10,0
+"S1A_00350","Maize","MZCER048","HWAM","grid_sample","GRD0185","grid-combination sample 185",405,620,548,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,350,"Ma_00360","auto","F",20,100,5,10,40,10,0
+"S1A_00351","Maize","MZCER048","HWAM","grid_sample","GRD0186","grid-combination sample 186",5,720,518,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,351,"Ma_00361","auto","F",20,100,5,10,40,10,0
+"S1A_00352","Maize","MZCER048","HWAM","grid_sample","GRD0187","grid-combination sample 187",145,860,608,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,352,"Ma_00362","auto","F",20,100,5,10,40,10,0
+"S1A_00353","Maize","MZCER048","HWAM","grid_sample","GRD0188","grid-combination sample 188",125,600,308,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,353,"Ma_00363","auto","F",20,100,5,10,40,10,0
+"S1A_00354","Maize","MZCER048","HWAM","grid_sample","GRD0189","grid-combination sample 189",385,720,338,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,354,"Ma_00364","auto","F",20,100,5,10,40,10,0
+"S1A_00355","Maize","MZCER048","HWAM","grid_sample","GRD0190","grid-combination sample 190",245,880,578,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,355,"Ma_00365","auto","F",20,100,5,10,40,10,0
+"S1A_00356","Maize","MZCER048","HWAM","grid_sample","GRD0191","grid-combination sample 191",245,700,428,8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,356,"Ma_00366","auto","F",20,100,5,10,40,10,0
+"S1A_00357","Maize","MZCER048","HWAM","grid_sample","GRD0192","grid-combination sample 192",125,640,248,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,357,"Ma_00367","auto","F",20,100,5,10,40,10,0
+"S1A_00358","Maize","MZCER048","HWAM","grid_sample","GRD0193","grid-combination sample 193",205,920,968,7,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,358,"Ma_00368","auto","F",20,100,5,10,40,10,0
+"S1A_00359","Maize","MZCER048","HWAM","grid_sample","GRD0194","grid-combination sample 194",5,740,818,14,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,359,"Ma_00369","auto","F",20,100,5,10,40,10,0
+"S1A_00360","Maize","MZCER048","HWAM","grid_sample","GRD0195","grid-combination sample 195",5,660,518,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,360,"Ma_00370","auto","F",20,100,5,10,40,10,0
+"S1A_00361","Maize","MZCER048","HWAM","grid_sample","GRD0196","grid-combination sample 196",145,840,578,16,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,361,"Ma_00371","auto","F",20,100,5,10,40,10,0
+"S1A_00362","Maize","MZCER048","HWAM","grid_sample","GRD0197","grid-combination sample 197",45,600,818,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,362,"Ma_00372","auto","F",20,100,5,10,40,10,0
+"S1A_00363","Maize","MZCER048","HWAM","grid_sample","GRD0198","grid-combination sample 198",425,820,398,12,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,363,"Ma_00373","auto","F",20,100,5,10,40,10,0
+"S1A_00364","Maize","MZCER048","HWAM","grid_sample","GRD0199","grid-combination sample 199",245,720,278,11,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,364,"Ma_00374","auto","F",20,100,5,10,40,10,0
+"S1A_00365","Maize","MZCER048","HWAM","grid_sample","GRD0200","grid-combination sample 200",365,700,758,10,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,365,"Ma_00375","auto","F",20,100,5,10,40,10,0
+"S1A_00366","Maize","MZCER048","HWAM","full_permutation","PERM00013","full-permutation combination 13",116,790,619,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,366,"Ma_PERM00013","auto","F",20,100,5,10,40,10,0
+"S1A_00367","Maize","MZCER048","HWAM","full_permutation","PERM00014","full-permutation combination 14",228,790,619,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,367,"Ma_PERM00014","auto","F",20,100,5,10,40,10,0
+"S1A_00368","Maize","MZCER048","HWAM","full_permutation","PERM00017","full-permutation combination 17",228,999,619,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,368,"Ma_PERM00017","auto","F",20,100,5,10,40,10,0
+"S1A_00369","Maize","MZCER048","HWAM","full_permutation","PERM00022","full-permutation combination 22",116,790,990,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,369,"Ma_PERM00022","auto","F",20,100,5,10,40,10,0
+"S1A_00370","Maize","MZCER048","HWAM","full_permutation","PERM00023","full-permutation combination 23",228,790,990,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,370,"Ma_PERM00023","auto","F",20,100,5,10,40,10,0
+"S1A_00371","Maize","MZCER048","HWAM","full_permutation","PERM00026","full-permutation combination 26",228,999,990,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,371,"Ma_PERM00026","auto","F",20,100,5,10,40,10,0
+"S1A_00372","Maize","MZCER048","HWAM","full_permutation","PERM00037","full-permutation combination 37",116,580,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,372,"Ma_PERM00037","auto","F",20,100,5,10,40,10,0
+"S1A_00373","Maize","MZCER048","HWAM","full_permutation","PERM00038","full-permutation combination 38",228,580,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,373,"Ma_PERM00038","auto","F",20,100,5,10,40,10,0
+"S1A_00374","Maize","MZCER048","HWAM","full_permutation","PERM00040","full-permutation combination 40",116,790,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,374,"Ma_PERM00040","auto","F",20,100,5,10,40,10,0
+"S1A_00375","Maize","MZCER048","HWAM","full_permutation","PERM00041","full-permutation combination 41",228,790,619,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,375,"Ma_PERM00041","auto","F",20,100,5,10,40,10,0
+"S1A_00376","Maize","MZCER048","HWAM","full_permutation","PERM00046","full-permutation combination 46",116,580,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,376,"Ma_PERM00046","auto","F",20,100,5,10,40,10,0
+"S1A_00377","Maize","MZCER048","HWAM","full_permutation","PERM00047","full-permutation combination 47",228,580,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,377,"Ma_PERM00047","auto","F",20,100,5,10,40,10,0
+"S1A_00378","Maize","MZCER048","HWAM","full_permutation","PERM00049","full-permutation combination 49",116,790,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,378,"Ma_PERM00049","auto","F",20,100,5,10,40,10,0
+"S1A_00379","Maize","MZCER048","HWAM","full_permutation","PERM00050","full-permutation combination 50",228,790,990,10.8,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,379,"Ma_PERM00050","auto","F",20,100,5,10,40,10,0

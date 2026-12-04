@@ -1,0 +1,4 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ma_L3_Gab_00001","Maize","MZCER048","HWAM","lit_refinement_R3","L30001","literature round 3 Gabú combination 1",274,840,816,6.3,NA,NA,NA,4,1,NA,"base",0,"nominal +4d","Gabú","KTOO,PHUR,XLRV"
+"Ma_L3_Gab_00002","Maize","MZCER048","HWAM","lit_refinement_R3","L30002","literature round 3 Gabú combination 2",274,840,816,6.3,NA,NA,NA,8,1,NA,"base",0,"nominal +8d","Gabú","KTOO,PHUR,XLRV"
+"Ma_L3_Gab_00003","Maize","MZCER048","HWAM","lit_refinement_R3","L30003","literature round 3 Gabú combination 3",274,840,816,6.3,NA,NA,NA,16,1,NA,"base",0,"nominal +16d","Gabú","KTOO,PHUR,XLRV"

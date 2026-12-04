@@ -1,0 +1,513 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G1","G2","fert_level","fert_factor","fert_scale_pct","sow_offset","sow_label","density_pct","fert_abs_kg","rue_pct","harvest_dap","set_id","origin_run_id","mode","auto_plant","auto_ph2ol","auto_ph2ou","auto_ph2od","auto_pstmn","auto_pstmx","auto_window_half","win_shift"
+"S1F_00001","Sorghum","SGCER048","HWAM","existing_cultivar","990001","N.AMERICAN",360,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,1,"So_00001","fixed","",20,100,5,10,40,10,0
+"S1F_00002","Sorghum","SGCER048","HWAM","existing_cultivar","990002","INDIAN",410,540,3,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,2,"So_00002","fixed","",20,100,5,10,40,10,0
+"S1F_00003","Sorghum","SGCER048","HWAM","existing_cultivar","990003","AUSTRALIAN",460,600,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,3,"So_00003","fixed","",20,100,5,10,40,10,0
+"S1F_00004","Sorghum","SGCER048","HWAM","existing_cultivar","990004","W.AFRICAN",413,640,3,6.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,4,"So_00004","fixed","",20,100,5,10,40,10,0
+"S1F_00005","Sorghum","SGCER048","HWAM","existing_cultivar","IB0001","RIO",430,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,5,"So_00005","fixed","",20,100,5,10,40,10,0
+"S1F_00006","Sorghum","SGCER048","HWAM","existing_cultivar","IB0002","9188",393,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,6,"So_00006","fixed","",20,100,5,10,40,10,0
+"S1F_00007","Sorghum","SGCER048","HWAM","existing_cultivar","IB0003","BRANDES",374,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,7,"So_00007","fixed","",20,100,5,10,40,10,0
+"S1F_00008","Sorghum","SGCER048","HWAM","existing_cultivar","IB0004","MN1500",495,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,8,"So_00008","fixed","",20,100,5,10,40,10,0
+"S1F_00009","Sorghum","SGCER048","HWAM","existing_cultivar","IB0005","HEGARI",273,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,9,"So_00009","fixed","",20,100,5,10,40,10,0
+"S1F_00010","Sorghum","SGCER048","HWAM","existing_cultivar","IB0006","100M",291,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,10,"So_00010","fixed","",20,100,5,10,40,10,0
+"S1F_00011","Sorghum","SGCER048","HWAM","existing_cultivar","IB0007","80M",337,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,11,"So_00011","fixed","",20,100,5,10,40,10,0
+"S1F_00012","Sorghum","SGCER048","HWAM","existing_cultivar","IB0009","SM100",365,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,12,"So_00013","fixed","",20,100,5,10,40,10,0
+"S1F_00013","Sorghum","SGCER048","HWAM","existing_cultivar","IB0010","SM80",356,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,13,"So_00014","fixed","",20,100,5,10,40,10,0
+"S1F_00014","Sorghum","SGCER048","HWAM","existing_cultivar","IB0014","ATx378XRTx7000",384,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,14,"So_00018","fixed","",20,100,5,10,40,10,0
+"S1F_00015","Sorghum","SGCER048","HWAM","existing_cultivar","IB0015","ATx623",380,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,15,"So_00019","fixed","",20,100,5,10,40,10,0
+"S1F_00016","Sorghum","SGCER048","HWAM","existing_cultivar","IB0016","RTx430",400,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,16,"So_00020","fixed","",20,100,5,10,40,10,0
+"S1F_00017","Sorghum","SGCER048","HWAM","existing_cultivar","IB0017","ATx623XRTx430",390,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,17,"So_00021","fixed","",20,100,5,10,40,10,0
+"S1F_00018","Sorghum","SGCER048","HWAM","existing_cultivar","IB0018","BTx3197",411,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,18,"So_00022","fixed","",20,100,5,10,40,10,0
+"S1F_00019","Sorghum","SGCER048","HWAM","existing_cultivar","IB0019","RTx7078",421,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,19,"So_00023","fixed","",20,100,5,10,40,10,0
+"S1F_00020","Sorghum","SGCER048","HWAM","existing_cultivar","IB0020","TX 610",180,580,22,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,20,"So_00024","fixed","",20,100,5,10,40,10,0
+"S1F_00021","Sorghum","SGCER048","HWAM","existing_cultivar","IB0026","CSH-1",410,640,0.031,5.982,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,21,"So_00030","fixed","",20,100,5,10,40,10,0
+"S1F_00022","Sorghum","SGCER048","HWAM","existing_cultivar","IB0027","DE KALB 46",325,540,9,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,22,"So_00031","fixed","",20,100,5,10,40,10,0
+"S1F_00023","Sorghum","SGCER048","HWAM","existing_cultivar","IB0028","PIONEER 8333",325,540,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,23,"So_00032","fixed","",20,100,5,10,40,10,0
+"S1F_00024","Sorghum","SGCER048","HWAM","existing_cultivar","IB0029","DK",200,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,24,"So_00033","fixed","",20,100,5,10,40,10,0
+"S1F_00025","Sorghum","SGCER048","HWAM","existing_cultivar","IB0030","PIONEER 8515",275,500,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,25,"So_00034","fixed","",20,100,5,10,40,10,0
+"S1F_00026","Sorghum","SGCER048","HWAM","existing_cultivar","IB0031","RS 626",300,400,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,26,"So_00035","fixed","",20,100,5,10,40,10,0
+"S1F_00027","Sorghum","SGCER048","HWAM","existing_cultivar","IB0032","DK- E57",325,450,13,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,27,"So_00036","fixed","",20,100,5,10,40,10,0
+"S1F_00028","Sorghum","SGCER048","HWAM","existing_cultivar","IB0040","RS610",247.8,666.5,21.99,5.954,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,28,"So_00037","fixed","",20,100,5,10,40,10,0
+"S1F_00029","Sorghum","SGCER048","HWAM","existing_cultivar","IB0041","NK212",420,500,13,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,29,"So_00038","fixed","",20,100,5,10,40,10,0
+"S1F_00030","Sorghum","SGCER048","HWAM","existing_cultivar","IB0042","PIONEER 846",480,650,5,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,30,"So_00039","fixed","",20,100,5,10,40,10,0
+"S1F_00031","Sorghum","SGCER048","HWAM","existing_cultivar","IB0043","CSH-6",410,510,7,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,31,"So_00040","fixed","",20,100,5,10,40,10,0
+"S1F_00032","Sorghum","SGCER048","HWAM","existing_cultivar","IB0044","CSH-6*",320,540,7,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,32,"So_00041","fixed","",20,100,5,10,40,10,0
+"S1F_00033","Sorghum","SGCER048","HWAM","existing_cultivar","IB0046","M-35-1",320,556,15,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,33,"So_00042","fixed","",20,100,5,10,40,10,0
+"S1F_00034","Sorghum","SGCER048","HWAM","existing_cultivar","IB0047","SPV-504",310,554,15,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,34,"So_00043","fixed","",20,100,5,10,40,10,0
+"S1F_00035","Sorghum","SGCER048","HWAM","existing_cultivar","IB0048","CSH-5",255,490,10,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,35,"So_00044","fixed","",20,100,5,10,40,10,0
+"S1F_00036","Sorghum","SGCER048","HWAM","existing_cultivar","IB0049","CSH-9",225,573,10,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,36,"So_00045","fixed","",20,100,5,10,40,10,0
+"S1F_00037","Sorghum","SGCER048","HWAM","existing_cultivar","IB0050","SPH-388",232,590,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,37,"So_00046","fixed","",20,100,5,10,40,10,0
+"S1F_00038","Sorghum","SGCER048","HWAM","existing_cultivar","IB0056","CSM335",400,400,10,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,38,"So_00052","fixed","",20,100,5,10,40,10,0
+"S1F_00039","Sorghum","SGCER048","HWAM","existing_cultivar","IB0057","CSM63E",300,450,16,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,39,"So_00053","fixed","",20,100,5,10,40,10,0
+"S1F_00040","Sorghum","SGCER048","HWAM","existing_cultivar","IB0058","Fadda",300,350,10,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,40,"So_00054","fixed","",20,100,5,10,40,10,0
+"S1F_00041","Sorghum","SGCER048","HWAM","existing_cultivar","IB0059","IS15401",500,350,0.5,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,41,"So_00055","fixed","",20,100,5,10,40,10,0
+"S1F_00042","Sorghum","SGCER048","HWAM","literature_cultivar","LIT001","ICSVII",376,744,1.2,8.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,42,"So_00056","fixed","",20,100,5,10,40,10,0
+"S1F_00043","Sorghum","SGCER048","HWAM","literature_cultivar","LIT002","CSM335",495,484,0.8,1.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,43,"So_00057","fixed","",20,100,5,10,40,10,0
+"S1F_00044","Sorghum","SGCER048","HWAM","literature_cultivar","LIT007","Cv.local",650,500,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,44,"So_00062","fixed","",20,100,5,10,40,10,0
+"S1F_00045","Sorghum","SGCER048","HWAM","grid_sample","GRD0001","grid-combination sample 1",400,560,12,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,45,"So_00063","fixed","",20,100,5,10,40,10,0
+"S1F_00046","Sorghum","SGCER048","HWAM","grid_sample","GRD0002","grid-combination sample 2",360,620,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,46,"So_00064","fixed","",20,100,5,10,40,10,0
+"S1F_00047","Sorghum","SGCER048","HWAM","grid_sample","GRD0003","grid-combination sample 3",220,420,0,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,47,"So_00065","fixed","",20,100,5,10,40,10,0
+"S1F_00048","Sorghum","SGCER048","HWAM","grid_sample","GRD0004","grid-combination sample 4",480,420,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,48,"So_00066","fixed","",20,100,5,10,40,10,0
+"S1F_00049","Sorghum","SGCER048","HWAM","grid_sample","GRD0005","grid-combination sample 5",260,400,22,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,49,"So_00067","fixed","",20,100,5,10,40,10,0
+"S1F_00050","Sorghum","SGCER048","HWAM","grid_sample","GRD0006","grid-combination sample 6",200,380,4,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,50,"So_00068","fixed","",20,100,5,10,40,10,0
+"S1F_00051","Sorghum","SGCER048","HWAM","grid_sample","GRD0007","grid-combination sample 7",380,700,6,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,51,"So_00069","fixed","",20,100,5,10,40,10,0
+"S1F_00052","Sorghum","SGCER048","HWAM","grid_sample","GRD0008","grid-combination sample 8",440,540,2,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,52,"So_00070","fixed","",20,100,5,10,40,10,0
+"S1F_00053","Sorghum","SGCER048","HWAM","grid_sample","GRD0009","grid-combination sample 9",320,320,14,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,53,"So_00071","fixed","",20,100,5,10,40,10,0
+"S1F_00054","Sorghum","SGCER048","HWAM","grid_sample","GRD0010","grid-combination sample 10",300,380,14,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,54,"So_00072","fixed","",20,100,5,10,40,10,0
+"S1F_00055","Sorghum","SGCER048","HWAM","grid_sample","GRD0011","grid-combination sample 11",360,540,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,55,"So_00073","fixed","",20,100,5,10,40,10,0
+"S1F_00056","Sorghum","SGCER048","HWAM","grid_sample","GRD0012","grid-combination sample 12",300,320,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,56,"So_00074","fixed","",20,100,5,10,40,10,0
+"S1F_00057","Sorghum","SGCER048","HWAM","grid_sample","GRD0013","grid-combination sample 13",300,620,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,57,"So_00075","fixed","",20,100,5,10,40,10,0
+"S1F_00058","Sorghum","SGCER048","HWAM","grid_sample","GRD0014","grid-combination sample 14",440,340,16,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,58,"So_00076","fixed","",20,100,5,10,40,10,0
+"S1F_00059","Sorghum","SGCER048","HWAM","grid_sample","GRD0015","grid-combination sample 15",420,500,18,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,59,"So_00077","fixed","",20,100,5,10,40,10,0
+"S1F_00060","Sorghum","SGCER048","HWAM","grid_sample","GRD0016","grid-combination sample 16",340,480,4,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,60,"So_00078","fixed","",20,100,5,10,40,10,0
+"S1F_00061","Sorghum","SGCER048","HWAM","grid_sample","GRD0017","grid-combination sample 17",340,640,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,61,"So_00079","fixed","",20,100,5,10,40,10,0
+"S1F_00062","Sorghum","SGCER048","HWAM","grid_sample","GRD0018","grid-combination sample 18",440,640,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,62,"So_00080","fixed","",20,100,5,10,40,10,0
+"S1F_00063","Sorghum","SGCER048","HWAM","grid_sample","GRD0019","grid-combination sample 19",280,300,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,63,"So_00081","fixed","",20,100,5,10,40,10,0
+"S1F_00064","Sorghum","SGCER048","HWAM","grid_sample","GRD0020","grid-combination sample 20",260,400,10,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,64,"So_00082","fixed","",20,100,5,10,40,10,0
+"S1F_00065","Sorghum","SGCER048","HWAM","grid_sample","GRD0021","grid-combination sample 21",400,360,18,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,65,"So_00083","fixed","",20,100,5,10,40,10,0
+"S1F_00066","Sorghum","SGCER048","HWAM","grid_sample","GRD0022","grid-combination sample 22",400,300,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,66,"So_00084","fixed","",20,100,5,10,40,10,0
+"S1F_00067","Sorghum","SGCER048","HWAM","grid_sample","GRD0023","grid-combination sample 23",420,440,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,67,"So_00085","fixed","",20,100,5,10,40,10,0
+"S1F_00068","Sorghum","SGCER048","HWAM","grid_sample","GRD0024","grid-combination sample 24",360,640,22,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,68,"So_00086","fixed","",20,100,5,10,40,10,0
+"S1F_00069","Sorghum","SGCER048","HWAM","grid_sample","GRD0025","grid-combination sample 25",280,520,20,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,69,"So_00087","fixed","",20,100,5,10,40,10,0
+"S1F_00070","Sorghum","SGCER048","HWAM","grid_sample","GRD0026","grid-combination sample 26",380,620,18,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,70,"So_00088","fixed","",20,100,5,10,40,10,0
+"S1F_00071","Sorghum","SGCER048","HWAM","grid_sample","GRD0027","grid-combination sample 27",280,660,20,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,71,"So_00089","fixed","",20,100,5,10,40,10,0
+"S1F_00072","Sorghum","SGCER048","HWAM","grid_sample","GRD0028","grid-combination sample 28",220,640,14,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,72,"So_00090","fixed","",20,100,5,10,40,10,0
+"S1F_00073","Sorghum","SGCER048","HWAM","grid_sample","GRD0029","grid-combination sample 29",280,580,16,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,73,"So_00091","fixed","",20,100,5,10,40,10,0
+"S1F_00074","Sorghum","SGCER048","HWAM","grid_sample","GRD0030","grid-combination sample 30",500,380,22,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,74,"So_00092","fixed","",20,100,5,10,40,10,0
+"S1F_00075","Sorghum","SGCER048","HWAM","grid_sample","GRD0031","grid-combination sample 31",240,640,8,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,75,"So_00093","fixed","",20,100,5,10,40,10,0
+"S1F_00076","Sorghum","SGCER048","HWAM","grid_sample","GRD0032","grid-combination sample 32",300,700,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,76,"So_00094","fixed","",20,100,5,10,40,10,0
+"S1F_00077","Sorghum","SGCER048","HWAM","grid_sample","GRD0033","grid-combination sample 33",400,560,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,77,"So_00095","fixed","",20,100,5,10,40,10,0
+"S1F_00078","Sorghum","SGCER048","HWAM","grid_sample","GRD0034","grid-combination sample 34",200,340,12,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,78,"So_00096","fixed","",20,100,5,10,40,10,0
+"S1F_00079","Sorghum","SGCER048","HWAM","grid_sample","GRD0035","grid-combination sample 35",460,680,20,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,79,"So_00097","fixed","",20,100,5,10,40,10,0
+"S1F_00080","Sorghum","SGCER048","HWAM","grid_sample","GRD0036","grid-combination sample 36",500,500,10,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,80,"So_00098","fixed","",20,100,5,10,40,10,0
+"S1F_00081","Sorghum","SGCER048","HWAM","grid_sample","GRD0037","grid-combination sample 37",440,480,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,81,"So_00099","fixed","",20,100,5,10,40,10,0
+"S1F_00082","Sorghum","SGCER048","HWAM","grid_sample","GRD0038","grid-combination sample 38",280,660,16,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,82,"So_00100","fixed","",20,100,5,10,40,10,0
+"S1F_00083","Sorghum","SGCER048","HWAM","grid_sample","GRD0039","grid-combination sample 39",420,400,8,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,83,"So_00101","fixed","",20,100,5,10,40,10,0
+"S1F_00084","Sorghum","SGCER048","HWAM","grid_sample","GRD0040","grid-combination sample 40",200,440,22,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,84,"So_00102","fixed","",20,100,5,10,40,10,0
+"S1F_00085","Sorghum","SGCER048","HWAM","grid_sample","GRD0041","grid-combination sample 41",280,580,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,85,"So_00103","fixed","",20,100,5,10,40,10,0
+"S1F_00086","Sorghum","SGCER048","HWAM","grid_sample","GRD0042","grid-combination sample 42",280,620,14,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,86,"So_00104","fixed","",20,100,5,10,40,10,0
+"S1F_00087","Sorghum","SGCER048","HWAM","grid_sample","GRD0043","grid-combination sample 43",500,480,16,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,87,"So_00105","fixed","",20,100,5,10,40,10,0
+"S1F_00088","Sorghum","SGCER048","HWAM","grid_sample","GRD0044","grid-combination sample 44",200,400,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,88,"So_00106","fixed","",20,100,5,10,40,10,0
+"S1F_00089","Sorghum","SGCER048","HWAM","grid_sample","GRD0045","grid-combination sample 45",280,500,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,89,"So_00107","fixed","",20,100,5,10,40,10,0
+"S1F_00090","Sorghum","SGCER048","HWAM","grid_sample","GRD0046","grid-combination sample 46",460,440,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,90,"So_00108","fixed","",20,100,5,10,40,10,0
+"S1F_00091","Sorghum","SGCER048","HWAM","grid_sample","GRD0047","grid-combination sample 47",340,300,18,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,91,"So_00109","fixed","",20,100,5,10,40,10,0
+"S1F_00092","Sorghum","SGCER048","HWAM","grid_sample","GRD0048","grid-combination sample 48",500,500,8,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,92,"So_00110","fixed","",20,100,5,10,40,10,0
+"S1F_00093","Sorghum","SGCER048","HWAM","grid_sample","GRD0049","grid-combination sample 49",460,640,6,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,93,"So_00111","fixed","",20,100,5,10,40,10,0
+"S1F_00094","Sorghum","SGCER048","HWAM","grid_sample","GRD0050","grid-combination sample 50",380,460,6,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,94,"So_00112","fixed","",20,100,5,10,40,10,0
+"S1F_00095","Sorghum","SGCER048","HWAM","grid_sample","GRD0051","grid-combination sample 51",360,400,0,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,95,"So_00113","fixed","",20,100,5,10,40,10,0
+"S1F_00096","Sorghum","SGCER048","HWAM","grid_sample","GRD0052","grid-combination sample 52",400,600,18,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,96,"So_00114","fixed","",20,100,5,10,40,10,0
+"S1F_00097","Sorghum","SGCER048","HWAM","grid_sample","GRD0053","grid-combination sample 53",440,600,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,97,"So_00115","fixed","",20,100,5,10,40,10,0
+"S1F_00098","Sorghum","SGCER048","HWAM","grid_sample","GRD0054","grid-combination sample 54",460,320,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,98,"So_00116","fixed","",20,100,5,10,40,10,0
+"S1F_00099","Sorghum","SGCER048","HWAM","grid_sample","GRD0055","grid-combination sample 55",320,620,18,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,99,"So_00117","fixed","",20,100,5,10,40,10,0
+"S1F_00100","Sorghum","SGCER048","HWAM","grid_sample","GRD0056","grid-combination sample 56",340,300,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,100,"So_00118","fixed","",20,100,5,10,40,10,0
+"S1F_00101","Sorghum","SGCER048","HWAM","grid_sample","GRD0057","grid-combination sample 57",400,620,8,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,101,"So_00119","fixed","",20,100,5,10,40,10,0
+"S1F_00102","Sorghum","SGCER048","HWAM","grid_sample","GRD0058","grid-combination sample 58",400,640,4,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,102,"So_00120","fixed","",20,100,5,10,40,10,0
+"S1F_00103","Sorghum","SGCER048","HWAM","grid_sample","GRD0059","grid-combination sample 59",500,660,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,103,"So_00121","fixed","",20,100,5,10,40,10,0
+"S1F_00104","Sorghum","SGCER048","HWAM","grid_sample","GRD0060","grid-combination sample 60",280,400,6,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,104,"So_00122","fixed","",20,100,5,10,40,10,0
+"S1F_00105","Sorghum","SGCER048","HWAM","grid_sample","GRD0061","grid-combination sample 61",340,340,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,105,"So_00123","fixed","",20,100,5,10,40,10,0
+"S1F_00106","Sorghum","SGCER048","HWAM","grid_sample","GRD0062","grid-combination sample 62",240,460,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,106,"So_00124","fixed","",20,100,5,10,40,10,0
+"S1F_00107","Sorghum","SGCER048","HWAM","grid_sample","GRD0063","grid-combination sample 63",200,420,12,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,107,"So_00125","fixed","",20,100,5,10,40,10,0
+"S1F_00108","Sorghum","SGCER048","HWAM","grid_sample","GRD0064","grid-combination sample 64",340,500,16,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,108,"So_00126","fixed","",20,100,5,10,40,10,0
+"S1F_00109","Sorghum","SGCER048","HWAM","grid_sample","GRD0065","grid-combination sample 65",500,300,8,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,109,"So_00127","fixed","",20,100,5,10,40,10,0
+"S1F_00110","Sorghum","SGCER048","HWAM","grid_sample","GRD0066","grid-combination sample 66",380,660,8,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,110,"So_00128","fixed","",20,100,5,10,40,10,0
+"S1F_00111","Sorghum","SGCER048","HWAM","grid_sample","GRD0067","grid-combination sample 67",480,540,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,111,"So_00129","fixed","",20,100,5,10,40,10,0
+"S1F_00112","Sorghum","SGCER048","HWAM","grid_sample","GRD0068","grid-combination sample 68",460,340,20,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,112,"So_00130","fixed","",20,100,5,10,40,10,0
+"S1F_00113","Sorghum","SGCER048","HWAM","grid_sample","GRD0069","grid-combination sample 69",440,620,12,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,113,"So_00131","fixed","",20,100,5,10,40,10,0
+"S1F_00114","Sorghum","SGCER048","HWAM","grid_sample","GRD0070","grid-combination sample 70",220,640,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,114,"So_00132","fixed","",20,100,5,10,40,10,0
+"S1F_00115","Sorghum","SGCER048","HWAM","grid_sample","GRD0071","grid-combination sample 71",220,640,18,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,115,"So_00133","fixed","",20,100,5,10,40,10,0
+"S1F_00116","Sorghum","SGCER048","HWAM","grid_sample","GRD0072","grid-combination sample 72",240,540,4,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,116,"So_00134","fixed","",20,100,5,10,40,10,0
+"S1F_00117","Sorghum","SGCER048","HWAM","grid_sample","GRD0073","grid-combination sample 73",440,560,10,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,117,"So_00135","fixed","",20,100,5,10,40,10,0
+"S1F_00118","Sorghum","SGCER048","HWAM","grid_sample","GRD0074","grid-combination sample 74",220,460,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,118,"So_00136","fixed","",20,100,5,10,40,10,0
+"S1F_00119","Sorghum","SGCER048","HWAM","grid_sample","GRD0075","grid-combination sample 75",340,520,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,119,"So_00137","fixed","",20,100,5,10,40,10,0
+"S1F_00120","Sorghum","SGCER048","HWAM","grid_sample","GRD0076","grid-combination sample 76",460,560,22,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,120,"So_00138","fixed","",20,100,5,10,40,10,0
+"S1F_00121","Sorghum","SGCER048","HWAM","grid_sample","GRD0077","grid-combination sample 77",460,580,0,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,121,"So_00139","fixed","",20,100,5,10,40,10,0
+"S1F_00122","Sorghum","SGCER048","HWAM","grid_sample","GRD0078","grid-combination sample 78",240,680,6,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,122,"So_00140","fixed","",20,100,5,10,40,10,0
+"S1F_00123","Sorghum","SGCER048","HWAM","grid_sample","GRD0079","grid-combination sample 79",320,660,14,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,123,"So_00141","fixed","",20,100,5,10,40,10,0
+"S1F_00124","Sorghum","SGCER048","HWAM","grid_sample","GRD0080","grid-combination sample 80",220,500,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,124,"So_00142","fixed","",20,100,5,10,40,10,0
+"S1F_00125","Sorghum","SGCER048","HWAM","grid_sample","GRD0081","grid-combination sample 81",480,660,16,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,125,"So_00143","fixed","",20,100,5,10,40,10,0
+"S1F_00126","Sorghum","SGCER048","HWAM","grid_sample","GRD0082","grid-combination sample 82",320,420,20,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,126,"So_00144","fixed","",20,100,5,10,40,10,0
+"S1F_00127","Sorghum","SGCER048","HWAM","grid_sample","GRD0083","grid-combination sample 83",500,620,10,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,127,"So_00145","fixed","",20,100,5,10,40,10,0
+"S1F_00128","Sorghum","SGCER048","HWAM","grid_sample","GRD0084","grid-combination sample 84",460,400,18,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,128,"So_00146","fixed","",20,100,5,10,40,10,0
+"S1F_00129","Sorghum","SGCER048","HWAM","grid_sample","GRD0085","grid-combination sample 85",260,560,2,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,129,"So_00147","fixed","",20,100,5,10,40,10,0
+"S1F_00130","Sorghum","SGCER048","HWAM","grid_sample","GRD0086","grid-combination sample 86",240,540,12,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,130,"So_00148","fixed","",20,100,5,10,40,10,0
+"S1F_00131","Sorghum","SGCER048","HWAM","grid_sample","GRD0088","grid-combination sample 88",280,680,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,131,"So_00150","fixed","",20,100,5,10,40,10,0
+"S1F_00132","Sorghum","SGCER048","HWAM","grid_sample","GRD0089","grid-combination sample 89",380,400,14,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,132,"So_00151","fixed","",20,100,5,10,40,10,0
+"S1F_00133","Sorghum","SGCER048","HWAM","grid_sample","GRD0090","grid-combination sample 90",440,380,20,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,133,"So_00152","fixed","",20,100,5,10,40,10,0
+"S1F_00134","Sorghum","SGCER048","HWAM","grid_sample","GRD0091","grid-combination sample 91",200,640,4,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,134,"So_00153","fixed","",20,100,5,10,40,10,0
+"S1F_00135","Sorghum","SGCER048","HWAM","grid_sample","GRD0092","grid-combination sample 92",480,360,20,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,135,"So_00154","fixed","",20,100,5,10,40,10,0
+"S1F_00136","Sorghum","SGCER048","HWAM","grid_sample","GRD0093","grid-combination sample 93",480,600,2,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,136,"So_00155","fixed","",20,100,5,10,40,10,0
+"S1F_00137","Sorghum","SGCER048","HWAM","grid_sample","GRD0094","grid-combination sample 94",460,700,6,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,137,"So_00156","fixed","",20,100,5,10,40,10,0
+"S1F_00138","Sorghum","SGCER048","HWAM","grid_sample","GRD0095","grid-combination sample 95",480,460,2,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,138,"So_00157","fixed","",20,100,5,10,40,10,0
+"S1F_00139","Sorghum","SGCER048","HWAM","grid_sample","GRD0096","grid-combination sample 96",460,560,16,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,139,"So_00158","fixed","",20,100,5,10,40,10,0
+"S1F_00140","Sorghum","SGCER048","HWAM","grid_sample","GRD0097","grid-combination sample 97",280,580,8,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,140,"So_00159","fixed","",20,100,5,10,40,10,0
+"S1F_00141","Sorghum","SGCER048","HWAM","grid_sample","GRD0098","grid-combination sample 98",280,360,2,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,141,"So_00160","fixed","",20,100,5,10,40,10,0
+"S1F_00142","Sorghum","SGCER048","HWAM","grid_sample","GRD0099","grid-combination sample 99",420,680,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,142,"So_00161","fixed","",20,100,5,10,40,10,0
+"S1F_00143","Sorghum","SGCER048","HWAM","grid_sample","GRD0100","grid-combination sample 100",200,640,6,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,143,"So_00162","fixed","",20,100,5,10,40,10,0
+"S1F_00144","Sorghum","SGCER048","HWAM","grid_sample","GRD0101","grid-combination sample 101",420,540,14,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,144,"So_00163","fixed","",20,100,5,10,40,10,0
+"S1F_00145","Sorghum","SGCER048","HWAM","grid_sample","GRD0102","grid-combination sample 102",400,420,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,145,"So_00164","fixed","",20,100,5,10,40,10,0
+"S1F_00146","Sorghum","SGCER048","HWAM","grid_sample","GRD0103","grid-combination sample 103",460,460,0,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,146,"So_00165","fixed","",20,100,5,10,40,10,0
+"S1F_00147","Sorghum","SGCER048","HWAM","grid_sample","GRD0104","grid-combination sample 104",440,380,10,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,147,"So_00166","fixed","",20,100,5,10,40,10,0
+"S1F_00148","Sorghum","SGCER048","HWAM","grid_sample","GRD0105","grid-combination sample 105",240,520,14,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,148,"So_00167","fixed","",20,100,5,10,40,10,0
+"S1F_00149","Sorghum","SGCER048","HWAM","grid_sample","GRD0106","grid-combination sample 106",240,400,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,149,"So_00168","fixed","",20,100,5,10,40,10,0
+"S1F_00150","Sorghum","SGCER048","HWAM","grid_sample","GRD0107","grid-combination sample 107",440,300,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,150,"So_00169","fixed","",20,100,5,10,40,10,0
+"S1F_00151","Sorghum","SGCER048","HWAM","grid_sample","GRD0108","grid-combination sample 108",500,620,2,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,151,"So_00170","fixed","",20,100,5,10,40,10,0
+"S1F_00152","Sorghum","SGCER048","HWAM","grid_sample","GRD0109","grid-combination sample 109",420,580,0,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,152,"So_00171","fixed","",20,100,5,10,40,10,0
+"S1F_00153","Sorghum","SGCER048","HWAM","grid_sample","GRD0110","grid-combination sample 110",320,520,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,153,"So_00172","fixed","",20,100,5,10,40,10,0
+"S1F_00154","Sorghum","SGCER048","HWAM","grid_sample","GRD0111","grid-combination sample 111",240,600,22,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,154,"So_00173","fixed","",20,100,5,10,40,10,0
+"S1F_00155","Sorghum","SGCER048","HWAM","grid_sample","GRD0112","grid-combination sample 112",220,600,22,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,155,"So_00174","fixed","",20,100,5,10,40,10,0
+"S1F_00156","Sorghum","SGCER048","HWAM","grid_sample","GRD0113","grid-combination sample 113",200,420,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,156,"So_00175","fixed","",20,100,5,10,40,10,0
+"S1F_00157","Sorghum","SGCER048","HWAM","grid_sample","GRD0114","grid-combination sample 114",320,500,8,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,157,"So_00176","fixed","",20,100,5,10,40,10,0
+"S1F_00158","Sorghum","SGCER048","HWAM","grid_sample","GRD0115","grid-combination sample 115",480,480,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,158,"So_00177","fixed","",20,100,5,10,40,10,0
+"S1F_00159","Sorghum","SGCER048","HWAM","grid_sample","GRD0116","grid-combination sample 116",460,700,10,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,159,"So_00178","fixed","",20,100,5,10,40,10,0
+"S1F_00160","Sorghum","SGCER048","HWAM","grid_sample","GRD0117","grid-combination sample 117",340,300,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,160,"So_00179","fixed","",20,100,5,10,40,10,0
+"S1F_00161","Sorghum","SGCER048","HWAM","grid_sample","GRD0118","grid-combination sample 118",260,560,20,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,161,"So_00180","fixed","",20,100,5,10,40,10,0
+"S1F_00162","Sorghum","SGCER048","HWAM","grid_sample","GRD0119","grid-combination sample 119",200,500,2,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,162,"So_00181","fixed","",20,100,5,10,40,10,0
+"S1F_00163","Sorghum","SGCER048","HWAM","grid_sample","GRD0120","grid-combination sample 120",400,640,18,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,163,"So_00182","fixed","",20,100,5,10,40,10,0
+"S1F_00164","Sorghum","SGCER048","HWAM","grid_sample","GRD0121","grid-combination sample 121",420,400,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,164,"So_00183","fixed","",20,100,5,10,40,10,0
+"S1F_00165","Sorghum","SGCER048","HWAM","grid_sample","GRD0122","grid-combination sample 122",480,520,2,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,165,"So_00184","fixed","",20,100,5,10,40,10,0
+"S1F_00166","Sorghum","SGCER048","HWAM","grid_sample","GRD0123","grid-combination sample 123",360,580,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,166,"So_00185","fixed","",20,100,5,10,40,10,0
+"S1F_00167","Sorghum","SGCER048","HWAM","grid_sample","GRD0124","grid-combination sample 124",240,360,18,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,167,"So_00186","fixed","",20,100,5,10,40,10,0
+"S1F_00168","Sorghum","SGCER048","HWAM","grid_sample","GRD0125","grid-combination sample 125",320,560,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,168,"So_00187","fixed","",20,100,5,10,40,10,0
+"S1F_00169","Sorghum","SGCER048","HWAM","grid_sample","GRD0126","grid-combination sample 126",400,400,6,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,169,"So_00188","fixed","",20,100,5,10,40,10,0
+"S1F_00170","Sorghum","SGCER048","HWAM","grid_sample","GRD0127","grid-combination sample 127",480,420,10,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,170,"So_00189","fixed","",20,100,5,10,40,10,0
+"S1F_00171","Sorghum","SGCER048","HWAM","grid_sample","GRD0128","grid-combination sample 128",260,460,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,171,"So_00190","fixed","",20,100,5,10,40,10,0
+"S1F_00172","Sorghum","SGCER048","HWAM","grid_sample","GRD0129","grid-combination sample 129",500,560,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,172,"So_00191","fixed","",20,100,5,10,40,10,0
+"S1F_00173","Sorghum","SGCER048","HWAM","grid_sample","GRD0130","grid-combination sample 130",360,560,14,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,173,"So_00192","fixed","",20,100,5,10,40,10,0
+"S1F_00174","Sorghum","SGCER048","HWAM","grid_sample","GRD0131","grid-combination sample 131",480,420,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,174,"So_00193","fixed","",20,100,5,10,40,10,0
+"S1F_00175","Sorghum","SGCER048","HWAM","grid_sample","GRD0132","grid-combination sample 132",500,480,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,175,"So_00194","fixed","",20,100,5,10,40,10,0
+"S1F_00176","Sorghum","SGCER048","HWAM","grid_sample","GRD0133","grid-combination sample 133",300,680,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,176,"So_00195","fixed","",20,100,5,10,40,10,0
+"S1F_00177","Sorghum","SGCER048","HWAM","grid_sample","GRD0134","grid-combination sample 134",340,360,18,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,177,"So_00196","fixed","",20,100,5,10,40,10,0
+"S1F_00178","Sorghum","SGCER048","HWAM","grid_sample","GRD0135","grid-combination sample 135",260,620,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,178,"So_00197","fixed","",20,100,5,10,40,10,0
+"S1F_00179","Sorghum","SGCER048","HWAM","grid_sample","GRD0136","grid-combination sample 136",280,440,18,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,179,"So_00198","fixed","",20,100,5,10,40,10,0
+"S1F_00180","Sorghum","SGCER048","HWAM","grid_sample","GRD0137","grid-combination sample 137",500,620,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,180,"So_00199","fixed","",20,100,5,10,40,10,0
+"S1F_00181","Sorghum","SGCER048","HWAM","grid_sample","GRD0138","grid-combination sample 138",440,440,2,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,181,"So_00200","fixed","",20,100,5,10,40,10,0
+"S1F_00182","Sorghum","SGCER048","HWAM","grid_sample","GRD0139","grid-combination sample 139",400,440,18,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,182,"So_00201","fixed","",20,100,5,10,40,10,0
+"S1F_00183","Sorghum","SGCER048","HWAM","grid_sample","GRD0140","grid-combination sample 140",440,600,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,183,"So_00202","fixed","",20,100,5,10,40,10,0
+"S1F_00184","Sorghum","SGCER048","HWAM","grid_sample","GRD0141","grid-combination sample 141",340,460,18,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,184,"So_00203","fixed","",20,100,5,10,40,10,0
+"S1F_00185","Sorghum","SGCER048","HWAM","grid_sample","GRD0142","grid-combination sample 142",440,440,22,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,185,"So_00204","fixed","",20,100,5,10,40,10,0
+"S1F_00186","Sorghum","SGCER048","HWAM","grid_sample","GRD0143","grid-combination sample 143",420,300,4,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,186,"So_00205","fixed","",20,100,5,10,40,10,0
+"S1F_00187","Sorghum","SGCER048","HWAM","grid_sample","GRD0144","grid-combination sample 144",420,500,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,187,"So_00206","fixed","",20,100,5,10,40,10,0
+"S1F_00188","Sorghum","SGCER048","HWAM","grid_sample","GRD0145","grid-combination sample 145",220,520,4,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,188,"So_00207","fixed","",20,100,5,10,40,10,0
+"S1F_00189","Sorghum","SGCER048","HWAM","grid_sample","GRD0146","grid-combination sample 146",320,620,12,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,189,"So_00208","fixed","",20,100,5,10,40,10,0
+"S1F_00190","Sorghum","SGCER048","HWAM","grid_sample","GRD0147","grid-combination sample 147",280,680,14,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,190,"So_00209","fixed","",20,100,5,10,40,10,0
+"S1F_00191","Sorghum","SGCER048","HWAM","grid_sample","GRD0148","grid-combination sample 148",260,500,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,191,"So_00210","fixed","",20,100,5,10,40,10,0
+"S1F_00192","Sorghum","SGCER048","HWAM","grid_sample","GRD0149","grid-combination sample 149",360,420,14,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,192,"So_00211","fixed","",20,100,5,10,40,10,0
+"S1F_00193","Sorghum","SGCER048","HWAM","grid_sample","GRD0150","grid-combination sample 150",220,500,8,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,193,"So_00212","fixed","",20,100,5,10,40,10,0
+"S1F_00194","Sorghum","SGCER048","HWAM","grid_sample","GRD0151","grid-combination sample 151",240,480,16,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,194,"So_00213","fixed","",20,100,5,10,40,10,0
+"S1F_00195","Sorghum","SGCER048","HWAM","grid_sample","GRD0152","grid-combination sample 152",360,340,6,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,195,"So_00214","fixed","",20,100,5,10,40,10,0
+"S1F_00196","Sorghum","SGCER048","HWAM","grid_sample","GRD0153","grid-combination sample 153",240,360,20,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,196,"So_00215","fixed","",20,100,5,10,40,10,0
+"S1F_00197","Sorghum","SGCER048","HWAM","grid_sample","GRD0154","grid-combination sample 154",240,620,8,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,197,"So_00216","fixed","",20,100,5,10,40,10,0
+"S1F_00198","Sorghum","SGCER048","HWAM","grid_sample","GRD0155","grid-combination sample 155",200,360,6,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,198,"So_00217","fixed","",20,100,5,10,40,10,0
+"S1F_00199","Sorghum","SGCER048","HWAM","grid_sample","GRD0156","grid-combination sample 156",500,660,8,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,199,"So_00218","fixed","",20,100,5,10,40,10,0
+"S1F_00200","Sorghum","SGCER048","HWAM","grid_sample","GRD0157","grid-combination sample 157",260,480,6,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,200,"So_00219","fixed","",20,100,5,10,40,10,0
+"S1F_00201","Sorghum","SGCER048","HWAM","grid_sample","GRD0158","grid-combination sample 158",240,540,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,201,"So_00220","fixed","",20,100,5,10,40,10,0
+"S1F_00202","Sorghum","SGCER048","HWAM","grid_sample","GRD0159","grid-combination sample 159",200,380,18,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,202,"So_00221","fixed","",20,100,5,10,40,10,0
+"S1F_00203","Sorghum","SGCER048","HWAM","grid_sample","GRD0160","grid-combination sample 160",220,700,20,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,203,"So_00222","fixed","",20,100,5,10,40,10,0
+"S1F_00204","Sorghum","SGCER048","HWAM","grid_sample","GRD0161","grid-combination sample 161",280,440,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,204,"So_00223","fixed","",20,100,5,10,40,10,0
+"S1F_00205","Sorghum","SGCER048","HWAM","grid_sample","GRD0162","grid-combination sample 162",420,500,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,205,"So_00224","fixed","",20,100,5,10,40,10,0
+"S1F_00206","Sorghum","SGCER048","HWAM","grid_sample","GRD0163","grid-combination sample 163",440,580,20,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,206,"So_00225","fixed","",20,100,5,10,40,10,0
+"S1F_00207","Sorghum","SGCER048","HWAM","grid_sample","GRD0164","grid-combination sample 164",400,640,2,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,207,"So_00226","fixed","",20,100,5,10,40,10,0
+"S1F_00208","Sorghum","SGCER048","HWAM","grid_sample","GRD0165","grid-combination sample 165",340,540,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,208,"So_00227","fixed","",20,100,5,10,40,10,0
+"S1F_00209","Sorghum","SGCER048","HWAM","grid_sample","GRD0166","grid-combination sample 166",380,460,6,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,209,"So_00228","fixed","",20,100,5,10,40,10,0
+"S1F_00210","Sorghum","SGCER048","HWAM","grid_sample","GRD0167","grid-combination sample 167",260,600,10,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,210,"So_00229","fixed","",20,100,5,10,40,10,0
+"S1F_00211","Sorghum","SGCER048","HWAM","grid_sample","GRD0168","grid-combination sample 168",300,300,0,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,211,"So_00230","fixed","",20,100,5,10,40,10,0
+"S1F_00212","Sorghum","SGCER048","HWAM","grid_sample","GRD0169","grid-combination sample 169",320,560,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,212,"So_00231","fixed","",20,100,5,10,40,10,0
+"S1F_00213","Sorghum","SGCER048","HWAM","grid_sample","GRD0170","grid-combination sample 170",480,440,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,213,"So_00232","fixed","",20,100,5,10,40,10,0
+"S1F_00214","Sorghum","SGCER048","HWAM","grid_sample","GRD0171","grid-combination sample 171",340,460,12,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,214,"So_00233","fixed","",20,100,5,10,40,10,0
+"S1F_00215","Sorghum","SGCER048","HWAM","grid_sample","GRD0172","grid-combination sample 172",280,640,8,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,215,"So_00234","fixed","",20,100,5,10,40,10,0
+"S1F_00216","Sorghum","SGCER048","HWAM","grid_sample","GRD0173","grid-combination sample 173",360,660,4,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,216,"So_00235","fixed","",20,100,5,10,40,10,0
+"S1F_00217","Sorghum","SGCER048","HWAM","grid_sample","GRD0174","grid-combination sample 174",320,420,2,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,217,"So_00236","fixed","",20,100,5,10,40,10,0
+"S1F_00218","Sorghum","SGCER048","HWAM","grid_sample","GRD0175","grid-combination sample 175",240,360,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,218,"So_00237","fixed","",20,100,5,10,40,10,0
+"S1F_00219","Sorghum","SGCER048","HWAM","grid_sample","GRD0176","grid-combination sample 176",340,600,14,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,219,"So_00238","fixed","",20,100,5,10,40,10,0
+"S1F_00220","Sorghum","SGCER048","HWAM","grid_sample","GRD0177","grid-combination sample 177",480,380,16,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,220,"So_00239","fixed","",20,100,5,10,40,10,0
+"S1F_00221","Sorghum","SGCER048","HWAM","grid_sample","GRD0178","grid-combination sample 178",420,660,20,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,221,"So_00240","fixed","",20,100,5,10,40,10,0
+"S1F_00222","Sorghum","SGCER048","HWAM","grid_sample","GRD0179","grid-combination sample 179",500,600,2,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,222,"So_00241","fixed","",20,100,5,10,40,10,0
+"S1F_00223","Sorghum","SGCER048","HWAM","grid_sample","GRD0180","grid-combination sample 180",420,480,22,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,223,"So_00242","fixed","",20,100,5,10,40,10,0
+"S1F_00224","Sorghum","SGCER048","HWAM","grid_sample","GRD0181","grid-combination sample 181",360,400,6,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,224,"So_00243","fixed","",20,100,5,10,40,10,0
+"S1F_00225","Sorghum","SGCER048","HWAM","grid_sample","GRD0182","grid-combination sample 182",280,540,16,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,225,"So_00244","fixed","",20,100,5,10,40,10,0
+"S1F_00226","Sorghum","SGCER048","HWAM","grid_sample","GRD0183","grid-combination sample 183",300,660,20,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,226,"So_00245","fixed","",20,100,5,10,40,10,0
+"S1F_00227","Sorghum","SGCER048","HWAM","grid_sample","GRD0184","grid-combination sample 184",480,480,16,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,227,"So_00246","fixed","",20,100,5,10,40,10,0
+"S1F_00228","Sorghum","SGCER048","HWAM","grid_sample","GRD0185","grid-combination sample 185",500,700,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,228,"So_00247","fixed","",20,100,5,10,40,10,0
+"S1F_00229","Sorghum","SGCER048","HWAM","grid_sample","GRD0186","grid-combination sample 186",240,640,10,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,229,"So_00248","fixed","",20,100,5,10,40,10,0
+"S1F_00230","Sorghum","SGCER048","HWAM","grid_sample","GRD0187","grid-combination sample 187",360,560,10,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,230,"So_00249","fixed","",20,100,5,10,40,10,0
+"S1F_00231","Sorghum","SGCER048","HWAM","grid_sample","GRD0188","grid-combination sample 188",280,320,18,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,231,"So_00250","fixed","",20,100,5,10,40,10,0
+"S1F_00232","Sorghum","SGCER048","HWAM","grid_sample","GRD0189","grid-combination sample 189",240,460,16,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,232,"So_00251","fixed","",20,100,5,10,40,10,0
+"S1F_00233","Sorghum","SGCER048","HWAM","grid_sample","GRD0190","grid-combination sample 190",300,600,18,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,233,"So_00252","fixed","",20,100,5,10,40,10,0
+"S1F_00234","Sorghum","SGCER048","HWAM","grid_sample","GRD0191","grid-combination sample 191",380,460,12,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,234,"So_00253","fixed","",20,100,5,10,40,10,0
+"S1F_00235","Sorghum","SGCER048","HWAM","grid_sample","GRD0192","grid-combination sample 192",360,560,20,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,235,"So_00254","fixed","",20,100,5,10,40,10,0
+"S1F_00236","Sorghum","SGCER048","HWAM","grid_sample","GRD0193","grid-combination sample 193",220,480,14,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,236,"So_00255","fixed","",20,100,5,10,40,10,0
+"S1F_00237","Sorghum","SGCER048","HWAM","grid_sample","GRD0194","grid-combination sample 194",440,540,10,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,237,"So_00256","fixed","",20,100,5,10,40,10,0
+"S1F_00238","Sorghum","SGCER048","HWAM","grid_sample","GRD0195","grid-combination sample 195",400,520,14,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,238,"So_00257","fixed","",20,100,5,10,40,10,0
+"S1F_00239","Sorghum","SGCER048","HWAM","grid_sample","GRD0196","grid-combination sample 196",320,460,8,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,239,"So_00258","fixed","",20,100,5,10,40,10,0
+"S1F_00240","Sorghum","SGCER048","HWAM","grid_sample","GRD0197","grid-combination sample 197",340,680,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,240,"So_00259","fixed","",20,100,5,10,40,10,0
+"S1F_00241","Sorghum","SGCER048","HWAM","grid_sample","GRD0198","grid-combination sample 198",440,580,8,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,241,"So_00260","fixed","",20,100,5,10,40,10,0
+"S1F_00242","Sorghum","SGCER048","HWAM","grid_sample","GRD0199","grid-combination sample 199",340,640,16,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,242,"So_00261","fixed","",20,100,5,10,40,10,0
+"S1F_00243","Sorghum","SGCER048","HWAM","grid_sample","GRD0200","grid-combination sample 200",360,300,8,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,243,"So_00262","fixed","",20,100,5,10,40,10,0
+"S1F_00244","Sorghum","SGCER048","HWAM","full_permutation","PERM00032","full-permutation combination 32",350,500,5,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,244,"So_PERM00032","fixed","",20,100,5,10,40,10,0
+"S1F_00245","Sorghum","SGCER048","HWAM","full_permutation","PERM00033","full-permutation combination 33",500,500,5,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,245,"So_PERM00033","fixed","",20,100,5,10,40,10,0
+"S1F_00246","Sorghum","SGCER048","HWAM","full_permutation","PERM00040","full-permutation combination 40",200,500,11,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,246,"So_PERM00040","fixed","",20,100,5,10,40,10,0
+"S1F_00247","Sorghum","SGCER048","HWAM","full_permutation","PERM00041","full-permutation combination 41",350,500,11,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,247,"So_PERM00041","fixed","",20,100,5,10,40,10,0
+"S1F_00248","Sorghum","SGCER048","HWAM","full_permutation","PERM00042","full-permutation combination 42",500,500,11,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,248,"So_PERM00042","fixed","",20,100,5,10,40,10,0
+"S1F_00249","Sorghum","SGCER048","HWAM","full_permutation","PERM00058","full-permutation combination 58",200,500,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,249,"So_PERM00058","fixed","",20,100,5,10,40,10,0
+"S1F_00250","Sorghum","SGCER048","HWAM","full_permutation","PERM00059","full-permutation combination 59",350,500,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,250,"So_PERM00059","fixed","",20,100,5,10,40,10,0
+"S1F_00251","Sorghum","SGCER048","HWAM","full_permutation","PERM00060","full-permutation combination 60",500,500,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,251,"So_PERM00060","fixed","",20,100,5,10,40,10,0
+"S1F_00252","Sorghum","SGCER048","HWAM","full_permutation","PERM00062","full-permutation combination 62",350,700,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,252,"So_PERM00062","fixed","",20,100,5,10,40,10,0
+"S1F_00253","Sorghum","SGCER048","HWAM","full_permutation","PERM00063","full-permutation combination 63",500,700,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,253,"So_PERM00063","fixed","",20,100,5,10,40,10,0
+"S1F_00254","Sorghum","SGCER048","HWAM","full_permutation","PERM00067","full-permutation combination 67",200,500,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,254,"So_PERM00067","fixed","",20,100,5,10,40,10,0
+"S1F_00255","Sorghum","SGCER048","HWAM","full_permutation","PERM00068","full-permutation combination 68",350,500,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,255,"So_PERM00068","fixed","",20,100,5,10,40,10,0
+"S1F_00256","Sorghum","SGCER048","HWAM","full_permutation","PERM00071","full-permutation combination 71",350,700,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,256,"So_PERM00071","fixed","",20,100,5,10,40,10,0
+"S1A_00001","Sorghum","SGCER048","HWAM","existing_cultivar","990001","N.AMERICAN",360,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,1,"So_00001","auto","F",20,100,5,10,40,10,0
+"S1A_00002","Sorghum","SGCER048","HWAM","existing_cultivar","990002","INDIAN",410,540,3,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,2,"So_00002","auto","F",20,100,5,10,40,10,0
+"S1A_00003","Sorghum","SGCER048","HWAM","existing_cultivar","990003","AUSTRALIAN",460,600,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,3,"So_00003","auto","F",20,100,5,10,40,10,0
+"S1A_00004","Sorghum","SGCER048","HWAM","existing_cultivar","990004","W.AFRICAN",413,640,3,6.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,4,"So_00004","auto","F",20,100,5,10,40,10,0
+"S1A_00005","Sorghum","SGCER048","HWAM","existing_cultivar","IB0001","RIO",430,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,5,"So_00005","auto","F",20,100,5,10,40,10,0
+"S1A_00006","Sorghum","SGCER048","HWAM","existing_cultivar","IB0002","9188",393,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,6,"So_00006","auto","F",20,100,5,10,40,10,0
+"S1A_00007","Sorghum","SGCER048","HWAM","existing_cultivar","IB0003","BRANDES",374,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,7,"So_00007","auto","F",20,100,5,10,40,10,0
+"S1A_00008","Sorghum","SGCER048","HWAM","existing_cultivar","IB0004","MN1500",495,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,8,"So_00008","auto","F",20,100,5,10,40,10,0
+"S1A_00009","Sorghum","SGCER048","HWAM","existing_cultivar","IB0005","HEGARI",273,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,9,"So_00009","auto","F",20,100,5,10,40,10,0
+"S1A_00010","Sorghum","SGCER048","HWAM","existing_cultivar","IB0006","100M",291,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,10,"So_00010","auto","F",20,100,5,10,40,10,0
+"S1A_00011","Sorghum","SGCER048","HWAM","existing_cultivar","IB0007","80M",337,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,11,"So_00011","auto","F",20,100,5,10,40,10,0
+"S1A_00012","Sorghum","SGCER048","HWAM","existing_cultivar","IB0009","SM100",365,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,12,"So_00013","auto","F",20,100,5,10,40,10,0
+"S1A_00013","Sorghum","SGCER048","HWAM","existing_cultivar","IB0010","SM80",356,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,13,"So_00014","auto","F",20,100,5,10,40,10,0
+"S1A_00014","Sorghum","SGCER048","HWAM","existing_cultivar","IB0014","ATx378XRTx7000",384,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,14,"So_00018","auto","F",20,100,5,10,40,10,0
+"S1A_00015","Sorghum","SGCER048","HWAM","existing_cultivar","IB0015","ATx623",380,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,15,"So_00019","auto","F",20,100,5,10,40,10,0
+"S1A_00016","Sorghum","SGCER048","HWAM","existing_cultivar","IB0016","RTx430",400,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,16,"So_00020","auto","F",20,100,5,10,40,10,0
+"S1A_00017","Sorghum","SGCER048","HWAM","existing_cultivar","IB0017","ATx623XRTx430",390,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,17,"So_00021","auto","F",20,100,5,10,40,10,0
+"S1A_00018","Sorghum","SGCER048","HWAM","existing_cultivar","IB0018","BTx3197",411,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,18,"So_00022","auto","F",20,100,5,10,40,10,0
+"S1A_00019","Sorghum","SGCER048","HWAM","existing_cultivar","IB0019","RTx7078",421,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,19,"So_00023","auto","F",20,100,5,10,40,10,0
+"S1A_00020","Sorghum","SGCER048","HWAM","existing_cultivar","IB0020","TX 610",180,580,22,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,20,"So_00024","auto","F",20,100,5,10,40,10,0
+"S1A_00021","Sorghum","SGCER048","HWAM","existing_cultivar","IB0026","CSH-1",410,640,0.031,5.982,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,21,"So_00030","auto","F",20,100,5,10,40,10,0
+"S1A_00022","Sorghum","SGCER048","HWAM","existing_cultivar","IB0027","DE KALB 46",325,540,9,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,22,"So_00031","auto","F",20,100,5,10,40,10,0
+"S1A_00023","Sorghum","SGCER048","HWAM","existing_cultivar","IB0028","PIONEER 8333",325,540,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,23,"So_00032","auto","F",20,100,5,10,40,10,0
+"S1A_00024","Sorghum","SGCER048","HWAM","existing_cultivar","IB0029","DK",200,540,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,24,"So_00033","auto","F",20,100,5,10,40,10,0
+"S1A_00025","Sorghum","SGCER048","HWAM","existing_cultivar","IB0030","PIONEER 8515",275,500,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,25,"So_00034","auto","F",20,100,5,10,40,10,0
+"S1A_00026","Sorghum","SGCER048","HWAM","existing_cultivar","IB0031","RS 626",300,400,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,26,"So_00035","auto","F",20,100,5,10,40,10,0
+"S1A_00027","Sorghum","SGCER048","HWAM","existing_cultivar","IB0032","DK- E57",325,450,13,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,27,"So_00036","auto","F",20,100,5,10,40,10,0
+"S1A_00028","Sorghum","SGCER048","HWAM","existing_cultivar","IB0040","RS610",247.8,666.5,21.99,5.954,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,28,"So_00037","auto","F",20,100,5,10,40,10,0
+"S1A_00029","Sorghum","SGCER048","HWAM","existing_cultivar","IB0041","NK212",420,500,13,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,29,"So_00038","auto","F",20,100,5,10,40,10,0
+"S1A_00030","Sorghum","SGCER048","HWAM","existing_cultivar","IB0042","PIONEER 846",480,650,5,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,30,"So_00039","auto","F",20,100,5,10,40,10,0
+"S1A_00031","Sorghum","SGCER048","HWAM","existing_cultivar","IB0043","CSH-6",410,510,7,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,31,"So_00040","auto","F",20,100,5,10,40,10,0
+"S1A_00032","Sorghum","SGCER048","HWAM","existing_cultivar","IB0044","CSH-6*",320,540,7,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,32,"So_00041","auto","F",20,100,5,10,40,10,0
+"S1A_00033","Sorghum","SGCER048","HWAM","existing_cultivar","IB0046","M-35-1",320,556,15,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,33,"So_00042","auto","F",20,100,5,10,40,10,0
+"S1A_00034","Sorghum","SGCER048","HWAM","existing_cultivar","IB0047","SPV-504",310,554,15,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,34,"So_00043","auto","F",20,100,5,10,40,10,0
+"S1A_00035","Sorghum","SGCER048","HWAM","existing_cultivar","IB0048","CSH-5",255,490,10,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,35,"So_00044","auto","F",20,100,5,10,40,10,0
+"S1A_00036","Sorghum","SGCER048","HWAM","existing_cultivar","IB0049","CSH-9",225,573,10,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,36,"So_00045","auto","F",20,100,5,10,40,10,0
+"S1A_00037","Sorghum","SGCER048","HWAM","existing_cultivar","IB0050","SPH-388",232,590,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,37,"So_00046","auto","F",20,100,5,10,40,10,0
+"S1A_00038","Sorghum","SGCER048","HWAM","existing_cultivar","IB0056","CSM335",400,400,10,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,38,"So_00052","auto","F",20,100,5,10,40,10,0
+"S1A_00039","Sorghum","SGCER048","HWAM","existing_cultivar","IB0057","CSM63E",300,450,16,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,39,"So_00053","auto","F",20,100,5,10,40,10,0
+"S1A_00040","Sorghum","SGCER048","HWAM","existing_cultivar","IB0058","Fadda",300,350,10,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,40,"So_00054","auto","F",20,100,5,10,40,10,0
+"S1A_00041","Sorghum","SGCER048","HWAM","existing_cultivar","IB0059","IS15401",500,350,0.5,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,41,"So_00055","auto","F",20,100,5,10,40,10,0
+"S1A_00042","Sorghum","SGCER048","HWAM","literature_cultivar","LIT001","ICSVII",376,744,1.2,8.4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,42,"So_00056","auto","F",20,100,5,10,40,10,0
+"S1A_00043","Sorghum","SGCER048","HWAM","literature_cultivar","LIT002","CSM335",495,484,0.8,1.2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,43,"So_00057","auto","F",20,100,5,10,40,10,0
+"S1A_00044","Sorghum","SGCER048","HWAM","literature_cultivar","LIT007","Cv.local",650,500,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,44,"So_00062","auto","F",20,100,5,10,40,10,0
+"S1A_00045","Sorghum","SGCER048","HWAM","grid_sample","GRD0001","grid-combination sample 1",400,560,12,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,45,"So_00063","auto","F",20,100,5,10,40,10,0
+"S1A_00046","Sorghum","SGCER048","HWAM","grid_sample","GRD0002","grid-combination sample 2",360,620,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,46,"So_00064","auto","F",20,100,5,10,40,10,0
+"S1A_00047","Sorghum","SGCER048","HWAM","grid_sample","GRD0003","grid-combination sample 3",220,420,0,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,47,"So_00065","auto","F",20,100,5,10,40,10,0
+"S1A_00048","Sorghum","SGCER048","HWAM","grid_sample","GRD0004","grid-combination sample 4",480,420,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,48,"So_00066","auto","F",20,100,5,10,40,10,0
+"S1A_00049","Sorghum","SGCER048","HWAM","grid_sample","GRD0005","grid-combination sample 5",260,400,22,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,49,"So_00067","auto","F",20,100,5,10,40,10,0
+"S1A_00050","Sorghum","SGCER048","HWAM","grid_sample","GRD0006","grid-combination sample 6",200,380,4,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,50,"So_00068","auto","F",20,100,5,10,40,10,0
+"S1A_00051","Sorghum","SGCER048","HWAM","grid_sample","GRD0007","grid-combination sample 7",380,700,6,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,51,"So_00069","auto","F",20,100,5,10,40,10,0
+"S1A_00052","Sorghum","SGCER048","HWAM","grid_sample","GRD0008","grid-combination sample 8",440,540,2,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,52,"So_00070","auto","F",20,100,5,10,40,10,0
+"S1A_00053","Sorghum","SGCER048","HWAM","grid_sample","GRD0009","grid-combination sample 9",320,320,14,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,53,"So_00071","auto","F",20,100,5,10,40,10,0
+"S1A_00054","Sorghum","SGCER048","HWAM","grid_sample","GRD0010","grid-combination sample 10",300,380,14,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,54,"So_00072","auto","F",20,100,5,10,40,10,0
+"S1A_00055","Sorghum","SGCER048","HWAM","grid_sample","GRD0011","grid-combination sample 11",360,540,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,55,"So_00073","auto","F",20,100,5,10,40,10,0
+"S1A_00056","Sorghum","SGCER048","HWAM","grid_sample","GRD0012","grid-combination sample 12",300,320,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,56,"So_00074","auto","F",20,100,5,10,40,10,0
+"S1A_00057","Sorghum","SGCER048","HWAM","grid_sample","GRD0013","grid-combination sample 13",300,620,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,57,"So_00075","auto","F",20,100,5,10,40,10,0
+"S1A_00058","Sorghum","SGCER048","HWAM","grid_sample","GRD0014","grid-combination sample 14",440,340,16,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,58,"So_00076","auto","F",20,100,5,10,40,10,0
+"S1A_00059","Sorghum","SGCER048","HWAM","grid_sample","GRD0015","grid-combination sample 15",420,500,18,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,59,"So_00077","auto","F",20,100,5,10,40,10,0
+"S1A_00060","Sorghum","SGCER048","HWAM","grid_sample","GRD0016","grid-combination sample 16",340,480,4,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,60,"So_00078","auto","F",20,100,5,10,40,10,0
+"S1A_00061","Sorghum","SGCER048","HWAM","grid_sample","GRD0017","grid-combination sample 17",340,640,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,61,"So_00079","auto","F",20,100,5,10,40,10,0
+"S1A_00062","Sorghum","SGCER048","HWAM","grid_sample","GRD0018","grid-combination sample 18",440,640,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,62,"So_00080","auto","F",20,100,5,10,40,10,0
+"S1A_00063","Sorghum","SGCER048","HWAM","grid_sample","GRD0019","grid-combination sample 19",280,300,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,63,"So_00081","auto","F",20,100,5,10,40,10,0
+"S1A_00064","Sorghum","SGCER048","HWAM","grid_sample","GRD0020","grid-combination sample 20",260,400,10,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,64,"So_00082","auto","F",20,100,5,10,40,10,0
+"S1A_00065","Sorghum","SGCER048","HWAM","grid_sample","GRD0021","grid-combination sample 21",400,360,18,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,65,"So_00083","auto","F",20,100,5,10,40,10,0
+"S1A_00066","Sorghum","SGCER048","HWAM","grid_sample","GRD0022","grid-combination sample 22",400,300,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,66,"So_00084","auto","F",20,100,5,10,40,10,0
+"S1A_00067","Sorghum","SGCER048","HWAM","grid_sample","GRD0023","grid-combination sample 23",420,440,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,67,"So_00085","auto","F",20,100,5,10,40,10,0
+"S1A_00068","Sorghum","SGCER048","HWAM","grid_sample","GRD0024","grid-combination sample 24",360,640,22,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,68,"So_00086","auto","F",20,100,5,10,40,10,0
+"S1A_00069","Sorghum","SGCER048","HWAM","grid_sample","GRD0025","grid-combination sample 25",280,520,20,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,69,"So_00087","auto","F",20,100,5,10,40,10,0
+"S1A_00070","Sorghum","SGCER048","HWAM","grid_sample","GRD0026","grid-combination sample 26",380,620,18,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,70,"So_00088","auto","F",20,100,5,10,40,10,0
+"S1A_00071","Sorghum","SGCER048","HWAM","grid_sample","GRD0027","grid-combination sample 27",280,660,20,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,71,"So_00089","auto","F",20,100,5,10,40,10,0
+"S1A_00072","Sorghum","SGCER048","HWAM","grid_sample","GRD0028","grid-combination sample 28",220,640,14,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,72,"So_00090","auto","F",20,100,5,10,40,10,0
+"S1A_00073","Sorghum","SGCER048","HWAM","grid_sample","GRD0029","grid-combination sample 29",280,580,16,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,73,"So_00091","auto","F",20,100,5,10,40,10,0
+"S1A_00074","Sorghum","SGCER048","HWAM","grid_sample","GRD0030","grid-combination sample 30",500,380,22,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,74,"So_00092","auto","F",20,100,5,10,40,10,0
+"S1A_00075","Sorghum","SGCER048","HWAM","grid_sample","GRD0031","grid-combination sample 31",240,640,8,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,75,"So_00093","auto","F",20,100,5,10,40,10,0
+"S1A_00076","Sorghum","SGCER048","HWAM","grid_sample","GRD0032","grid-combination sample 32",300,700,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,76,"So_00094","auto","F",20,100,5,10,40,10,0
+"S1A_00077","Sorghum","SGCER048","HWAM","grid_sample","GRD0033","grid-combination sample 33",400,560,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,77,"So_00095","auto","F",20,100,5,10,40,10,0
+"S1A_00078","Sorghum","SGCER048","HWAM","grid_sample","GRD0034","grid-combination sample 34",200,340,12,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,78,"So_00096","auto","F",20,100,5,10,40,10,0
+"S1A_00079","Sorghum","SGCER048","HWAM","grid_sample","GRD0035","grid-combination sample 35",460,680,20,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,79,"So_00097","auto","F",20,100,5,10,40,10,0
+"S1A_00080","Sorghum","SGCER048","HWAM","grid_sample","GRD0036","grid-combination sample 36",500,500,10,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,80,"So_00098","auto","F",20,100,5,10,40,10,0
+"S1A_00081","Sorghum","SGCER048","HWAM","grid_sample","GRD0037","grid-combination sample 37",440,480,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,81,"So_00099","auto","F",20,100,5,10,40,10,0
+"S1A_00082","Sorghum","SGCER048","HWAM","grid_sample","GRD0038","grid-combination sample 38",280,660,16,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,82,"So_00100","auto","F",20,100,5,10,40,10,0
+"S1A_00083","Sorghum","SGCER048","HWAM","grid_sample","GRD0039","grid-combination sample 39",420,400,8,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,83,"So_00101","auto","F",20,100,5,10,40,10,0
+"S1A_00084","Sorghum","SGCER048","HWAM","grid_sample","GRD0040","grid-combination sample 40",200,440,22,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,84,"So_00102","auto","F",20,100,5,10,40,10,0
+"S1A_00085","Sorghum","SGCER048","HWAM","grid_sample","GRD0041","grid-combination sample 41",280,580,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,85,"So_00103","auto","F",20,100,5,10,40,10,0
+"S1A_00086","Sorghum","SGCER048","HWAM","grid_sample","GRD0042","grid-combination sample 42",280,620,14,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,86,"So_00104","auto","F",20,100,5,10,40,10,0
+"S1A_00087","Sorghum","SGCER048","HWAM","grid_sample","GRD0043","grid-combination sample 43",500,480,16,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,87,"So_00105","auto","F",20,100,5,10,40,10,0
+"S1A_00088","Sorghum","SGCER048","HWAM","grid_sample","GRD0044","grid-combination sample 44",200,400,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,88,"So_00106","auto","F",20,100,5,10,40,10,0
+"S1A_00089","Sorghum","SGCER048","HWAM","grid_sample","GRD0045","grid-combination sample 45",280,500,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,89,"So_00107","auto","F",20,100,5,10,40,10,0
+"S1A_00090","Sorghum","SGCER048","HWAM","grid_sample","GRD0046","grid-combination sample 46",460,440,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,90,"So_00108","auto","F",20,100,5,10,40,10,0
+"S1A_00091","Sorghum","SGCER048","HWAM","grid_sample","GRD0047","grid-combination sample 47",340,300,18,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,91,"So_00109","auto","F",20,100,5,10,40,10,0
+"S1A_00092","Sorghum","SGCER048","HWAM","grid_sample","GRD0048","grid-combination sample 48",500,500,8,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,92,"So_00110","auto","F",20,100,5,10,40,10,0
+"S1A_00093","Sorghum","SGCER048","HWAM","grid_sample","GRD0049","grid-combination sample 49",460,640,6,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,93,"So_00111","auto","F",20,100,5,10,40,10,0
+"S1A_00094","Sorghum","SGCER048","HWAM","grid_sample","GRD0050","grid-combination sample 50",380,460,6,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,94,"So_00112","auto","F",20,100,5,10,40,10,0
+"S1A_00095","Sorghum","SGCER048","HWAM","grid_sample","GRD0051","grid-combination sample 51",360,400,0,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,95,"So_00113","auto","F",20,100,5,10,40,10,0
+"S1A_00096","Sorghum","SGCER048","HWAM","grid_sample","GRD0052","grid-combination sample 52",400,600,18,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,96,"So_00114","auto","F",20,100,5,10,40,10,0
+"S1A_00097","Sorghum","SGCER048","HWAM","grid_sample","GRD0053","grid-combination sample 53",440,600,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,97,"So_00115","auto","F",20,100,5,10,40,10,0
+"S1A_00098","Sorghum","SGCER048","HWAM","grid_sample","GRD0054","grid-combination sample 54",460,320,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,98,"So_00116","auto","F",20,100,5,10,40,10,0
+"S1A_00099","Sorghum","SGCER048","HWAM","grid_sample","GRD0055","grid-combination sample 55",320,620,18,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,99,"So_00117","auto","F",20,100,5,10,40,10,0
+"S1A_00100","Sorghum","SGCER048","HWAM","grid_sample","GRD0056","grid-combination sample 56",340,300,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,100,"So_00118","auto","F",20,100,5,10,40,10,0
+"S1A_00101","Sorghum","SGCER048","HWAM","grid_sample","GRD0057","grid-combination sample 57",400,620,8,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,101,"So_00119","auto","F",20,100,5,10,40,10,0
+"S1A_00102","Sorghum","SGCER048","HWAM","grid_sample","GRD0058","grid-combination sample 58",400,640,4,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,102,"So_00120","auto","F",20,100,5,10,40,10,0
+"S1A_00103","Sorghum","SGCER048","HWAM","grid_sample","GRD0059","grid-combination sample 59",500,660,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,103,"So_00121","auto","F",20,100,5,10,40,10,0
+"S1A_00104","Sorghum","SGCER048","HWAM","grid_sample","GRD0060","grid-combination sample 60",280,400,6,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,104,"So_00122","auto","F",20,100,5,10,40,10,0
+"S1A_00105","Sorghum","SGCER048","HWAM","grid_sample","GRD0061","grid-combination sample 61",340,340,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,105,"So_00123","auto","F",20,100,5,10,40,10,0
+"S1A_00106","Sorghum","SGCER048","HWAM","grid_sample","GRD0062","grid-combination sample 62",240,460,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,106,"So_00124","auto","F",20,100,5,10,40,10,0
+"S1A_00107","Sorghum","SGCER048","HWAM","grid_sample","GRD0063","grid-combination sample 63",200,420,12,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,107,"So_00125","auto","F",20,100,5,10,40,10,0
+"S1A_00108","Sorghum","SGCER048","HWAM","grid_sample","GRD0064","grid-combination sample 64",340,500,16,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,108,"So_00126","auto","F",20,100,5,10,40,10,0
+"S1A_00109","Sorghum","SGCER048","HWAM","grid_sample","GRD0065","grid-combination sample 65",500,300,8,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,109,"So_00127","auto","F",20,100,5,10,40,10,0
+"S1A_00110","Sorghum","SGCER048","HWAM","grid_sample","GRD0066","grid-combination sample 66",380,660,8,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,110,"So_00128","auto","F",20,100,5,10,40,10,0
+"S1A_00111","Sorghum","SGCER048","HWAM","grid_sample","GRD0067","grid-combination sample 67",480,540,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,111,"So_00129","auto","F",20,100,5,10,40,10,0
+"S1A_00112","Sorghum","SGCER048","HWAM","grid_sample","GRD0068","grid-combination sample 68",460,340,20,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,112,"So_00130","auto","F",20,100,5,10,40,10,0
+"S1A_00113","Sorghum","SGCER048","HWAM","grid_sample","GRD0069","grid-combination sample 69",440,620,12,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,113,"So_00131","auto","F",20,100,5,10,40,10,0
+"S1A_00114","Sorghum","SGCER048","HWAM","grid_sample","GRD0070","grid-combination sample 70",220,640,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,114,"So_00132","auto","F",20,100,5,10,40,10,0
+"S1A_00115","Sorghum","SGCER048","HWAM","grid_sample","GRD0071","grid-combination sample 71",220,640,18,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,115,"So_00133","auto","F",20,100,5,10,40,10,0
+"S1A_00116","Sorghum","SGCER048","HWAM","grid_sample","GRD0072","grid-combination sample 72",240,540,4,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,116,"So_00134","auto","F",20,100,5,10,40,10,0
+"S1A_00117","Sorghum","SGCER048","HWAM","grid_sample","GRD0073","grid-combination sample 73",440,560,10,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,117,"So_00135","auto","F",20,100,5,10,40,10,0
+"S1A_00118","Sorghum","SGCER048","HWAM","grid_sample","GRD0074","grid-combination sample 74",220,460,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,118,"So_00136","auto","F",20,100,5,10,40,10,0
+"S1A_00119","Sorghum","SGCER048","HWAM","grid_sample","GRD0075","grid-combination sample 75",340,520,22,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,119,"So_00137","auto","F",20,100,5,10,40,10,0
+"S1A_00120","Sorghum","SGCER048","HWAM","grid_sample","GRD0076","grid-combination sample 76",460,560,22,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,120,"So_00138","auto","F",20,100,5,10,40,10,0
+"S1A_00121","Sorghum","SGCER048","HWAM","grid_sample","GRD0077","grid-combination sample 77",460,580,0,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,121,"So_00139","auto","F",20,100,5,10,40,10,0
+"S1A_00122","Sorghum","SGCER048","HWAM","grid_sample","GRD0078","grid-combination sample 78",240,680,6,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,122,"So_00140","auto","F",20,100,5,10,40,10,0
+"S1A_00123","Sorghum","SGCER048","HWAM","grid_sample","GRD0079","grid-combination sample 79",320,660,14,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,123,"So_00141","auto","F",20,100,5,10,40,10,0
+"S1A_00124","Sorghum","SGCER048","HWAM","grid_sample","GRD0080","grid-combination sample 80",220,500,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,124,"So_00142","auto","F",20,100,5,10,40,10,0
+"S1A_00125","Sorghum","SGCER048","HWAM","grid_sample","GRD0081","grid-combination sample 81",480,660,16,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,125,"So_00143","auto","F",20,100,5,10,40,10,0
+"S1A_00126","Sorghum","SGCER048","HWAM","grid_sample","GRD0082","grid-combination sample 82",320,420,20,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,126,"So_00144","auto","F",20,100,5,10,40,10,0
+"S1A_00127","Sorghum","SGCER048","HWAM","grid_sample","GRD0083","grid-combination sample 83",500,620,10,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,127,"So_00145","auto","F",20,100,5,10,40,10,0
+"S1A_00128","Sorghum","SGCER048","HWAM","grid_sample","GRD0084","grid-combination sample 84",460,400,18,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,128,"So_00146","auto","F",20,100,5,10,40,10,0
+"S1A_00129","Sorghum","SGCER048","HWAM","grid_sample","GRD0085","grid-combination sample 85",260,560,2,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,129,"So_00147","auto","F",20,100,5,10,40,10,0
+"S1A_00130","Sorghum","SGCER048","HWAM","grid_sample","GRD0086","grid-combination sample 86",240,540,12,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,130,"So_00148","auto","F",20,100,5,10,40,10,0
+"S1A_00131","Sorghum","SGCER048","HWAM","grid_sample","GRD0088","grid-combination sample 88",280,680,0,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,131,"So_00150","auto","F",20,100,5,10,40,10,0
+"S1A_00132","Sorghum","SGCER048","HWAM","grid_sample","GRD0089","grid-combination sample 89",380,400,14,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,132,"So_00151","auto","F",20,100,5,10,40,10,0
+"S1A_00133","Sorghum","SGCER048","HWAM","grid_sample","GRD0090","grid-combination sample 90",440,380,20,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,133,"So_00152","auto","F",20,100,5,10,40,10,0
+"S1A_00134","Sorghum","SGCER048","HWAM","grid_sample","GRD0091","grid-combination sample 91",200,640,4,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,134,"So_00153","auto","F",20,100,5,10,40,10,0
+"S1A_00135","Sorghum","SGCER048","HWAM","grid_sample","GRD0092","grid-combination sample 92",480,360,20,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,135,"So_00154","auto","F",20,100,5,10,40,10,0
+"S1A_00136","Sorghum","SGCER048","HWAM","grid_sample","GRD0093","grid-combination sample 93",480,600,2,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,136,"So_00155","auto","F",20,100,5,10,40,10,0
+"S1A_00137","Sorghum","SGCER048","HWAM","grid_sample","GRD0094","grid-combination sample 94",460,700,6,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,137,"So_00156","auto","F",20,100,5,10,40,10,0
+"S1A_00138","Sorghum","SGCER048","HWAM","grid_sample","GRD0095","grid-combination sample 95",480,460,2,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,138,"So_00157","auto","F",20,100,5,10,40,10,0
+"S1A_00139","Sorghum","SGCER048","HWAM","grid_sample","GRD0096","grid-combination sample 96",460,560,16,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,139,"So_00158","auto","F",20,100,5,10,40,10,0
+"S1A_00140","Sorghum","SGCER048","HWAM","grid_sample","GRD0097","grid-combination sample 97",280,580,8,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,140,"So_00159","auto","F",20,100,5,10,40,10,0
+"S1A_00141","Sorghum","SGCER048","HWAM","grid_sample","GRD0098","grid-combination sample 98",280,360,2,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,141,"So_00160","auto","F",20,100,5,10,40,10,0
+"S1A_00142","Sorghum","SGCER048","HWAM","grid_sample","GRD0099","grid-combination sample 99",420,680,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,142,"So_00161","auto","F",20,100,5,10,40,10,0
+"S1A_00143","Sorghum","SGCER048","HWAM","grid_sample","GRD0100","grid-combination sample 100",200,640,6,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,143,"So_00162","auto","F",20,100,5,10,40,10,0
+"S1A_00144","Sorghum","SGCER048","HWAM","grid_sample","GRD0101","grid-combination sample 101",420,540,14,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,144,"So_00163","auto","F",20,100,5,10,40,10,0
+"S1A_00145","Sorghum","SGCER048","HWAM","grid_sample","GRD0102","grid-combination sample 102",400,420,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,145,"So_00164","auto","F",20,100,5,10,40,10,0
+"S1A_00146","Sorghum","SGCER048","HWAM","grid_sample","GRD0103","grid-combination sample 103",460,460,0,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,146,"So_00165","auto","F",20,100,5,10,40,10,0
+"S1A_00147","Sorghum","SGCER048","HWAM","grid_sample","GRD0104","grid-combination sample 104",440,380,10,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,147,"So_00166","auto","F",20,100,5,10,40,10,0
+"S1A_00148","Sorghum","SGCER048","HWAM","grid_sample","GRD0105","grid-combination sample 105",240,520,14,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,148,"So_00167","auto","F",20,100,5,10,40,10,0
+"S1A_00149","Sorghum","SGCER048","HWAM","grid_sample","GRD0106","grid-combination sample 106",240,400,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,149,"So_00168","auto","F",20,100,5,10,40,10,0
+"S1A_00150","Sorghum","SGCER048","HWAM","grid_sample","GRD0107","grid-combination sample 107",440,300,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,150,"So_00169","auto","F",20,100,5,10,40,10,0
+"S1A_00151","Sorghum","SGCER048","HWAM","grid_sample","GRD0108","grid-combination sample 108",500,620,2,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,151,"So_00170","auto","F",20,100,5,10,40,10,0
+"S1A_00152","Sorghum","SGCER048","HWAM","grid_sample","GRD0109","grid-combination sample 109",420,580,0,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,152,"So_00171","auto","F",20,100,5,10,40,10,0
+"S1A_00153","Sorghum","SGCER048","HWAM","grid_sample","GRD0110","grid-combination sample 110",320,520,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,153,"So_00172","auto","F",20,100,5,10,40,10,0
+"S1A_00154","Sorghum","SGCER048","HWAM","grid_sample","GRD0111","grid-combination sample 111",240,600,22,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,154,"So_00173","auto","F",20,100,5,10,40,10,0
+"S1A_00155","Sorghum","SGCER048","HWAM","grid_sample","GRD0112","grid-combination sample 112",220,600,22,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,155,"So_00174","auto","F",20,100,5,10,40,10,0
+"S1A_00156","Sorghum","SGCER048","HWAM","grid_sample","GRD0113","grid-combination sample 113",200,420,8,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,156,"So_00175","auto","F",20,100,5,10,40,10,0
+"S1A_00157","Sorghum","SGCER048","HWAM","grid_sample","GRD0114","grid-combination sample 114",320,500,8,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,157,"So_00176","auto","F",20,100,5,10,40,10,0
+"S1A_00158","Sorghum","SGCER048","HWAM","grid_sample","GRD0115","grid-combination sample 115",480,480,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,158,"So_00177","auto","F",20,100,5,10,40,10,0
+"S1A_00159","Sorghum","SGCER048","HWAM","grid_sample","GRD0116","grid-combination sample 116",460,700,10,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,159,"So_00178","auto","F",20,100,5,10,40,10,0
+"S1A_00160","Sorghum","SGCER048","HWAM","grid_sample","GRD0117","grid-combination sample 117",340,300,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,160,"So_00179","auto","F",20,100,5,10,40,10,0
+"S1A_00161","Sorghum","SGCER048","HWAM","grid_sample","GRD0118","grid-combination sample 118",260,560,20,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,161,"So_00180","auto","F",20,100,5,10,40,10,0
+"S1A_00162","Sorghum","SGCER048","HWAM","grid_sample","GRD0119","grid-combination sample 119",200,500,2,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,162,"So_00181","auto","F",20,100,5,10,40,10,0
+"S1A_00163","Sorghum","SGCER048","HWAM","grid_sample","GRD0120","grid-combination sample 120",400,640,18,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,163,"So_00182","auto","F",20,100,5,10,40,10,0
+"S1A_00164","Sorghum","SGCER048","HWAM","grid_sample","GRD0121","grid-combination sample 121",420,400,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,164,"So_00183","auto","F",20,100,5,10,40,10,0
+"S1A_00165","Sorghum","SGCER048","HWAM","grid_sample","GRD0122","grid-combination sample 122",480,520,2,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,165,"So_00184","auto","F",20,100,5,10,40,10,0
+"S1A_00166","Sorghum","SGCER048","HWAM","grid_sample","GRD0123","grid-combination sample 123",360,580,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,166,"So_00185","auto","F",20,100,5,10,40,10,0
+"S1A_00167","Sorghum","SGCER048","HWAM","grid_sample","GRD0124","grid-combination sample 124",240,360,18,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,167,"So_00186","auto","F",20,100,5,10,40,10,0
+"S1A_00168","Sorghum","SGCER048","HWAM","grid_sample","GRD0125","grid-combination sample 125",320,560,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,168,"So_00187","auto","F",20,100,5,10,40,10,0
+"S1A_00169","Sorghum","SGCER048","HWAM","grid_sample","GRD0126","grid-combination sample 126",400,400,6,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,169,"So_00188","auto","F",20,100,5,10,40,10,0
+"S1A_00170","Sorghum","SGCER048","HWAM","grid_sample","GRD0127","grid-combination sample 127",480,420,10,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,170,"So_00189","auto","F",20,100,5,10,40,10,0
+"S1A_00171","Sorghum","SGCER048","HWAM","grid_sample","GRD0128","grid-combination sample 128",260,460,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,171,"So_00190","auto","F",20,100,5,10,40,10,0
+"S1A_00172","Sorghum","SGCER048","HWAM","grid_sample","GRD0129","grid-combination sample 129",500,560,4,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,172,"So_00191","auto","F",20,100,5,10,40,10,0
+"S1A_00173","Sorghum","SGCER048","HWAM","grid_sample","GRD0130","grid-combination sample 130",360,560,14,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,173,"So_00192","auto","F",20,100,5,10,40,10,0
+"S1A_00174","Sorghum","SGCER048","HWAM","grid_sample","GRD0131","grid-combination sample 131",480,420,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,174,"So_00193","auto","F",20,100,5,10,40,10,0
+"S1A_00175","Sorghum","SGCER048","HWAM","grid_sample","GRD0132","grid-combination sample 132",500,480,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,175,"So_00194","auto","F",20,100,5,10,40,10,0
+"S1A_00176","Sorghum","SGCER048","HWAM","grid_sample","GRD0133","grid-combination sample 133",300,680,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,176,"So_00195","auto","F",20,100,5,10,40,10,0
+"S1A_00177","Sorghum","SGCER048","HWAM","grid_sample","GRD0134","grid-combination sample 134",340,360,18,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,177,"So_00196","auto","F",20,100,5,10,40,10,0
+"S1A_00178","Sorghum","SGCER048","HWAM","grid_sample","GRD0135","grid-combination sample 135",260,620,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,178,"So_00197","auto","F",20,100,5,10,40,10,0
+"S1A_00179","Sorghum","SGCER048","HWAM","grid_sample","GRD0136","grid-combination sample 136",280,440,18,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,179,"So_00198","auto","F",20,100,5,10,40,10,0
+"S1A_00180","Sorghum","SGCER048","HWAM","grid_sample","GRD0137","grid-combination sample 137",500,620,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,180,"So_00199","auto","F",20,100,5,10,40,10,0
+"S1A_00181","Sorghum","SGCER048","HWAM","grid_sample","GRD0138","grid-combination sample 138",440,440,2,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,181,"So_00200","auto","F",20,100,5,10,40,10,0
+"S1A_00182","Sorghum","SGCER048","HWAM","grid_sample","GRD0139","grid-combination sample 139",400,440,18,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,182,"So_00201","auto","F",20,100,5,10,40,10,0
+"S1A_00183","Sorghum","SGCER048","HWAM","grid_sample","GRD0140","grid-combination sample 140",440,600,4,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,183,"So_00202","auto","F",20,100,5,10,40,10,0
+"S1A_00184","Sorghum","SGCER048","HWAM","grid_sample","GRD0141","grid-combination sample 141",340,460,18,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,184,"So_00203","auto","F",20,100,5,10,40,10,0
+"S1A_00185","Sorghum","SGCER048","HWAM","grid_sample","GRD0142","grid-combination sample 142",440,440,22,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,185,"So_00204","auto","F",20,100,5,10,40,10,0
+"S1A_00186","Sorghum","SGCER048","HWAM","grid_sample","GRD0143","grid-combination sample 143",420,300,4,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,186,"So_00205","auto","F",20,100,5,10,40,10,0
+"S1A_00187","Sorghum","SGCER048","HWAM","grid_sample","GRD0144","grid-combination sample 144",420,500,4,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,187,"So_00206","auto","F",20,100,5,10,40,10,0
+"S1A_00188","Sorghum","SGCER048","HWAM","grid_sample","GRD0145","grid-combination sample 145",220,520,4,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,188,"So_00207","auto","F",20,100,5,10,40,10,0
+"S1A_00189","Sorghum","SGCER048","HWAM","grid_sample","GRD0146","grid-combination sample 146",320,620,12,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,189,"So_00208","auto","F",20,100,5,10,40,10,0
+"S1A_00190","Sorghum","SGCER048","HWAM","grid_sample","GRD0147","grid-combination sample 147",280,680,14,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,190,"So_00209","auto","F",20,100,5,10,40,10,0
+"S1A_00191","Sorghum","SGCER048","HWAM","grid_sample","GRD0148","grid-combination sample 148",260,500,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,191,"So_00210","auto","F",20,100,5,10,40,10,0
+"S1A_00192","Sorghum","SGCER048","HWAM","grid_sample","GRD0149","grid-combination sample 149",360,420,14,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,192,"So_00211","auto","F",20,100,5,10,40,10,0
+"S1A_00193","Sorghum","SGCER048","HWAM","grid_sample","GRD0150","grid-combination sample 150",220,500,8,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,193,"So_00212","auto","F",20,100,5,10,40,10,0
+"S1A_00194","Sorghum","SGCER048","HWAM","grid_sample","GRD0151","grid-combination sample 151",240,480,16,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,194,"So_00213","auto","F",20,100,5,10,40,10,0
+"S1A_00195","Sorghum","SGCER048","HWAM","grid_sample","GRD0152","grid-combination sample 152",360,340,6,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,195,"So_00214","auto","F",20,100,5,10,40,10,0
+"S1A_00196","Sorghum","SGCER048","HWAM","grid_sample","GRD0153","grid-combination sample 153",240,360,20,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,196,"So_00215","auto","F",20,100,5,10,40,10,0
+"S1A_00197","Sorghum","SGCER048","HWAM","grid_sample","GRD0154","grid-combination sample 154",240,620,8,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,197,"So_00216","auto","F",20,100,5,10,40,10,0
+"S1A_00198","Sorghum","SGCER048","HWAM","grid_sample","GRD0155","grid-combination sample 155",200,360,6,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,198,"So_00217","auto","F",20,100,5,10,40,10,0
+"S1A_00199","Sorghum","SGCER048","HWAM","grid_sample","GRD0156","grid-combination sample 156",500,660,8,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,199,"So_00218","auto","F",20,100,5,10,40,10,0
+"S1A_00200","Sorghum","SGCER048","HWAM","grid_sample","GRD0157","grid-combination sample 157",260,480,6,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,200,"So_00219","auto","F",20,100,5,10,40,10,0
+"S1A_00201","Sorghum","SGCER048","HWAM","grid_sample","GRD0158","grid-combination sample 158",240,540,0,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,201,"So_00220","auto","F",20,100,5,10,40,10,0
+"S1A_00202","Sorghum","SGCER048","HWAM","grid_sample","GRD0159","grid-combination sample 159",200,380,18,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,202,"So_00221","auto","F",20,100,5,10,40,10,0
+"S1A_00203","Sorghum","SGCER048","HWAM","grid_sample","GRD0160","grid-combination sample 160",220,700,20,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,203,"So_00222","auto","F",20,100,5,10,40,10,0
+"S1A_00204","Sorghum","SGCER048","HWAM","grid_sample","GRD0161","grid-combination sample 161",280,440,0,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,204,"So_00223","auto","F",20,100,5,10,40,10,0
+"S1A_00205","Sorghum","SGCER048","HWAM","grid_sample","GRD0162","grid-combination sample 162",420,500,10,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,205,"So_00224","auto","F",20,100,5,10,40,10,0
+"S1A_00206","Sorghum","SGCER048","HWAM","grid_sample","GRD0163","grid-combination sample 163",440,580,20,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,206,"So_00225","auto","F",20,100,5,10,40,10,0
+"S1A_00207","Sorghum","SGCER048","HWAM","grid_sample","GRD0164","grid-combination sample 164",400,640,2,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,207,"So_00226","auto","F",20,100,5,10,40,10,0
+"S1A_00208","Sorghum","SGCER048","HWAM","grid_sample","GRD0165","grid-combination sample 165",340,540,2,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,208,"So_00227","auto","F",20,100,5,10,40,10,0
+"S1A_00209","Sorghum","SGCER048","HWAM","grid_sample","GRD0166","grid-combination sample 166",380,460,6,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,209,"So_00228","auto","F",20,100,5,10,40,10,0
+"S1A_00210","Sorghum","SGCER048","HWAM","grid_sample","GRD0167","grid-combination sample 167",260,600,10,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,210,"So_00229","auto","F",20,100,5,10,40,10,0
+"S1A_00211","Sorghum","SGCER048","HWAM","grid_sample","GRD0168","grid-combination sample 168",300,300,0,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,211,"So_00230","auto","F",20,100,5,10,40,10,0
+"S1A_00212","Sorghum","SGCER048","HWAM","grid_sample","GRD0169","grid-combination sample 169",320,560,10,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,212,"So_00231","auto","F",20,100,5,10,40,10,0
+"S1A_00213","Sorghum","SGCER048","HWAM","grid_sample","GRD0170","grid-combination sample 170",480,440,6,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,213,"So_00232","auto","F",20,100,5,10,40,10,0
+"S1A_00214","Sorghum","SGCER048","HWAM","grid_sample","GRD0171","grid-combination sample 171",340,460,12,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,214,"So_00233","auto","F",20,100,5,10,40,10,0
+"S1A_00215","Sorghum","SGCER048","HWAM","grid_sample","GRD0172","grid-combination sample 172",280,640,8,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,215,"So_00234","auto","F",20,100,5,10,40,10,0
+"S1A_00216","Sorghum","SGCER048","HWAM","grid_sample","GRD0173","grid-combination sample 173",360,660,4,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,216,"So_00235","auto","F",20,100,5,10,40,10,0
+"S1A_00217","Sorghum","SGCER048","HWAM","grid_sample","GRD0174","grid-combination sample 174",320,420,2,3.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,217,"So_00236","auto","F",20,100,5,10,40,10,0
+"S1A_00218","Sorghum","SGCER048","HWAM","grid_sample","GRD0175","grid-combination sample 175",240,360,14,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,218,"So_00237","auto","F",20,100,5,10,40,10,0
+"S1A_00219","Sorghum","SGCER048","HWAM","grid_sample","GRD0176","grid-combination sample 176",340,600,14,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,219,"So_00238","auto","F",20,100,5,10,40,10,0
+"S1A_00220","Sorghum","SGCER048","HWAM","grid_sample","GRD0177","grid-combination sample 177",480,380,16,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,220,"So_00239","auto","F",20,100,5,10,40,10,0
+"S1A_00221","Sorghum","SGCER048","HWAM","grid_sample","GRD0178","grid-combination sample 178",420,660,20,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,221,"So_00240","auto","F",20,100,5,10,40,10,0
+"S1A_00222","Sorghum","SGCER048","HWAM","grid_sample","GRD0179","grid-combination sample 179",500,600,2,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,222,"So_00241","auto","F",20,100,5,10,40,10,0
+"S1A_00223","Sorghum","SGCER048","HWAM","grid_sample","GRD0180","grid-combination sample 180",420,480,22,5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,223,"So_00242","auto","F",20,100,5,10,40,10,0
+"S1A_00224","Sorghum","SGCER048","HWAM","grid_sample","GRD0181","grid-combination sample 181",360,400,6,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,224,"So_00243","auto","F",20,100,5,10,40,10,0
+"S1A_00225","Sorghum","SGCER048","HWAM","grid_sample","GRD0182","grid-combination sample 182",280,540,16,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,225,"So_00244","auto","F",20,100,5,10,40,10,0
+"S1A_00226","Sorghum","SGCER048","HWAM","grid_sample","GRD0183","grid-combination sample 183",300,660,20,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,226,"So_00245","auto","F",20,100,5,10,40,10,0
+"S1A_00227","Sorghum","SGCER048","HWAM","grid_sample","GRD0184","grid-combination sample 184",480,480,16,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,227,"So_00246","auto","F",20,100,5,10,40,10,0
+"S1A_00228","Sorghum","SGCER048","HWAM","grid_sample","GRD0185","grid-combination sample 185",500,700,0,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,228,"So_00247","auto","F",20,100,5,10,40,10,0
+"S1A_00229","Sorghum","SGCER048","HWAM","grid_sample","GRD0186","grid-combination sample 186",240,640,10,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,229,"So_00248","auto","F",20,100,5,10,40,10,0
+"S1A_00230","Sorghum","SGCER048","HWAM","grid_sample","GRD0187","grid-combination sample 187",360,560,10,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,230,"So_00249","auto","F",20,100,5,10,40,10,0
+"S1A_00231","Sorghum","SGCER048","HWAM","grid_sample","GRD0188","grid-combination sample 188",280,320,18,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,231,"So_00250","auto","F",20,100,5,10,40,10,0
+"S1A_00232","Sorghum","SGCER048","HWAM","grid_sample","GRD0189","grid-combination sample 189",240,460,16,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,232,"So_00251","auto","F",20,100,5,10,40,10,0
+"S1A_00233","Sorghum","SGCER048","HWAM","grid_sample","GRD0190","grid-combination sample 190",300,600,18,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,233,"So_00252","auto","F",20,100,5,10,40,10,0
+"S1A_00234","Sorghum","SGCER048","HWAM","grid_sample","GRD0191","grid-combination sample 191",380,460,12,5.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,234,"So_00253","auto","F",20,100,5,10,40,10,0
+"S1A_00235","Sorghum","SGCER048","HWAM","grid_sample","GRD0192","grid-combination sample 192",360,560,20,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,235,"So_00254","auto","F",20,100,5,10,40,10,0
+"S1A_00236","Sorghum","SGCER048","HWAM","grid_sample","GRD0193","grid-combination sample 193",220,480,14,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,236,"So_00255","auto","F",20,100,5,10,40,10,0
+"S1A_00237","Sorghum","SGCER048","HWAM","grid_sample","GRD0194","grid-combination sample 194",440,540,10,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,237,"So_00256","auto","F",20,100,5,10,40,10,0
+"S1A_00238","Sorghum","SGCER048","HWAM","grid_sample","GRD0195","grid-combination sample 195",400,520,14,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,238,"So_00257","auto","F",20,100,5,10,40,10,0
+"S1A_00239","Sorghum","SGCER048","HWAM","grid_sample","GRD0196","grid-combination sample 196",320,460,8,4.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,239,"So_00258","auto","F",20,100,5,10,40,10,0
+"S1A_00240","Sorghum","SGCER048","HWAM","grid_sample","GRD0197","grid-combination sample 197",340,680,22,3,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,240,"So_00259","auto","F",20,100,5,10,40,10,0
+"S1A_00241","Sorghum","SGCER048","HWAM","grid_sample","GRD0198","grid-combination sample 198",440,580,8,2,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,241,"So_00260","auto","F",20,100,5,10,40,10,0
+"S1A_00242","Sorghum","SGCER048","HWAM","grid_sample","GRD0199","grid-combination sample 199",340,640,16,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,242,"So_00261","auto","F",20,100,5,10,40,10,0
+"S1A_00243","Sorghum","SGCER048","HWAM","grid_sample","GRD0200","grid-combination sample 200",360,300,8,2.5,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,243,"So_00262","auto","F",20,100,5,10,40,10,0
+"S1A_00244","Sorghum","SGCER048","HWAM","full_permutation","PERM00032","full-permutation combination 32",350,500,5,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,244,"So_PERM00032","auto","F",20,100,5,10,40,10,0
+"S1A_00245","Sorghum","SGCER048","HWAM","full_permutation","PERM00033","full-permutation combination 33",500,500,5,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,245,"So_PERM00033","auto","F",20,100,5,10,40,10,0
+"S1A_00246","Sorghum","SGCER048","HWAM","full_permutation","PERM00040","full-permutation combination 40",200,500,11,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,246,"So_PERM00040","auto","F",20,100,5,10,40,10,0
+"S1A_00247","Sorghum","SGCER048","HWAM","full_permutation","PERM00041","full-permutation combination 41",350,500,11,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,247,"So_PERM00041","auto","F",20,100,5,10,40,10,0
+"S1A_00248","Sorghum","SGCER048","HWAM","full_permutation","PERM00042","full-permutation combination 42",500,500,11,4,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,248,"So_PERM00042","auto","F",20,100,5,10,40,10,0
+"S1A_00249","Sorghum","SGCER048","HWAM","full_permutation","PERM00058","full-permutation combination 58",200,500,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,249,"So_PERM00058","auto","F",20,100,5,10,40,10,0
+"S1A_00250","Sorghum","SGCER048","HWAM","full_permutation","PERM00059","full-permutation combination 59",350,500,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,250,"So_PERM00059","auto","F",20,100,5,10,40,10,0
+"S1A_00251","Sorghum","SGCER048","HWAM","full_permutation","PERM00060","full-permutation combination 60",500,500,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,251,"So_PERM00060","auto","F",20,100,5,10,40,10,0
+"S1A_00252","Sorghum","SGCER048","HWAM","full_permutation","PERM00062","full-permutation combination 62",350,700,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,252,"So_PERM00062","auto","F",20,100,5,10,40,10,0
+"S1A_00253","Sorghum","SGCER048","HWAM","full_permutation","PERM00063","full-permutation combination 63",500,700,5,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,253,"So_PERM00063","auto","F",20,100,5,10,40,10,0
+"S1A_00254","Sorghum","SGCER048","HWAM","full_permutation","PERM00067","full-permutation combination 67",200,500,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,254,"So_PERM00067","auto","F",20,100,5,10,40,10,0
+"S1A_00255","Sorghum","SGCER048","HWAM","full_permutation","PERM00068","full-permutation combination 68",350,500,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,255,"So_PERM00068","auto","F",20,100,5,10,40,10,0
+"S1A_00256","Sorghum","SGCER048","HWAM","full_permutation","PERM00071","full-permutation combination 71",350,700,11,6,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,256,"So_PERM00071","auto","F",20,100,5,10,40,10,0

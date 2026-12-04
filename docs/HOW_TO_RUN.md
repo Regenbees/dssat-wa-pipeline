@@ -15,6 +15,61 @@ the gaps.
 
 ---
 
+## Set up on the cluster (recommended)
+
+Everything is done on the cluster's login node, straight from GitHub: no laptop, no copying of packages.
+
+```bash
+git clone https://github.com/Regenbees/dssat-wa-pipeline.git && cd dssat-wa-pipeline
+bash tools/setup_cluster.sh
+```
+
+Run without options, it asks for every value that belongs to you, each with a suggestion found on the cluster (Enter
+takes it), shows your answers and asks before doing anything:
+
+| Question | Suggestion | Goes into |
+|---|---|---|
+| name of your site file | `<user>_test1` | `hpc/sites/<name>.env` (yours; an existing name changes that file) |
+| cluster settings to copy | `pik_hpc2024`; `none` on another cluster, which then asks for the SLURM account (from `sacctmgr`), partition (from `sinfo`), QOS and cores per node | account, partition, QOS, modules |
+| package folder | `<your scratch or work folder>/dssat_wa_test1` (from `$SCRATCH`, `$WORK`, `/p/tmp/<user>`, `/scratch/<user>` ...) | `PKG_ROOT` |
+| scratch folder | `dssat_scratch_<package name>` next to it | `SCRATCH_DIR` |
+| container file | `<package folder>/containers/dssat_wa.sif` | `CONTAINER` |
+| apptainer module | the newest `apptainer` module (empty when apptainer is on the PATH) | `CONTAINER_MODULE` |
+| weather folder | the `W5E5_DIR` of the copied site file (on PIK `/p/tmp/ponraj/dssat_wa/inputs/weather/W5E5`); the answer must hold `*.WTH` files | `W5E5_DIR` |
+
+The same values can be given as options instead, for scripts (no questions then):
+
+```bash
+bash tools/setup_cluster.sh --site=<name> --like=pik_hpc2024 \
+     --pkg-root=/p/tmp/<you>/dssat_wa_test1 --scratch=/p/tmp/<you>/dssat_scratch_test1 \
+     --container=/p/tmp/<you>/dssat_wa_test1/containers/dssat_wa.sif --container-module=apptainer/1.3.4 \
+     --weather=/p/tmp/ponraj/dssat_wa/inputs/weather/W5E5
+cd /p/tmp/<you>/dssat_wa_test1 && bash slurm/menu.sh
+```
+
+It does four things and prints each:
+
+1. **Site file**: `hpc/sites/<name>.env`, a copy of the `--like` site (account, partition, QOS, modules of that cluster)
+   with the folders and the container given. On another cluster write it from the template instead
+   (`--pkg-root= --account= --partition= ...`, `docs/PORTING.md` step 1, which also says how to find each value).
+2. **Container**: pulled to `--container` if it is not there (`apptainer registry login -u <github user> docker://ghcr.io`
+   first while the image is private; the password is a GitHub token with `read:packages`).
+3. **Package** in `--pkg-root`: everything from the clone: code, calibration databases, observations and the input data
+   (soils, genotype files, templates, lookups, sowing tables, maps, and the project's
+   `calibration_db/<Crop>_final_run_db.csv`). Only the W5E5 weather is not in git (1.3 GB): it is sent separately, each
+   user copies it to their cluster and gives its folder (`--weather`, kept as `W5E5_DIR` in the site file), and the
+   package links `inputs/weather/W5E5` to it. `--data-from=<folder>` takes the input data from a folder laid out like a
+   package instead of the clone. R runs inside the container, so the cluster needs no R. A folder that already holds
+   results is never built over; `BUILT_FROM.txt` records the git commit each build came from.
+4. **Check** (`slurm/check_site.sh`): every value tested on the cluster; fix the FAIL lines in `hpc/sites/<name>.env`
+   and run the same command again.
+
+To take new code from GitHub into a package later, without touching its inputs, databases or results:
+
+```bash
+cd dssat-wa-pipeline && git pull && bash tools/setup_cluster.sh --site=<name> --code-only
+```
+
 ## The menu (cluster)
 
 Once the package, its inputs and (with a container) the image are on the cluster, every step below can also be chosen from

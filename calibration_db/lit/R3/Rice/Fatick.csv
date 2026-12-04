@@ -1,0 +1,4 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P2R","P5","G1","G2","fert_abs_kg","density_pct","sow_offset","fert_factor","rue_pct","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ri_L3_Fatick_00001","Rice","RICER048","HWAM","lit_refinement_R3","L30001","literature round 3 Fatick combination 1",388,20,382,73.8,0.0275,NA,NA,6,1,NA,NA,"base",0,"nominal +6d","Fatick","AZWR"
+"Ri_L3_Fatick_00002","Rice","RICER048","HWAM","lit_refinement_R3","L30002","literature round 3 Fatick combination 2",388,20,382,73.8,0.0275,NA,NA,12,1,NA,NA,"base",0,"nominal +12d","Fatick","AZWR"
+"Ri_L3_Fatick_00003","Rice","RICER048","HWAM","lit_refinement_R3","L30003","literature round 3 Fatick combination 3",388,20,382,73.8,0.0275,NA,NA,24,1,NA,NA,"base",0,"nominal +24d","Fatick","AZWR"

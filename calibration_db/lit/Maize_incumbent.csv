@@ -1,0 +1,157 @@
+"run_id","region","d","r","MAE","nRMSE","source","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","round","eligible","summary_out_dir","rounds_without_gain","converged","round_found","last_gain"
+"Ma_L3_Abia_00009","Abia",0.6356,0.4,192.0184,15.3962,"lit_refinement_R3",280,850,800,8.5,NA,NA,NA,30,1.25,3,TRUE,"results_lit/R3/Maize/Abia/Maize/summary_out",1,TRUE,3,0.0934
+"Ma_07672","Adamaoua",0.5614,0.2633,613.7858,33.6459,"literature_cultivar",280,837,540,7.5,NA,NA,NA,30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Adamawa_00001","Adamawa",0.5242,0.2138,362.646,25.1529,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,20,0.75,3,TRUE,"results_lit/R3/Maize/Adamawa/Maize/summary_out",1,TRUE,3,0.2483
+"Ma_07240","Agadez",0.5439,0.458,844.8699,52.3071,"existing_cultivar",270,780,840,7.8,NA,NA,NA,30,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Ahafo_00001","Ahafo",0.5049,0.2289,206.5327,13.3457,"lit_refinement_R3",280,600,520,6.2,NA,NA,NA,30,0.75,3,TRUE,"results_lit/R3/Maize/Ahafo/Maize/summary_out",1,TRUE,3,0.448
+"Ma_L3_AkwaIbom_00001","Akwa Ibom",0.497,0.3087,449.8499,37.8612,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Akwa_Ibom/Maize/summary_out",1,TRUE,3,0.1295
+"Ma_00548","Alibori",0.3852,0.2457,658.1984,56.6116,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-30,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Anambra_00003","Anambra",0.4742,0.2771,371.6133,21.4266,"lit_refinement_R3",280,900,820,8.5,NA,NA,NA,10,0.75,3,TRUE,"results_lit/R3/Maize/Anambra/Maize/summary_out",1,TRUE,3,0.0256
+"Ma_L3_Ashanti_00001","Ashanti",0.4932,0.1807,589.156,46.9132,"lit_refinement_R3",225,600,520,6.3,NA,NA,NA,20,1,3,TRUE,"results_lit/R3/Maize/Ashanti/Maize/summary_out",1,TRUE,3,0.2699
+"Ma_03423","Assaba",0.3839,0.1794,334.3917,69.1638,"existing_cultivar",215,600,616,9,NA,NA,NA,0,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Atakora_00001","Atakora",0.5429,0.2772,271.6826,23.2888,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Atakora/Maize/summary_out",1,TRUE,3,0.3393
+"Ma_L3_Atlantique_00001","Atlantique",0.2195,-0.1967,756.7451,72.9536,"lit_refinement_R3",280,600,520,6.2,NA,NA,NA,30,1.25,3,TRUE,"results_lit/R3/Maize/Atlantique/Maize/summary_out",1,TRUE,3,0.1584
+"Ma_06481","Bafatá",0.6827,0.4284,459.8331,53.5258,"existing_cultivar",182,650,750,8.7,NA,NA,NA,20,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_07549","Bas-Sassandra",0.5082,0.2274,565.4927,38.1894,"existing_cultivar",218,760,632.5,8.8,NA,NA,NA,30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_Bauchi_00001","Bauchi",0.5024,0.2762,349.1107,25.116,"lit_refinement_R4",225,648,520,6.2,NA,NA,NA,20,1,4,TRUE,"results_lit/R4/Maize/Bauchi/Maize/summary_out",1,TRUE,4,0.0182
+"Ma_L3_Bayelsa_00001","Bayelsa",0.2388,0.0528,659.8873,66.5395,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Bayelsa/Maize/summary_out",1,TRUE,3,0.0906
+"Ma_L4_Benue_00006","Benue",0.4821,0.1423,422.1004,29.0613,"lit_refinement_R4",225,600,588,7,NA,NA,NA,-2,1,4,TRUE,"results_lit/R4/Maize/Benue/Maize/summary_out",1,TRUE,4,0.0433
+"Ma_01629","Boké",0.4141,0.2668,859.2827,68.5223,"existing_cultivar",232,688,540,8.8,NA,NA,NA,-20,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_03287","Bolama",0.52,0.3071,386.2066,92.1397,"grid_sample",225,700,548,7,NA,NA,NA,-10,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_Bong_00001","Bong",0.1696,0.4472,1509.5706,379.1033,"lit_refinement_R4",225,600,520,6.2,NA,NA,NA,6,0.75,4,TRUE,"results_lit/R4/Maize/Bong/Maize/summary_out",1,TRUE,4,0.0626
+"Ma_L3_Bono_00001","Bono",0.4548,0.353,178.4884,11.2037,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,10,0.75,3,TRUE,"results_lit/R3/Maize/Bono/Maize/summary_out",1,TRUE,3,0.4408
+"Ma_L3_BonoEast_00001","Bono East",0.1707,0.0114,362.8802,24.7084,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Bono_East/Maize/summary_out",1,TRUE,3,0.2317
+"Ma_L4_Borgou_00001","Borgou",0.5008,0.2655,353.9015,30.589,"lit_refinement_R4",280,700,520,6.2,NA,NA,NA,10,1,4,TRUE,"results_lit/R4/Maize/Borgou/Maize/summary_out",1,TRUE,4,0.0278
+"Ma_L3_Borno_00011","Borno",0.2048,0.0043,644.3139,58.1681,"lit_refinement_R3",185,900,612,8.5,NA,NA,NA,-26,0.75,3,TRUE,"results_lit/R3/Maize/Borno/Maize/summary_out",1,TRUE,3,0.0162
+"Ma_L6_BoucleduMouh_00001","Boucle du Mouhoun",0.3702,0.3919,1120.5842,93.132,"lit_refinement_R6",252,700,520,6.2,NA,NA,NA,-20,0.75,6,TRUE,"results_lit/R6/Maize/Boucle_du_Mouhoun/Maize/summary_out",1,TRUE,6,0.0267
+"Ma_L3_Brakna_00017","Brakna",0.4678,0.2393,290.0407,66.4652,"lit_refinement_R3",232,688,520,8.8,NA,NA,NA,10,1.05,3,TRUE,"results_lit/R3/Maize/Brakna/Maize/summary_out",1,TRUE,3,0.0035
+"Ma_L3_Cacheu_00001","Cacheu",0.6166,0.3586,346.0808,42.0206,"lit_refinement_R3",280,600,520,7.5,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Cacheu/Maize/summary_out",1,TRUE,3,0.1996
+"Ma_L3_Cascades_00014","Cascades",0.3104,-0.1346,617.6736,46.4572,"lit_refinement_R3",225,600,520,7,NA,NA,NA,6,1,3,TRUE,"results_lit/R3/Maize/Cascades/Maize/summary_out",1,TRUE,3,0.123
+"Ma_L3_Central_00014","Central",0.3984,0.2562,325.256,20.7553,"lit_refinement_R3",225,600,520,7,NA,NA,NA,6,0.75,3,TRUE,"results_lit/R3/Maize/Central/Maize/summary_out",1,TRUE,3,0.1903
+"Ma_07673","Centre",0.405,0.143,864.9331,64.4504,"literature_cultivar",210,600,520,9.5,NA,NA,NA,30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_CentreEst_00019","Centre-Est",0.4606,0.1548,504.3537,49.7704,"lit_refinement_R4",280,750,520,6.2,NA,NA,NA,26,0.75,4,TRUE,"results_lit/R4/Maize/Centre-Est/Maize/summary_out",1,TRUE,4,0.0152
+"Ma_L4_CentreNord_00001","Centre-Nord",0.5379,0.4583,469.487,70.6792,"lit_refinement_R4",176.1,600,520,6.2,NA,NA,NA,-30,0.75,4,TRUE,"results_lit/R4/Maize/Centre-Nord/Maize/summary_out",1,TRUE,4,0.169
+"Ma_L5_CentreOuest_00019","Centre-Ouest",0.4784,0.5356,649.8295,66.8691,"lit_refinement_R5",280,837,520,6.2,NA,NA,NA,26,0.75,5,TRUE,"results_lit/R5/Maize/Centre-Ouest/Maize/summary_out",2,TRUE,5,0.0321
+"Ma_05798","Centre-Sud",0.2627,0.2466,1261.3046,106.3319,"literature_cultivar",210,600,520,9.5,NA,NA,NA,20,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Collines_00023","Collines",0.2732,0.3266,1025.8313,107.1879,"lit_refinement_R3",232,750,520,7.5,NA,NA,NA,30,0.75,3,TRUE,"results_lit/R3/Maize/Collines/Maize/summary_out",1,TRUE,3,0.0056
+"Ma_L5_Como_00001","Comoé",0.5924,0.3955,445.376,37.5362,"lit_refinement_R5",182,647,520,6.2,NA,NA,NA,-30,1,5,TRUE,"results_lit/R5/Maize/Como_/Maize/summary_out",2,TRUE,5,0.0066
+"Ma_L4_CrossRiver_00027","Cross River",0.2393,0.2057,390.5212,29.1171,"lit_refinement_R4",261,850,900,8.5,NA,NA,NA,30,0.75,4,TRUE,"results_lit/R4/Maize/Cross_River/Maize/summary_out",1,TRUE,4,0.0048
+"Ma_L3_Dakar_00004","Dakar",0.5932,0.4692,296.3048,55.2984,"lit_refinement_R3",240,900,596,8.8,NA,NA,NA,-10,1,3,TRUE,"results_lit/R3/Maize/Dakar/Maize/summary_out",1,TRUE,3,0.0369
+"Ma_00662","Delta",0.2429,0.0847,495.793,37.735,"grid_sample",225,700,548,7,NA,NA,NA,-30,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Dengul_00010","Denguélé",0.3458,-0.0206,786.9527,54.2286,"lit_refinement_R3",215,696,520,9,NA,NA,NA,-26,0.75,3,TRUE,"results_lit/R3/Maize/Dengu_l_/Maize/summary_out",1,TRUE,3,0.0144
+"Ma_L3_Diffa_00009","Diffa",0.5662,0.2644,463.3554,64.1119,"lit_refinement_R3",280,600,900,6.8,NA,NA,NA,30,0.75,3,TRUE,"results_lit/R3/Maize/Diffa/Maize/summary_out",1,TRUE,3,0.0287
+"Ma_L3_Diourbel_00016","Diourbel",0.6403,0.4227,136.4618,32.4841,"lit_refinement_R3",221,716,548,7,NA,NA,NA,-12,0.75,3,TRUE,"results_lit/R3/Maize/Diourbel/Maize/summary_out",1,TRUE,3,0.068
+"Ma_L3_Donga_00001","Donga",0.6152,0.385,371.4647,26.0849,"lit_refinement_R3",182,600,520,6.6,NA,NA,NA,-30,1,3,TRUE,"results_lit/R3/Maize/Donga/Maize/summary_out",1,TRUE,3,0.2408
+"Ma_00037","Dosso",0.5022,0.1624,522.3998,71.1689,"existing_cultivar",200,670,803,6.8,NA,NA,NA,-30,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Eastern_00001","Eastern",0.6544,0.4496,563.6082,37.5656,"lit_refinement_R3",280,600,520,7.5,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Eastern/Maize/summary_out",1,TRUE,3,0.249
+"Ma_07562","Ebonyi",0.305,0.0558,616.2632,38.1119,"existing_cultivar",260,669,858,7.1,NA,NA,NA,30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Edo_00001","Edo",0.2037,0.0214,379.1245,27.8062,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-20,1.25,3,TRUE,"results_lit/R3/Maize/Edo/Maize/summary_out",1,TRUE,3,0.0637
+"Ma_L3_Ekiti_00014","Ekiti",0.4052,-0.0226,387.2523,28.0647,"lit_refinement_R3",280,600,520,7.5,NA,NA,NA,14,0.75,3,TRUE,"results_lit/R3/Maize/Ekiti/Maize/summary_out",1,TRUE,3,0.066
+"Ma_R2_Enugu_00007","Enugu",0.2788,0.2902,264.3381,17.8285,"round2_existing",255,620,545,7.3,NA,NA,NA,-30,1,2,TRUE,"results2/Maize/Enugu/Maize/summary_out",1,TRUE,2,NA
+"Ma_07673","Est",0.2755,0.0675,1055.767,105.9206,"literature_cultivar",210,600,520,9.5,NA,NA,NA,30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_ExtrmeNord_00001","Extrême-Nord",0.4467,0.0825,603.344,71.9604,"lit_refinement_R3",210,650,520,9.5,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Extr_me-Nord/Maize/summary_out",1,TRUE,3,0.0236
+"Ma_L3_Faranah_00014","Faranah",0.3568,0.0422,666.755,70.6927,"lit_refinement_R3",225,600,520,7,NA,NA,NA,0,1.25,3,TRUE,"results_lit/R3/Maize/Faranah/Maize/summary_out",1,TRUE,3,0.0684
+"Ma_L3_Fatick_00024","Fatick",0.6427,0.3869,456.3808,47.069,"lit_refinement_R3",200,840,612,7,NA,NA,NA,-20,1.25,3,TRUE,"results_lit/R3/Maize/Fatick/Maize/summary_out",1,TRUE,3,0.0232
+"Ma_L6_FederalCapit_00001","Federal Capital Territory",0.6223,0.4021,193.2146,11.1101,"lit_refinement_R6",265,750,520,8,NA,NA,NA,-30,0.75,6,TRUE,"results_lit/R6/Maize/Federal_Capital_Territory/Maize/summary_out",1,TRUE,6,0.0455
+"Ma_03917","Gabú",0.6956,0.4737,405.6697,42.2487,"literature_cultivar",274.3,840.5,816.3,6.3,NA,NA,NA,0,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Gao_00006","Gao",0.3617,0.3842,572.6113,313.3444,"lit_refinement_R3",280,620,520,6.8,NA,NA,NA,10,1,3,TRUE,"results_lit/R3/Maize/Gao/Maize/summary_out",1,TRUE,3,0.1078
+"Ma_L3_GhDjiboua_00023","Gôh-Djiboua",0.6601,0.399,435.5383,32.0019,"lit_refinement_R3",225,700,520,7,NA,NA,NA,30,1.25,3,TRUE,"results_lit/R3/Maize/G_h-Djiboua/Maize/summary_out",1,TRUE,3,0.0247
+"Ma_L5_Gombe_00023","Gombe",0.214,0.0585,378.1439,32.4598,"lit_refinement_R5",280,600,520,7.5,NA,NA,NA,-10,0.75,5,TRUE,"results_lit/R5/Maize/Gombe/Maize/summary_out",2,TRUE,5,0.061
+"Ma_L4_Gorgol_00019","Gorgol",0.4249,0.1413,316.9062,58.6326,"lit_refinement_R4",210,600,520,6.8,NA,NA,NA,20,1.25,4,TRUE,"results_lit/R4/Maize/Gorgol/Maize/summary_out",1,TRUE,4,0.0537
+"Ma_L3_GrandCapeMou_00001","Grand Cape Mount",0.407,0.9981,980.8271,194.9341,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,1,3,TRUE,"results_lit/R3/Maize/Grand_Cape_Mount/Maize/summary_out",1,TRUE,3,0.1586
+"Ma_00923","Grand Gedeh",0.4602,0.595,1010.3825,149.6028,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_02798","Greater Accra",0.4706,0.7631,1181.5322,85.5935,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-10,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Guidimaka_00014","Guidimaka",0.4834,0.1427,443.0742,80.3186,"lit_refinement_R3",280,600,520,7.5,NA,NA,NA,-18,0.75,3,TRUE,"results_lit/R3/Maize/Guidimaka/Maize/summary_out",1,TRUE,3,0.1059
+"Ma_L4_HautBassins_00023","Haut-Bassins",0.3219,-0.0889,643.992,44.3297,"lit_refinement_R4",280,653,520,7.5,NA,NA,NA,30,1,4,TRUE,"results_lit/R4/Maize/Haut-Bassins/Maize/summary_out",1,TRUE,4,0.0066
+"Ma_07240","Hodh ech Chargui",0.4609,0.1655,1116.3513,125.7288,"existing_cultivar",270,780,840,7.8,NA,NA,NA,30,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L5_HodhelGharbi_00019","Hodh el Gharbi",0.5256,0.2972,316.2992,69.1748,"lit_refinement_R5",280,760,520,7.5,NA,NA,NA,-6,1,5,TRUE,"results_lit/R5/Maize/Hodh_el_Gharbi/Maize/summary_out",2,TRUE,5,0.0116
+"Ma_01037","Imo",0.5453,0.1702,466.2894,34.5271,"grid_sample",225,700,548,7,NA,NA,NA,-30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Inchiri_00009","Inchiri",0.3552,0.5956,541.065,67.5332,"lit_refinement_R3",240,900,820,9,NA,NA,NA,30,0.75,3,TRUE,"results_lit/R3/Maize/Inchiri/Maize/summary_out",1,TRUE,3,0.0155
+"Ma_L3_Jigawa_00019","Jigawa",0.4396,0.2433,379.2981,33.211,"lit_refinement_R3",280,750,540,6.2,NA,NA,NA,18,0.75,3,TRUE,"results_lit/R3/Maize/Jigawa/Maize/summary_out",1,TRUE,3,0.091
+"Ma_01672","Kaduna",0.4276,0.1429,370.6326,21.6895,"literature_cultivar",280,837,540,7.5,NA,NA,NA,-20,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_04412","Kaffrine",0.6655,0.4157,454.7704,61.6144,"grid_sample",225,700,548,7,NA,NA,NA,0,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Kankan_00001","Kankan",0.3066,-0.1172,614.2388,48.3842,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,20,0.75,3,TRUE,"results_lit/R3/Maize/Kankan/Maize/summary_out",1,TRUE,3,0.0659
+"Ma_L4_Kano_00010","Kano",0.5605,0.2585,320.1248,18.7098,"lit_refinement_R4",248,750,540,6.2,NA,NA,NA,12,1.25,4,TRUE,"results_lit/R4/Maize/Kano/Maize/summary_out",1,TRUE,4,0.0224
+"Ma_L3_Kaolack_00006","Kaolack",0.5838,0.3319,451.8185,46.6916,"lit_refinement_R3",180,850,520,8.6,NA,NA,NA,-10,1.25,3,TRUE,"results_lit/R3/Maize/Kaolack/Maize/summary_out",1,TRUE,3,0.0201
+"Ma_L3_Kara_00001","Kara",0.4831,0.3469,415.0001,42.0608,"lit_refinement_R3",200,600,520,7,NA,NA,NA,-30,1,3,TRUE,"results_lit/R3/Maize/Kara/Maize/summary_out",1,TRUE,3,0.0655
+"Ma_L3_Katsina_00014","Katsina",0.4594,0.1994,398.2461,35.4333,"lit_refinement_R3",280,630,540,7.5,NA,NA,NA,-6,1.25,3,TRUE,"results_lit/R3/Maize/Katsina/Maize/summary_out",1,TRUE,3,0.1252
+"Ma_L3_Kayes_00001","Kayes",0.3189,0.0658,705.4117,86.3587,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-20,1,3,TRUE,"results_lit/R3/Maize/Kayes/Maize/summary_out",1,TRUE,3,0.1993
+"Ma_L3_Kebbi_00010","Kebbi",0.247,0.1788,426.304,34.5295,"lit_refinement_R3",280,700,520,7.5,NA,NA,NA,-22,0.75,3,TRUE,"results_lit/R3/Maize/Kebbi/Maize/summary_out",1,TRUE,3,0.0408
+"Ma_L3_Kdougou_00002","Kédougou",0.35,-0.0468,441.6793,47.7042,"lit_refinement_R3",225,707,596,7,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/K_dougou/Maize/summary_out",1,TRUE,3,0.12
+"Ma_L3_Kindia_00003","Kindia",0.5941,0.3364,382.1816,41.4062,"lit_refinement_R3",274,900,684,6.3,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Kindia/Maize/summary_out",1,TRUE,3,0.0111
+"Ma_L3_Kogi_00001","Kogi",0.407,0.0273,421.0715,28.4894,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Kogi/Maize/summary_out",1,TRUE,3,0.2159
+"Ma_L3_Kolda_00014","Kolda",0.4571,0.1226,398.2313,44.6832,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-18,0.75,3,TRUE,"results_lit/R3/Maize/Kolda/Maize/summary_out",1,TRUE,3,0.1028
+"Ma_07298","Kouffo",0.1941,-0.1792,1659.9921,208.7798,"literature_cultivar",210,600,520,9.5,NA,NA,NA,30,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Koulikoro_00001","Koulikoro",0.3823,0.0225,600.0332,53.4423,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Koulikoro/Maize/summary_out",1,TRUE,3,0.0984
+"Ma_00923","Kwara",0.1343,0.0614,878.3229,62.6531,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L5_Lab_00023","Labé",0.5414,0.2915,531.9885,62.6785,"lit_refinement_R5",280,600,520,7.5,NA,NA,NA,0,0.75,5,TRUE,"results_lit/R5/Maize/Lab_/Maize/summary_out",2,TRUE,5,0.0423
+"Ma_L4_Lacs_00001","Lacs",0.4904,0.3254,409.1685,23.8517,"lit_refinement_R4",245,648,520,6.2,NA,NA,NA,-20,1,4,TRUE,"results_lit/R4/Maize/Lacs/Maize/summary_out",1,TRUE,4,0.0191
+"Ma_L4_Lagunes_00007","Lagunes",0.4328,-0.0097,734.6362,38.5305,"lit_refinement_R4",200,660,655,6.8,NA,NA,NA,14,1.25,4,TRUE,"results_lit/R4/Maize/Lagunes/Maize/summary_out",1,TRUE,4,0.0076
+"Ma_L5_Littoral_00001","Littoral",0.4377,0.3364,426.5358,37.0434,"lit_refinement_R5",225,700,520,6.2,NA,NA,NA,-20,0.75,5,TRUE,"results_lit/R5/Maize/Littoral/Maize/summary_out",2,TRUE,5,0.0051
+"Ma_L3_Lofa_00001","Lofa",0.5593,0.8789,588.6656,89.8408,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Lofa/Maize/summary_out",1,TRUE,3,0.1722
+"Ma_L3_Louga_00018","Louga",0.5412,0.333,242.4719,38.1494,"lit_refinement_R3",240,900,756,9,NA,NA,NA,-18,0.75,3,TRUE,"results_lit/R3/Maize/Louga/Maize/summary_out",1,TRUE,3,0.044
+"Ma_02424","Maccarthy Island",0.3408,0.0346,624.8415,67.8632,"literature_cultivar",280,750,591,7.5,NA,NA,NA,-10,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_Mamou_00003","Mamou",0.5824,0.2852,227.578,22.5049,"lit_refinement_R4",267,837,540,7.3,NA,NA,NA,-30,0.75,4,TRUE,"results_lit/R4/Maize/Mamou/Maize/summary_out",1,TRUE,4,0.0832
+"Ma_L3_Maradi_00001","Maradi",0.5956,0.4067,434.323,107.1748,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,30,1.25,3,TRUE,"results_lit/R3/Maize/Maradi/Maize/summary_out",1,TRUE,3,0.1658
+"Ma_L3_Maritime_00001","Maritime",0.5154,0.5262,788.8408,66.8372,"lit_refinement_R3",185,600,520,6.2,NA,NA,NA,0,1,3,TRUE,"results_lit/R3/Maize/Maritime/Maize/summary_out",1,TRUE,3,0.2415
+"Ma_L3_Maryland_00001","Maryland",0.3242,0.9562,1378.7375,244.0528,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-10,0.75,3,TRUE,"results_lit/R3/Maize/Maryland/Maize/summary_out",1,TRUE,3,0.1923
+"Ma_06174","Matam",0.46,0.2182,615.1257,63.0467,"literature_cultivar",280,750,591,7.5,NA,NA,NA,20,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_02048","Montagnes",0.4095,0.1679,938.8291,64.3985,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-20,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Mopti_00001","Mopti",0.4519,0.1063,433.0768,67.1218,"lit_refinement_R3",280,600,520,6.2,NA,NA,NA,30,1.25,3,TRUE,"results_lit/R3/Maize/Mopti/Maize/summary_out",1,TRUE,3,0.0775
+"Ma_03173","Nasarawa",0.4266,0.2174,324.408,17.9997,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-10,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_01673","Niger",0.4722,0.1937,383.514,27.2288,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-20,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Nimba_00001","Nimba",0.2732,0.8859,930.0042,208.6668,"lit_refinement_R3",200,600,520,6.6,NA,NA,NA,-30,1,3,TRUE,"results_lit/R3/Maize/Nimba/Maize/summary_out",1,TRUE,3,0.0446
+"Ma_06907","Nord",0.6822,0.4691,629.9378,54.5564,"existing_cultivar",280,750,540,7.5,NA,NA,NA,30,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L5_NordOuest_00023","Nord-Ouest",0.6117,0.503,678.2257,43.5376,"lit_refinement_R5",225,600,520,7,NA,NA,NA,30,1.25,5,TRUE,"results_lit/R5/Maize/Nord-Ouest/Maize/summary_out",2,TRUE,5,0.0846
+"Ma_02032","North East",0.4857,0.1438,458.7337,42.5661,"existing_cultivar",280,750,540,7.5,NA,NA,NA,-20,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Northern_00014","Northern",0.496,0.1864,461.4844,43.5291,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-24,1,3,TRUE,"results_lit/R3/Maize/Northern/Maize/summary_out",1,TRUE,3,0.003
+"Ma_L3_Nzrkor_00001","Nzérékoré",0.4966,0.3352,577.045,56.3031,"lit_refinement_R3",280,600,520,6.2,NA,NA,NA,30,1.25,3,TRUE,"results_lit/R3/Maize/Nz_r_kor_/Maize/summary_out",1,TRUE,3,0.311
+"Ma_L3_Ogun_00014","Ogun",0.5319,0.259,399.3317,28.2054,"lit_refinement_R3",280,600,520,7.5,NA,NA,NA,6,0.75,3,TRUE,"results_lit/R3/Maize/Ogun/Maize/summary_out",1,TRUE,3,0.1572
+"Ma_04661","Oio",0.6692,0.8872,431.4652,43.1797,"existing_cultivar",250,730,840,8.19,NA,NA,NA,10,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_03173","Ondo",0.4927,0.2516,301.1489,16.9271,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-10,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_07673","Osun",0.1468,0.0139,405.1293,25.992,"literature_cultivar",210,600,520,9.5,NA,NA,NA,30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Oti_00001","Oti",0.4554,0.4099,380.2501,23.5418,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,10,0.75,3,TRUE,"results_lit/R3/Maize/Oti/Maize/summary_out",1,TRUE,3,0.3615
+"Ma_L3_Ouest_00001","Ouest",0.6135,0.4603,437.2903,25.5346,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Ouest/Maize/summary_out",1,TRUE,3,0.2887
+"Ma_L3_Oyo_00001","Oyo",0.3556,0.0388,385.0754,32.8354,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Oyo/Maize/summary_out",1,TRUE,3,0.2382
+"Ma_05423","Plateau",0.3237,0.0502,675.9535,39.0251,"literature_cultivar",210,600,520,9.5,NA,NA,NA,10,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_PlateauCentr_00001","Plateau-Central",0.419,0.4333,634.9366,76.0295,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Plateau-Central/Maize/summary_out",1,TRUE,3,0.2345
+"Ma_L3_Plateaux_00014","Plateaux",0.2678,0.0469,959.8849,80.0984,"lit_refinement_R3",225,600,520,7,NA,NA,NA,14,1.25,3,TRUE,"results_lit/R3/Maize/Plateaux/Maize/summary_out",1,TRUE,3,0.1744
+"Ma_L3_Quinara_00007","Quinara",0.9839,0.9996,83.7955,11.3057,"lit_refinement_R3",182,650,749,8.7,NA,NA,NA,19,1,3,TRUE,"results_lit/R3/Maize/Quinara/Maize/summary_out",1,TRUE,3,0.1243
+"Ma_L3_RiverGee_00001","River Gee",0.5132,0.9763,242.1822,63.8863,"lit_refinement_R3",280,600,520,6.2,NA,NA,NA,20,0.75,3,TRUE,"results_lit/R3/Maize/River_Gee/Maize/summary_out",1,TRUE,3,0.243
+"Ma_04298","Rivers",0.4895,0.2027,470.7735,33.5741,"literature_cultivar",210,600,520,9.5,NA,NA,NA,0,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_00173","Sahel",0.5553,0.5396,492.0405,105.4107,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-30,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_06545","Saint-Louis",0.5048,0.1458,920.8251,62.0474,"literature_cultivar",215.2,832.3,736,6.18,NA,NA,NA,20,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_SassandraMar_00006","Sassandra-Marahoué",0.5083,0.3643,664.4126,43.5253,"lit_refinement_R4",225,600,588,7,NA,NA,NA,-18,1,4,TRUE,"results_lit/R4/Maize/Sassandra-Marahou_/Maize/summary_out",1,TRUE,4,0.075
+"Ma_L4_Savanes_00001","Savanes",0.4308,0.1895,603.4059,44.0832,"lit_refinement_R4",185,600,520,6.3,NA,NA,NA,6,1,4,TRUE,"results_lit/R4/Maize/Savanes/Maize/summary_out",1,TRUE,4,0.0838
+"Ma_L3_Savannah_00001","Savannah",0.4905,0.1686,467.4465,39.2921,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Savannah/Maize/summary_out",1,TRUE,3,0.258
+"Ma_00129","Sédhiou",0.4945,0.1605,368.311,45.3941,"existing_cultivar",232,688,540,8.8,NA,NA,NA,-30,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Sgou_00001","Ségou",0.5322,0.2638,564.9786,53.545,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,-30,1,3,TRUE,"results_lit/R3/Maize/S_gou/Maize/summary_out",1,TRUE,3,0.1115
+"Ma_L3_Sikasso_00014","Sikasso",0.377,0.0036,544.9125,40.7487,"lit_refinement_R3",225,700,520,6.2,NA,NA,NA,6,1.25,3,TRUE,"results_lit/R3/Maize/Sikasso/Maize/summary_out",1,TRUE,3,0.0681
+"Ma_L4_Sokoto_00023","Sokoto",0.4354,0.0544,572.9625,57.9518,"lit_refinement_R4",225,660,520,7,NA,NA,NA,0,1.25,4,TRUE,"results_lit/R4/Maize/Sokoto/Maize/summary_out",1,TRUE,4,0.0109
+"Ma_L3_Southern_00001","Southern",0.3837,-0.0885,389.2797,50.7425,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Southern/Maize/summary_out",1,TRUE,3,0.1564
+"Ma_05691","Sud",0.5596,0.2783,810.2037,42.1496,"existing_cultivar",276,867,660,8.12,NA,NA,NA,20,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_06922","Sud-Ouest",0.3297,-0.193,814.8495,62.1783,"literature_cultivar",280,837,540,7.5,NA,NA,NA,30,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_06422","Tagant",0.3523,0.027,392.8725,70.2213,"existing_cultivar",215,890,880,9,NA,NA,NA,20,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_Tahoua_00014","Tahoua",0.5407,0.2373,341.0585,59.137,"lit_refinement_R4",280,837,520,6.2,NA,NA,NA,22,1.25,4,TRUE,"results_lit/R4/Maize/Tahoua/Maize/summary_out",1,TRUE,4,0.0276
+"Ma_00698","Tambacounda",0.4063,0.001,554.4357,77.4027,"grid_sample",185,820,578,9,NA,NA,NA,-30,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_Taraba_00001","Taraba",0.3035,-1e-04,542.033,38.6008,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Taraba/Maize/summary_out",1,TRUE,3,0.1793
+"Ma_03548","Thiès",0.4988,0.1623,468.2673,76.3223,"literature_cultivar",210,600,520,9.5,NA,NA,NA,0,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_00129","Tillabéry",0.4935,0.1616,529.3081,70.0409,"existing_cultivar",232,688,540,8.8,NA,NA,NA,-30,0.75,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L4_Timbuktu_00004","Timbuktu",0.4458,0.0955,902.4987,78.6777,"lit_refinement_R4",276,846,828,8.1,NA,NA,NA,-30,1,4,TRUE,"results_lit/R4/Maize/Timbuktu/Maize/summary_out",1,TRUE,4,0.0108
+"Ma_06129","Tombali",0.6971,0.5632,192.8488,25.1536,"existing_cultivar",232,688,540,8.8,NA,NA,NA,20,1,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_03100","Trarza",0.2497,-0.1219,443.1475,65.6809,"existing_cultivar",225,895,875,8.8,NA,NA,NA,-10,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L5_UpperEast_00023","Upper East",0.5291,0.3101,791.7601,64.642,"lit_refinement_R5",176.1,600,649,6.3,NA,NA,NA,10,1.25,5,TRUE,"results_lit/R5/Maize/Upper_East/Maize/summary_out",2,TRUE,5,0.0301
+"Ma_L3_UpperRiver_00002","Upper River",0.5047,0.1886,344.5698,38.2999,"lit_refinement_R3",280,707,596,7.5,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Upper_River/Maize/summary_out",1,TRUE,3,0.0366
+"Ma_L4_UpperWest_00006","Upper West",0.4192,0.0242,614.6342,59.7452,"lit_refinement_R4",225,600,588,7,NA,NA,NA,-12,0.75,4,TRUE,"results_lit/R4/Maize/Upper_West/Maize/summary_out",1,TRUE,4,0.0355
+"Ma_L3_ValleduBanda_00001","Vallée du Bandama",0.5331,0.327,531.6217,41.9679,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-20,0.75,3,TRUE,"results_lit/R3/Maize/Vall_e_du_Bandama/Maize/summary_out",1,TRUE,3,0.2572
+"Ma_L3_Volta_00001","Volta",0.526,0.2972,479.7265,35.1884,"lit_refinement_R3",225,600,520,7,NA,NA,NA,-30,1.25,3,TRUE,"results_lit/R3/Maize/Volta/Maize/summary_out",1,TRUE,3,0.2709
+"Ma_00923","Western",0.4636,0.4585,844.6561,92.1493,"literature_cultivar",210,600,520,9.5,NA,NA,NA,-30,1.25,0,TRUE,"results/Maize/summary_out",1,TRUE,0,NA
+"Ma_L3_WesternNorth_00001","Western North",0.4926,0.2836,408.6515,37.2097,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,0,0.75,3,TRUE,"results_lit/R3/Maize/Western_North/Maize/summary_out",1,TRUE,3,0.3245
+"Ma_L3_Woroba_00001","Woroba",0.383,0.0479,460.3082,30.8696,"lit_refinement_R3",225,600,520,6.2,NA,NA,NA,-20,1,3,TRUE,"results_lit/R3/Maize/Woroba/Maize/summary_out",1,TRUE,3,0.1843
+"Ma_L3_Yamoussoukro_00001","Yamoussoukro",0.4988,0.981,334.0211,18.474,"lit_refinement_R3",210,600,520,6.2,NA,NA,NA,20,1,3,TRUE,"results_lit/R3/Maize/Yamoussoukro/Maize/summary_out",1,TRUE,3,0.2541
+"Ma_L3_Yobe_00014","Yobe",0.4425,0.1852,507.7911,38.3086,"lit_refinement_R3",265,840,520,6.2,NA,NA,NA,8,1.25,3,TRUE,"results_lit/R3/Maize/Yobe/Maize/summary_out",1,TRUE,3,0.046
+"Ma_L3_Zamfara_00001","Zamfara",0.2966,0.1035,326.7588,31.5763,"lit_refinement_R3",280,600,520,6.2,NA,NA,NA,10,0.75,3,TRUE,"results_lit/R3/Maize/Zamfara/Maize/summary_out",1,TRUE,3,0.3296
+"Ma_L3_Zanzan_00001","Zanzan",0.6337,0.4476,510.5697,41.8346,"lit_refinement_R3",280,600,520,7.5,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Zanzan/Maize/summary_out",1,TRUE,3,0.2432
+"Ma_L5_Ziguinchor_00001","Ziguinchor",0.3168,-0.123,447.9702,68.198,"lit_refinement_R5",225,700,520,7,NA,NA,NA,-30,0.75,5,TRUE,"results_lit/R5/Maize/Ziguinchor/Maize/summary_out",2,TRUE,5,0.0126
+"Ma_L3_Zinder_00001","Zinder",0.4762,0.2069,354.0216,114.2623,"lit_refinement_R3",265,630,540,6.9,NA,NA,NA,-30,0.75,3,TRUE,"results_lit/R3/Maize/Zinder/Maize/summary_out",1,TRUE,3,0.0564
+"Ma_L3_Zou_00014","Zou",0.1765,0.0011,401.6975,52.0515,"lit_refinement_R3",225,600,520,7,NA,NA,NA,22,0.75,3,TRUE,"results_lit/R3/Maize/Zou/Maize/summary_out",1,TRUE,3,0.1085

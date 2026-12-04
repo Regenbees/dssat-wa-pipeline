@@ -27,8 +27,7 @@ results/
 .DS_Store
 Thumbs.db
 
-# NOTE: keep data/observations/sample_observations.csv as an example,
-# but do NOT commit real (possibly sensitive) observation datasets:
+# observations are kept in git (inputs/obs/); data/observations/ holds only the example
 data/observations/*.csv
 !data/observations/sample_observations.csv
 
@@ -47,7 +46,10 @@ database_reports/
 run_checks/
 DATA_INDEX/
 accuracy_database/
-inputs/
+# the input data IS in git (inputs/, shp/, calibration_db/); only the W5E5 weather is not (1.3 GB, sent separately;
+# its cluster folder is W5E5_DIR of the site file)
+inputs/weather/
+*.WTH
 *.tar.gz
 *.csv.gz
 *.tif

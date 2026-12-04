@@ -1,0 +1,745 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P2R","P5","G1","G2","fert_level","fert_factor","fert_scale_pct","sow_offset","sow_label","density_pct","fert_abs_kg","rue_pct","harvest_dap","set_id","origin_run_id","mode","auto_plant","auto_ph2ol","auto_ph2ou","auto_ph2od","auto_pstmn","auto_pstmx","auto_window_half","win_shift"
+"S1F_00001","Rice","RICER048","HWAM","existing_cultivar","990001","IRRI ORIGINALS",880,52,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,1,"Ri_00001","fixed","",20,100,5,10,40,10,0
+"S1F_00002","Rice","RICER048","HWAM","existing_cultivar","990002","IRRI RECENT",450,149,350,68,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,2,"Ri_00002","fixed","",20,100,5,10,40,10,0
+"S1F_00003","Rice","RICER048","HWAM","existing_cultivar","990003","JAPANESE",220,35,510,55,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,3,"Ri_00003","fixed","",20,100,5,10,40,10,0
+"S1F_00004","Rice","RICER048","HWAM","existing_cultivar","990004","N.AMERICAN",318,189,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,4,"Ri_00004","fixed","",20,100,5,10,40,10,0
+"S1F_00005","Rice","RICER048","HWAM","existing_cultivar","IB0003","IR 36",556.8,53.88,373.4,68,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,5,"Ri_00005","fixed","",20,100,5,10,40,10,0
+"S1F_00006","Rice","RICER048","HWAM","existing_cultivar","IB0012","IR 58",254.8,96.44,378.4,77.03,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,6,"Ri_00006","fixed","",20,100,5,10,40,10,0
+"S1F_00007","Rice","RICER048","HWAM","existing_cultivar","IB0020","RD 23",528.6,156.5,387.4,52.65,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,7,"Ri_00007","fixed","",20,100,5,10,40,10,0
+"S1F_00008","Rice","RICER048","HWAM","existing_cultivar","IB0050","PR114",662.5,184.4,503,62.86,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,8,"Ri_00008","fixed","",20,100,5,10,40,10,0
+"S1F_00009","Rice","RICER048","HWAM","existing_cultivar","IB0055","Basmati 385",498.3,130.1,420,74.76,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,9,"Ri_00009","fixed","",20,100,5,10,40,10,0
+"S1F_00010","Rice","RICER048","HWAM","existing_cultivar","IB0118","IR 72",437.1,61.02,371.8,77.8,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,10,"Ri_00010","fixed","",20,100,5,10,40,10,0
+"S1F_00011","Rice","RICER048","HWAM","existing_cultivar","IBKOS","Kosi_Rice",450,220,350,70,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,11,"Ri_00011","fixed","",20,100,5,10,40,10,0
+"S1F_00012","Rice","RICER048","HWAM","existing_cultivar","IBSON","Song_Rice",450,150,450,85,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,12,"Ri_00012","fixed","",20,100,5,10,40,10,0
+"S1F_00013","Rice","RICER048","HWAM","existing_cultivar","IB0002","IR 20",500,166,500,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,13,"Ri_00014","fixed","",20,100,5,10,40,10,0
+"S1F_00014","Rice","RICER048","HWAM","existing_cultivar","IB0004","IR 43",720,120,580,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,14,"Ri_00015","fixed","",20,100,5,10,40,10,0
+"S1F_00015","Rice","RICER048","HWAM","existing_cultivar","IB0006","MARS",698,134,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,15,"Ri_00017","fixed","",20,100,5,10,40,10,0
+"S1F_00016","Rice","RICER048","HWAM","existing_cultivar","IB0007","NOVA 66",389,155,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,16,"Ri_00018","fixed","",20,100,5,10,40,10,0
+"S1F_00017","Rice","RICER048","HWAM","existing_cultivar","IB0008","PETA",420,240,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,17,"Ri_00019","fixed","",20,100,5,10,40,10,0
+"S1F_00018","Rice","RICER048","HWAM","existing_cultivar","IB0009","STARBONNETT",880,164,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,18,"Ri_00020","fixed","",20,100,5,10,40,10,0
+"S1F_00019","Rice","RICER048","HWAM","existing_cultivar","IB0010","UPLRI5",620,160,380,50,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,19,"Ri_00021","fixed","",20,100,5,10,40,10,0
+"S1F_00020","Rice","RICER048","HWAM","existing_cultivar","IB0011","UPLRI7",760,150,450,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,20,"Ri_00022","fixed","",20,100,5,10,40,10,0
+"S1F_00021","Rice","RICER048","HWAM","existing_cultivar","IB0013","SenTaNi (???)",320,50,550,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,21,"Ri_00023","fixed","",20,100,5,10,40,10,0
+"S1F_00022","Rice","RICER048","HWAM","existing_cultivar","IB0014","IR 54",350,125,520,60,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,22,"Ri_00024","fixed","",20,100,5,10,40,10,0
+"S1F_00023","Rice","RICER048","HWAM","existing_cultivar","IB0015","IR 64",500,160,450,60,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,23,"Ri_00025","fixed","",20,100,5,10,40,10,0
+"S1F_00024","Rice","RICER048","HWAM","existing_cultivar","IB0016","IR 60(Est)",490,100,320,75,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,24,"Ri_00026","fixed","",20,100,5,10,40,10,0
+"S1F_00025","Rice","RICER048","HWAM","existing_cultivar","IB0017","IR 66",500,50,490,62,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,25,"Ri_00027","fixed","",20,100,5,10,40,10,0
+"S1F_00026","Rice","RICER048","HWAM","existing_cultivar","IB0018","IR 72x",400,100,580,76,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,26,"Ri_00028","fixed","",20,100,5,10,40,10,0
+"S1F_00027","Rice","RICER048","HWAM","existing_cultivar","IB0019","RD 7 (cal.)",603.3,150,452.5,65,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,27,"Ri_00029","fixed","",20,100,5,10,40,10,0
+"S1F_00028","Rice","RICER048","HWAM","existing_cultivar","IB0021","CICA8",700,120,360,60,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,28,"Ri_00030","fixed","",20,100,5,10,40,10,0
+"S1F_00029","Rice","RICER048","HWAM","existing_cultivar","IB0022","LOW TEMP.SEN",400,120,420,60,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,29,"Ri_00031","fixed","",20,100,5,10,40,10,0
+"S1F_00030","Rice","RICER048","HWAM","existing_cultivar","IB0024","17 BR11,T.AMAN",740,180,400,55,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,30,"Ri_00033","fixed","",20,100,5,10,40,10,0
+"S1F_00031","Rice","RICER048","HWAM","existing_cultivar","IB0025","18 BR22,T.AMAN",650,110,400,60,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,31,"Ri_00034","fixed","",20,100,5,10,40,10,0
+"S1F_00032","Rice","RICER048","HWAM","existing_cultivar","IB0026","19 BR 3,T.AMAN",650,110,420,65,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,32,"Ri_00035","fixed","",20,100,5,10,40,10,0
+"S1F_00033","Rice","RICER048","HWAM","existing_cultivar","IB0027","20 BR 3,BORO",650,90,400,65,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,33,"Ri_00036","fixed","",20,100,5,10,40,10,0
+"S1F_00034","Rice","RICER048","HWAM","existing_cultivar","IB0029","CPIC8",380,150,300,38,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,34,"Ri_00037","fixed","",20,100,5,10,40,10,0
+"S1F_00035","Rice","RICER048","HWAM","existing_cultivar","IB0030","LEMONT",500,50,300,60,0.0207,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,35,"Ri_00038","fixed","",20,100,5,10,40,10,0
+"S1F_00036","Rice","RICER048","HWAM","existing_cultivar","IB0031","RN12",380,50,300,40,0.0199,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,36,"Ri_00039","fixed","",20,100,5,10,40,10,0
+"S1F_00037","Rice","RICER048","HWAM","existing_cultivar","IB0032","TW",360,50,290,55,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,37,"Ri_00040","fixed","",20,100,5,10,40,10,0
+"S1F_00038","Rice","RICER048","HWAM","existing_cultivar","IB0115","IR 64*",540,160,490,50,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,38,"Ri_00041","fixed","",20,100,5,10,40,10,0
+"S1F_00039","Rice","RICER048","HWAM","existing_cultivar","IB0116","HEAT SENSITIVE",460,5,390,62,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,39,"Ri_00042","fixed","",20,100,5,10,40,10,0
+"S1F_00040","Rice","RICER048","HWAM","existing_cultivar","IB0117","BR14",560,200,500,45,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,40,"Ri_00043","fixed","",20,100,5,10,40,10,0
+"S1F_00041","Rice","RICER048","HWAM","existing_cultivar","IB0119","BR11",825,300,390,52,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,41,"Ri_00044","fixed","",20,100,5,10,40,10,0
+"S1F_00042","Rice","RICER048","HWAM","existing_cultivar","IB0121","JAYA",830,100,200,40,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,42,"Ri_00045","fixed","",20,100,5,10,40,10,0
+"S1F_00043","Rice","RICER048","HWAM","existing_cultivar","IB0122","BPRI10",740,200,225,40,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,43,"Ri_00046","fixed","",20,100,5,10,40,10,0
+"S1F_00044","Rice","RICER048","HWAM","existing_cultivar","IB0151","ZHENG DAO 9380",400,120,420,60,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,44,"Ri_00047","fixed","",20,100,5,10,40,10,0
+"S1F_00045","Rice","RICER048","HWAM","existing_cultivar","IB0200","CL-448",100,120,250,40,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,45,"Ri_00048","fixed","",20,100,5,10,40,10,0
+"S1F_00046","Rice","RICER048","HWAM","existing_cultivar","IB0051","KS-282 CRice",290,17,490,55,0.05,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,46,"Ri_00049","fixed","",20,100,5,10,40,10,0
+"S1F_00047","Rice","RICER048","HWAM","existing_cultivar","IB0052","Basmati-515 FRice",460,120,512,37,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,47,"Ri_00050","fixed","",20,100,5,10,40,10,0
+"S1F_00048","Rice","RICER048","HWAM","existing_cultivar","IB0120","PANT-4",220,40,350,55,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,48,"Ri_00051","fixed","",20,100,5,10,40,10,0
+"S1F_00049","Rice","RICER048","HWAM","existing_cultivar","MC0020","RD 23",310.3,140,370,53,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,49,"Ri_00052","fixed","",20,100,5,10,40,10,0
+"S1F_00050","Rice","RICER048","HWAM","existing_cultivar","TR0001","KDML105",502.3,123.3,386.5,45.7,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,50,"Ri_00053","fixed","",20,100,5,10,40,10,0
+"S1F_00051","Rice","RICER048","HWAM","existing_cultivar","TR0002","NIEW SANPATONG",495.8,128.3,364.2,40.7,0.0277,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,51,"Ri_00054","fixed","",20,100,5,10,40,10,0
+"S1F_00052","Rice","RICER048","HWAM","existing_cultivar","TR0003","SUPANBURI 60",540,154.7,497,77.7,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,52,"Ri_00055","fixed","",20,100,5,10,40,10,0
+"S1F_00053","Rice","RICER048","HWAM","existing_cultivar","TR0004","CHAINAT 1",570,122.8,334.8,63.1,0.0278,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,53,"Ri_00056","fixed","",20,100,5,10,40,10,0
+"S1F_00054","Rice","RICER048","HWAM","existing_cultivar","TR0005","DOA 1",388.5,20,381.8,73.8,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,54,"Ri_00057","fixed","",20,100,5,10,40,10,0
+"S1F_00055","Rice","RICER048","HWAM","literature_cultivar","LIT001","NE1",393.1,18.9,350.8,53,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,55,"Ri_00058","fixed","",20,100,5,10,40,10,0
+"S1F_00056","Rice","RICER048","HWAM","literature_cultivar","LIT002","NE4",329.7,133.5,364.6,54,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,56,"Ri_00059","fixed","",20,100,5,10,40,10,0
+"S1F_00057","Rice","RICER048","HWAM","literature_cultivar","LIT003","NE6",417.6,18.8,327.6,63,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,57,"Ri_00060","fixed","",20,100,5,10,40,10,0
+"S1F_00058","Rice","RICER048","HWAM","literature_cultivar","LIT004","NE8",322.6,44.2,281.8,62,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,58,"Ri_00061","fixed","",20,100,5,10,40,10,0
+"S1F_00059","Rice","RICER048","HWAM","literature_cultivar","LIT005","NE 9",335.5,19.7,324.3,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,59,"Ri_00062","fixed","",20,100,5,10,40,10,0
+"S1F_00060","Rice","RICER048","HWAM","literature_cultivar","LIT006","NE11",290,99.3,523.8,59,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,60,"Ri_00063","fixed","",20,100,5,10,40,10,0
+"S1F_00061","Rice","RICER048","HWAM","literature_cultivar","LIT007","NE12",292.4,44.5,325.8,57,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,61,"Ri_00064","fixed","",20,100,5,10,40,10,0
+"S1F_00062","Rice","RICER048","HWAM","literature_cultivar","LIT008","NE14",253.9,115.5,296.8,50,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,62,"Ri_00065","fixed","",20,100,5,10,40,10,0
+"S1F_00063","Rice","RICER048","HWAM","literature_cultivar","LIT009","NE17",378.4,140.7,337.8,52,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,63,"Ri_00066","fixed","",20,100,5,10,40,10,0
+"S1F_00064","Rice","RICER048","HWAM","literature_cultivar","LIT010","DJ11",388.3,88.1,358.8,57,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,64,"Ri_00067","fixed","",20,100,5,10,40,10,0
+"S1F_00065","Rice","RICER048","HWAM","literature_cultivar","LIT011","FK45",316.9,44.6,367.8,54,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,65,"Ri_00068","fixed","",20,100,5,10,40,10,0
+"S1F_00066","Rice","RICER048","HWAM","literature_cultivar","LIT012","WC165",417.4,17.7,350.8,56,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,66,"Ri_00069","fixed","",20,100,5,10,40,10,0
+"S1F_00067","Rice","RICER048","HWAM","literature_cultivar","LIT013","W5650",376.5,116,355.5,66,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,67,"Ri_00070","fixed","",20,100,5,10,40,10,0
+"S1F_00068","Rice","RICER048","HWAM","literature_cultivar","LIT014","W189",350,55.6,371.6,58,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,68,"Ri_00071","fixed","",20,100,5,10,40,10,0
+"S1F_00069","Rice","RICER048","HWAM","literature_cultivar","LIT015","W181",402.3,20.7,357.8,69,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,69,"Ri_00072","fixed","",20,100,5,10,40,10,0
+"S1F_00070","Rice","RICER048","HWAM","literature_cultivar","LIT016","IR10",352.9,49.5,335,50,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,70,"Ri_00073","fixed","",20,100,5,10,40,10,0
+"S1F_00071","Rice","RICER048","HWAM","literature_cultivar","LIT017","ITA",413.4,13.7,319.2,69,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,71,"Ri_00074","fixed","",20,100,5,10,40,10,0
+"S1F_00072","Rice","RICER048","HWAM","literature_cultivar","LIT018","DK2",379.4,44.9,263.8,55,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,72,"Ri_00075","fixed","",20,100,5,10,40,10,0
+"S1F_00073","Rice","RICER048","HWAM","literature_cultivar","LIT019","DK3",417.4,19.9,345.2,70,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,73,"Ri_00076","fixed","",20,100,5,10,40,10,0
+"S1F_00074","Rice","RICER048","HWAM","literature_cultivar","LIT020","DK17",418.8,127.8,339.5,64,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,74,"Ri_00077","fixed","",20,100,5,10,40,10,0
+"S1F_00075","Rice","RICER048","HWAM","literature_cultivar","LIT021","INTA",392.8,19,312.9,65,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,75,"Ri_00078","fixed","",20,100,5,10,40,10,0
+"S1F_00076","Rice","RICER048","HWAM","grid_sample","GRD0001","grid-combination sample 1",470,125,590,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,76,"Ri_00079","fixed","",20,100,5,10,40,10,0
+"S1F_00077","Rice","RICER048","HWAM","grid_sample","GRD0002","grid-combination sample 2",790,5,810,68,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,77,"Ri_00080","fixed","",20,100,5,10,40,10,0
+"S1F_00078","Rice","RICER048","HWAM","grid_sample","GRD0003","grid-combination sample 3",470,85,370,60,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,78,"Ri_00081","fixed","",20,100,5,10,40,10,0
+"S1F_00079","Rice","RICER048","HWAM","grid_sample","GRD0004","grid-combination sample 4",230,85,690,67,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,79,"Ri_00082","fixed","",20,100,5,10,40,10,0
+"S1F_00080","Rice","RICER048","HWAM","grid_sample","GRD0005","grid-combination sample 5",150,265,490,55,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,80,"Ri_00083","fixed","",20,100,5,10,40,10,0
+"S1F_00081","Rice","RICER048","HWAM","grid_sample","GRD0006","grid-combination sample 6",310,25,410,62,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,81,"Ri_00084","fixed","",20,100,5,10,40,10,0
+"S1F_00082","Rice","RICER048","HWAM","grid_sample","GRD0007","grid-combination sample 7",730,105,510,52,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,82,"Ri_00085","fixed","",20,100,5,10,40,10,0
+"S1F_00083","Rice","RICER048","HWAM","grid_sample","GRD0008","grid-combination sample 8",250,145,770,57,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,83,"Ri_00086","fixed","",20,100,5,10,40,10,0
+"S1F_00084","Rice","RICER048","HWAM","grid_sample","GRD0009","grid-combination sample 9",290,145,310,60,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,84,"Ri_00087","fixed","",20,100,5,10,40,10,0
+"S1F_00085","Rice","RICER048","HWAM","grid_sample","GRD0010","grid-combination sample 10",150,285,230,58,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,85,"Ri_00088","fixed","",20,100,5,10,40,10,0
+"S1F_00086","Rice","RICER048","HWAM","grid_sample","GRD0011","grid-combination sample 11",150,165,650,52,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,86,"Ri_00089","fixed","",20,100,5,10,40,10,0
+"S1F_00087","Rice","RICER048","HWAM","grid_sample","GRD0012","grid-combination sample 12",550,5,730,53,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,87,"Ri_00090","fixed","",20,100,5,10,40,10,0
+"S1F_00088","Rice","RICER048","HWAM","grid_sample","GRD0013","grid-combination sample 13",250,225,310,70,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,88,"Ri_00091","fixed","",20,100,5,10,40,10,0
+"S1F_00089","Rice","RICER048","HWAM","grid_sample","GRD0014","grid-combination sample 14",530,65,550,56,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,89,"Ri_00092","fixed","",20,100,5,10,40,10,0
+"S1F_00090","Rice","RICER048","HWAM","grid_sample","GRD0015","grid-combination sample 15",410,165,390,59,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,90,"Ri_00093","fixed","",20,100,5,10,40,10,0
+"S1F_00091","Rice","RICER048","HWAM","grid_sample","GRD0016","grid-combination sample 16",410,65,830,70,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,91,"Ri_00094","fixed","",20,100,5,10,40,10,0
+"S1F_00092","Rice","RICER048","HWAM","grid_sample","GRD0017","grid-combination sample 17",550,125,430,52,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,92,"Ri_00095","fixed","",20,100,5,10,40,10,0
+"S1F_00093","Rice","RICER048","HWAM","grid_sample","GRD0018","grid-combination sample 18",570,225,210,70,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,93,"Ri_00096","fixed","",20,100,5,10,40,10,0
+"S1F_00094","Rice","RICER048","HWAM","grid_sample","GRD0019","grid-combination sample 19",270,125,290,61,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,94,"Ri_00097","fixed","",20,100,5,10,40,10,0
+"S1F_00095","Rice","RICER048","HWAM","grid_sample","GRD0020","grid-combination sample 20",270,125,790,52,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,95,"Ri_00098","fixed","",20,100,5,10,40,10,0
+"S1F_00096","Rice","RICER048","HWAM","grid_sample","GRD0021","grid-combination sample 21",150,185,190,54,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,96,"Ri_00099","fixed","",20,100,5,10,40,10,0
+"S1F_00097","Rice","RICER048","HWAM","grid_sample","GRD0022","grid-combination sample 22",250,205,410,50,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,97,"Ri_00100","fixed","",20,100,5,10,40,10,0
+"S1F_00098","Rice","RICER048","HWAM","grid_sample","GRD0023","grid-combination sample 23",470,85,490,63,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,98,"Ri_00101","fixed","",20,100,5,10,40,10,0
+"S1F_00099","Rice","RICER048","HWAM","grid_sample","GRD0024","grid-combination sample 24",690,25,650,50,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,99,"Ri_00102","fixed","",20,100,5,10,40,10,0
+"S1F_00100","Rice","RICER048","HWAM","grid_sample","GRD0025","grid-combination sample 25",230,45,530,65,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,100,"Ri_00103","fixed","",20,100,5,10,40,10,0
+"S1F_00101","Rice","RICER048","HWAM","grid_sample","GRD0026","grid-combination sample 26",770,245,270,54,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,101,"Ri_00104","fixed","",20,100,5,10,40,10,0
+"S1F_00102","Rice","RICER048","HWAM","grid_sample","GRD0027","grid-combination sample 27",390,245,550,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,102,"Ri_00105","fixed","",20,100,5,10,40,10,0
+"S1F_00103","Rice","RICER048","HWAM","grid_sample","GRD0028","grid-combination sample 28",170,5,650,67,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,103,"Ri_00106","fixed","",20,100,5,10,40,10,0
+"S1F_00104","Rice","RICER048","HWAM","grid_sample","GRD0029","grid-combination sample 29",170,225,510,51,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,104,"Ri_00107","fixed","",20,100,5,10,40,10,0
+"S1F_00105","Rice","RICER048","HWAM","grid_sample","GRD0030","grid-combination sample 30",670,65,510,69,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,105,"Ri_00108","fixed","",20,100,5,10,40,10,0
+"S1F_00106","Rice","RICER048","HWAM","grid_sample","GRD0031","grid-combination sample 31",410,205,690,55,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,106,"Ri_00109","fixed","",20,100,5,10,40,10,0
+"S1F_00107","Rice","RICER048","HWAM","grid_sample","GRD0032","grid-combination sample 32",410,45,290,60,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,107,"Ri_00110","fixed","",20,100,5,10,40,10,0
+"S1F_00108","Rice","RICER048","HWAM","grid_sample","GRD0033","grid-combination sample 33",450,125,810,68,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,108,"Ri_00111","fixed","",20,100,5,10,40,10,0
+"S1F_00109","Rice","RICER048","HWAM","grid_sample","GRD0034","grid-combination sample 34",330,145,150,66,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,109,"Ri_00112","fixed","",20,100,5,10,40,10,0
+"S1F_00110","Rice","RICER048","HWAM","grid_sample","GRD0035","grid-combination sample 35",310,265,710,69,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,110,"Ri_00113","fixed","",20,100,5,10,40,10,0
+"S1F_00111","Rice","RICER048","HWAM","grid_sample","GRD0036","grid-combination sample 36",510,85,150,64,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,111,"Ri_00114","fixed","",20,100,5,10,40,10,0
+"S1F_00112","Rice","RICER048","HWAM","grid_sample","GRD0037","grid-combination sample 37",170,85,590,70,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,112,"Ri_00115","fixed","",20,100,5,10,40,10,0
+"S1F_00113","Rice","RICER048","HWAM","grid_sample","GRD0038","grid-combination sample 38",270,225,530,55,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,113,"Ri_00116","fixed","",20,100,5,10,40,10,0
+"S1F_00114","Rice","RICER048","HWAM","grid_sample","GRD0039","grid-combination sample 39",250,5,210,66,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,114,"Ri_00117","fixed","",20,100,5,10,40,10,0
+"S1F_00115","Rice","RICER048","HWAM","grid_sample","GRD0040","grid-combination sample 40",530,125,410,57,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,115,"Ri_00118","fixed","",20,100,5,10,40,10,0
+"S1F_00116","Rice","RICER048","HWAM","grid_sample","GRD0041","grid-combination sample 41",350,245,550,55,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,116,"Ri_00119","fixed","",20,100,5,10,40,10,0
+"S1F_00117","Rice","RICER048","HWAM","grid_sample","GRD0042","grid-combination sample 42",290,205,650,64,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,117,"Ri_00120","fixed","",20,100,5,10,40,10,0
+"S1F_00118","Rice","RICER048","HWAM","grid_sample","GRD0043","grid-combination sample 43",170,25,270,67,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,118,"Ri_00121","fixed","",20,100,5,10,40,10,0
+"S1F_00119","Rice","RICER048","HWAM","grid_sample","GRD0044","grid-combination sample 44",270,45,650,61,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,119,"Ri_00122","fixed","",20,100,5,10,40,10,0
+"S1F_00120","Rice","RICER048","HWAM","grid_sample","GRD0045","grid-combination sample 45",190,265,650,55,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,120,"Ri_00123","fixed","",20,100,5,10,40,10,0
+"S1F_00121","Rice","RICER048","HWAM","grid_sample","GRD0046","grid-combination sample 46",270,145,430,66,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,121,"Ri_00124","fixed","",20,100,5,10,40,10,0
+"S1F_00122","Rice","RICER048","HWAM","grid_sample","GRD0047","grid-combination sample 47",750,205,390,52,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,122,"Ri_00125","fixed","",20,100,5,10,40,10,0
+"S1F_00123","Rice","RICER048","HWAM","grid_sample","GRD0048","grid-combination sample 48",550,45,390,53,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,123,"Ri_00126","fixed","",20,100,5,10,40,10,0
+"S1F_00124","Rice","RICER048","HWAM","grid_sample","GRD0049","grid-combination sample 49",790,125,730,69,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,124,"Ri_00127","fixed","",20,100,5,10,40,10,0
+"S1F_00125","Rice","RICER048","HWAM","grid_sample","GRD0050","grid-combination sample 50",210,5,210,60,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,125,"Ri_00128","fixed","",20,100,5,10,40,10,0
+"S1F_00126","Rice","RICER048","HWAM","grid_sample","GRD0051","grid-combination sample 51",310,45,670,51,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,126,"Ri_00129","fixed","",20,100,5,10,40,10,0
+"S1F_00127","Rice","RICER048","HWAM","grid_sample","GRD0052","grid-combination sample 52",730,185,150,63,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,127,"Ri_00130","fixed","",20,100,5,10,40,10,0
+"S1F_00128","Rice","RICER048","HWAM","grid_sample","GRD0053","grid-combination sample 53",330,85,790,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,128,"Ri_00131","fixed","",20,100,5,10,40,10,0
+"S1F_00129","Rice","RICER048","HWAM","grid_sample","GRD0054","grid-combination sample 54",270,285,790,69,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,129,"Ri_00132","fixed","",20,100,5,10,40,10,0
+"S1F_00130","Rice","RICER048","HWAM","grid_sample","GRD0055","grid-combination sample 55",190,5,830,66,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,130,"Ri_00133","fixed","",20,100,5,10,40,10,0
+"S1F_00131","Rice","RICER048","HWAM","grid_sample","GRD0056","grid-combination sample 56",790,285,550,63,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,131,"Ri_00134","fixed","",20,100,5,10,40,10,0
+"S1F_00132","Rice","RICER048","HWAM","grid_sample","GRD0057","grid-combination sample 57",250,245,250,64,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,132,"Ri_00135","fixed","",20,100,5,10,40,10,0
+"S1F_00133","Rice","RICER048","HWAM","grid_sample","GRD0058","grid-combination sample 58",630,105,570,55,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,133,"Ri_00136","fixed","",20,100,5,10,40,10,0
+"S1F_00134","Rice","RICER048","HWAM","grid_sample","GRD0059","grid-combination sample 59",770,225,450,51,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,134,"Ri_00137","fixed","",20,100,5,10,40,10,0
+"S1F_00135","Rice","RICER048","HWAM","grid_sample","GRD0060","grid-combination sample 60",190,45,290,64,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,135,"Ri_00138","fixed","",20,100,5,10,40,10,0
+"S1F_00136","Rice","RICER048","HWAM","grid_sample","GRD0061","grid-combination sample 61",570,165,790,63,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,136,"Ri_00139","fixed","",20,100,5,10,40,10,0
+"S1F_00137","Rice","RICER048","HWAM","grid_sample","GRD0062","grid-combination sample 62",450,5,770,68,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,137,"Ri_00140","fixed","",20,100,5,10,40,10,0
+"S1F_00138","Rice","RICER048","HWAM","grid_sample","GRD0063","grid-combination sample 63",770,45,210,69,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,138,"Ri_00141","fixed","",20,100,5,10,40,10,0
+"S1F_00139","Rice","RICER048","HWAM","grid_sample","GRD0064","grid-combination sample 64",390,125,630,51,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,139,"Ri_00142","fixed","",20,100,5,10,40,10,0
+"S1F_00140","Rice","RICER048","HWAM","grid_sample","GRD0065","grid-combination sample 65",170,85,490,52,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,140,"Ri_00143","fixed","",20,100,5,10,40,10,0
+"S1F_00141","Rice","RICER048","HWAM","grid_sample","GRD0066","grid-combination sample 66",770,85,610,68,0.0205,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,141,"Ri_00144","fixed","",20,100,5,10,40,10,0
+"S1F_00142","Rice","RICER048","HWAM","grid_sample","GRD0067","grid-combination sample 67",670,105,770,67,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,142,"Ri_00145","fixed","",20,100,5,10,40,10,0
+"S1F_00143","Rice","RICER048","HWAM","grid_sample","GRD0068","grid-combination sample 68",530,45,190,64,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,143,"Ri_00146","fixed","",20,100,5,10,40,10,0
+"S1F_00144","Rice","RICER048","HWAM","grid_sample","GRD0069","grid-combination sample 69",270,245,230,53,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,144,"Ri_00147","fixed","",20,100,5,10,40,10,0
+"S1F_00145","Rice","RICER048","HWAM","grid_sample","GRD0070","grid-combination sample 70",350,205,330,66,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,145,"Ri_00148","fixed","",20,100,5,10,40,10,0
+"S1F_00146","Rice","RICER048","HWAM","grid_sample","GRD0071","grid-combination sample 71",530,5,670,55,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,146,"Ri_00149","fixed","",20,100,5,10,40,10,0
+"S1F_00147","Rice","RICER048","HWAM","grid_sample","GRD0072","grid-combination sample 72",730,205,490,59,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,147,"Ri_00150","fixed","",20,100,5,10,40,10,0
+"S1F_00148","Rice","RICER048","HWAM","grid_sample","GRD0073","grid-combination sample 73",190,185,310,61,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,148,"Ri_00151","fixed","",20,100,5,10,40,10,0
+"S1F_00149","Rice","RICER048","HWAM","grid_sample","GRD0074","grid-combination sample 74",330,165,230,69,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,149,"Ri_00152","fixed","",20,100,5,10,40,10,0
+"S1F_00150","Rice","RICER048","HWAM","grid_sample","GRD0075","grid-combination sample 75",150,185,270,52,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,150,"Ri_00153","fixed","",20,100,5,10,40,10,0
+"S1F_00151","Rice","RICER048","HWAM","grid_sample","GRD0076","grid-combination sample 76",230,145,230,64,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,151,"Ri_00154","fixed","",20,100,5,10,40,10,0
+"S1F_00152","Rice","RICER048","HWAM","grid_sample","GRD0077","grid-combination sample 77",470,45,850,64,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,152,"Ri_00155","fixed","",20,100,5,10,40,10,0
+"S1F_00153","Rice","RICER048","HWAM","grid_sample","GRD0078","grid-combination sample 78",170,145,590,53,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,153,"Ri_00156","fixed","",20,100,5,10,40,10,0
+"S1F_00154","Rice","RICER048","HWAM","grid_sample","GRD0079","grid-combination sample 79",650,125,410,61,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,154,"Ri_00157","fixed","",20,100,5,10,40,10,0
+"S1F_00155","Rice","RICER048","HWAM","grid_sample","GRD0080","grid-combination sample 80",670,105,250,63,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,155,"Ri_00158","fixed","",20,100,5,10,40,10,0
+"S1F_00156","Rice","RICER048","HWAM","grid_sample","GRD0081","grid-combination sample 81",210,145,250,65,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,156,"Ri_00159","fixed","",20,100,5,10,40,10,0
+"S1F_00157","Rice","RICER048","HWAM","grid_sample","GRD0082","grid-combination sample 82",770,225,690,66,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,157,"Ri_00160","fixed","",20,100,5,10,40,10,0
+"S1F_00158","Rice","RICER048","HWAM","grid_sample","GRD0083","grid-combination sample 83",530,265,230,50,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,158,"Ri_00161","fixed","",20,100,5,10,40,10,0
+"S1F_00159","Rice","RICER048","HWAM","grid_sample","GRD0084","grid-combination sample 84",490,205,190,64,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,159,"Ri_00162","fixed","",20,100,5,10,40,10,0
+"S1F_00160","Rice","RICER048","HWAM","grid_sample","GRD0085","grid-combination sample 85",330,225,730,58,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,160,"Ri_00163","fixed","",20,100,5,10,40,10,0
+"S1F_00161","Rice","RICER048","HWAM","grid_sample","GRD0086","grid-combination sample 86",330,5,810,67,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,161,"Ri_00164","fixed","",20,100,5,10,40,10,0
+"S1F_00162","Rice","RICER048","HWAM","grid_sample","GRD0087","grid-combination sample 87",250,25,850,68,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,162,"Ri_00165","fixed","",20,100,5,10,40,10,0
+"S1F_00163","Rice","RICER048","HWAM","grid_sample","GRD0088","grid-combination sample 88",650,265,830,53,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,163,"Ri_00166","fixed","",20,100,5,10,40,10,0
+"S1F_00164","Rice","RICER048","HWAM","grid_sample","GRD0089","grid-combination sample 89",610,245,230,68,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,164,"Ri_00167","fixed","",20,100,5,10,40,10,0
+"S1F_00165","Rice","RICER048","HWAM","grid_sample","GRD0090","grid-combination sample 90",150,5,270,56,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,165,"Ri_00168","fixed","",20,100,5,10,40,10,0
+"S1F_00166","Rice","RICER048","HWAM","grid_sample","GRD0091","grid-combination sample 91",650,65,830,59,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,166,"Ri_00169","fixed","",20,100,5,10,40,10,0
+"S1F_00167","Rice","RICER048","HWAM","grid_sample","GRD0092","grid-combination sample 92",210,265,330,63,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,167,"Ri_00170","fixed","",20,100,5,10,40,10,0
+"S1F_00168","Rice","RICER048","HWAM","grid_sample","GRD0093","grid-combination sample 93",570,285,330,57,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,168,"Ri_00171","fixed","",20,100,5,10,40,10,0
+"S1F_00169","Rice","RICER048","HWAM","grid_sample","GRD0094","grid-combination sample 94",790,185,270,61,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,169,"Ri_00172","fixed","",20,100,5,10,40,10,0
+"S1F_00170","Rice","RICER048","HWAM","grid_sample","GRD0095","grid-combination sample 95",550,85,230,65,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,170,"Ri_00173","fixed","",20,100,5,10,40,10,0
+"S1F_00171","Rice","RICER048","HWAM","grid_sample","GRD0096","grid-combination sample 96",170,225,470,62,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,171,"Ri_00174","fixed","",20,100,5,10,40,10,0
+"S1F_00172","Rice","RICER048","HWAM","grid_sample","GRD0097","grid-combination sample 97",490,25,730,68,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,172,"Ri_00175","fixed","",20,100,5,10,40,10,0
+"S1F_00173","Rice","RICER048","HWAM","grid_sample","GRD0098","grid-combination sample 98",710,65,330,67,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,173,"Ri_00176","fixed","",20,100,5,10,40,10,0
+"S1F_00174","Rice","RICER048","HWAM","grid_sample","GRD0099","grid-combination sample 99",590,25,810,51,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,174,"Ri_00177","fixed","",20,100,5,10,40,10,0
+"S1F_00175","Rice","RICER048","HWAM","grid_sample","GRD0100","grid-combination sample 100",610,225,610,65,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,175,"Ri_00178","fixed","",20,100,5,10,40,10,0
+"S1F_00176","Rice","RICER048","HWAM","grid_sample","GRD0101","grid-combination sample 101",210,265,430,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,176,"Ri_00179","fixed","",20,100,5,10,40,10,0
+"S1F_00177","Rice","RICER048","HWAM","grid_sample","GRD0102","grid-combination sample 102",750,5,310,62,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,177,"Ri_00180","fixed","",20,100,5,10,40,10,0
+"S1F_00178","Rice","RICER048","HWAM","grid_sample","GRD0103","grid-combination sample 103",150,165,250,68,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,178,"Ri_00181","fixed","",20,100,5,10,40,10,0
+"S1F_00179","Rice","RICER048","HWAM","grid_sample","GRD0104","grid-combination sample 104",710,5,270,67,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,179,"Ri_00182","fixed","",20,100,5,10,40,10,0
+"S1F_00180","Rice","RICER048","HWAM","grid_sample","GRD0105","grid-combination sample 105",710,65,290,67,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,180,"Ri_00183","fixed","",20,100,5,10,40,10,0
+"S1F_00181","Rice","RICER048","HWAM","grid_sample","GRD0106","grid-combination sample 106",430,265,830,52,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,181,"Ri_00184","fixed","",20,100,5,10,40,10,0
+"S1F_00182","Rice","RICER048","HWAM","grid_sample","GRD0107","grid-combination sample 107",670,185,370,69,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,182,"Ri_00185","fixed","",20,100,5,10,40,10,0
+"S1F_00183","Rice","RICER048","HWAM","grid_sample","GRD0108","grid-combination sample 108",350,205,750,56,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,183,"Ri_00186","fixed","",20,100,5,10,40,10,0
+"S1F_00184","Rice","RICER048","HWAM","grid_sample","GRD0109","grid-combination sample 109",690,5,610,64,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,184,"Ri_00187","fixed","",20,100,5,10,40,10,0
+"S1F_00185","Rice","RICER048","HWAM","grid_sample","GRD0110","grid-combination sample 110",250,105,190,50,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,185,"Ri_00188","fixed","",20,100,5,10,40,10,0
+"S1F_00186","Rice","RICER048","HWAM","grid_sample","GRD0111","grid-combination sample 111",790,85,270,65,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,186,"Ri_00189","fixed","",20,100,5,10,40,10,0
+"S1F_00187","Rice","RICER048","HWAM","grid_sample","GRD0112","grid-combination sample 112",770,45,170,54,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,187,"Ri_00190","fixed","",20,100,5,10,40,10,0
+"S1F_00188","Rice","RICER048","HWAM","grid_sample","GRD0113","grid-combination sample 113",490,85,250,50,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,188,"Ri_00191","fixed","",20,100,5,10,40,10,0
+"S1F_00189","Rice","RICER048","HWAM","grid_sample","GRD0114","grid-combination sample 114",590,265,810,62,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,189,"Ri_00192","fixed","",20,100,5,10,40,10,0
+"S1F_00190","Rice","RICER048","HWAM","grid_sample","GRD0115","grid-combination sample 115",350,225,770,56,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,190,"Ri_00193","fixed","",20,100,5,10,40,10,0
+"S1F_00191","Rice","RICER048","HWAM","grid_sample","GRD0116","grid-combination sample 116",550,165,570,59,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,191,"Ri_00194","fixed","",20,100,5,10,40,10,0
+"S1F_00192","Rice","RICER048","HWAM","grid_sample","GRD0117","grid-combination sample 117",190,145,650,52,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,192,"Ri_00195","fixed","",20,100,5,10,40,10,0
+"S1F_00193","Rice","RICER048","HWAM","grid_sample","GRD0118","grid-combination sample 118",730,265,350,54,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,193,"Ri_00196","fixed","",20,100,5,10,40,10,0
+"S1F_00194","Rice","RICER048","HWAM","grid_sample","GRD0119","grid-combination sample 119",790,65,730,59,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,194,"Ri_00197","fixed","",20,100,5,10,40,10,0
+"S1F_00195","Rice","RICER048","HWAM","grid_sample","GRD0120","grid-combination sample 120",570,65,510,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,195,"Ri_00198","fixed","",20,100,5,10,40,10,0
+"S1F_00196","Rice","RICER048","HWAM","grid_sample","GRD0121","grid-combination sample 121",410,5,830,56,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,196,"Ri_00199","fixed","",20,100,5,10,40,10,0
+"S1F_00197","Rice","RICER048","HWAM","grid_sample","GRD0122","grid-combination sample 122",730,165,390,63,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,197,"Ri_00200","fixed","",20,100,5,10,40,10,0
+"S1F_00198","Rice","RICER048","HWAM","grid_sample","GRD0123","grid-combination sample 123",250,105,810,62,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,198,"Ri_00201","fixed","",20,100,5,10,40,10,0
+"S1F_00199","Rice","RICER048","HWAM","grid_sample","GRD0124","grid-combination sample 124",630,85,250,51,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,199,"Ri_00202","fixed","",20,100,5,10,40,10,0
+"S1F_00200","Rice","RICER048","HWAM","grid_sample","GRD0125","grid-combination sample 125",410,285,510,60,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,200,"Ri_00203","fixed","",20,100,5,10,40,10,0
+"S1F_00201","Rice","RICER048","HWAM","grid_sample","GRD0126","grid-combination sample 126",490,205,670,64,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,201,"Ri_00204","fixed","",20,100,5,10,40,10,0
+"S1F_00202","Rice","RICER048","HWAM","grid_sample","GRD0127","grid-combination sample 127",270,145,270,62,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,202,"Ri_00205","fixed","",20,100,5,10,40,10,0
+"S1F_00203","Rice","RICER048","HWAM","grid_sample","GRD0128","grid-combination sample 128",610,45,550,54,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,203,"Ri_00206","fixed","",20,100,5,10,40,10,0
+"S1F_00204","Rice","RICER048","HWAM","grid_sample","GRD0129","grid-combination sample 129",370,85,650,64,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,204,"Ri_00207","fixed","",20,100,5,10,40,10,0
+"S1F_00205","Rice","RICER048","HWAM","grid_sample","GRD0130","grid-combination sample 130",570,85,470,57,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,205,"Ri_00208","fixed","",20,100,5,10,40,10,0
+"S1F_00206","Rice","RICER048","HWAM","grid_sample","GRD0131","grid-combination sample 131",710,245,250,57,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,206,"Ri_00209","fixed","",20,100,5,10,40,10,0
+"S1F_00207","Rice","RICER048","HWAM","grid_sample","GRD0132","grid-combination sample 132",750,25,830,66,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,207,"Ri_00210","fixed","",20,100,5,10,40,10,0
+"S1F_00208","Rice","RICER048","HWAM","grid_sample","GRD0133","grid-combination sample 133",750,45,410,51,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,208,"Ri_00211","fixed","",20,100,5,10,40,10,0
+"S1F_00209","Rice","RICER048","HWAM","grid_sample","GRD0134","grid-combination sample 134",350,185,170,58,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,209,"Ri_00212","fixed","",20,100,5,10,40,10,0
+"S1F_00210","Rice","RICER048","HWAM","grid_sample","GRD0135","grid-combination sample 135",270,145,210,62,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,210,"Ri_00213","fixed","",20,100,5,10,40,10,0
+"S1F_00211","Rice","RICER048","HWAM","grid_sample","GRD0136","grid-combination sample 136",490,25,170,67,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,211,"Ri_00214","fixed","",20,100,5,10,40,10,0
+"S1F_00212","Rice","RICER048","HWAM","grid_sample","GRD0137","grid-combination sample 137",290,205,790,65,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,212,"Ri_00215","fixed","",20,100,5,10,40,10,0
+"S1F_00213","Rice","RICER048","HWAM","grid_sample","GRD0138","grid-combination sample 138",410,125,830,68,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,213,"Ri_00216","fixed","",20,100,5,10,40,10,0
+"S1F_00214","Rice","RICER048","HWAM","grid_sample","GRD0139","grid-combination sample 139",350,25,450,63,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,214,"Ri_00217","fixed","",20,100,5,10,40,10,0
+"S1F_00215","Rice","RICER048","HWAM","grid_sample","GRD0140","grid-combination sample 140",790,185,610,61,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,215,"Ri_00218","fixed","",20,100,5,10,40,10,0
+"S1F_00216","Rice","RICER048","HWAM","grid_sample","GRD0141","grid-combination sample 141",430,105,410,68,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,216,"Ri_00219","fixed","",20,100,5,10,40,10,0
+"S1F_00217","Rice","RICER048","HWAM","grid_sample","GRD0142","grid-combination sample 142",350,105,750,53,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,217,"Ri_00220","fixed","",20,100,5,10,40,10,0
+"S1F_00218","Rice","RICER048","HWAM","grid_sample","GRD0143","grid-combination sample 143",570,45,270,67,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,218,"Ri_00221","fixed","",20,100,5,10,40,10,0
+"S1F_00219","Rice","RICER048","HWAM","grid_sample","GRD0144","grid-combination sample 144",450,5,810,66,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,219,"Ri_00222","fixed","",20,100,5,10,40,10,0
+"S1F_00220","Rice","RICER048","HWAM","grid_sample","GRD0145","grid-combination sample 145",510,65,790,65,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,220,"Ri_00223","fixed","",20,100,5,10,40,10,0
+"S1F_00221","Rice","RICER048","HWAM","grid_sample","GRD0146","grid-combination sample 146",290,125,190,63,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,221,"Ri_00224","fixed","",20,100,5,10,40,10,0
+"S1F_00222","Rice","RICER048","HWAM","grid_sample","GRD0147","grid-combination sample 147",310,25,550,66,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,222,"Ri_00225","fixed","",20,100,5,10,40,10,0
+"S1F_00223","Rice","RICER048","HWAM","grid_sample","GRD0148","grid-combination sample 148",390,205,290,60,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,223,"Ri_00226","fixed","",20,100,5,10,40,10,0
+"S1F_00224","Rice","RICER048","HWAM","grid_sample","GRD0149","grid-combination sample 149",250,225,530,52,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,224,"Ri_00227","fixed","",20,100,5,10,40,10,0
+"S1F_00225","Rice","RICER048","HWAM","grid_sample","GRD0150","grid-combination sample 150",530,185,330,58,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,225,"Ri_00228","fixed","",20,100,5,10,40,10,0
+"S1F_00226","Rice","RICER048","HWAM","grid_sample","GRD0151","grid-combination sample 151",790,145,370,61,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,226,"Ri_00229","fixed","",20,100,5,10,40,10,0
+"S1F_00227","Rice","RICER048","HWAM","grid_sample","GRD0152","grid-combination sample 152",190,125,290,63,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,227,"Ri_00230","fixed","",20,100,5,10,40,10,0
+"S1F_00228","Rice","RICER048","HWAM","grid_sample","GRD0153","grid-combination sample 153",550,265,450,68,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,228,"Ri_00231","fixed","",20,100,5,10,40,10,0
+"S1F_00229","Rice","RICER048","HWAM","grid_sample","GRD0154","grid-combination sample 154",350,125,530,56,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,229,"Ri_00232","fixed","",20,100,5,10,40,10,0
+"S1F_00230","Rice","RICER048","HWAM","grid_sample","GRD0155","grid-combination sample 155",330,105,610,66,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,230,"Ri_00233","fixed","",20,100,5,10,40,10,0
+"S1F_00231","Rice","RICER048","HWAM","grid_sample","GRD0156","grid-combination sample 156",310,45,610,59,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,231,"Ri_00234","fixed","",20,100,5,10,40,10,0
+"S1F_00232","Rice","RICER048","HWAM","grid_sample","GRD0157","grid-combination sample 157",630,185,770,61,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,232,"Ri_00235","fixed","",20,100,5,10,40,10,0
+"S1F_00233","Rice","RICER048","HWAM","grid_sample","GRD0158","grid-combination sample 158",550,105,750,67,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,233,"Ri_00236","fixed","",20,100,5,10,40,10,0
+"S1F_00234","Rice","RICER048","HWAM","grid_sample","GRD0159","grid-combination sample 159",770,85,250,60,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,234,"Ri_00237","fixed","",20,100,5,10,40,10,0
+"S1F_00235","Rice","RICER048","HWAM","grid_sample","GRD0160","grid-combination sample 160",310,145,790,53,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,235,"Ri_00238","fixed","",20,100,5,10,40,10,0
+"S1F_00236","Rice","RICER048","HWAM","grid_sample","GRD0161","grid-combination sample 161",570,265,430,55,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,236,"Ri_00239","fixed","",20,100,5,10,40,10,0
+"S1F_00237","Rice","RICER048","HWAM","grid_sample","GRD0162","grid-combination sample 162",590,285,450,53,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,237,"Ri_00240","fixed","",20,100,5,10,40,10,0
+"S1F_00238","Rice","RICER048","HWAM","grid_sample","GRD0163","grid-combination sample 163",510,25,550,60,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,238,"Ri_00241","fixed","",20,100,5,10,40,10,0
+"S1F_00239","Rice","RICER048","HWAM","grid_sample","GRD0164","grid-combination sample 164",370,65,730,57,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,239,"Ri_00242","fixed","",20,100,5,10,40,10,0
+"S1F_00240","Rice","RICER048","HWAM","grid_sample","GRD0165","grid-combination sample 165",610,145,470,51,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,240,"Ri_00243","fixed","",20,100,5,10,40,10,0
+"S1F_00241","Rice","RICER048","HWAM","grid_sample","GRD0166","grid-combination sample 166",710,5,470,66,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,241,"Ri_00244","fixed","",20,100,5,10,40,10,0
+"S1F_00242","Rice","RICER048","HWAM","grid_sample","GRD0167","grid-combination sample 167",530,145,610,54,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,242,"Ri_00245","fixed","",20,100,5,10,40,10,0
+"S1F_00243","Rice","RICER048","HWAM","grid_sample","GRD0168","grid-combination sample 168",710,125,510,68,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,243,"Ri_00246","fixed","",20,100,5,10,40,10,0
+"S1F_00244","Rice","RICER048","HWAM","grid_sample","GRD0169","grid-combination sample 169",710,285,750,67,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,244,"Ri_00247","fixed","",20,100,5,10,40,10,0
+"S1F_00245","Rice","RICER048","HWAM","grid_sample","GRD0170","grid-combination sample 170",290,45,710,59,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,245,"Ri_00248","fixed","",20,100,5,10,40,10,0
+"S1F_00246","Rice","RICER048","HWAM","grid_sample","GRD0171","grid-combination sample 171",770,5,410,59,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,246,"Ri_00249","fixed","",20,100,5,10,40,10,0
+"S1F_00247","Rice","RICER048","HWAM","grid_sample","GRD0172","grid-combination sample 172",750,45,590,54,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,247,"Ri_00250","fixed","",20,100,5,10,40,10,0
+"S1F_00248","Rice","RICER048","HWAM","grid_sample","GRD0173","grid-combination sample 173",590,185,250,52,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,248,"Ri_00251","fixed","",20,100,5,10,40,10,0
+"S1F_00249","Rice","RICER048","HWAM","grid_sample","GRD0174","grid-combination sample 174",610,245,830,69,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,249,"Ri_00252","fixed","",20,100,5,10,40,10,0
+"S1F_00250","Rice","RICER048","HWAM","grid_sample","GRD0175","grid-combination sample 175",430,5,450,52,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,250,"Ri_00253","fixed","",20,100,5,10,40,10,0
+"S1F_00251","Rice","RICER048","HWAM","grid_sample","GRD0176","grid-combination sample 176",710,205,650,59,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,251,"Ri_00254","fixed","",20,100,5,10,40,10,0
+"S1F_00252","Rice","RICER048","HWAM","grid_sample","GRD0177","grid-combination sample 177",570,225,210,53,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,252,"Ri_00255","fixed","",20,100,5,10,40,10,0
+"S1F_00253","Rice","RICER048","HWAM","grid_sample","GRD0178","grid-combination sample 178",170,205,350,54,0.0205,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,253,"Ri_00256","fixed","",20,100,5,10,40,10,0
+"S1F_00254","Rice","RICER048","HWAM","grid_sample","GRD0179","grid-combination sample 179",190,185,610,66,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,254,"Ri_00257","fixed","",20,100,5,10,40,10,0
+"S1F_00255","Rice","RICER048","HWAM","grid_sample","GRD0180","grid-combination sample 180",290,225,650,56,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,255,"Ri_00258","fixed","",20,100,5,10,40,10,0
+"S1F_00256","Rice","RICER048","HWAM","grid_sample","GRD0181","grid-combination sample 181",750,125,650,59,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,256,"Ri_00259","fixed","",20,100,5,10,40,10,0
+"S1F_00257","Rice","RICER048","HWAM","grid_sample","GRD0182","grid-combination sample 182",550,105,310,65,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,257,"Ri_00260","fixed","",20,100,5,10,40,10,0
+"S1F_00258","Rice","RICER048","HWAM","grid_sample","GRD0183","grid-combination sample 183",690,145,330,56,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,258,"Ri_00261","fixed","",20,100,5,10,40,10,0
+"S1F_00259","Rice","RICER048","HWAM","grid_sample","GRD0184","grid-combination sample 184",250,85,290,52,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,259,"Ri_00262","fixed","",20,100,5,10,40,10,0
+"S1F_00260","Rice","RICER048","HWAM","grid_sample","GRD0185","grid-combination sample 185",790,245,770,69,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,260,"Ri_00263","fixed","",20,100,5,10,40,10,0
+"S1F_00261","Rice","RICER048","HWAM","grid_sample","GRD0186","grid-combination sample 186",310,85,430,64,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,261,"Ri_00264","fixed","",20,100,5,10,40,10,0
+"S1F_00262","Rice","RICER048","HWAM","grid_sample","GRD0187","grid-combination sample 187",550,225,610,50,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,262,"Ri_00265","fixed","",20,100,5,10,40,10,0
+"S1F_00263","Rice","RICER048","HWAM","grid_sample","GRD0188","grid-combination sample 188",190,105,310,57,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,263,"Ri_00266","fixed","",20,100,5,10,40,10,0
+"S1F_00264","Rice","RICER048","HWAM","grid_sample","GRD0189","grid-combination sample 189",710,165,830,70,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,264,"Ri_00267","fixed","",20,100,5,10,40,10,0
+"S1F_00265","Rice","RICER048","HWAM","grid_sample","GRD0190","grid-combination sample 190",710,165,730,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,265,"Ri_00268","fixed","",20,100,5,10,40,10,0
+"S1F_00266","Rice","RICER048","HWAM","grid_sample","GRD0191","grid-combination sample 191",150,245,150,57,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,266,"Ri_00269","fixed","",20,100,5,10,40,10,0
+"S1F_00267","Rice","RICER048","HWAM","grid_sample","GRD0192","grid-combination sample 192",630,185,170,65,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,267,"Ri_00270","fixed","",20,100,5,10,40,10,0
+"S1F_00268","Rice","RICER048","HWAM","grid_sample","GRD0193","grid-combination sample 193",770,265,350,66,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,268,"Ri_00271","fixed","",20,100,5,10,40,10,0
+"S1F_00269","Rice","RICER048","HWAM","grid_sample","GRD0194","grid-combination sample 194",270,65,830,70,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,269,"Ri_00272","fixed","",20,100,5,10,40,10,0
+"S1F_00270","Rice","RICER048","HWAM","grid_sample","GRD0195","grid-combination sample 195",510,145,490,57,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,270,"Ri_00273","fixed","",20,100,5,10,40,10,0
+"S1F_00271","Rice","RICER048","HWAM","grid_sample","GRD0196","grid-combination sample 196",310,245,470,56,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,271,"Ri_00274","fixed","",20,100,5,10,40,10,0
+"S1F_00272","Rice","RICER048","HWAM","grid_sample","GRD0197","grid-combination sample 197",570,125,770,53,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,272,"Ri_00275","fixed","",20,100,5,10,40,10,0
+"S1F_00273","Rice","RICER048","HWAM","grid_sample","GRD0198","grid-combination sample 198",490,5,350,62,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,273,"Ri_00276","fixed","",20,100,5,10,40,10,0
+"S1F_00274","Rice","RICER048","HWAM","grid_sample","GRD0199","grid-combination sample 199",570,185,570,56,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,274,"Ri_00277","fixed","",20,100,5,10,40,10,0
+"S1F_00275","Rice","RICER048","HWAM","grid_sample","GRD0200","grid-combination sample 200",730,245,690,51,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,275,"Ri_00278","fixed","",20,100,5,10,40,10,0
+"S1F_00276","Rice","RICER048","HWAM","grid_sample","GRD0201","grid-combination sample 201",470,265,750,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,276,"Ri_00279","fixed","",20,100,5,10,40,10,0
+"S1F_00277","Rice","RICER048","HWAM","grid_sample","GRD0202","grid-combination sample 202",690,265,790,68,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,277,"Ri_00280","fixed","",20,100,5,10,40,10,0
+"S1F_00278","Rice","RICER048","HWAM","grid_sample","GRD0203","grid-combination sample 203",610,45,270,65,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,278,"Ri_00281","fixed","",20,100,5,10,40,10,0
+"S1F_00279","Rice","RICER048","HWAM","grid_sample","GRD0204","grid-combination sample 204",310,245,550,58,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,279,"Ri_00282","fixed","",20,100,5,10,40,10,0
+"S1F_00280","Rice","RICER048","HWAM","grid_sample","GRD0205","grid-combination sample 205",510,5,570,62,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,280,"Ri_00283","fixed","",20,100,5,10,40,10,0
+"S1F_00281","Rice","RICER048","HWAM","grid_sample","GRD0206","grid-combination sample 206",390,285,570,55,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,281,"Ri_00284","fixed","",20,100,5,10,40,10,0
+"S1F_00282","Rice","RICER048","HWAM","grid_sample","GRD0207","grid-combination sample 207",490,185,810,64,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,282,"Ri_00285","fixed","",20,100,5,10,40,10,0
+"S1F_00283","Rice","RICER048","HWAM","grid_sample","GRD0208","grid-combination sample 208",470,25,250,70,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,283,"Ri_00286","fixed","",20,100,5,10,40,10,0
+"S1F_00284","Rice","RICER048","HWAM","grid_sample","GRD0209","grid-combination sample 209",190,65,330,51,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,284,"Ri_00287","fixed","",20,100,5,10,40,10,0
+"S1F_00285","Rice","RICER048","HWAM","grid_sample","GRD0210","grid-combination sample 210",490,185,670,50,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,285,"Ri_00288","fixed","",20,100,5,10,40,10,0
+"S1F_00286","Rice","RICER048","HWAM","grid_sample","GRD0211","grid-combination sample 211",250,225,750,59,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,286,"Ri_00289","fixed","",20,100,5,10,40,10,0
+"S1F_00287","Rice","RICER048","HWAM","grid_sample","GRD0212","grid-combination sample 212",610,285,230,62,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,287,"Ri_00290","fixed","",20,100,5,10,40,10,0
+"S1F_00288","Rice","RICER048","HWAM","grid_sample","GRD0213","grid-combination sample 213",330,145,690,64,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,288,"Ri_00291","fixed","",20,100,5,10,40,10,0
+"S1F_00289","Rice","RICER048","HWAM","grid_sample","GRD0214","grid-combination sample 214",710,205,850,54,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,289,"Ri_00292","fixed","",20,100,5,10,40,10,0
+"S1F_00290","Rice","RICER048","HWAM","grid_sample","GRD0215","grid-combination sample 215",650,145,490,65,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,290,"Ri_00293","fixed","",20,100,5,10,40,10,0
+"S1F_00291","Rice","RICER048","HWAM","grid_sample","GRD0216","grid-combination sample 216",290,105,790,60,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,291,"Ri_00294","fixed","",20,100,5,10,40,10,0
+"S1F_00292","Rice","RICER048","HWAM","grid_sample","GRD0217","grid-combination sample 217",370,45,270,53,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,292,"Ri_00295","fixed","",20,100,5,10,40,10,0
+"S1F_00293","Rice","RICER048","HWAM","grid_sample","GRD0218","grid-combination sample 218",490,25,570,56,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,293,"Ri_00296","fixed","",20,100,5,10,40,10,0
+"S1F_00294","Rice","RICER048","HWAM","grid_sample","GRD0219","grid-combination sample 219",430,185,530,53,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,294,"Ri_00297","fixed","",20,100,5,10,40,10,0
+"S1F_00295","Rice","RICER048","HWAM","grid_sample","GRD0220","grid-combination sample 220",290,225,530,50,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,295,"Ri_00298","fixed","",20,100,5,10,40,10,0
+"S1F_00296","Rice","RICER048","HWAM","grid_sample","GRD0221","grid-combination sample 221",410,165,730,63,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,296,"Ri_00299","fixed","",20,100,5,10,40,10,0
+"S1F_00297","Rice","RICER048","HWAM","grid_sample","GRD0222","grid-combination sample 222",630,245,210,57,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,297,"Ri_00300","fixed","",20,100,5,10,40,10,0
+"S1F_00298","Rice","RICER048","HWAM","grid_sample","GRD0223","grid-combination sample 223",290,45,730,57,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,298,"Ri_00301","fixed","",20,100,5,10,40,10,0
+"S1F_00299","Rice","RICER048","HWAM","grid_sample","GRD0224","grid-combination sample 224",470,65,230,66,0.0205,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,299,"Ri_00302","fixed","",20,100,5,10,40,10,0
+"S1F_00300","Rice","RICER048","HWAM","grid_sample","GRD0225","grid-combination sample 225",290,85,250,66,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,300,"Ri_00303","fixed","",20,100,5,10,40,10,0
+"S1F_00301","Rice","RICER048","HWAM","grid_sample","GRD0226","grid-combination sample 226",730,165,270,52,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,301,"Ri_00304","fixed","",20,100,5,10,40,10,0
+"S1F_00302","Rice","RICER048","HWAM","grid_sample","GRD0227","grid-combination sample 227",330,265,610,57,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,302,"Ri_00305","fixed","",20,100,5,10,40,10,0
+"S1F_00303","Rice","RICER048","HWAM","grid_sample","GRD0228","grid-combination sample 228",230,185,630,68,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,303,"Ri_00306","fixed","",20,100,5,10,40,10,0
+"S1F_00304","Rice","RICER048","HWAM","grid_sample","GRD0229","grid-combination sample 229",210,185,650,69,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,304,"Ri_00307","fixed","",20,100,5,10,40,10,0
+"S1F_00305","Rice","RICER048","HWAM","grid_sample","GRD0230","grid-combination sample 230",570,65,510,57,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,305,"Ri_00308","fixed","",20,100,5,10,40,10,0
+"S1F_00306","Rice","RICER048","HWAM","grid_sample","GRD0231","grid-combination sample 231",210,105,550,61,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,306,"Ri_00309","fixed","",20,100,5,10,40,10,0
+"S1F_00307","Rice","RICER048","HWAM","grid_sample","GRD0232","grid-combination sample 232",430,85,510,67,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,307,"Ri_00310","fixed","",20,100,5,10,40,10,0
+"S1F_00308","Rice","RICER048","HWAM","grid_sample","GRD0233","grid-combination sample 233",630,185,310,62,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,308,"Ri_00311","fixed","",20,100,5,10,40,10,0
+"S1F_00309","Rice","RICER048","HWAM","grid_sample","GRD0234","grid-combination sample 234",150,85,850,64,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,309,"Ri_00312","fixed","",20,100,5,10,40,10,0
+"S1F_00310","Rice","RICER048","HWAM","grid_sample","GRD0235","grid-combination sample 235",230,165,310,50,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,310,"Ri_00313","fixed","",20,100,5,10,40,10,0
+"S1F_00311","Rice","RICER048","HWAM","grid_sample","GRD0236","grid-combination sample 236",250,65,410,64,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,311,"Ri_00314","fixed","",20,100,5,10,40,10,0
+"S1F_00312","Rice","RICER048","HWAM","grid_sample","GRD0237","grid-combination sample 237",610,285,470,62,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,312,"Ri_00315","fixed","",20,100,5,10,40,10,0
+"S1F_00313","Rice","RICER048","HWAM","grid_sample","GRD0238","grid-combination sample 238",250,85,250,68,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,313,"Ri_00316","fixed","",20,100,5,10,40,10,0
+"S1F_00314","Rice","RICER048","HWAM","grid_sample","GRD0239","grid-combination sample 239",770,265,750,54,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,314,"Ri_00317","fixed","",20,100,5,10,40,10,0
+"S1F_00315","Rice","RICER048","HWAM","grid_sample","GRD0240","grid-combination sample 240",170,5,670,52,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,315,"Ri_00318","fixed","",20,100,5,10,40,10,0
+"S1F_00316","Rice","RICER048","HWAM","grid_sample","GRD0241","grid-combination sample 241",690,205,410,50,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,316,"Ri_00319","fixed","",20,100,5,10,40,10,0
+"S1F_00317","Rice","RICER048","HWAM","grid_sample","GRD0242","grid-combination sample 242",230,245,850,51,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,317,"Ri_00320","fixed","",20,100,5,10,40,10,0
+"S1F_00318","Rice","RICER048","HWAM","grid_sample","GRD0243","grid-combination sample 243",590,205,670,59,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,318,"Ri_00321","fixed","",20,100,5,10,40,10,0
+"S1F_00319","Rice","RICER048","HWAM","grid_sample","GRD0244","grid-combination sample 244",510,205,830,56,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,319,"Ri_00322","fixed","",20,100,5,10,40,10,0
+"S1F_00320","Rice","RICER048","HWAM","grid_sample","GRD0245","grid-combination sample 245",570,5,430,70,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,320,"Ri_00323","fixed","",20,100,5,10,40,10,0
+"S1F_00321","Rice","RICER048","HWAM","grid_sample","GRD0246","grid-combination sample 246",630,225,550,68,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,321,"Ri_00324","fixed","",20,100,5,10,40,10,0
+"S1F_00322","Rice","RICER048","HWAM","grid_sample","GRD0247","grid-combination sample 247",750,245,190,59,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,322,"Ri_00325","fixed","",20,100,5,10,40,10,0
+"S1F_00323","Rice","RICER048","HWAM","grid_sample","GRD0248","grid-combination sample 248",250,65,530,60,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,323,"Ri_00326","fixed","",20,100,5,10,40,10,0
+"S1F_00324","Rice","RICER048","HWAM","grid_sample","GRD0249","grid-combination sample 249",730,65,830,50,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,324,"Ri_00327","fixed","",20,100,5,10,40,10,0
+"S1F_00325","Rice","RICER048","HWAM","grid_sample","GRD0250","grid-combination sample 250",490,125,690,59,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,325,"Ri_00328","fixed","",20,100,5,10,40,10,0
+"S1F_00326","Rice","RICER048","HWAM","full_permutation","PERM00001","full-permutation combination 1",150,78.8,150,50,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,326,"Ri_PERM00001","fixed","",20,100,5,10,40,10,0
+"S1F_00327","Rice","RICER048","HWAM","full_permutation","PERM00002","full-permutation combination 2",475,78.8,150,50,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,327,"Ri_PERM00002","fixed","",20,100,5,10,40,10,0
+"S1F_00328","Rice","RICER048","HWAM","full_permutation","PERM00005","full-permutation combination 5",475,152.5,150,50,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,328,"Ri_PERM00005","fixed","",20,100,5,10,40,10,0
+"S1F_00329","Rice","RICER048","HWAM","full_permutation","PERM00029","full-permutation combination 29",475,78.8,150,60,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,329,"Ri_PERM00029","fixed","",20,100,5,10,40,10,0
+"S1F_00330","Rice","RICER048","HWAM","full_permutation","PERM00038","full-permutation combination 38",475,78.8,500,60,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,330,"Ri_PERM00038","fixed","",20,100,5,10,40,10,0
+"S1F_00331","Rice","RICER048","HWAM","full_permutation","PERM00041","full-permutation combination 41",475,152.5,500,60,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,331,"Ri_PERM00041","fixed","",20,100,5,10,40,10,0
+"S1F_00332","Rice","RICER048","HWAM","full_permutation","PERM00065","full-permutation combination 65",475,78.8,500,70,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,332,"Ri_PERM00065","fixed","",20,100,5,10,40,10,0
+"S1F_00333","Rice","RICER048","HWAM","full_permutation","PERM00068","full-permutation combination 68",475,152.5,500,70,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,333,"Ri_PERM00068","fixed","",20,100,5,10,40,10,0
+"S1F_00334","Rice","RICER048","HWAM","full_permutation","PERM00082","full-permutation combination 82",150,78.8,150,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,334,"Ri_PERM00082","fixed","",20,100,5,10,40,10,0
+"S1F_00335","Rice","RICER048","HWAM","full_permutation","PERM00083","full-permutation combination 83",475,78.8,150,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,335,"Ri_PERM00083","fixed","",20,100,5,10,40,10,0
+"S1F_00336","Rice","RICER048","HWAM","full_permutation","PERM00091","full-permutation combination 91",150,78.8,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,336,"Ri_PERM00091","fixed","",20,100,5,10,40,10,0
+"S1F_00337","Rice","RICER048","HWAM","full_permutation","PERM00092","full-permutation combination 92",475,78.8,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,337,"Ri_PERM00092","fixed","",20,100,5,10,40,10,0
+"S1F_00338","Rice","RICER048","HWAM","full_permutation","PERM00094","full-permutation combination 94",150,152.5,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,338,"Ri_PERM00094","fixed","",20,100,5,10,40,10,0
+"S1F_00339","Rice","RICER048","HWAM","full_permutation","PERM00095","full-permutation combination 95",475,152.5,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,339,"Ri_PERM00095","fixed","",20,100,5,10,40,10,0
+"S1F_00340","Rice","RICER048","HWAM","full_permutation","PERM00096","full-permutation combination 96",800,152.5,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,340,"Ri_PERM00096","fixed","",20,100,5,10,40,10,0
+"S1F_00341","Rice","RICER048","HWAM","full_permutation","PERM00110","full-permutation combination 110",475,78.8,150,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,341,"Ri_PERM00110","fixed","",20,100,5,10,40,10,0
+"S1F_00342","Rice","RICER048","HWAM","full_permutation","PERM00118","full-permutation combination 118",150,78.8,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,342,"Ri_PERM00118","fixed","",20,100,5,10,40,10,0
+"S1F_00343","Rice","RICER048","HWAM","full_permutation","PERM00119","full-permutation combination 119",475,78.8,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,343,"Ri_PERM00119","fixed","",20,100,5,10,40,10,0
+"S1F_00344","Rice","RICER048","HWAM","full_permutation","PERM00120","full-permutation combination 120",800,78.8,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,344,"Ri_PERM00120","fixed","",20,100,5,10,40,10,0
+"S1F_00345","Rice","RICER048","HWAM","full_permutation","PERM00121","full-permutation combination 121",150,152.5,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,345,"Ri_PERM00121","fixed","",20,100,5,10,40,10,0
+"S1F_00346","Rice","RICER048","HWAM","full_permutation","PERM00122","full-permutation combination 122",475,152.5,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,346,"Ri_PERM00122","fixed","",20,100,5,10,40,10,0
+"S1F_00347","Rice","RICER048","HWAM","full_permutation","PERM00123","full-permutation combination 123",800,152.5,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,347,"Ri_PERM00123","fixed","",20,100,5,10,40,10,0
+"S1F_00348","Rice","RICER048","HWAM","full_permutation","PERM00126","full-permutation combination 126",800,300,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,348,"Ri_PERM00126","fixed","",20,100,5,10,40,10,0
+"S1F_00349","Rice","RICER048","HWAM","full_permutation","PERM00145","full-permutation combination 145",150,78.8,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,349,"Ri_PERM00145","fixed","",20,100,5,10,40,10,0
+"S1F_00350","Rice","RICER048","HWAM","full_permutation","PERM00146","full-permutation combination 146",475,78.8,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,350,"Ri_PERM00146","fixed","",20,100,5,10,40,10,0
+"S1F_00351","Rice","RICER048","HWAM","full_permutation","PERM00147","full-permutation combination 147",800,78.8,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,351,"Ri_PERM00147","fixed","",20,100,5,10,40,10,0
+"S1F_00352","Rice","RICER048","HWAM","full_permutation","PERM00148","full-permutation combination 148",150,152.5,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,352,"Ri_PERM00148","fixed","",20,100,5,10,40,10,0
+"S1F_00353","Rice","RICER048","HWAM","full_permutation","PERM00149","full-permutation combination 149",475,152.5,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,353,"Ri_PERM00149","fixed","",20,100,5,10,40,10,0
+"S1F_00354","Rice","RICER048","HWAM","full_permutation","PERM00150","full-permutation combination 150",800,152.5,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,354,"Ri_PERM00150","fixed","",20,100,5,10,40,10,0
+"S1F_00355","Rice","RICER048","HWAM","full_permutation","PERM00172","full-permutation combination 172",150,78.8,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,355,"Ri_PERM00172","fixed","",20,100,5,10,40,10,0
+"S1F_00356","Rice","RICER048","HWAM","full_permutation","PERM00173","full-permutation combination 173",475,78.8,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,356,"Ri_PERM00173","fixed","",20,100,5,10,40,10,0
+"S1F_00357","Rice","RICER048","HWAM","full_permutation","PERM00174","full-permutation combination 174",800,78.8,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,357,"Ri_PERM00174","fixed","",20,100,5,10,40,10,0
+"S1F_00358","Rice","RICER048","HWAM","full_permutation","PERM00175","full-permutation combination 175",150,152.5,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,358,"Ri_PERM00175","fixed","",20,100,5,10,40,10,0
+"S1F_00359","Rice","RICER048","HWAM","full_permutation","PERM00176","full-permutation combination 176",475,152.5,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,359,"Ri_PERM00176","fixed","",20,100,5,10,40,10,0
+"S1F_00360","Rice","RICER048","HWAM","full_permutation","PERM00177","full-permutation combination 177",800,152.5,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,360,"Ri_PERM00177","fixed","",20,100,5,10,40,10,0
+"S1F_00361","Rice","RICER048","HWAM","full_permutation","PERM00199","full-permutation combination 199",150,78.8,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,361,"Ri_PERM00199","fixed","",20,100,5,10,40,10,0
+"S1F_00362","Rice","RICER048","HWAM","full_permutation","PERM00200","full-permutation combination 200",475,78.8,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,362,"Ri_PERM00200","fixed","",20,100,5,10,40,10,0
+"S1F_00363","Rice","RICER048","HWAM","full_permutation","PERM00201","full-permutation combination 201",800,78.8,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,363,"Ri_PERM00201","fixed","",20,100,5,10,40,10,0
+"S1F_00364","Rice","RICER048","HWAM","full_permutation","PERM00202","full-permutation combination 202",150,152.5,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,364,"Ri_PERM00202","fixed","",20,100,5,10,40,10,0
+"S1F_00365","Rice","RICER048","HWAM","full_permutation","PERM00203","full-permutation combination 203",475,152.5,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,365,"Ri_PERM00203","fixed","",20,100,5,10,40,10,0
+"S1F_00366","Rice","RICER048","HWAM","full_permutation","PERM00204","full-permutation combination 204",800,152.5,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,366,"Ri_PERM00204","fixed","",20,100,5,10,40,10,0
+"S1F_00367","Rice","RICER048","HWAM","full_permutation","PERM00226","full-permutation combination 226",150,78.8,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,367,"Ri_PERM00226","fixed","",20,100,5,10,40,10,0
+"S1F_00368","Rice","RICER048","HWAM","full_permutation","PERM00227","full-permutation combination 227",475,78.8,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,368,"Ri_PERM00227","fixed","",20,100,5,10,40,10,0
+"S1F_00369","Rice","RICER048","HWAM","full_permutation","PERM00228","full-permutation combination 228",800,78.8,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,369,"Ri_PERM00228","fixed","",20,100,5,10,40,10,0
+"S1F_00370","Rice","RICER048","HWAM","full_permutation","PERM00229","full-permutation combination 229",150,152.5,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,370,"Ri_PERM00229","fixed","",20,100,5,10,40,10,0
+"S1F_00371","Rice","RICER048","HWAM","full_permutation","PERM00230","full-permutation combination 230",475,152.5,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,371,"Ri_PERM00230","fixed","",20,100,5,10,40,10,0
+"S1F_00372","Rice","RICER048","HWAM","full_permutation","PERM00231","full-permutation combination 231",800,152.5,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,372,"Ri_PERM00231","fixed","",20,100,5,10,40,10,0
+"S1A_00001","Rice","RICER048","HWAM","existing_cultivar","990001","IRRI ORIGINALS",880,52,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,1,"Ri_00001","auto","F",20,100,5,10,40,10,0
+"S1A_00002","Rice","RICER048","HWAM","existing_cultivar","990002","IRRI RECENT",450,149,350,68,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,2,"Ri_00002","auto","F",20,100,5,10,40,10,0
+"S1A_00003","Rice","RICER048","HWAM","existing_cultivar","990003","JAPANESE",220,35,510,55,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,3,"Ri_00003","auto","F",20,100,5,10,40,10,0
+"S1A_00004","Rice","RICER048","HWAM","existing_cultivar","990004","N.AMERICAN",318,189,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,4,"Ri_00004","auto","F",20,100,5,10,40,10,0
+"S1A_00005","Rice","RICER048","HWAM","existing_cultivar","IB0003","IR 36",556.8,53.88,373.4,68,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,5,"Ri_00005","auto","F",20,100,5,10,40,10,0
+"S1A_00006","Rice","RICER048","HWAM","existing_cultivar","IB0012","IR 58",254.8,96.44,378.4,77.03,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,6,"Ri_00006","auto","F",20,100,5,10,40,10,0
+"S1A_00007","Rice","RICER048","HWAM","existing_cultivar","IB0020","RD 23",528.6,156.5,387.4,52.65,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,7,"Ri_00007","auto","F",20,100,5,10,40,10,0
+"S1A_00008","Rice","RICER048","HWAM","existing_cultivar","IB0050","PR114",662.5,184.4,503,62.86,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,8,"Ri_00008","auto","F",20,100,5,10,40,10,0
+"S1A_00009","Rice","RICER048","HWAM","existing_cultivar","IB0055","Basmati 385",498.3,130.1,420,74.76,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,9,"Ri_00009","auto","F",20,100,5,10,40,10,0
+"S1A_00010","Rice","RICER048","HWAM","existing_cultivar","IB0118","IR 72",437.1,61.02,371.8,77.8,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,10,"Ri_00010","auto","F",20,100,5,10,40,10,0
+"S1A_00011","Rice","RICER048","HWAM","existing_cultivar","IBKOS","Kosi_Rice",450,220,350,70,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,11,"Ri_00011","auto","F",20,100,5,10,40,10,0
+"S1A_00012","Rice","RICER048","HWAM","existing_cultivar","IBSON","Song_Rice",450,150,450,85,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,12,"Ri_00012","auto","F",20,100,5,10,40,10,0
+"S1A_00013","Rice","RICER048","HWAM","existing_cultivar","IB0002","IR 20",500,166,500,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,13,"Ri_00014","auto","F",20,100,5,10,40,10,0
+"S1A_00014","Rice","RICER048","HWAM","existing_cultivar","IB0004","IR 43",720,120,580,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,14,"Ri_00015","auto","F",20,100,5,10,40,10,0
+"S1A_00015","Rice","RICER048","HWAM","existing_cultivar","IB0006","MARS",698,134,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,15,"Ri_00017","auto","F",20,100,5,10,40,10,0
+"S1A_00016","Rice","RICER048","HWAM","existing_cultivar","IB0007","NOVA 66",389,155,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,16,"Ri_00018","auto","F",20,100,5,10,40,10,0
+"S1A_00017","Rice","RICER048","HWAM","existing_cultivar","IB0008","PETA",420,240,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,17,"Ri_00019","auto","F",20,100,5,10,40,10,0
+"S1A_00018","Rice","RICER048","HWAM","existing_cultivar","IB0009","STARBONNETT",880,164,550,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,18,"Ri_00020","auto","F",20,100,5,10,40,10,0
+"S1A_00019","Rice","RICER048","HWAM","existing_cultivar","IB0010","UPLRI5",620,160,380,50,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,19,"Ri_00021","auto","F",20,100,5,10,40,10,0
+"S1A_00020","Rice","RICER048","HWAM","existing_cultivar","IB0011","UPLRI7",760,150,450,65,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,20,"Ri_00022","auto","F",20,100,5,10,40,10,0
+"S1A_00021","Rice","RICER048","HWAM","existing_cultivar","IB0013","SenTaNi (???)",320,50,550,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,21,"Ri_00023","auto","F",20,100,5,10,40,10,0
+"S1A_00022","Rice","RICER048","HWAM","existing_cultivar","IB0014","IR 54",350,125,520,60,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,22,"Ri_00024","auto","F",20,100,5,10,40,10,0
+"S1A_00023","Rice","RICER048","HWAM","existing_cultivar","IB0015","IR 64",500,160,450,60,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,23,"Ri_00025","auto","F",20,100,5,10,40,10,0
+"S1A_00024","Rice","RICER048","HWAM","existing_cultivar","IB0016","IR 60(Est)",490,100,320,75,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,24,"Ri_00026","auto","F",20,100,5,10,40,10,0
+"S1A_00025","Rice","RICER048","HWAM","existing_cultivar","IB0017","IR 66",500,50,490,62,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,25,"Ri_00027","auto","F",20,100,5,10,40,10,0
+"S1A_00026","Rice","RICER048","HWAM","existing_cultivar","IB0018","IR 72x",400,100,580,76,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,26,"Ri_00028","auto","F",20,100,5,10,40,10,0
+"S1A_00027","Rice","RICER048","HWAM","existing_cultivar","IB0019","RD 7 (cal.)",603.3,150,452.5,65,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,27,"Ri_00029","auto","F",20,100,5,10,40,10,0
+"S1A_00028","Rice","RICER048","HWAM","existing_cultivar","IB0021","CICA8",700,120,360,60,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,28,"Ri_00030","auto","F",20,100,5,10,40,10,0
+"S1A_00029","Rice","RICER048","HWAM","existing_cultivar","IB0022","LOW TEMP.SEN",400,120,420,60,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,29,"Ri_00031","auto","F",20,100,5,10,40,10,0
+"S1A_00030","Rice","RICER048","HWAM","existing_cultivar","IB0024","17 BR11,T.AMAN",740,180,400,55,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,30,"Ri_00033","auto","F",20,100,5,10,40,10,0
+"S1A_00031","Rice","RICER048","HWAM","existing_cultivar","IB0025","18 BR22,T.AMAN",650,110,400,60,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,31,"Ri_00034","auto","F",20,100,5,10,40,10,0
+"S1A_00032","Rice","RICER048","HWAM","existing_cultivar","IB0026","19 BR 3,T.AMAN",650,110,420,65,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,32,"Ri_00035","auto","F",20,100,5,10,40,10,0
+"S1A_00033","Rice","RICER048","HWAM","existing_cultivar","IB0027","20 BR 3,BORO",650,90,400,65,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,33,"Ri_00036","auto","F",20,100,5,10,40,10,0
+"S1A_00034","Rice","RICER048","HWAM","existing_cultivar","IB0029","CPIC8",380,150,300,38,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,34,"Ri_00037","auto","F",20,100,5,10,40,10,0
+"S1A_00035","Rice","RICER048","HWAM","existing_cultivar","IB0030","LEMONT",500,50,300,60,0.0207,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,35,"Ri_00038","auto","F",20,100,5,10,40,10,0
+"S1A_00036","Rice","RICER048","HWAM","existing_cultivar","IB0031","RN12",380,50,300,40,0.0199,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,36,"Ri_00039","auto","F",20,100,5,10,40,10,0
+"S1A_00037","Rice","RICER048","HWAM","existing_cultivar","IB0032","TW",360,50,290,55,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,37,"Ri_00040","auto","F",20,100,5,10,40,10,0
+"S1A_00038","Rice","RICER048","HWAM","existing_cultivar","IB0115","IR 64*",540,160,490,50,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,38,"Ri_00041","auto","F",20,100,5,10,40,10,0
+"S1A_00039","Rice","RICER048","HWAM","existing_cultivar","IB0116","HEAT SENSITIVE",460,5,390,62,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,39,"Ri_00042","auto","F",20,100,5,10,40,10,0
+"S1A_00040","Rice","RICER048","HWAM","existing_cultivar","IB0117","BR14",560,200,500,45,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,40,"Ri_00043","auto","F",20,100,5,10,40,10,0
+"S1A_00041","Rice","RICER048","HWAM","existing_cultivar","IB0119","BR11",825,300,390,52,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,41,"Ri_00044","auto","F",20,100,5,10,40,10,0
+"S1A_00042","Rice","RICER048","HWAM","existing_cultivar","IB0121","JAYA",830,100,200,40,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,42,"Ri_00045","auto","F",20,100,5,10,40,10,0
+"S1A_00043","Rice","RICER048","HWAM","existing_cultivar","IB0122","BPRI10",740,200,225,40,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,43,"Ri_00046","auto","F",20,100,5,10,40,10,0
+"S1A_00044","Rice","RICER048","HWAM","existing_cultivar","IB0151","ZHENG DAO 9380",400,120,420,60,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,44,"Ri_00047","auto","F",20,100,5,10,40,10,0
+"S1A_00045","Rice","RICER048","HWAM","existing_cultivar","IB0200","CL-448",100,120,250,40,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,45,"Ri_00048","auto","F",20,100,5,10,40,10,0
+"S1A_00046","Rice","RICER048","HWAM","existing_cultivar","IB0051","KS-282 CRice",290,17,490,55,0.05,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,46,"Ri_00049","auto","F",20,100,5,10,40,10,0
+"S1A_00047","Rice","RICER048","HWAM","existing_cultivar","IB0052","Basmati-515 FRice",460,120,512,37,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,47,"Ri_00050","auto","F",20,100,5,10,40,10,0
+"S1A_00048","Rice","RICER048","HWAM","existing_cultivar","IB0120","PANT-4",220,40,350,55,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,48,"Ri_00051","auto","F",20,100,5,10,40,10,0
+"S1A_00049","Rice","RICER048","HWAM","existing_cultivar","MC0020","RD 23",310.3,140,370,53,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,49,"Ri_00052","auto","F",20,100,5,10,40,10,0
+"S1A_00050","Rice","RICER048","HWAM","existing_cultivar","TR0001","KDML105",502.3,123.3,386.5,45.7,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,50,"Ri_00053","auto","F",20,100,5,10,40,10,0
+"S1A_00051","Rice","RICER048","HWAM","existing_cultivar","TR0002","NIEW SANPATONG",495.8,128.3,364.2,40.7,0.0277,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,51,"Ri_00054","auto","F",20,100,5,10,40,10,0
+"S1A_00052","Rice","RICER048","HWAM","existing_cultivar","TR0003","SUPANBURI 60",540,154.7,497,77.7,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,52,"Ri_00055","auto","F",20,100,5,10,40,10,0
+"S1A_00053","Rice","RICER048","HWAM","existing_cultivar","TR0004","CHAINAT 1",570,122.8,334.8,63.1,0.0278,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,53,"Ri_00056","auto","F",20,100,5,10,40,10,0
+"S1A_00054","Rice","RICER048","HWAM","existing_cultivar","TR0005","DOA 1",388.5,20,381.8,73.8,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,54,"Ri_00057","auto","F",20,100,5,10,40,10,0
+"S1A_00055","Rice","RICER048","HWAM","literature_cultivar","LIT001","NE1",393.1,18.9,350.8,53,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,55,"Ri_00058","auto","F",20,100,5,10,40,10,0
+"S1A_00056","Rice","RICER048","HWAM","literature_cultivar","LIT002","NE4",329.7,133.5,364.6,54,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,56,"Ri_00059","auto","F",20,100,5,10,40,10,0
+"S1A_00057","Rice","RICER048","HWAM","literature_cultivar","LIT003","NE6",417.6,18.8,327.6,63,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,57,"Ri_00060","auto","F",20,100,5,10,40,10,0
+"S1A_00058","Rice","RICER048","HWAM","literature_cultivar","LIT004","NE8",322.6,44.2,281.8,62,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,58,"Ri_00061","auto","F",20,100,5,10,40,10,0
+"S1A_00059","Rice","RICER048","HWAM","literature_cultivar","LIT005","NE 9",335.5,19.7,324.3,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,59,"Ri_00062","auto","F",20,100,5,10,40,10,0
+"S1A_00060","Rice","RICER048","HWAM","literature_cultivar","LIT006","NE11",290,99.3,523.8,59,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,60,"Ri_00063","auto","F",20,100,5,10,40,10,0
+"S1A_00061","Rice","RICER048","HWAM","literature_cultivar","LIT007","NE12",292.4,44.5,325.8,57,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,61,"Ri_00064","auto","F",20,100,5,10,40,10,0
+"S1A_00062","Rice","RICER048","HWAM","literature_cultivar","LIT008","NE14",253.9,115.5,296.8,50,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,62,"Ri_00065","auto","F",20,100,5,10,40,10,0
+"S1A_00063","Rice","RICER048","HWAM","literature_cultivar","LIT009","NE17",378.4,140.7,337.8,52,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,63,"Ri_00066","auto","F",20,100,5,10,40,10,0
+"S1A_00064","Rice","RICER048","HWAM","literature_cultivar","LIT010","DJ11",388.3,88.1,358.8,57,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,64,"Ri_00067","auto","F",20,100,5,10,40,10,0
+"S1A_00065","Rice","RICER048","HWAM","literature_cultivar","LIT011","FK45",316.9,44.6,367.8,54,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,65,"Ri_00068","auto","F",20,100,5,10,40,10,0
+"S1A_00066","Rice","RICER048","HWAM","literature_cultivar","LIT012","WC165",417.4,17.7,350.8,56,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,66,"Ri_00069","auto","F",20,100,5,10,40,10,0
+"S1A_00067","Rice","RICER048","HWAM","literature_cultivar","LIT013","W5650",376.5,116,355.5,66,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,67,"Ri_00070","auto","F",20,100,5,10,40,10,0
+"S1A_00068","Rice","RICER048","HWAM","literature_cultivar","LIT014","W189",350,55.6,371.6,58,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,68,"Ri_00071","auto","F",20,100,5,10,40,10,0
+"S1A_00069","Rice","RICER048","HWAM","literature_cultivar","LIT015","W181",402.3,20.7,357.8,69,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,69,"Ri_00072","auto","F",20,100,5,10,40,10,0
+"S1A_00070","Rice","RICER048","HWAM","literature_cultivar","LIT016","IR10",352.9,49.5,335,50,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,70,"Ri_00073","auto","F",20,100,5,10,40,10,0
+"S1A_00071","Rice","RICER048","HWAM","literature_cultivar","LIT017","ITA",413.4,13.7,319.2,69,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,71,"Ri_00074","auto","F",20,100,5,10,40,10,0
+"S1A_00072","Rice","RICER048","HWAM","literature_cultivar","LIT018","DK2",379.4,44.9,263.8,55,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,72,"Ri_00075","auto","F",20,100,5,10,40,10,0
+"S1A_00073","Rice","RICER048","HWAM","literature_cultivar","LIT019","DK3",417.4,19.9,345.2,70,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,73,"Ri_00076","auto","F",20,100,5,10,40,10,0
+"S1A_00074","Rice","RICER048","HWAM","literature_cultivar","LIT020","DK17",418.8,127.8,339.5,64,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,74,"Ri_00077","auto","F",20,100,5,10,40,10,0
+"S1A_00075","Rice","RICER048","HWAM","literature_cultivar","LIT021","INTA",392.8,19,312.9,65,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,75,"Ri_00078","auto","F",20,100,5,10,40,10,0
+"S1A_00076","Rice","RICER048","HWAM","grid_sample","GRD0001","grid-combination sample 1",470,125,590,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,76,"Ri_00079","auto","F",20,100,5,10,40,10,0
+"S1A_00077","Rice","RICER048","HWAM","grid_sample","GRD0002","grid-combination sample 2",790,5,810,68,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,77,"Ri_00080","auto","F",20,100,5,10,40,10,0
+"S1A_00078","Rice","RICER048","HWAM","grid_sample","GRD0003","grid-combination sample 3",470,85,370,60,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,78,"Ri_00081","auto","F",20,100,5,10,40,10,0
+"S1A_00079","Rice","RICER048","HWAM","grid_sample","GRD0004","grid-combination sample 4",230,85,690,67,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,79,"Ri_00082","auto","F",20,100,5,10,40,10,0
+"S1A_00080","Rice","RICER048","HWAM","grid_sample","GRD0005","grid-combination sample 5",150,265,490,55,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,80,"Ri_00083","auto","F",20,100,5,10,40,10,0
+"S1A_00081","Rice","RICER048","HWAM","grid_sample","GRD0006","grid-combination sample 6",310,25,410,62,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,81,"Ri_00084","auto","F",20,100,5,10,40,10,0
+"S1A_00082","Rice","RICER048","HWAM","grid_sample","GRD0007","grid-combination sample 7",730,105,510,52,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,82,"Ri_00085","auto","F",20,100,5,10,40,10,0
+"S1A_00083","Rice","RICER048","HWAM","grid_sample","GRD0008","grid-combination sample 8",250,145,770,57,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,83,"Ri_00086","auto","F",20,100,5,10,40,10,0
+"S1A_00084","Rice","RICER048","HWAM","grid_sample","GRD0009","grid-combination sample 9",290,145,310,60,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,84,"Ri_00087","auto","F",20,100,5,10,40,10,0
+"S1A_00085","Rice","RICER048","HWAM","grid_sample","GRD0010","grid-combination sample 10",150,285,230,58,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,85,"Ri_00088","auto","F",20,100,5,10,40,10,0
+"S1A_00086","Rice","RICER048","HWAM","grid_sample","GRD0011","grid-combination sample 11",150,165,650,52,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,86,"Ri_00089","auto","F",20,100,5,10,40,10,0
+"S1A_00087","Rice","RICER048","HWAM","grid_sample","GRD0012","grid-combination sample 12",550,5,730,53,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,87,"Ri_00090","auto","F",20,100,5,10,40,10,0
+"S1A_00088","Rice","RICER048","HWAM","grid_sample","GRD0013","grid-combination sample 13",250,225,310,70,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,88,"Ri_00091","auto","F",20,100,5,10,40,10,0
+"S1A_00089","Rice","RICER048","HWAM","grid_sample","GRD0014","grid-combination sample 14",530,65,550,56,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,89,"Ri_00092","auto","F",20,100,5,10,40,10,0
+"S1A_00090","Rice","RICER048","HWAM","grid_sample","GRD0015","grid-combination sample 15",410,165,390,59,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,90,"Ri_00093","auto","F",20,100,5,10,40,10,0
+"S1A_00091","Rice","RICER048","HWAM","grid_sample","GRD0016","grid-combination sample 16",410,65,830,70,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,91,"Ri_00094","auto","F",20,100,5,10,40,10,0
+"S1A_00092","Rice","RICER048","HWAM","grid_sample","GRD0017","grid-combination sample 17",550,125,430,52,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,92,"Ri_00095","auto","F",20,100,5,10,40,10,0
+"S1A_00093","Rice","RICER048","HWAM","grid_sample","GRD0018","grid-combination sample 18",570,225,210,70,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,93,"Ri_00096","auto","F",20,100,5,10,40,10,0
+"S1A_00094","Rice","RICER048","HWAM","grid_sample","GRD0019","grid-combination sample 19",270,125,290,61,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,94,"Ri_00097","auto","F",20,100,5,10,40,10,0
+"S1A_00095","Rice","RICER048","HWAM","grid_sample","GRD0020","grid-combination sample 20",270,125,790,52,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,95,"Ri_00098","auto","F",20,100,5,10,40,10,0
+"S1A_00096","Rice","RICER048","HWAM","grid_sample","GRD0021","grid-combination sample 21",150,185,190,54,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,96,"Ri_00099","auto","F",20,100,5,10,40,10,0
+"S1A_00097","Rice","RICER048","HWAM","grid_sample","GRD0022","grid-combination sample 22",250,205,410,50,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,97,"Ri_00100","auto","F",20,100,5,10,40,10,0
+"S1A_00098","Rice","RICER048","HWAM","grid_sample","GRD0023","grid-combination sample 23",470,85,490,63,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,98,"Ri_00101","auto","F",20,100,5,10,40,10,0
+"S1A_00099","Rice","RICER048","HWAM","grid_sample","GRD0024","grid-combination sample 24",690,25,650,50,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,99,"Ri_00102","auto","F",20,100,5,10,40,10,0
+"S1A_00100","Rice","RICER048","HWAM","grid_sample","GRD0025","grid-combination sample 25",230,45,530,65,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,100,"Ri_00103","auto","F",20,100,5,10,40,10,0
+"S1A_00101","Rice","RICER048","HWAM","grid_sample","GRD0026","grid-combination sample 26",770,245,270,54,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,101,"Ri_00104","auto","F",20,100,5,10,40,10,0
+"S1A_00102","Rice","RICER048","HWAM","grid_sample","GRD0027","grid-combination sample 27",390,245,550,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,102,"Ri_00105","auto","F",20,100,5,10,40,10,0
+"S1A_00103","Rice","RICER048","HWAM","grid_sample","GRD0028","grid-combination sample 28",170,5,650,67,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,103,"Ri_00106","auto","F",20,100,5,10,40,10,0
+"S1A_00104","Rice","RICER048","HWAM","grid_sample","GRD0029","grid-combination sample 29",170,225,510,51,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,104,"Ri_00107","auto","F",20,100,5,10,40,10,0
+"S1A_00105","Rice","RICER048","HWAM","grid_sample","GRD0030","grid-combination sample 30",670,65,510,69,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,105,"Ri_00108","auto","F",20,100,5,10,40,10,0
+"S1A_00106","Rice","RICER048","HWAM","grid_sample","GRD0031","grid-combination sample 31",410,205,690,55,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,106,"Ri_00109","auto","F",20,100,5,10,40,10,0
+"S1A_00107","Rice","RICER048","HWAM","grid_sample","GRD0032","grid-combination sample 32",410,45,290,60,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,107,"Ri_00110","auto","F",20,100,5,10,40,10,0
+"S1A_00108","Rice","RICER048","HWAM","grid_sample","GRD0033","grid-combination sample 33",450,125,810,68,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,108,"Ri_00111","auto","F",20,100,5,10,40,10,0
+"S1A_00109","Rice","RICER048","HWAM","grid_sample","GRD0034","grid-combination sample 34",330,145,150,66,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,109,"Ri_00112","auto","F",20,100,5,10,40,10,0
+"S1A_00110","Rice","RICER048","HWAM","grid_sample","GRD0035","grid-combination sample 35",310,265,710,69,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,110,"Ri_00113","auto","F",20,100,5,10,40,10,0
+"S1A_00111","Rice","RICER048","HWAM","grid_sample","GRD0036","grid-combination sample 36",510,85,150,64,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,111,"Ri_00114","auto","F",20,100,5,10,40,10,0
+"S1A_00112","Rice","RICER048","HWAM","grid_sample","GRD0037","grid-combination sample 37",170,85,590,70,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,112,"Ri_00115","auto","F",20,100,5,10,40,10,0
+"S1A_00113","Rice","RICER048","HWAM","grid_sample","GRD0038","grid-combination sample 38",270,225,530,55,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,113,"Ri_00116","auto","F",20,100,5,10,40,10,0
+"S1A_00114","Rice","RICER048","HWAM","grid_sample","GRD0039","grid-combination sample 39",250,5,210,66,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,114,"Ri_00117","auto","F",20,100,5,10,40,10,0
+"S1A_00115","Rice","RICER048","HWAM","grid_sample","GRD0040","grid-combination sample 40",530,125,410,57,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,115,"Ri_00118","auto","F",20,100,5,10,40,10,0
+"S1A_00116","Rice","RICER048","HWAM","grid_sample","GRD0041","grid-combination sample 41",350,245,550,55,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,116,"Ri_00119","auto","F",20,100,5,10,40,10,0
+"S1A_00117","Rice","RICER048","HWAM","grid_sample","GRD0042","grid-combination sample 42",290,205,650,64,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,117,"Ri_00120","auto","F",20,100,5,10,40,10,0
+"S1A_00118","Rice","RICER048","HWAM","grid_sample","GRD0043","grid-combination sample 43",170,25,270,67,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,118,"Ri_00121","auto","F",20,100,5,10,40,10,0
+"S1A_00119","Rice","RICER048","HWAM","grid_sample","GRD0044","grid-combination sample 44",270,45,650,61,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,119,"Ri_00122","auto","F",20,100,5,10,40,10,0
+"S1A_00120","Rice","RICER048","HWAM","grid_sample","GRD0045","grid-combination sample 45",190,265,650,55,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,120,"Ri_00123","auto","F",20,100,5,10,40,10,0
+"S1A_00121","Rice","RICER048","HWAM","grid_sample","GRD0046","grid-combination sample 46",270,145,430,66,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,121,"Ri_00124","auto","F",20,100,5,10,40,10,0
+"S1A_00122","Rice","RICER048","HWAM","grid_sample","GRD0047","grid-combination sample 47",750,205,390,52,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,122,"Ri_00125","auto","F",20,100,5,10,40,10,0
+"S1A_00123","Rice","RICER048","HWAM","grid_sample","GRD0048","grid-combination sample 48",550,45,390,53,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,123,"Ri_00126","auto","F",20,100,5,10,40,10,0
+"S1A_00124","Rice","RICER048","HWAM","grid_sample","GRD0049","grid-combination sample 49",790,125,730,69,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,124,"Ri_00127","auto","F",20,100,5,10,40,10,0
+"S1A_00125","Rice","RICER048","HWAM","grid_sample","GRD0050","grid-combination sample 50",210,5,210,60,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,125,"Ri_00128","auto","F",20,100,5,10,40,10,0
+"S1A_00126","Rice","RICER048","HWAM","grid_sample","GRD0051","grid-combination sample 51",310,45,670,51,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,126,"Ri_00129","auto","F",20,100,5,10,40,10,0
+"S1A_00127","Rice","RICER048","HWAM","grid_sample","GRD0052","grid-combination sample 52",730,185,150,63,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,127,"Ri_00130","auto","F",20,100,5,10,40,10,0
+"S1A_00128","Rice","RICER048","HWAM","grid_sample","GRD0053","grid-combination sample 53",330,85,790,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,128,"Ri_00131","auto","F",20,100,5,10,40,10,0
+"S1A_00129","Rice","RICER048","HWAM","grid_sample","GRD0054","grid-combination sample 54",270,285,790,69,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,129,"Ri_00132","auto","F",20,100,5,10,40,10,0
+"S1A_00130","Rice","RICER048","HWAM","grid_sample","GRD0055","grid-combination sample 55",190,5,830,66,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,130,"Ri_00133","auto","F",20,100,5,10,40,10,0
+"S1A_00131","Rice","RICER048","HWAM","grid_sample","GRD0056","grid-combination sample 56",790,285,550,63,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,131,"Ri_00134","auto","F",20,100,5,10,40,10,0
+"S1A_00132","Rice","RICER048","HWAM","grid_sample","GRD0057","grid-combination sample 57",250,245,250,64,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,132,"Ri_00135","auto","F",20,100,5,10,40,10,0
+"S1A_00133","Rice","RICER048","HWAM","grid_sample","GRD0058","grid-combination sample 58",630,105,570,55,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,133,"Ri_00136","auto","F",20,100,5,10,40,10,0
+"S1A_00134","Rice","RICER048","HWAM","grid_sample","GRD0059","grid-combination sample 59",770,225,450,51,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,134,"Ri_00137","auto","F",20,100,5,10,40,10,0
+"S1A_00135","Rice","RICER048","HWAM","grid_sample","GRD0060","grid-combination sample 60",190,45,290,64,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,135,"Ri_00138","auto","F",20,100,5,10,40,10,0
+"S1A_00136","Rice","RICER048","HWAM","grid_sample","GRD0061","grid-combination sample 61",570,165,790,63,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,136,"Ri_00139","auto","F",20,100,5,10,40,10,0
+"S1A_00137","Rice","RICER048","HWAM","grid_sample","GRD0062","grid-combination sample 62",450,5,770,68,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,137,"Ri_00140","auto","F",20,100,5,10,40,10,0
+"S1A_00138","Rice","RICER048","HWAM","grid_sample","GRD0063","grid-combination sample 63",770,45,210,69,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,138,"Ri_00141","auto","F",20,100,5,10,40,10,0
+"S1A_00139","Rice","RICER048","HWAM","grid_sample","GRD0064","grid-combination sample 64",390,125,630,51,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,139,"Ri_00142","auto","F",20,100,5,10,40,10,0
+"S1A_00140","Rice","RICER048","HWAM","grid_sample","GRD0065","grid-combination sample 65",170,85,490,52,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,140,"Ri_00143","auto","F",20,100,5,10,40,10,0
+"S1A_00141","Rice","RICER048","HWAM","grid_sample","GRD0066","grid-combination sample 66",770,85,610,68,0.0205,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,141,"Ri_00144","auto","F",20,100,5,10,40,10,0
+"S1A_00142","Rice","RICER048","HWAM","grid_sample","GRD0067","grid-combination sample 67",670,105,770,67,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,142,"Ri_00145","auto","F",20,100,5,10,40,10,0
+"S1A_00143","Rice","RICER048","HWAM","grid_sample","GRD0068","grid-combination sample 68",530,45,190,64,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,143,"Ri_00146","auto","F",20,100,5,10,40,10,0
+"S1A_00144","Rice","RICER048","HWAM","grid_sample","GRD0069","grid-combination sample 69",270,245,230,53,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,144,"Ri_00147","auto","F",20,100,5,10,40,10,0
+"S1A_00145","Rice","RICER048","HWAM","grid_sample","GRD0070","grid-combination sample 70",350,205,330,66,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,145,"Ri_00148","auto","F",20,100,5,10,40,10,0
+"S1A_00146","Rice","RICER048","HWAM","grid_sample","GRD0071","grid-combination sample 71",530,5,670,55,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,146,"Ri_00149","auto","F",20,100,5,10,40,10,0
+"S1A_00147","Rice","RICER048","HWAM","grid_sample","GRD0072","grid-combination sample 72",730,205,490,59,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,147,"Ri_00150","auto","F",20,100,5,10,40,10,0
+"S1A_00148","Rice","RICER048","HWAM","grid_sample","GRD0073","grid-combination sample 73",190,185,310,61,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,148,"Ri_00151","auto","F",20,100,5,10,40,10,0
+"S1A_00149","Rice","RICER048","HWAM","grid_sample","GRD0074","grid-combination sample 74",330,165,230,69,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,149,"Ri_00152","auto","F",20,100,5,10,40,10,0
+"S1A_00150","Rice","RICER048","HWAM","grid_sample","GRD0075","grid-combination sample 75",150,185,270,52,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,150,"Ri_00153","auto","F",20,100,5,10,40,10,0
+"S1A_00151","Rice","RICER048","HWAM","grid_sample","GRD0076","grid-combination sample 76",230,145,230,64,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,151,"Ri_00154","auto","F",20,100,5,10,40,10,0
+"S1A_00152","Rice","RICER048","HWAM","grid_sample","GRD0077","grid-combination sample 77",470,45,850,64,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,152,"Ri_00155","auto","F",20,100,5,10,40,10,0
+"S1A_00153","Rice","RICER048","HWAM","grid_sample","GRD0078","grid-combination sample 78",170,145,590,53,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,153,"Ri_00156","auto","F",20,100,5,10,40,10,0
+"S1A_00154","Rice","RICER048","HWAM","grid_sample","GRD0079","grid-combination sample 79",650,125,410,61,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,154,"Ri_00157","auto","F",20,100,5,10,40,10,0
+"S1A_00155","Rice","RICER048","HWAM","grid_sample","GRD0080","grid-combination sample 80",670,105,250,63,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,155,"Ri_00158","auto","F",20,100,5,10,40,10,0
+"S1A_00156","Rice","RICER048","HWAM","grid_sample","GRD0081","grid-combination sample 81",210,145,250,65,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,156,"Ri_00159","auto","F",20,100,5,10,40,10,0
+"S1A_00157","Rice","RICER048","HWAM","grid_sample","GRD0082","grid-combination sample 82",770,225,690,66,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,157,"Ri_00160","auto","F",20,100,5,10,40,10,0
+"S1A_00158","Rice","RICER048","HWAM","grid_sample","GRD0083","grid-combination sample 83",530,265,230,50,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,158,"Ri_00161","auto","F",20,100,5,10,40,10,0
+"S1A_00159","Rice","RICER048","HWAM","grid_sample","GRD0084","grid-combination sample 84",490,205,190,64,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,159,"Ri_00162","auto","F",20,100,5,10,40,10,0
+"S1A_00160","Rice","RICER048","HWAM","grid_sample","GRD0085","grid-combination sample 85",330,225,730,58,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,160,"Ri_00163","auto","F",20,100,5,10,40,10,0
+"S1A_00161","Rice","RICER048","HWAM","grid_sample","GRD0086","grid-combination sample 86",330,5,810,67,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,161,"Ri_00164","auto","F",20,100,5,10,40,10,0
+"S1A_00162","Rice","RICER048","HWAM","grid_sample","GRD0087","grid-combination sample 87",250,25,850,68,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,162,"Ri_00165","auto","F",20,100,5,10,40,10,0
+"S1A_00163","Rice","RICER048","HWAM","grid_sample","GRD0088","grid-combination sample 88",650,265,830,53,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,163,"Ri_00166","auto","F",20,100,5,10,40,10,0
+"S1A_00164","Rice","RICER048","HWAM","grid_sample","GRD0089","grid-combination sample 89",610,245,230,68,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,164,"Ri_00167","auto","F",20,100,5,10,40,10,0
+"S1A_00165","Rice","RICER048","HWAM","grid_sample","GRD0090","grid-combination sample 90",150,5,270,56,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,165,"Ri_00168","auto","F",20,100,5,10,40,10,0
+"S1A_00166","Rice","RICER048","HWAM","grid_sample","GRD0091","grid-combination sample 91",650,65,830,59,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,166,"Ri_00169","auto","F",20,100,5,10,40,10,0
+"S1A_00167","Rice","RICER048","HWAM","grid_sample","GRD0092","grid-combination sample 92",210,265,330,63,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,167,"Ri_00170","auto","F",20,100,5,10,40,10,0
+"S1A_00168","Rice","RICER048","HWAM","grid_sample","GRD0093","grid-combination sample 93",570,285,330,57,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,168,"Ri_00171","auto","F",20,100,5,10,40,10,0
+"S1A_00169","Rice","RICER048","HWAM","grid_sample","GRD0094","grid-combination sample 94",790,185,270,61,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,169,"Ri_00172","auto","F",20,100,5,10,40,10,0
+"S1A_00170","Rice","RICER048","HWAM","grid_sample","GRD0095","grid-combination sample 95",550,85,230,65,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,170,"Ri_00173","auto","F",20,100,5,10,40,10,0
+"S1A_00171","Rice","RICER048","HWAM","grid_sample","GRD0096","grid-combination sample 96",170,225,470,62,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,171,"Ri_00174","auto","F",20,100,5,10,40,10,0
+"S1A_00172","Rice","RICER048","HWAM","grid_sample","GRD0097","grid-combination sample 97",490,25,730,68,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,172,"Ri_00175","auto","F",20,100,5,10,40,10,0
+"S1A_00173","Rice","RICER048","HWAM","grid_sample","GRD0098","grid-combination sample 98",710,65,330,67,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,173,"Ri_00176","auto","F",20,100,5,10,40,10,0
+"S1A_00174","Rice","RICER048","HWAM","grid_sample","GRD0099","grid-combination sample 99",590,25,810,51,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,174,"Ri_00177","auto","F",20,100,5,10,40,10,0
+"S1A_00175","Rice","RICER048","HWAM","grid_sample","GRD0100","grid-combination sample 100",610,225,610,65,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,175,"Ri_00178","auto","F",20,100,5,10,40,10,0
+"S1A_00176","Rice","RICER048","HWAM","grid_sample","GRD0101","grid-combination sample 101",210,265,430,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,176,"Ri_00179","auto","F",20,100,5,10,40,10,0
+"S1A_00177","Rice","RICER048","HWAM","grid_sample","GRD0102","grid-combination sample 102",750,5,310,62,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,177,"Ri_00180","auto","F",20,100,5,10,40,10,0
+"S1A_00178","Rice","RICER048","HWAM","grid_sample","GRD0103","grid-combination sample 103",150,165,250,68,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,178,"Ri_00181","auto","F",20,100,5,10,40,10,0
+"S1A_00179","Rice","RICER048","HWAM","grid_sample","GRD0104","grid-combination sample 104",710,5,270,67,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,179,"Ri_00182","auto","F",20,100,5,10,40,10,0
+"S1A_00180","Rice","RICER048","HWAM","grid_sample","GRD0105","grid-combination sample 105",710,65,290,67,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,180,"Ri_00183","auto","F",20,100,5,10,40,10,0
+"S1A_00181","Rice","RICER048","HWAM","grid_sample","GRD0106","grid-combination sample 106",430,265,830,52,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,181,"Ri_00184","auto","F",20,100,5,10,40,10,0
+"S1A_00182","Rice","RICER048","HWAM","grid_sample","GRD0107","grid-combination sample 107",670,185,370,69,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,182,"Ri_00185","auto","F",20,100,5,10,40,10,0
+"S1A_00183","Rice","RICER048","HWAM","grid_sample","GRD0108","grid-combination sample 108",350,205,750,56,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,183,"Ri_00186","auto","F",20,100,5,10,40,10,0
+"S1A_00184","Rice","RICER048","HWAM","grid_sample","GRD0109","grid-combination sample 109",690,5,610,64,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,184,"Ri_00187","auto","F",20,100,5,10,40,10,0
+"S1A_00185","Rice","RICER048","HWAM","grid_sample","GRD0110","grid-combination sample 110",250,105,190,50,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,185,"Ri_00188","auto","F",20,100,5,10,40,10,0
+"S1A_00186","Rice","RICER048","HWAM","grid_sample","GRD0111","grid-combination sample 111",790,85,270,65,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,186,"Ri_00189","auto","F",20,100,5,10,40,10,0
+"S1A_00187","Rice","RICER048","HWAM","grid_sample","GRD0112","grid-combination sample 112",770,45,170,54,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,187,"Ri_00190","auto","F",20,100,5,10,40,10,0
+"S1A_00188","Rice","RICER048","HWAM","grid_sample","GRD0113","grid-combination sample 113",490,85,250,50,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,188,"Ri_00191","auto","F",20,100,5,10,40,10,0
+"S1A_00189","Rice","RICER048","HWAM","grid_sample","GRD0114","grid-combination sample 114",590,265,810,62,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,189,"Ri_00192","auto","F",20,100,5,10,40,10,0
+"S1A_00190","Rice","RICER048","HWAM","grid_sample","GRD0115","grid-combination sample 115",350,225,770,56,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,190,"Ri_00193","auto","F",20,100,5,10,40,10,0
+"S1A_00191","Rice","RICER048","HWAM","grid_sample","GRD0116","grid-combination sample 116",550,165,570,59,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,191,"Ri_00194","auto","F",20,100,5,10,40,10,0
+"S1A_00192","Rice","RICER048","HWAM","grid_sample","GRD0117","grid-combination sample 117",190,145,650,52,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,192,"Ri_00195","auto","F",20,100,5,10,40,10,0
+"S1A_00193","Rice","RICER048","HWAM","grid_sample","GRD0118","grid-combination sample 118",730,265,350,54,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,193,"Ri_00196","auto","F",20,100,5,10,40,10,0
+"S1A_00194","Rice","RICER048","HWAM","grid_sample","GRD0119","grid-combination sample 119",790,65,730,59,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,194,"Ri_00197","auto","F",20,100,5,10,40,10,0
+"S1A_00195","Rice","RICER048","HWAM","grid_sample","GRD0120","grid-combination sample 120",570,65,510,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,195,"Ri_00198","auto","F",20,100,5,10,40,10,0
+"S1A_00196","Rice","RICER048","HWAM","grid_sample","GRD0121","grid-combination sample 121",410,5,830,56,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,196,"Ri_00199","auto","F",20,100,5,10,40,10,0
+"S1A_00197","Rice","RICER048","HWAM","grid_sample","GRD0122","grid-combination sample 122",730,165,390,63,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,197,"Ri_00200","auto","F",20,100,5,10,40,10,0
+"S1A_00198","Rice","RICER048","HWAM","grid_sample","GRD0123","grid-combination sample 123",250,105,810,62,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,198,"Ri_00201","auto","F",20,100,5,10,40,10,0
+"S1A_00199","Rice","RICER048","HWAM","grid_sample","GRD0124","grid-combination sample 124",630,85,250,51,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,199,"Ri_00202","auto","F",20,100,5,10,40,10,0
+"S1A_00200","Rice","RICER048","HWAM","grid_sample","GRD0125","grid-combination sample 125",410,285,510,60,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,200,"Ri_00203","auto","F",20,100,5,10,40,10,0
+"S1A_00201","Rice","RICER048","HWAM","grid_sample","GRD0126","grid-combination sample 126",490,205,670,64,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,201,"Ri_00204","auto","F",20,100,5,10,40,10,0
+"S1A_00202","Rice","RICER048","HWAM","grid_sample","GRD0127","grid-combination sample 127",270,145,270,62,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,202,"Ri_00205","auto","F",20,100,5,10,40,10,0
+"S1A_00203","Rice","RICER048","HWAM","grid_sample","GRD0128","grid-combination sample 128",610,45,550,54,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,203,"Ri_00206","auto","F",20,100,5,10,40,10,0
+"S1A_00204","Rice","RICER048","HWAM","grid_sample","GRD0129","grid-combination sample 129",370,85,650,64,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,204,"Ri_00207","auto","F",20,100,5,10,40,10,0
+"S1A_00205","Rice","RICER048","HWAM","grid_sample","GRD0130","grid-combination sample 130",570,85,470,57,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,205,"Ri_00208","auto","F",20,100,5,10,40,10,0
+"S1A_00206","Rice","RICER048","HWAM","grid_sample","GRD0131","grid-combination sample 131",710,245,250,57,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,206,"Ri_00209","auto","F",20,100,5,10,40,10,0
+"S1A_00207","Rice","RICER048","HWAM","grid_sample","GRD0132","grid-combination sample 132",750,25,830,66,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,207,"Ri_00210","auto","F",20,100,5,10,40,10,0
+"S1A_00208","Rice","RICER048","HWAM","grid_sample","GRD0133","grid-combination sample 133",750,45,410,51,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,208,"Ri_00211","auto","F",20,100,5,10,40,10,0
+"S1A_00209","Rice","RICER048","HWAM","grid_sample","GRD0134","grid-combination sample 134",350,185,170,58,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,209,"Ri_00212","auto","F",20,100,5,10,40,10,0
+"S1A_00210","Rice","RICER048","HWAM","grid_sample","GRD0135","grid-combination sample 135",270,145,210,62,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,210,"Ri_00213","auto","F",20,100,5,10,40,10,0
+"S1A_00211","Rice","RICER048","HWAM","grid_sample","GRD0136","grid-combination sample 136",490,25,170,67,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,211,"Ri_00214","auto","F",20,100,5,10,40,10,0
+"S1A_00212","Rice","RICER048","HWAM","grid_sample","GRD0137","grid-combination sample 137",290,205,790,65,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,212,"Ri_00215","auto","F",20,100,5,10,40,10,0
+"S1A_00213","Rice","RICER048","HWAM","grid_sample","GRD0138","grid-combination sample 138",410,125,830,68,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,213,"Ri_00216","auto","F",20,100,5,10,40,10,0
+"S1A_00214","Rice","RICER048","HWAM","grid_sample","GRD0139","grid-combination sample 139",350,25,450,63,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,214,"Ri_00217","auto","F",20,100,5,10,40,10,0
+"S1A_00215","Rice","RICER048","HWAM","grid_sample","GRD0140","grid-combination sample 140",790,185,610,61,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,215,"Ri_00218","auto","F",20,100,5,10,40,10,0
+"S1A_00216","Rice","RICER048","HWAM","grid_sample","GRD0141","grid-combination sample 141",430,105,410,68,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,216,"Ri_00219","auto","F",20,100,5,10,40,10,0
+"S1A_00217","Rice","RICER048","HWAM","grid_sample","GRD0142","grid-combination sample 142",350,105,750,53,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,217,"Ri_00220","auto","F",20,100,5,10,40,10,0
+"S1A_00218","Rice","RICER048","HWAM","grid_sample","GRD0143","grid-combination sample 143",570,45,270,67,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,218,"Ri_00221","auto","F",20,100,5,10,40,10,0
+"S1A_00219","Rice","RICER048","HWAM","grid_sample","GRD0144","grid-combination sample 144",450,5,810,66,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,219,"Ri_00222","auto","F",20,100,5,10,40,10,0
+"S1A_00220","Rice","RICER048","HWAM","grid_sample","GRD0145","grid-combination sample 145",510,65,790,65,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,220,"Ri_00223","auto","F",20,100,5,10,40,10,0
+"S1A_00221","Rice","RICER048","HWAM","grid_sample","GRD0146","grid-combination sample 146",290,125,190,63,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,221,"Ri_00224","auto","F",20,100,5,10,40,10,0
+"S1A_00222","Rice","RICER048","HWAM","grid_sample","GRD0147","grid-combination sample 147",310,25,550,66,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,222,"Ri_00225","auto","F",20,100,5,10,40,10,0
+"S1A_00223","Rice","RICER048","HWAM","grid_sample","GRD0148","grid-combination sample 148",390,205,290,60,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,223,"Ri_00226","auto","F",20,100,5,10,40,10,0
+"S1A_00224","Rice","RICER048","HWAM","grid_sample","GRD0149","grid-combination sample 149",250,225,530,52,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,224,"Ri_00227","auto","F",20,100,5,10,40,10,0
+"S1A_00225","Rice","RICER048","HWAM","grid_sample","GRD0150","grid-combination sample 150",530,185,330,58,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,225,"Ri_00228","auto","F",20,100,5,10,40,10,0
+"S1A_00226","Rice","RICER048","HWAM","grid_sample","GRD0151","grid-combination sample 151",790,145,370,61,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,226,"Ri_00229","auto","F",20,100,5,10,40,10,0
+"S1A_00227","Rice","RICER048","HWAM","grid_sample","GRD0152","grid-combination sample 152",190,125,290,63,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,227,"Ri_00230","auto","F",20,100,5,10,40,10,0
+"S1A_00228","Rice","RICER048","HWAM","grid_sample","GRD0153","grid-combination sample 153",550,265,450,68,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,228,"Ri_00231","auto","F",20,100,5,10,40,10,0
+"S1A_00229","Rice","RICER048","HWAM","grid_sample","GRD0154","grid-combination sample 154",350,125,530,56,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,229,"Ri_00232","auto","F",20,100,5,10,40,10,0
+"S1A_00230","Rice","RICER048","HWAM","grid_sample","GRD0155","grid-combination sample 155",330,105,610,66,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,230,"Ri_00233","auto","F",20,100,5,10,40,10,0
+"S1A_00231","Rice","RICER048","HWAM","grid_sample","GRD0156","grid-combination sample 156",310,45,610,59,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,231,"Ri_00234","auto","F",20,100,5,10,40,10,0
+"S1A_00232","Rice","RICER048","HWAM","grid_sample","GRD0157","grid-combination sample 157",630,185,770,61,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,232,"Ri_00235","auto","F",20,100,5,10,40,10,0
+"S1A_00233","Rice","RICER048","HWAM","grid_sample","GRD0158","grid-combination sample 158",550,105,750,67,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,233,"Ri_00236","auto","F",20,100,5,10,40,10,0
+"S1A_00234","Rice","RICER048","HWAM","grid_sample","GRD0159","grid-combination sample 159",770,85,250,60,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,234,"Ri_00237","auto","F",20,100,5,10,40,10,0
+"S1A_00235","Rice","RICER048","HWAM","grid_sample","GRD0160","grid-combination sample 160",310,145,790,53,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,235,"Ri_00238","auto","F",20,100,5,10,40,10,0
+"S1A_00236","Rice","RICER048","HWAM","grid_sample","GRD0161","grid-combination sample 161",570,265,430,55,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,236,"Ri_00239","auto","F",20,100,5,10,40,10,0
+"S1A_00237","Rice","RICER048","HWAM","grid_sample","GRD0162","grid-combination sample 162",590,285,450,53,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,237,"Ri_00240","auto","F",20,100,5,10,40,10,0
+"S1A_00238","Rice","RICER048","HWAM","grid_sample","GRD0163","grid-combination sample 163",510,25,550,60,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,238,"Ri_00241","auto","F",20,100,5,10,40,10,0
+"S1A_00239","Rice","RICER048","HWAM","grid_sample","GRD0164","grid-combination sample 164",370,65,730,57,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,239,"Ri_00242","auto","F",20,100,5,10,40,10,0
+"S1A_00240","Rice","RICER048","HWAM","grid_sample","GRD0165","grid-combination sample 165",610,145,470,51,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,240,"Ri_00243","auto","F",20,100,5,10,40,10,0
+"S1A_00241","Rice","RICER048","HWAM","grid_sample","GRD0166","grid-combination sample 166",710,5,470,66,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,241,"Ri_00244","auto","F",20,100,5,10,40,10,0
+"S1A_00242","Rice","RICER048","HWAM","grid_sample","GRD0167","grid-combination sample 167",530,145,610,54,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,242,"Ri_00245","auto","F",20,100,5,10,40,10,0
+"S1A_00243","Rice","RICER048","HWAM","grid_sample","GRD0168","grid-combination sample 168",710,125,510,68,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,243,"Ri_00246","auto","F",20,100,5,10,40,10,0
+"S1A_00244","Rice","RICER048","HWAM","grid_sample","GRD0169","grid-combination sample 169",710,285,750,67,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,244,"Ri_00247","auto","F",20,100,5,10,40,10,0
+"S1A_00245","Rice","RICER048","HWAM","grid_sample","GRD0170","grid-combination sample 170",290,45,710,59,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,245,"Ri_00248","auto","F",20,100,5,10,40,10,0
+"S1A_00246","Rice","RICER048","HWAM","grid_sample","GRD0171","grid-combination sample 171",770,5,410,59,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,246,"Ri_00249","auto","F",20,100,5,10,40,10,0
+"S1A_00247","Rice","RICER048","HWAM","grid_sample","GRD0172","grid-combination sample 172",750,45,590,54,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,247,"Ri_00250","auto","F",20,100,5,10,40,10,0
+"S1A_00248","Rice","RICER048","HWAM","grid_sample","GRD0173","grid-combination sample 173",590,185,250,52,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,248,"Ri_00251","auto","F",20,100,5,10,40,10,0
+"S1A_00249","Rice","RICER048","HWAM","grid_sample","GRD0174","grid-combination sample 174",610,245,830,69,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,249,"Ri_00252","auto","F",20,100,5,10,40,10,0
+"S1A_00250","Rice","RICER048","HWAM","grid_sample","GRD0175","grid-combination sample 175",430,5,450,52,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,250,"Ri_00253","auto","F",20,100,5,10,40,10,0
+"S1A_00251","Rice","RICER048","HWAM","grid_sample","GRD0176","grid-combination sample 176",710,205,650,59,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,251,"Ri_00254","auto","F",20,100,5,10,40,10,0
+"S1A_00252","Rice","RICER048","HWAM","grid_sample","GRD0177","grid-combination sample 177",570,225,210,53,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,252,"Ri_00255","auto","F",20,100,5,10,40,10,0
+"S1A_00253","Rice","RICER048","HWAM","grid_sample","GRD0178","grid-combination sample 178",170,205,350,54,0.0205,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,253,"Ri_00256","auto","F",20,100,5,10,40,10,0
+"S1A_00254","Rice","RICER048","HWAM","grid_sample","GRD0179","grid-combination sample 179",190,185,610,66,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,254,"Ri_00257","auto","F",20,100,5,10,40,10,0
+"S1A_00255","Rice","RICER048","HWAM","grid_sample","GRD0180","grid-combination sample 180",290,225,650,56,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,255,"Ri_00258","auto","F",20,100,5,10,40,10,0
+"S1A_00256","Rice","RICER048","HWAM","grid_sample","GRD0181","grid-combination sample 181",750,125,650,59,0.026,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,256,"Ri_00259","auto","F",20,100,5,10,40,10,0
+"S1A_00257","Rice","RICER048","HWAM","grid_sample","GRD0182","grid-combination sample 182",550,105,310,65,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,257,"Ri_00260","auto","F",20,100,5,10,40,10,0
+"S1A_00258","Rice","RICER048","HWAM","grid_sample","GRD0183","grid-combination sample 183",690,145,330,56,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,258,"Ri_00261","auto","F",20,100,5,10,40,10,0
+"S1A_00259","Rice","RICER048","HWAM","grid_sample","GRD0184","grid-combination sample 184",250,85,290,52,0.0275,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,259,"Ri_00262","auto","F",20,100,5,10,40,10,0
+"S1A_00260","Rice","RICER048","HWAM","grid_sample","GRD0185","grid-combination sample 185",790,245,770,69,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,260,"Ri_00263","auto","F",20,100,5,10,40,10,0
+"S1A_00261","Rice","RICER048","HWAM","grid_sample","GRD0186","grid-combination sample 186",310,85,430,64,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,261,"Ri_00264","auto","F",20,100,5,10,40,10,0
+"S1A_00262","Rice","RICER048","HWAM","grid_sample","GRD0187","grid-combination sample 187",550,225,610,50,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,262,"Ri_00265","auto","F",20,100,5,10,40,10,0
+"S1A_00263","Rice","RICER048","HWAM","grid_sample","GRD0188","grid-combination sample 188",190,105,310,57,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,263,"Ri_00266","auto","F",20,100,5,10,40,10,0
+"S1A_00264","Rice","RICER048","HWAM","grid_sample","GRD0189","grid-combination sample 189",710,165,830,70,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,264,"Ri_00267","auto","F",20,100,5,10,40,10,0
+"S1A_00265","Rice","RICER048","HWAM","grid_sample","GRD0190","grid-combination sample 190",710,165,730,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,265,"Ri_00268","auto","F",20,100,5,10,40,10,0
+"S1A_00266","Rice","RICER048","HWAM","grid_sample","GRD0191","grid-combination sample 191",150,245,150,57,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,266,"Ri_00269","auto","F",20,100,5,10,40,10,0
+"S1A_00267","Rice","RICER048","HWAM","grid_sample","GRD0192","grid-combination sample 192",630,185,170,65,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,267,"Ri_00270","auto","F",20,100,5,10,40,10,0
+"S1A_00268","Rice","RICER048","HWAM","grid_sample","GRD0193","grid-combination sample 193",770,265,350,66,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,268,"Ri_00271","auto","F",20,100,5,10,40,10,0
+"S1A_00269","Rice","RICER048","HWAM","grid_sample","GRD0194","grid-combination sample 194",270,65,830,70,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,269,"Ri_00272","auto","F",20,100,5,10,40,10,0
+"S1A_00270","Rice","RICER048","HWAM","grid_sample","GRD0195","grid-combination sample 195",510,145,490,57,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,270,"Ri_00273","auto","F",20,100,5,10,40,10,0
+"S1A_00271","Rice","RICER048","HWAM","grid_sample","GRD0196","grid-combination sample 196",310,245,470,56,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,271,"Ri_00274","auto","F",20,100,5,10,40,10,0
+"S1A_00272","Rice","RICER048","HWAM","grid_sample","GRD0197","grid-combination sample 197",570,125,770,53,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,272,"Ri_00275","auto","F",20,100,5,10,40,10,0
+"S1A_00273","Rice","RICER048","HWAM","grid_sample","GRD0198","grid-combination sample 198",490,5,350,62,0.025,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,273,"Ri_00276","auto","F",20,100,5,10,40,10,0
+"S1A_00274","Rice","RICER048","HWAM","grid_sample","GRD0199","grid-combination sample 199",570,185,570,56,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,274,"Ri_00277","auto","F",20,100,5,10,40,10,0
+"S1A_00275","Rice","RICER048","HWAM","grid_sample","GRD0200","grid-combination sample 200",730,245,690,51,0.0235,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,275,"Ri_00278","auto","F",20,100,5,10,40,10,0
+"S1A_00276","Rice","RICER048","HWAM","grid_sample","GRD0201","grid-combination sample 201",470,265,750,65,0.016,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,276,"Ri_00279","auto","F",20,100,5,10,40,10,0
+"S1A_00277","Rice","RICER048","HWAM","grid_sample","GRD0202","grid-combination sample 202",690,265,790,68,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,277,"Ri_00280","auto","F",20,100,5,10,40,10,0
+"S1A_00278","Rice","RICER048","HWAM","grid_sample","GRD0203","grid-combination sample 203",610,45,270,65,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,278,"Ri_00281","auto","F",20,100,5,10,40,10,0
+"S1A_00279","Rice","RICER048","HWAM","grid_sample","GRD0204","grid-combination sample 204",310,245,550,58,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,279,"Ri_00282","auto","F",20,100,5,10,40,10,0
+"S1A_00280","Rice","RICER048","HWAM","grid_sample","GRD0205","grid-combination sample 205",510,5,570,62,0.0155,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,280,"Ri_00283","auto","F",20,100,5,10,40,10,0
+"S1A_00281","Rice","RICER048","HWAM","grid_sample","GRD0206","grid-combination sample 206",390,285,570,55,0.0215,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,281,"Ri_00284","auto","F",20,100,5,10,40,10,0
+"S1A_00282","Rice","RICER048","HWAM","grid_sample","GRD0207","grid-combination sample 207",490,185,810,64,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,282,"Ri_00285","auto","F",20,100,5,10,40,10,0
+"S1A_00283","Rice","RICER048","HWAM","grid_sample","GRD0208","grid-combination sample 208",470,25,250,70,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,283,"Ri_00286","auto","F",20,100,5,10,40,10,0
+"S1A_00284","Rice","RICER048","HWAM","grid_sample","GRD0209","grid-combination sample 209",190,65,330,51,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,284,"Ri_00287","auto","F",20,100,5,10,40,10,0
+"S1A_00285","Rice","RICER048","HWAM","grid_sample","GRD0210","grid-combination sample 210",490,185,670,50,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,285,"Ri_00288","auto","F",20,100,5,10,40,10,0
+"S1A_00286","Rice","RICER048","HWAM","grid_sample","GRD0211","grid-combination sample 211",250,225,750,59,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,286,"Ri_00289","auto","F",20,100,5,10,40,10,0
+"S1A_00287","Rice","RICER048","HWAM","grid_sample","GRD0212","grid-combination sample 212",610,285,230,62,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,287,"Ri_00290","auto","F",20,100,5,10,40,10,0
+"S1A_00288","Rice","RICER048","HWAM","grid_sample","GRD0213","grid-combination sample 213",330,145,690,64,0.0195,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,288,"Ri_00291","auto","F",20,100,5,10,40,10,0
+"S1A_00289","Rice","RICER048","HWAM","grid_sample","GRD0214","grid-combination sample 214",710,205,850,54,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,289,"Ri_00292","auto","F",20,100,5,10,40,10,0
+"S1A_00290","Rice","RICER048","HWAM","grid_sample","GRD0215","grid-combination sample 215",650,145,490,65,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,290,"Ri_00293","auto","F",20,100,5,10,40,10,0
+"S1A_00291","Rice","RICER048","HWAM","grid_sample","GRD0216","grid-combination sample 216",290,105,790,60,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,291,"Ri_00294","auto","F",20,100,5,10,40,10,0
+"S1A_00292","Rice","RICER048","HWAM","grid_sample","GRD0217","grid-combination sample 217",370,45,270,53,0.018,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,292,"Ri_00295","auto","F",20,100,5,10,40,10,0
+"S1A_00293","Rice","RICER048","HWAM","grid_sample","GRD0218","grid-combination sample 218",490,25,570,56,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,293,"Ri_00296","auto","F",20,100,5,10,40,10,0
+"S1A_00294","Rice","RICER048","HWAM","grid_sample","GRD0219","grid-combination sample 219",430,185,530,53,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,294,"Ri_00297","auto","F",20,100,5,10,40,10,0
+"S1A_00295","Rice","RICER048","HWAM","grid_sample","GRD0220","grid-combination sample 220",290,225,530,50,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,295,"Ri_00298","auto","F",20,100,5,10,40,10,0
+"S1A_00296","Rice","RICER048","HWAM","grid_sample","GRD0221","grid-combination sample 221",410,165,730,63,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,296,"Ri_00299","auto","F",20,100,5,10,40,10,0
+"S1A_00297","Rice","RICER048","HWAM","grid_sample","GRD0222","grid-combination sample 222",630,245,210,57,0.017,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,297,"Ri_00300","auto","F",20,100,5,10,40,10,0
+"S1A_00298","Rice","RICER048","HWAM","grid_sample","GRD0223","grid-combination sample 223",290,45,730,57,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,298,"Ri_00301","auto","F",20,100,5,10,40,10,0
+"S1A_00299","Rice","RICER048","HWAM","grid_sample","GRD0224","grid-combination sample 224",470,65,230,66,0.0205,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,299,"Ri_00302","auto","F",20,100,5,10,40,10,0
+"S1A_00300","Rice","RICER048","HWAM","grid_sample","GRD0225","grid-combination sample 225",290,85,250,66,0.0185,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,300,"Ri_00303","auto","F",20,100,5,10,40,10,0
+"S1A_00301","Rice","RICER048","HWAM","grid_sample","GRD0226","grid-combination sample 226",730,165,270,52,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,301,"Ri_00304","auto","F",20,100,5,10,40,10,0
+"S1A_00302","Rice","RICER048","HWAM","grid_sample","GRD0227","grid-combination sample 227",330,265,610,57,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,302,"Ri_00305","auto","F",20,100,5,10,40,10,0
+"S1A_00303","Rice","RICER048","HWAM","grid_sample","GRD0228","grid-combination sample 228",230,185,630,68,0.0295,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,303,"Ri_00306","auto","F",20,100,5,10,40,10,0
+"S1A_00304","Rice","RICER048","HWAM","grid_sample","GRD0229","grid-combination sample 229",210,185,650,69,0.023,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,304,"Ri_00307","auto","F",20,100,5,10,40,10,0
+"S1A_00305","Rice","RICER048","HWAM","grid_sample","GRD0230","grid-combination sample 230",570,65,510,57,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,305,"Ri_00308","auto","F",20,100,5,10,40,10,0
+"S1A_00306","Rice","RICER048","HWAM","grid_sample","GRD0231","grid-combination sample 231",210,105,550,61,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,306,"Ri_00309","auto","F",20,100,5,10,40,10,0
+"S1A_00307","Rice","RICER048","HWAM","grid_sample","GRD0232","grid-combination sample 232",430,85,510,67,0.024,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,307,"Ri_00310","auto","F",20,100,5,10,40,10,0
+"S1A_00308","Rice","RICER048","HWAM","grid_sample","GRD0233","grid-combination sample 233",630,185,310,62,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,308,"Ri_00311","auto","F",20,100,5,10,40,10,0
+"S1A_00309","Rice","RICER048","HWAM","grid_sample","GRD0234","grid-combination sample 234",150,85,850,64,0.02,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,309,"Ri_00312","auto","F",20,100,5,10,40,10,0
+"S1A_00310","Rice","RICER048","HWAM","grid_sample","GRD0235","grid-combination sample 235",230,165,310,50,0.0285,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,310,"Ri_00313","auto","F",20,100,5,10,40,10,0
+"S1A_00311","Rice","RICER048","HWAM","grid_sample","GRD0236","grid-combination sample 236",250,65,410,64,0.0165,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,311,"Ri_00314","auto","F",20,100,5,10,40,10,0
+"S1A_00312","Rice","RICER048","HWAM","grid_sample","GRD0237","grid-combination sample 237",610,285,470,62,0.0245,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,312,"Ri_00315","auto","F",20,100,5,10,40,10,0
+"S1A_00313","Rice","RICER048","HWAM","grid_sample","GRD0238","grid-combination sample 238",250,85,250,68,0.0175,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,313,"Ri_00316","auto","F",20,100,5,10,40,10,0
+"S1A_00314","Rice","RICER048","HWAM","grid_sample","GRD0239","grid-combination sample 239",770,265,750,54,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,314,"Ri_00317","auto","F",20,100,5,10,40,10,0
+"S1A_00315","Rice","RICER048","HWAM","grid_sample","GRD0240","grid-combination sample 240",170,5,670,52,0.027,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,315,"Ri_00318","auto","F",20,100,5,10,40,10,0
+"S1A_00316","Rice","RICER048","HWAM","grid_sample","GRD0241","grid-combination sample 241",690,205,410,50,0.021,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,316,"Ri_00319","auto","F",20,100,5,10,40,10,0
+"S1A_00317","Rice","RICER048","HWAM","grid_sample","GRD0242","grid-combination sample 242",230,245,850,51,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,317,"Ri_00320","auto","F",20,100,5,10,40,10,0
+"S1A_00318","Rice","RICER048","HWAM","grid_sample","GRD0243","grid-combination sample 243",590,205,670,59,0.022,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,318,"Ri_00321","auto","F",20,100,5,10,40,10,0
+"S1A_00319","Rice","RICER048","HWAM","grid_sample","GRD0244","grid-combination sample 244",510,205,830,56,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,319,"Ri_00322","auto","F",20,100,5,10,40,10,0
+"S1A_00320","Rice","RICER048","HWAM","grid_sample","GRD0245","grid-combination sample 245",570,5,430,70,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,320,"Ri_00323","auto","F",20,100,5,10,40,10,0
+"S1A_00321","Rice","RICER048","HWAM","grid_sample","GRD0246","grid-combination sample 246",630,225,550,68,0.0255,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,321,"Ri_00324","auto","F",20,100,5,10,40,10,0
+"S1A_00322","Rice","RICER048","HWAM","grid_sample","GRD0247","grid-combination sample 247",750,245,190,59,0.019,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,322,"Ri_00325","auto","F",20,100,5,10,40,10,0
+"S1A_00323","Rice","RICER048","HWAM","grid_sample","GRD0248","grid-combination sample 248",250,65,530,60,0.0265,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,323,"Ri_00326","auto","F",20,100,5,10,40,10,0
+"S1A_00324","Rice","RICER048","HWAM","grid_sample","GRD0249","grid-combination sample 249",730,65,830,50,0.029,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,324,"Ri_00327","auto","F",20,100,5,10,40,10,0
+"S1A_00325","Rice","RICER048","HWAM","grid_sample","GRD0250","grid-combination sample 250",490,125,690,59,0.028,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,325,"Ri_00328","auto","F",20,100,5,10,40,10,0
+"S1A_00326","Rice","RICER048","HWAM","full_permutation","PERM00001","full-permutation combination 1",150,78.8,150,50,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,326,"Ri_PERM00001","auto","F",20,100,5,10,40,10,0
+"S1A_00327","Rice","RICER048","HWAM","full_permutation","PERM00002","full-permutation combination 2",475,78.8,150,50,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,327,"Ri_PERM00002","auto","F",20,100,5,10,40,10,0
+"S1A_00328","Rice","RICER048","HWAM","full_permutation","PERM00005","full-permutation combination 5",475,152.5,150,50,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,328,"Ri_PERM00005","auto","F",20,100,5,10,40,10,0
+"S1A_00329","Rice","RICER048","HWAM","full_permutation","PERM00029","full-permutation combination 29",475,78.8,150,60,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,329,"Ri_PERM00029","auto","F",20,100,5,10,40,10,0
+"S1A_00330","Rice","RICER048","HWAM","full_permutation","PERM00038","full-permutation combination 38",475,78.8,500,60,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,330,"Ri_PERM00038","auto","F",20,100,5,10,40,10,0
+"S1A_00331","Rice","RICER048","HWAM","full_permutation","PERM00041","full-permutation combination 41",475,152.5,500,60,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,331,"Ri_PERM00041","auto","F",20,100,5,10,40,10,0
+"S1A_00332","Rice","RICER048","HWAM","full_permutation","PERM00065","full-permutation combination 65",475,78.8,500,70,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,332,"Ri_PERM00065","auto","F",20,100,5,10,40,10,0
+"S1A_00333","Rice","RICER048","HWAM","full_permutation","PERM00068","full-permutation combination 68",475,152.5,500,70,0.015,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,333,"Ri_PERM00068","auto","F",20,100,5,10,40,10,0
+"S1A_00334","Rice","RICER048","HWAM","full_permutation","PERM00082","full-permutation combination 82",150,78.8,150,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,334,"Ri_PERM00082","auto","F",20,100,5,10,40,10,0
+"S1A_00335","Rice","RICER048","HWAM","full_permutation","PERM00083","full-permutation combination 83",475,78.8,150,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,335,"Ri_PERM00083","auto","F",20,100,5,10,40,10,0
+"S1A_00336","Rice","RICER048","HWAM","full_permutation","PERM00091","full-permutation combination 91",150,78.8,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,336,"Ri_PERM00091","auto","F",20,100,5,10,40,10,0
+"S1A_00337","Rice","RICER048","HWAM","full_permutation","PERM00092","full-permutation combination 92",475,78.8,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,337,"Ri_PERM00092","auto","F",20,100,5,10,40,10,0
+"S1A_00338","Rice","RICER048","HWAM","full_permutation","PERM00094","full-permutation combination 94",150,152.5,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,338,"Ri_PERM00094","auto","F",20,100,5,10,40,10,0
+"S1A_00339","Rice","RICER048","HWAM","full_permutation","PERM00095","full-permutation combination 95",475,152.5,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,339,"Ri_PERM00095","auto","F",20,100,5,10,40,10,0
+"S1A_00340","Rice","RICER048","HWAM","full_permutation","PERM00096","full-permutation combination 96",800,152.5,500,50,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,340,"Ri_PERM00096","auto","F",20,100,5,10,40,10,0
+"S1A_00341","Rice","RICER048","HWAM","full_permutation","PERM00110","full-permutation combination 110",475,78.8,150,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,341,"Ri_PERM00110","auto","F",20,100,5,10,40,10,0
+"S1A_00342","Rice","RICER048","HWAM","full_permutation","PERM00118","full-permutation combination 118",150,78.8,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,342,"Ri_PERM00118","auto","F",20,100,5,10,40,10,0
+"S1A_00343","Rice","RICER048","HWAM","full_permutation","PERM00119","full-permutation combination 119",475,78.8,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,343,"Ri_PERM00119","auto","F",20,100,5,10,40,10,0
+"S1A_00344","Rice","RICER048","HWAM","full_permutation","PERM00120","full-permutation combination 120",800,78.8,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,344,"Ri_PERM00120","auto","F",20,100,5,10,40,10,0
+"S1A_00345","Rice","RICER048","HWAM","full_permutation","PERM00121","full-permutation combination 121",150,152.5,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,345,"Ri_PERM00121","auto","F",20,100,5,10,40,10,0
+"S1A_00346","Rice","RICER048","HWAM","full_permutation","PERM00122","full-permutation combination 122",475,152.5,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,346,"Ri_PERM00122","auto","F",20,100,5,10,40,10,0
+"S1A_00347","Rice","RICER048","HWAM","full_permutation","PERM00123","full-permutation combination 123",800,152.5,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,347,"Ri_PERM00123","auto","F",20,100,5,10,40,10,0
+"S1A_00348","Rice","RICER048","HWAM","full_permutation","PERM00126","full-permutation combination 126",800,300,500,60,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,348,"Ri_PERM00126","auto","F",20,100,5,10,40,10,0
+"S1A_00349","Rice","RICER048","HWAM","full_permutation","PERM00145","full-permutation combination 145",150,78.8,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,349,"Ri_PERM00145","auto","F",20,100,5,10,40,10,0
+"S1A_00350","Rice","RICER048","HWAM","full_permutation","PERM00146","full-permutation combination 146",475,78.8,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,350,"Ri_PERM00146","auto","F",20,100,5,10,40,10,0
+"S1A_00351","Rice","RICER048","HWAM","full_permutation","PERM00147","full-permutation combination 147",800,78.8,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,351,"Ri_PERM00147","auto","F",20,100,5,10,40,10,0
+"S1A_00352","Rice","RICER048","HWAM","full_permutation","PERM00148","full-permutation combination 148",150,152.5,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,352,"Ri_PERM00148","auto","F",20,100,5,10,40,10,0
+"S1A_00353","Rice","RICER048","HWAM","full_permutation","PERM00149","full-permutation combination 149",475,152.5,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,353,"Ri_PERM00149","auto","F",20,100,5,10,40,10,0
+"S1A_00354","Rice","RICER048","HWAM","full_permutation","PERM00150","full-permutation combination 150",800,152.5,500,70,0.0225,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,354,"Ri_PERM00150","auto","F",20,100,5,10,40,10,0
+"S1A_00355","Rice","RICER048","HWAM","full_permutation","PERM00172","full-permutation combination 172",150,78.8,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,355,"Ri_PERM00172","auto","F",20,100,5,10,40,10,0
+"S1A_00356","Rice","RICER048","HWAM","full_permutation","PERM00173","full-permutation combination 173",475,78.8,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,356,"Ri_PERM00173","auto","F",20,100,5,10,40,10,0
+"S1A_00357","Rice","RICER048","HWAM","full_permutation","PERM00174","full-permutation combination 174",800,78.8,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,357,"Ri_PERM00174","auto","F",20,100,5,10,40,10,0
+"S1A_00358","Rice","RICER048","HWAM","full_permutation","PERM00175","full-permutation combination 175",150,152.5,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,358,"Ri_PERM00175","auto","F",20,100,5,10,40,10,0
+"S1A_00359","Rice","RICER048","HWAM","full_permutation","PERM00176","full-permutation combination 176",475,152.5,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,359,"Ri_PERM00176","auto","F",20,100,5,10,40,10,0
+"S1A_00360","Rice","RICER048","HWAM","full_permutation","PERM00177","full-permutation combination 177",800,152.5,500,50,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,360,"Ri_PERM00177","auto","F",20,100,5,10,40,10,0
+"S1A_00361","Rice","RICER048","HWAM","full_permutation","PERM00199","full-permutation combination 199",150,78.8,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,361,"Ri_PERM00199","auto","F",20,100,5,10,40,10,0
+"S1A_00362","Rice","RICER048","HWAM","full_permutation","PERM00200","full-permutation combination 200",475,78.8,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,362,"Ri_PERM00200","auto","F",20,100,5,10,40,10,0
+"S1A_00363","Rice","RICER048","HWAM","full_permutation","PERM00201","full-permutation combination 201",800,78.8,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,363,"Ri_PERM00201","auto","F",20,100,5,10,40,10,0
+"S1A_00364","Rice","RICER048","HWAM","full_permutation","PERM00202","full-permutation combination 202",150,152.5,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,364,"Ri_PERM00202","auto","F",20,100,5,10,40,10,0
+"S1A_00365","Rice","RICER048","HWAM","full_permutation","PERM00203","full-permutation combination 203",475,152.5,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,365,"Ri_PERM00203","auto","F",20,100,5,10,40,10,0
+"S1A_00366","Rice","RICER048","HWAM","full_permutation","PERM00204","full-permutation combination 204",800,152.5,500,60,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,366,"Ri_PERM00204","auto","F",20,100,5,10,40,10,0
+"S1A_00367","Rice","RICER048","HWAM","full_permutation","PERM00226","full-permutation combination 226",150,78.8,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,367,"Ri_PERM00226","auto","F",20,100,5,10,40,10,0
+"S1A_00368","Rice","RICER048","HWAM","full_permutation","PERM00227","full-permutation combination 227",475,78.8,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,368,"Ri_PERM00227","auto","F",20,100,5,10,40,10,0
+"S1A_00369","Rice","RICER048","HWAM","full_permutation","PERM00228","full-permutation combination 228",800,78.8,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,369,"Ri_PERM00228","auto","F",20,100,5,10,40,10,0
+"S1A_00370","Rice","RICER048","HWAM","full_permutation","PERM00229","full-permutation combination 229",150,152.5,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,370,"Ri_PERM00229","auto","F",20,100,5,10,40,10,0
+"S1A_00371","Rice","RICER048","HWAM","full_permutation","PERM00230","full-permutation combination 230",475,152.5,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,371,"Ri_PERM00230","auto","F",20,100,5,10,40,10,0
+"S1A_00372","Rice","RICER048","HWAM","full_permutation","PERM00231","full-permutation combination 231",800,152.5,500,70,0.03,"cell",1,0,0,"nominal -30d",NA,NA,NA,NA,372,"Ri_PERM00231","auto","F",20,100,5,10,40,10,0

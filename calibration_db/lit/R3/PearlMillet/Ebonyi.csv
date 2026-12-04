@@ -1,0 +1,7 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G1","G4","P2R","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Pe_L3_Ebonyi_00001","PearlMillet","MLCER048","HWAM","lit_refinement_R3","L30001","literature round 3 Ebonyi combination 1",220,140,0.5,5.5,310,NA,NA,NA,5,0.75,NA,"minus",-25,"nominal +5d","Ebonyi","TTLY,RDTD,SCGT"
+"Pe_L3_Ebonyi_00002","PearlMillet","MLCER048","HWAM","lit_refinement_R3","L30002","literature round 3 Ebonyi combination 2",220,140,0.5,5.5,310,NA,NA,NA,7,0.75,NA,"minus",-25,"nominal +7d","Ebonyi","TTLY,RDTD,SCGT"
+"Pe_L3_Ebonyi_00003","PearlMillet","MLCER048","HWAM","lit_refinement_R3","L30003","literature round 3 Ebonyi combination 3",220,140,0.5,5.5,310,NA,NA,NA,9,0.75,NA,"minus",-25,"nominal +9d","Ebonyi","TTLY,RDTD,SCGT"
+"Pe_L3_Ebonyi_00004","PearlMillet","MLCER048","HWAM","lit_refinement_R3","L30004","literature round 3 Ebonyi combination 4",220,140,0.5,5.5,310,NA,NA,NA,11,0.75,NA,"minus",-25,"nominal +11d","Ebonyi","TTLY,RDTD,SCGT"
+"Pe_L3_Ebonyi_00005","PearlMillet","MLCER048","HWAM","lit_refinement_R3","L30005","literature round 3 Ebonyi combination 5",220,140,0.5,5.5,310,NA,NA,NA,13,0.75,NA,"minus",-25,"nominal +13d","Ebonyi","TTLY,RDTD,SCGT"
+"Pe_L3_Ebonyi_00006","PearlMillet","MLCER048","HWAM","lit_refinement_R3","L30006","literature round 3 Ebonyi combination 6",220,140,0.5,5.5,310,NA,NA,NA,15,0.75,NA,"minus",-25,"nominal +15d","Ebonyi","TTLY,RDTD,SCGT"

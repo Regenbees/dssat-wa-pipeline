@@ -1,0 +1,2 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ma_L3_Tombali_00001","Maize","MZCER048","HWAM","lit_refinement_R3","L30001","literature round 3 Tombali combination 1",232,688,540,8.8,NA,NA,NA,0,1,NA,"base",0,"nominal","Tombali","ERQC,IMMR"

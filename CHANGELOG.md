@@ -3,6 +3,24 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-04: set up directly on the cluster
+
+- The input data is now in git: `inputs/` (soils, genotype files, templates, lookups, sowing tables, observations),
+  `shp/` and the project's run databases in `calibration_db/`. A clone builds a complete package without `--data-from`.
+- The W5E5 weather is not in git (1.3 GB, sent separately). `setup_cluster.sh` asks for its folder on the cluster
+  (`--weather=<folder>`), checks that it holds `*.WTH` files, writes it to the site file as `W5E5_DIR`, and the package
+  links `inputs/weather/W5E5` to it. The folder is bound into the container; `check_site.sh` counts its files.
+
+- New `tools/setup_cluster.sh`: from a git clone on the cluster's login node it writes the site file (`--like=<site>`
+  copies an existing one and changes only the folders and the container), pulls the container, builds the package (R
+  inside the container) and checks the site. `--code-only` takes new code from `git pull` into an existing package.
+  Run without options in a terminal, it asks each user for their own values (site file name, package and scratch folders,
+  container file, apptainer module, weather folder; on another cluster also account, partition, QOS, cores), each with a
+  suggestion found on the cluster, and asks before doing anything.
+- `scripts/42_build_hpc_package.R --data-from=<folder>`: the input data from a folder laid out like a package (inputs/,
+  shp/, the project's run databases) instead of the laptop project folders; the calibration databases come from the
+  repository. `--code-only` refreshes only the code. A package that holds results is never built over.
+
 ## 2026-12-03: menu in four connected steps
 
 - `hpc/menu.sh`: 1 smoke test, 2 calibration, 3 best calibration, 4 final run with validation and rasters (the quick test

@@ -1,0 +1,787 @@
+"crop","region","EDAP","ADAP","MDAP"
+"Maize","Abia",5.1,61,107.3
+"Maize","Adamaoua",6,70.9,126.2
+"Maize","Adamawa",5.1,53,86.4
+"Maize","Agadez",4.9,52.1,89.2
+"Maize","Ahafo",5,59.6,93.5
+"Maize","Akwa Ibom",5,52.1,84
+"Maize","Alibori",4.7,45.9,74.9
+"Maize","Anambra",5,60.1,110.2
+"Maize","Ashanti",5,52.8,86.1
+"Maize","Assaba",4.1,45.9,72
+"Maize","Atakora",5,47.6,78.4
+"Maize","Atlantique",5.1,61.5,94.1
+"Maize","Bafatá",5,44.3,74.8
+"Maize","Bas-Sassandra",5.1,55.1,99.6
+"Maize","Bauchi",5.1,52.9,89.3
+"Maize","Bayelsa",5,52,83.9
+"Maize","Benue",5,52.5,85.1
+"Maize","Boké",5.1,50.8,83.5
+"Maize","Bolama",5.7,56.2,92.7
+"Maize","Bong",5,52,83.2
+"Maize","Bono",5,50.4,83.1
+"Maize","Bono East",5,48.5,77.4
+"Maize","Borgou",5,59.4,98
+"Maize","Borno",4.8,42.8,82.2
+"Maize","Boucle du Mouhoun",4.9,52.6,89.4
+"Maize","Brakna",4.3,48.3,78
+"Maize","Cacheu",5,54.9,83.5
+"Maize","Cascades",5.2,55.4,88.8
+"Maize","Central",5,52.1,84.7
+"Maize","Centre",5.7,57,92.7
+"Maize","Centre-Est",5.1,58.9,97.2
+"Maize","Centre-Nord",4.5,43,72.1
+"Maize","Centre-Ouest",5,58.6,101.5
+"Maize","Centre-Sud",5,49.4,80.3
+"Maize","Collines",5.1,55.8,96.5
+"Maize","Comoé",5,45.7,77.7
+"Maize","Cross River",5.2,60.3,108.1
+"Maize","Dakar",5.9,56.4,102.3
+"Maize","Delta",5,51,87.6
+"Maize","Denguélé",5,48.3,82.6
+"Maize","Diffa",4.9,52.6,80.3
+"Maize","Diourbel",5,48,80.9
+"Maize","Donga",5,46.4,78.1
+"Maize","Dosso",4.3,44,75
+"Maize","Eastern",5,56.1,86.1
+"Maize","Ebonyi",5,58.6,95.4
+"Maize","Edo",5,51.6,83.7
+"Maize","Ekiti",5,62.4,98
+"Maize","Enugu",5,54,86.7
+"Maize","Est",5.7,56.9,92.3
+"Maize","Extrême-Nord",4.8,45.1,74.3
+"Maize","Faranah",5,49.9,79.9
+"Maize","Fatick",5,46.9,86.2
+"Maize","Federal Capital Territory",5,54.7,95.4
+"Maize","Gabú",5,52.9,92.1
+"Maize","Gao",4.3,52.4,79.8
+"Maize","Gombe",5,53.5,83.9
+"Maize","Gorgol",4.2,47.1,74.4
+"Maize","Grand Cape Mount",5,51,80.6
+"Maize","Grand Gedeh",5.1,50.9,81.7
+"Maize","Greater Accra",5,49.1,80
+"Maize","Guidimaka",4.3,50.4,76.7
+"Maize","Gôh-Djiboua",5,54.3,93.9
+"Maize","Haut-Bassins",5.5,62.3,95.8
+"Maize","Hodh ech Chargui",4.1,51.4,85.5
+"Maize","Hodh el Gharbi",4.2,49.7,82.4
+"Maize","Imo",5,51.1,87.7
+"Maize","Inchiri",4.8,52.2,92.8
+"Maize","Jigawa",4.9,54.5,93.7
+"Maize","Kaduna",5,57,104.8
+"Maize","Kaffrine",4.9,47.5,80.2
+"Maize","Kankan",5,49.4,80.9
+"Maize","Kano",5,53.4,94.9
+"Maize","Kaolack",5,43.8,83.2
+"Maize","Kara",5,47.4,78.6
+"Maize","Katsina",4.9,53.4,85.6
+"Maize","Kayes",4.5,47.7,77.2
+"Maize","Kebbi",4.6,51.7,85.1
+"Maize","Kindia",5.1,55.8,99.4
+"Maize","Kogi",5,48.9,80.2
+"Maize","Kolda",5,47.4,76
+"Maize","Kouffo",5.1,53.6,86.3
+"Maize","Koulikoro",4.6,47.5,77
+"Maize","Kwara",5,48.1,78.7
+"Maize","Kédougou",4.6,46,78.5
+"Maize","Labé",5,55.8,87
+"Maize","Lacs",5,51.6,84.1
+"Maize","Lagunes",5,49.8,85.8
+"Maize","Littoral",5.1,53.4,92.6
+"Maize","Lofa",5.1,52.4,83.3
+"Maize","Louga",5,50,91.4
+"Maize","Maccarthy Island",5,52.4,87.7
+"Maize","Mamou",5.2,56.6,98.8
+"Maize","Maradi",5,49.9,78.4
+"Maize","Maritime",5,49.3,82.7
+"Maize","Maryland",5,52.1,83.6
+"Maize","Matam",4.7,52.8,88.5
+"Maize","Montagnes",5,50.7,82.3
+"Maize","Mopti",5,55.2,82.7
+"Maize","Nasarawa",5,50.9,83.6
+"Maize","Niger",5,47.9,78.8
+"Maize","Nimba",5.1,49.2,79.3
+"Maize","Nord",5.2,61.4,103.5
+"Maize","Nord-Ouest",6.4,68.2,111.4
+"Maize","North East",4.8,51.9,88
+"Maize","Northern",5,48.9,77.6
+"Maize","Nzérékoré",5,60.3,95.3
+"Maize","Ogun",5,59.2,92.7
+"Maize","Oio",5,51.1,84.9
+"Maize","Ondo",5,50.8,83.5
+"Maize","Osun",5.2,54.8,89.5
+"Maize","Oti",5,51.9,84.3
+"Maize","Ouest",5.5,59.7,99.7
+"Maize","Oyo",5,48.7,79.7
+"Maize","Plateau",5.2,54.3,89.7
+"Maize","Plateau-Central",4.7,48.4,79.1
+"Maize","Plateaux",5.1,55.4,90.5
+"Maize","Quinara",5,45.1,76.1
+"Maize","River Gee",5,59.5,93.5
+"Maize","Rivers",5,51.8,84.6
+"Maize","Sahel",4.2,45.3,73.3
+"Maize","Saint-Louis",5,50.5,89.5
+"Maize","Sassandra-Marahoué",5,51.3,82.6
+"Maize","Savanes",5,47,79.1
+"Maize","Savannah",5,47.8,76.3
+"Maize","Sikasso",5.1,53.5,91
+"Maize","Sokoto",4.6,46.8,78.5
+"Maize","Southern",5,50.4,79.4
+"Maize","Sud",5.6,64.9,117.2
+"Maize","Sud-Ouest",5.5,64.4,112.1
+"Maize","Sédhiou",5,49.2,81.3
+"Maize","Ségou",4.4,45.8,74.7
+"Maize","Tagant",4.1,46.9,83.9
+"Maize","Tahoua",4.9,53,90.4
+"Maize","Tambacounda",4.7,42.4,78.8
+"Maize","Taraba",5,51.2,83.7
+"Maize","Thiès",5.3,50.4,80.2
+"Maize","Tillabéry",4.2,46.7,78.5
+"Maize","Timbuktu",4.6,51.5,79.3
+"Maize","Tombali",5,49.9,83.6
+"Maize","Trarza",5,48.9,87
+"Maize","Upper East",5,44.2,74.3
+"Maize","Upper River",4.9,51.5,84.3
+"Maize","Upper West",4.9,48,77.6
+"Maize","Vallée du Bandama",5,50.3,81.2
+"Maize","Volta",5,49.6,79.4
+"Maize","Western",5,49.4,79.4
+"Maize","Western North",5,49.6,81
+"Maize","Woroba",5,50.7,81.6
+"Maize","Yamoussoukro",5,51.1,84.2
+"Maize","Yobe",4.6,50.5,91.7
+"Maize","Zamfara",5,56,88.9
+"Maize","Zanzan",5,53.9,83.6
+"Maize","Ziguinchor",5,49.7,83.4
+"Maize","Zinder",4.6,49.8,78.7
+"Maize","Zou",5.1,54.6,87.6
+"Rice","Abia",5,60.9,98
+"Rice","Adamaoua",6.1,77.5,105.3
+"Rice","Adamawa",5,59.8,97.9
+"Rice","Adrar",5.4,74,105.9
+"Rice","Agadez",5,69.6,96.6
+"Rice","Ahafo",5,65.7,91.4
+"Rice","Akwa Ibom",5.4,64.8,96.9
+"Rice","Alibori",5.1,76,113
+"Rice","Anambra",5.5,68.8,97.3
+"Rice","Ashanti",5,60,94.3
+"Rice","Atakora",5,59.7,95.8
+"Rice","Atlantique",5.2,68.6,100
+"Rice","Bafatá",5,60.2,90
+"Rice","Bas-Sassandra",5.1,75.7,114.1
+"Rice","Bauchi",5.5,70.2,108.2
+"Rice","Bayelsa",5.3,72.4,101.3
+"Rice","Benue",5,67.3,104.6
+"Rice","Boké",5.1,65.1,101.5
+"Rice","Bolama",5.7,71.7,97.3
+"Rice","Bomi",5,66.9,94.9
+"Rice","Bong",5,62.5,101.7
+"Rice","Bono",5,65.4,98.7
+"Rice","Bono East",5,69.7,94.6
+"Rice","Borgou",5.4,65.6,99.7
+"Rice","Borno",5,60.4,94.9
+"Rice","Boucle du Mouhoun",5,67.4,93.9
+"Rice","Brakna",5,66.6,100.7
+"Rice","Cacheu",5,66.4,102
+"Rice","Cascades",5.6,70.6,107.6
+"Rice","Central",5,67.7,94.5
+"Rice","Centre",6,71.2,97.5
+"Rice","Centre-Est",5,59.1,94.5
+"Rice","Centre-Nord",5,67.9,94.8
+"Rice","Centre-Ouest",5.1,68.1,94.6
+"Rice","Centre-Sud",5.1,65.6,102.1
+"Rice","Collines",5,68.9,93.4
+"Rice","Comoé",5,73.2,111.4
+"Rice","Cross River",5.7,65.4,102.6
+"Rice","Dakar",6,72,107.2
+"Rice","Delta",5.2,75.1,111.7
+"Rice","Denguélé",5.4,78,116.2
+"Rice","Diffa",5,70.4,100.8
+"Rice","Diourbel",5,67.8,93.9
+"Rice","Donga",5.6,78.1,109.7
+"Rice","Dosso",5,79.2,105.7
+"Rice","Eastern",5,61.5,92.5
+"Rice","Ebonyi",5.3,63.6,94.2
+"Rice","Edo",5.7,68.8,105.1
+"Rice","Ekiti",5.3,64.9,103.8
+"Rice","Enugu",5,63.9,95.1
+"Rice","Est",5.7,68,96.8
+"Rice","Extrême-Nord",5,62.2,93.2
+"Rice","Faranah",5,59.1,95.4
+"Rice","Fatick",5,64.8,93
+"Rice","Federal Capital Territory",5.3,73.5,104.9
+"Rice","Gabú",5.1,59.3,94.8
+"Rice","Gao",5.3,63.2,99.9
+"Rice","Gbapolu",5,62.3,94.2
+"Rice","Gombe",5,69,100.6
+"Rice","Gorgol",5,62.5,89
+"Rice","Grand Bassa",5,67.6,94.8
+"Rice","Grand Cape Mount",5,63.3,87.1
+"Rice","Grand Gedeh",5,64.8,89.9
+"Rice","Grand Kru",5,61.6,84.5
+"Rice","Greater Accra",5,59.7,96.6
+"Rice","Guidimaka",5,62.1,88.2
+"Rice","Gôh-Djiboua",5.6,62.7,97.3
+"Rice","Haut-Bassins",5.3,70.7,107.4
+"Rice","Hodh el Gharbi",5,80,109.6
+"Rice","Imo",5,69.3,106.1
+"Rice","Inchiri",5.3,63.8,99.8
+"Rice","Jigawa",5,64.3,101.5
+"Rice","Kaduna",6,66.3,103
+"Rice","Kaffrine",5,72.3,108
+"Rice","Kankan",5,74.7,107
+"Rice","Kano",5.4,63.1,98.8
+"Rice","Kaolack",5,66.4,93
+"Rice","Kara",5.3,70,107.3
+"Rice","Katsina",5,59.7,95.8
+"Rice","Kayes",5,64.3,97.5
+"Rice","Kebbi",5.1,75.2,106.5
+"Rice","Kidal",5.1,63.8,102.1
+"Rice","Kindia",5,61.2,90.7
+"Rice","Kogi",5,75.4,112.3
+"Rice","Kolda",5,61.4,87.3
+"Rice","Kouffo",5,67.3,102.3
+"Rice","Koulikoro",5,73.8,111.2
+"Rice","Kwara",5.4,68.8,105.6
+"Rice","Kédougou",5,59.2,93.8
+"Rice","Labé",5.1,59.7,96.8
+"Rice","Lacs",5,61.6,99.3
+"Rice","Lagunes",5,67.7,94.5
+"Rice","Littoral",5.7,73.7,97.3
+"Rice","Lofa",5,62.8,95.3
+"Rice","Louga",5,65.2,93.3
+"Rice","Maccarthy Island",5,75.2,101.8
+"Rice","Mamou",5,61.5,100.5
+"Rice","Maradi",5,67.9,105.5
+"Rice","Margibi",5,62.3,94.5
+"Rice","Maritime",5.1,65.3,93.1
+"Rice","Maryland",5,58.8,86.4
+"Rice","Matam",5,60.4,90.6
+"Rice","Montagnes",5.5,69.9,108.2
+"Rice","Mopti",5,63.3,97.2
+"Rice","Nasarawa",5.1,69.8,102.3
+"Rice","Niger",5.3,69.1,96.8
+"Rice","Nimba",5,64.4,103.3
+"Rice","Nord",5.6,71.3,109.3
+"Rice","Nord-Ouest",7.1,92.2,123.5
+"Rice","North East",5.1,68.3,104.6
+"Rice","Northern",5,63.1,99.4
+"Rice","Nzérékoré",5.2,60.6,99.2
+"Rice","Ogun",5.1,69.2,97.8
+"Rice","Oio",5.2,60.3,92.9
+"Rice","Ondo",5,68.3,95
+"Rice","Osun",5,76.1,114.2
+"Rice","Oti",5,74.9,111.9
+"Rice","Ouest",6.5,85.9,114.6
+"Rice","Oyo",5.1,76.2,113.3
+"Rice","Plateau",5.3,67.9,107.6
+"Rice","Plateau-Central",5,66.9,96
+"Rice","Plateaux",5.6,69.7,94
+"Rice","Quinara",5,67.2,102.5
+"Rice","River Gee",5,60.2,90.1
+"Rice","Rivercess",5,66.6,90.3
+"Rice","Rivers",5,68.4,94.6
+"Rice","Sahel",5.1,62,96.3
+"Rice","Saint-Louis",5.1,64.4,87.3
+"Rice","Sassandra-Marahoué",5.8,69.8,101.9
+"Rice","Savanes",5.4,77,105.2
+"Rice","Savannah",5.2,69.6,96.9
+"Rice","Sikasso",5.2,61.7,96.9
+"Rice","Sinoe",5,68.2,95.9
+"Rice","Sokoto",5,67.4,95.7
+"Rice","Southern",5,60.6,87.8
+"Rice","Sud",6.1,76.2,100.9
+"Rice","Sud-Ouest",5.2,67.7,92.5
+"Rice","Sédhiou",5,72.2,107.7
+"Rice","Ségou",5,67.1,103.8
+"Rice","Tagant",5.1,82.2,116.5
+"Rice","Tahoua",5,71.8,99.5
+"Rice","Tambacounda",5,67.3,104.1
+"Rice","Taraba",5.2,64.9,104.3
+"Rice","Thiès",5.2,67.1,93.6
+"Rice","Tillabéry",5,58.7,97.3
+"Rice","Timbuktu",5.2,69,98.1
+"Rice","Tombali",5,66.3,88.4
+"Rice","Trarza",5.2,72.4,109.8
+"Rice","Upper East",5,71.4,106.5
+"Rice","Upper River",5,65.8,94.4
+"Rice","Upper West",5.3,68.5,105
+"Rice","Vallée du Bandama",5.8,78.7,108.1
+"Rice","Volta",5,67.7,94.2
+"Rice","Western",5.1,66.1,94.6
+"Rice","Western North",5,59.9,90.9
+"Rice","Woroba",5.6,71.1,109.1
+"Rice","Yamoussoukro",5.6,67.8,102.6
+"Rice","Yobe",5,66.5,105.7
+"Rice","Zamfara",5.4,62.6,98.1
+"Rice","Zanzan",5.6,67.3,91.4
+"Rice","Ziguinchor",5,59.1,95.1
+"Rice","Zinder",5,68.3,97.3
+"Rice","Zou",5,67.9,104.2
+"Cassava","Abia",9,NA,360.3
+"Cassava","Adamaoua",10.9,NA,360.3
+"Cassava","Adamawa",8.3,NA,330.3
+"Cassava","Agadez",8.1,NA,360.3
+"Cassava","Ahafo",8.9,NA,360.3
+"Cassava","Akwa Ibom",8.9,NA,360.3
+"Cassava","Alibori",8,NA,360.3
+"Cassava","Anambra",9,NA,360.3
+"Cassava","Ashanti",8.5,NA,360.3
+"Cassava","Atakora",8.9,NA,360.3
+"Cassava","Atlantique",9.4,NA,360.2
+"Cassava","Bafatá",8,NA,360.3
+"Cassava","Bas-Sassandra",9.4,NA,360.2
+"Cassava","Bauchi",8.5,NA,360.3
+"Cassava","Bayelsa",9.2,NA,360.3
+"Cassava","Benue",8.1,NA,360.3
+"Cassava","Boké",8.8,NA,360.3
+"Cassava","Bolama",10.7,NA,360.3
+"Cassava","Bomi",8.9,NA,360.3
+"Cassava","Bong",9.1,NA,360.3
+"Cassava","Bono",8.4,NA,360.3
+"Cassava","Bono East",8.1,NA,360.3
+"Cassava","Borgou",9,NA,360.3
+"Cassava","Borno",8,NA,360.3
+"Cassava","Boucle du Mouhoun",8.8,NA,360.3
+"Cassava","Brakna",8,NA,360.3
+"Cassava","Cacheu",8.6,NA,360.3
+"Cassava","Cascades",9.7,NA,360.3
+"Cassava","Central",8.7,NA,360.2
+"Cassava","Centre",9.9,NA,360.3
+"Cassava","Centre-Est",8.7,NA,360.3
+"Cassava","Centre-Nord",8,NA,360.3
+"Cassava","Centre-Ouest",8.7,NA,360.3
+"Cassava","Centre-Sud",8.4,NA,360.2
+"Cassava","Collines",8.3,NA,360.3
+"Cassava","Comoé",8.6,NA,360.3
+"Cassava","Cross River",9.2,NA,360.3
+"Cassava","Dakar",11.4,NA,360.3
+"Cassava","Delta",8.5,NA,360.3
+"Cassava","Denguélé",8.6,NA,330.3
+"Cassava","Diffa",8,NA,360.3
+"Cassava","Diourbel",8,NA,360.3
+"Cassava","Donga",8.9,NA,360.3
+"Cassava","Dosso",8,NA,360.3
+"Cassava","Eastern",9,NA,360.3
+"Cassava","Ebonyi",9,NA,360.3
+"Cassava","Edo",8.1,NA,360.3
+"Cassava","Ekiti",8.6,NA,360.3
+"Cassava","Enugu",9,NA,360.3
+"Cassava","Est",9.9,NA,360.3
+"Cassava","Extrême-Nord",8.1,NA,360.2
+"Cassava","Faranah",8.7,NA,360.3
+"Cassava","Fatick",8.3,NA,360.3
+"Cassava","Federal Capital Territory",9,NA,360.3
+"Cassava","Gabú",8,NA,360.3
+"Cassava","Gao",8.1,NA,360.3
+"Cassava","Gbapolu",9.5,NA,360.3
+"Cassava","Gombe",8.1,NA,360.3
+"Cassava","Gorgol",8,NA,360.2
+"Cassava","Grand Bassa",9.3,NA,360.3
+"Cassava","Grand Cape Mount",8.9,NA,360.3
+"Cassava","Grand Gedeh",9.3,NA,360.3
+"Cassava","Grand Kru",9.2,NA,360.3
+"Cassava","Greater Accra",8.6,NA,360.3
+"Cassava","Guidimaka",8,NA,360.3
+"Cassava","Gôh-Djiboua",9,NA,360.3
+"Cassava","Haut-Bassins",8.9,NA,360.3
+"Cassava","Hodh el Gharbi",8,NA,360.3
+"Cassava","Imo",8.7,NA,360.3
+"Cassava","Jigawa",8.1,NA,360.2
+"Cassava","Kaduna",8.5,NA,360.3
+"Cassava","Kaffrine",8.1,NA,360.3
+"Cassava","Kankan",8.4,NA,360.3
+"Cassava","Kano",8.4,NA,360.2
+"Cassava","Kaolack",8,NA,360.3
+"Cassava","Kara",8.4,NA,360.3
+"Cassava","Katsina",8.2,NA,360.3
+"Cassava","Kayes",8,NA,360.2
+"Cassava","Kebbi",8,NA,360.3
+"Cassava","Kidal",8.1,NA,360.3
+"Cassava","Kindia",8.7,NA,360.3
+"Cassava","Kogi",8.9,NA,360.3
+"Cassava","Kolda",8,NA,360.3
+"Cassava","Kouffo",8.4,NA,360.3
+"Cassava","Koulikoro",8,NA,360.3
+"Cassava","Kwara",8.3,NA,360.3
+"Cassava","Kédougou",8,NA,360.3
+"Cassava","Labé",8.9,NA,360.3
+"Cassava","Lacs",8.5,NA,360.3
+"Cassava","Lagunes",8.8,NA,360.3
+"Cassava","Littoral",9.4,NA,360.2
+"Cassava","Lofa",9.4,NA,360.3
+"Cassava","Louga",8.2,NA,360.3
+"Cassava","Maccarthy Island",8,NA,360.3
+"Cassava","Mamou",9.5,NA,360.3
+"Cassava","Maradi",8,NA,360.2
+"Cassava","Margibi",9.3,NA,360.3
+"Cassava","Maritime",9.3,NA,360.3
+"Cassava","Maryland",9.2,NA,360.2
+"Cassava","Matam",8,NA,360.3
+"Cassava","Montagnes",9.4,NA,360.3
+"Cassava","Mopti",8,NA,360.3
+"Cassava","Nasarawa",8.5,NA,360.3
+"Cassava","Niger",8.4,NA,360.3
+"Cassava","Nimba",9,NA,360.3
+"Cassava","Nord",8.8,NA,360.3
+"Cassava","Nord-Ouest",11.8,NA,360.3
+"Cassava","North East",8.1,NA,360.3
+"Cassava","Northern",8.4,NA,360.3
+"Cassava","Nzérékoré",9.3,NA,360.2
+"Cassava","Ogun",8.2,NA,360.3
+"Cassava","Oio",8.1,NA,360.3
+"Cassava","Ondo",8.3,NA,360.3
+"Cassava","Osun",9.1,NA,360.2
+"Cassava","Oti",8.2,NA,360.3
+"Cassava","Ouest",11.6,NA,360.3
+"Cassava","Oyo",8.8,NA,360.3
+"Cassava","Plateau",9.5,NA,360.3
+"Cassava","Plateau-Central",8.8,NA,360.2
+"Cassava","Plateaux",9.5,NA,360.3
+"Cassava","Quinara",8.3,NA,360.3
+"Cassava","River Gee",9.5,NA,330.3
+"Cassava","Rivercess",9.1,NA,360.3
+"Cassava","Rivers",9,NA,360.2
+"Cassava","Sahel",8.1,NA,360.3
+"Cassava","Saint-Louis",9.1,NA,360.3
+"Cassava","Sassandra-Marahoué",9.1,NA,360.3
+"Cassava","Savanes",8.1,NA,360.3
+"Cassava","Savannah",8.3,NA,360.3
+"Cassava","Sikasso",9.3,NA,330.3
+"Cassava","Sinoe",9.5,NA,360.3
+"Cassava","Sokoto",8,NA,360.3
+"Cassava","Southern",8.7,NA,360.3
+"Cassava","Sud",10.2,NA,360.3
+"Cassava","Sud-Ouest",9.4,NA,360.3
+"Cassava","Sédhiou",8.1,NA,360.3
+"Cassava","Ségou",8.3,NA,360.3
+"Cassava","Tahoua",8,NA,360.3
+"Cassava","Tambacounda",8,NA,360.3
+"Cassava","Taraba",9.1,NA,360.3
+"Cassava","Thiès",10.4,NA,360.3
+"Cassava","Tillabéry",8,NA,330.3
+"Cassava","Timbuktu",8.4,NA,360.3
+"Cassava","Tombali",8.7,NA,360.3
+"Cassava","Trarza",8.5,NA,360.3
+"Cassava","Upper East",8,NA,360.3
+"Cassava","Upper River",8,NA,360.3
+"Cassava","Upper West",8,NA,360.3
+"Cassava","Vallée du Bandama",8.9,NA,360.3
+"Cassava","Volta",8.3,NA,360.2
+"Cassava","Western",8.8,NA,360.2
+"Cassava","Western North",8.8,NA,360.2
+"Cassava","Woroba",9,NA,360.3
+"Cassava","Yamoussoukro",8.7,NA,360.3
+"Cassava","Yobe",8,NA,360.2
+"Cassava","Zamfara",8,NA,360.3
+"Cassava","Zanzan",8.6,NA,360.3
+"Cassava","Ziguinchor",8.8,NA,360.3
+"Cassava","Zinder",8,NA,360.3
+"Cassava","Zou",8.3,NA,360.3
+"PearlMillet","Adamaoua",6.3,62.3,87.9
+"PearlMillet","Adamawa",5.1,56,76.1
+"PearlMillet","Agadez",5,68.1,98.1
+"PearlMillet","Ahafo",5.8,48.9,70.5
+"PearlMillet","Akwa Ibom",5.9,49.7,70.9
+"PearlMillet","Alibori",5.2,60.4,80.7
+"PearlMillet","Ashanti",5.3,46,66.4
+"PearlMillet","Assaba",5,49.7,66.6
+"PearlMillet","Atakora",5,53.6,73
+"PearlMillet","Bafatá",5.1,57,83.5
+"PearlMillet","Bas-Sassandra",5.9,49,70.9
+"PearlMillet","Bauchi",5.2,56,76.3
+"PearlMillet","Bayelsa",6,49.8,71.1
+"PearlMillet","Benue",5.4,71,91.8
+"PearlMillet","Boké",5.1,42.7,61.2
+"PearlMillet","Bolama",6.1,62.7,85
+"PearlMillet","Bong",5.7,65.4,87.2
+"PearlMillet","Bono",5.1,98,120
+"PearlMillet","Bono East",5.2,44.3,64.4
+"PearlMillet","Borgou",5.8,63.5,84.4
+"PearlMillet","Borno",5,52.1,70.7
+"PearlMillet","Boucle du Mouhoun",5.7,101.4,128
+"PearlMillet","Brakna",5,108.9,130
+"PearlMillet","Cacheu",5,60.9,79.4
+"PearlMillet","Cascades",6,101.6,120.8
+"PearlMillet","Central",5.9,50,72
+"PearlMillet","Centre",5.9,53.2,75.9
+"PearlMillet","Centre-Est",5.3,107.5,126.3
+"PearlMillet","Centre-Nord",5,41.6,59.5
+"PearlMillet","Centre-Ouest",5.6,48.7,68.9
+"PearlMillet","Centre-Sud",5.4,48.1,68.3
+"PearlMillet","Collines",5.1,56.6,76.7
+"PearlMillet","Comoé",5.3,45.6,66.1
+"PearlMillet","Cross River",5.8,49.1,70.7
+"PearlMillet","Dakar",5.8,47.9,67.4
+"PearlMillet","Delta",5.4,49.6,70
+"PearlMillet","Denguélé",5.7,62.9,83.9
+"PearlMillet","Diffa",5,69.2,86.7
+"PearlMillet","Diourbel",5,48.4,66.1
+"PearlMillet","Donga",5.2,46.2,67.4
+"PearlMillet","Dosso",5,56.1,74.9
+"PearlMillet","Eastern",5.3,55.5,74.8
+"PearlMillet","Ebonyi",6,77.1,99.1
+"PearlMillet","Edo",6,73.8,94.2
+"PearlMillet","Ekiti",6,56.1,78.7
+"PearlMillet","Enugu",5.9,73,94.1
+"PearlMillet","Est",5.9,53.4,76
+"PearlMillet","Extrême-Nord",5.2,112.3,135.3
+"PearlMillet","Faranah",5.1,54.9,75.1
+"PearlMillet","Fatick",5,40.8,58.7
+"PearlMillet","Federal Capital Territory",6,106.2,131.2
+"PearlMillet","Gabú",5.1,62.7,87.3
+"PearlMillet","Gao",5,92.7,117
+"PearlMillet","Gombe",5.5,61.5,82.9
+"PearlMillet","Gorgol",5,102.9,120.3
+"PearlMillet","Grand Gedeh",5.8,59.4,78.8
+"PearlMillet","Greater Accra",5.9,49.4,70.7
+"PearlMillet","Guidimaka",5,79.5,98.7
+"PearlMillet","Gôh-Djiboua",5.4,46.2,67.1
+"PearlMillet","Haut-Bassins",6,98.8,117.7
+"PearlMillet","Hodh ech Chargui",5,74.5,95
+"PearlMillet","Hodh el Gharbi",5,110.4,136.5
+"PearlMillet","Imo",6,51,72
+"PearlMillet","Jigawa",5,54,73.5
+"PearlMillet","Kaduna",5.3,62.7,86.9
+"PearlMillet","Kaffrine",5,58.3,86.7
+"PearlMillet","Kankan",5,55.5,78.5
+"PearlMillet","Kano",5.1,58.4,79.4
+"PearlMillet","Kaolack",5,41,58.7
+"PearlMillet","Kara",5.9,65,86
+"PearlMillet","Katsina",5,68.6,89.1
+"PearlMillet","Kayes",5.4,97.2,115.8
+"PearlMillet","Kebbi",5.1,51.3,70.9
+"PearlMillet","Kidal",5,81.2,108.7
+"PearlMillet","Kindia",5.3,44.8,74.9
+"PearlMillet","Kogi",6,50.6,71.8
+"PearlMillet","Kolda",5,65.7,83.9
+"PearlMillet","Kouffo",6,57.6,78.3
+"PearlMillet","Koulikoro",5.2,62.1,81.5
+"PearlMillet","Kwara",5.4,47.3,68.1
+"PearlMillet","Kédougou",5,38.2,55.5
+"PearlMillet","Labé",5.4,43.3,62
+"PearlMillet","Lacs",5.9,50.1,71.2
+"PearlMillet","Lagunes",5.2,46.1,66.1
+"PearlMillet","Littoral",6.1,51.6,73.9
+"PearlMillet","Lofa",5.8,45.6,64.8
+"PearlMillet","Louga",5.1,98.8,118.8
+"PearlMillet","Maccarthy Island",5,56,78.6
+"PearlMillet","Mamou",5.8,82.8,116.4
+"PearlMillet","Maradi",5,105.7,123.3
+"PearlMillet","Maritime",5.7,57.4,79.2
+"PearlMillet","Maryland",5.4,57.9,78.5
+"PearlMillet","Matam",5,60.5,86
+"PearlMillet","Montagnes",5.8,58.9,80.3
+"PearlMillet","Mopti",5,92,112.2
+"PearlMillet","Nasarawa",5.3,85.2,106.6
+"PearlMillet","Niger",5.3,73.6,94.5
+"PearlMillet","Nimba",5.7,65.1,84.2
+"PearlMillet","Nord",5.9,104.5,129.4
+"PearlMillet","Nord-Ouest",7.7,122.9,149.8
+"PearlMillet","North East",5,62.1,81.7
+"PearlMillet","Northern",5.1,58.6,77.7
+"PearlMillet","Nzérékoré",5.9,53.1,72.7
+"PearlMillet","Ogun",5.6,48.4,69.6
+"PearlMillet","Oio",5,50.7,78.5
+"PearlMillet","Ondo",6,73.9,94.3
+"PearlMillet","Osun",6.1,65.7,86.7
+"PearlMillet","Oti",5.6,47.4,68.4
+"PearlMillet","Ouest",7.3,80.4,105.6
+"PearlMillet","Oyo",6,52.3,73.8
+"PearlMillet","Plateau",5.8,51.8,74.2
+"PearlMillet","Plateau-Central",5.7,98.8,129.6
+"PearlMillet","Plateaux",5.4,102.4,125.3
+"PearlMillet","Quinara",5,86.3,105.4
+"PearlMillet","Rivers",6,50.5,71.4
+"PearlMillet","Sahel",5,96.5,118.5
+"PearlMillet","Saint-Louis",5.5,45.3,66.5
+"PearlMillet","Sassandra-Marahoué",5.9,50.1,72.1
+"PearlMillet","Savanes",5,44.4,64.3
+"PearlMillet","Savannah",5,42.3,63.7
+"PearlMillet","Sikasso",5.6,73.8,93.8
+"PearlMillet","Sokoto",5,43.1,62.5
+"PearlMillet","Southern",5.1,103.2,124.3
+"PearlMillet","Sud",6.5,57.1,79.6
+"PearlMillet","Sud-Ouest",5.9,52.7,75.1
+"PearlMillet","Sédhiou",5,42.1,59.9
+"PearlMillet","Ségou",5.2,87.1,116.6
+"PearlMillet","Tahoua",5,78.1,98.1
+"PearlMillet","Tambacounda",5,50.2,67.9
+"PearlMillet","Taraba",6.2,53.7,76
+"PearlMillet","Thiès",6,69.7,92.7
+"PearlMillet","Tillabéry",5.1,95.9,120.9
+"PearlMillet","Timbuktu",5,98,121.8
+"PearlMillet","Tombali",5.1,68.5,95.9
+"PearlMillet","Trarza",5.4,61.2,80.6
+"PearlMillet","Upper East",5,41.3,59.6
+"PearlMillet","Upper River",5,62.9,81.4
+"PearlMillet","Upper West",5,42.2,61.2
+"PearlMillet","Vallée du Bandama",5,44.9,65
+"PearlMillet","Volta",5.9,49.8,71.2
+"PearlMillet","Western",5.3,46.9,69
+"PearlMillet","Woroba",5.2,56.8,77.1
+"PearlMillet","Yobe",5,40.7,59.2
+"PearlMillet","Zamfara",5,53.9,86.3
+"PearlMillet","Zanzan",5,47.5,67.2
+"PearlMillet","Ziguinchor",5.1,110.6,130.5
+"PearlMillet","Zinder",5.1,94.7,128.3
+"PearlMillet","Zou",5.9,98.6,118.3
+"Sorghum","Abia",5.9,74,105.3
+"Sorghum","Adamaoua",6,77,111.5
+"Sorghum","Adamawa",5.1,70.2,99.2
+"Sorghum","Adrar",5,53.7,79.1
+"Sorghum","Agadez",5,55.5,93.1
+"Sorghum","Ahafo",5.1,72.6,102.1
+"Sorghum","Akwa Ibom",5.4,64,93.2
+"Sorghum","Alibori",5.7,71.8,102.8
+"Sorghum","Anambra",6,67.3,99.4
+"Sorghum","Ashanti",5.1,70.8,100.3
+"Sorghum","Assaba",5,58.7,84.4
+"Sorghum","Atakora",5,71,99.7
+"Sorghum","Atlantique",5.3,73.1,101.5
+"Sorghum","Bafatá",5,63.6,91.4
+"Sorghum","Bas-Sassandra",6,77.4,105.9
+"Sorghum","Bauchi",5.8,74.6,107.4
+"Sorghum","Bayelsa",6,64.9,93.6
+"Sorghum","Benue",5.1,72.2,100.7
+"Sorghum","Boké",5.1,62.1,90.1
+"Sorghum","Bolama",5.8,67.4,95.4
+"Sorghum","Bong",5.1,64.6,91.3
+"Sorghum","Bono",5.3,74.3,103.5
+"Sorghum","Bono East",5,67.9,96.2
+"Sorghum","Borgou",5.1,72.2,100.9
+"Sorghum","Borno",5,63.8,89.9
+"Sorghum","Boucle du Mouhoun",5,65.4,92.7
+"Sorghum","Brakna",5,59.4,84.5
+"Sorghum","Cacheu",5,66.2,91.9
+"Sorghum","Cascades",6,75.6,105
+"Sorghum","Central",5.2,63.6,93.1
+"Sorghum","Centre",6.1,79.5,109
+"Sorghum","Centre-Est",5,67.3,95.3
+"Sorghum","Centre-Nord",5,53.3,79.1
+"Sorghum","Centre-Ouest",5,67.7,95.7
+"Sorghum","Centre-Sud",5.7,72.2,103.1
+"Sorghum","Collines",5.5,68.8,96.7
+"Sorghum","Comoé",5.9,66.1,93.8
+"Sorghum","Cross River",5.4,68.9,97.4
+"Sorghum","Dakar",5.9,63.1,92.4
+"Sorghum","Dakhlet Nouadhibou",6.1,70.7,100.2
+"Sorghum","Delta",6,69.7,97.7
+"Sorghum","Denguélé",5.7,73.4,104.6
+"Sorghum","Diffa",5,53.1,82.2
+"Sorghum","Diourbel",5,57.8,82.3
+"Sorghum","Donga",5.1,73.1,102.4
+"Sorghum","Dosso",5,52.7,77.8
+"Sorghum","Eastern",5.2,60.1,87.6
+"Sorghum","Ebonyi",5.9,73.5,101.1
+"Sorghum","Edo",5.3,70.2,98.3
+"Sorghum","Ekiti",5.5,72,102.8
+"Sorghum","Enugu",5.9,74.2,102
+"Sorghum","Est",5.7,71.4,102.2
+"Sorghum","Extrême-Nord",5.5,70,97.9
+"Sorghum","Faranah",5,64.8,94
+"Sorghum","Fatick",5,60.4,86
+"Sorghum","Federal Capital Territory",6,76.4,107.6
+"Sorghum","Gabú",5.1,58.3,95.1
+"Sorghum","Gao",5,52,78
+"Sorghum","Gombe",5.3,71.3,97.9
+"Sorghum","Gorgol",5,60.6,87.7
+"Sorghum","Grand Cape Mount",5.2,61.3,87.3
+"Sorghum","Grand Gedeh",5.5,68.5,99
+"Sorghum","Greater Accra",5.2,71,99.8
+"Sorghum","Guidimaka",5,54.7,78.4
+"Sorghum","Gôh-Djiboua",5.2,73.5,102.8
+"Sorghum","Haut-Bassins",5,69.9,98.9
+"Sorghum","Hodh ech Chargui",5,59.7,92.6
+"Sorghum","Hodh el Gharbi",5,58.9,85.1
+"Sorghum","Imo",6,71.2,101.8
+"Sorghum","Inchiri",5.1,62.7,88.2
+"Sorghum","Jigawa",5,67.5,94.7
+"Sorghum","Kaduna",5.5,78.3,118.3
+"Sorghum","Kaffrine",5,63,90.9
+"Sorghum","Kankan",5,64.1,90.1
+"Sorghum","Kano",5,68.9,97.8
+"Sorghum","Kaolack",5,55.4,80.1
+"Sorghum","Kara",5.1,72,100.9
+"Sorghum","Katsina",5,66,93.2
+"Sorghum","Kayes",5,61.7,87.7
+"Sorghum","Kebbi",5,67,93.3
+"Sorghum","Kidal",5,53.6,81.3
+"Sorghum","Kindia",5.3,56.9,95.6
+"Sorghum","Kogi",5.2,73,102.1
+"Sorghum","Kolda",5,64.7,91.2
+"Sorghum","Kouffo",5.1,69,97.6
+"Sorghum","Koulikoro",5,53.6,79.5
+"Sorghum","Kwara",5.1,71.4,100.4
+"Sorghum","Kédougou",5,60.9,88.1
+"Sorghum","Labé",5.2,67.8,97
+"Sorghum","Lacs",5,71.5,99.2
+"Sorghum","Lagunes",5.1,67.4,96.9
+"Sorghum","Littoral",5.6,75.4,105.6
+"Sorghum","Lofa",5.5,59.3,86.3
+"Sorghum","Louga",5,64.1,91.2
+"Sorghum","Maccarthy Island",5,63.1,88.2
+"Sorghum","Mamou",5.5,59.2,85.2
+"Sorghum","Maradi",5,54.9,79.9
+"Sorghum","Maritime",5.9,67,96.8
+"Sorghum","Maryland",5.5,68,95.2
+"Sorghum","Matam",5,54.8,81.5
+"Sorghum","Montagnes",5.7,75.3,104.4
+"Sorghum","Mopti",5,65,91.1
+"Sorghum","Nasarawa",5.2,69.6,98.7
+"Sorghum","Niger",5.3,73.3,105.1
+"Sorghum","Nimba",5.4,58.2,84.6
+"Sorghum","Nord",5.9,75.9,108.8
+"Sorghum","Nord-Ouest",6.5,94.3,131.2
+"Sorghum","North East",5,61.6,99.9
+"Sorghum","Northern",5.1,62.2,88.6
+"Sorghum","Nzérékoré",5.2,72.4,101.4
+"Sorghum","Ogun",6,65.3,92.6
+"Sorghum","Oio",5,64.5,92.3
+"Sorghum","Ondo",5.2,70.3,99.6
+"Sorghum","Osun",5.3,74.5,104.5
+"Sorghum","Oti",6,74.7,102.5
+"Sorghum","Ouest",6.8,85.7,120.1
+"Sorghum","Oyo",5.8,70.8,99.1
+"Sorghum","Plateau",5.4,75.9,106.5
+"Sorghum","Plateau-Central",5.5,70.1,99.9
+"Sorghum","Plateaux",5.4,76.3,106.7
+"Sorghum","Quinara",5.1,60,84.5
+"Sorghum","River Gee",5.6,65.2,92.5
+"Sorghum","Rivers",5.3,63.3,92
+"Sorghum","Sahel",5,51.7,79
+"Sorghum","Saint-Louis",5.3,61.8,86.1
+"Sorghum","Sassandra-Marahoué",5.2,73.6,103.1
+"Sorghum","Savanes",5.1,72.3,101.2
+"Sorghum","Savannah",5.2,71.5,98.5
+"Sorghum","Sikasso",5,69.8,97.9
+"Sorghum","Sokoto",5,53.7,79.7
+"Sorghum","Southern",5.1,60.3,85.6
+"Sorghum","Sud",5.9,68.9,100.6
+"Sorghum","Sud-Ouest",5.5,76.2,106.8
+"Sorghum","Sédhiou",5,63.5,90.1
+"Sorghum","Ségou",5.1,67.9,94.9
+"Sorghum","Tagant",5,52.8,78.2
+"Sorghum","Tahoua",5,62.2,88.3
+"Sorghum","Tambacounda",5,61.8,87.6
+"Sorghum","Taraba",5.4,75.6,105.5
+"Sorghum","Thiès",5.5,69.1,95.1
+"Sorghum","Tillabéry",5,51.5,78.4
+"Sorghum","Timbuktu",5,56.5,82
+"Sorghum","Tombali",5.1,61.8,95
+"Sorghum","Trarza",5,60.9,86.9
+"Sorghum","Upper East",5.8,71.8,97.7
+"Sorghum","Upper River",5,63.4,89.7
+"Sorghum","Upper West",5,70.1,97.5
+"Sorghum","Vallée du Bandama",5.2,74.5,104.1
+"Sorghum","Volta",5.2,71.7,100.5
+"Sorghum","Western",5.7,64.7,93.3
+"Sorghum","Western North",5.1,70.8,99.9
+"Sorghum","Woroba",5.2,67.3,96.2
+"Sorghum","Yamoussoukro",5.3,71.5,100.3
+"Sorghum","Yobe",5,53,78.6
+"Sorghum","Zamfara",5.1,72,100.4
+"Sorghum","Zanzan",5.1,72.6,101.8
+"Sorghum","Ziguinchor",5,68.9,95.9
+"Sorghum","Zinder",5,55.4,80.9
+"Sorghum","Zou",5.8,72.9,100

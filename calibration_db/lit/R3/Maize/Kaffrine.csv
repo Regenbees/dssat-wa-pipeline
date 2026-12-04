@@ -1,0 +1,4 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ma_L3_Kaffrine_00001","Maize","MZCER048","HWAM","lit_refinement_R3","L30001","literature round 3 Kaffrine combination 1",225,700,548,7,NA,NA,NA,-22,1.25,NA,"plus",25,"nominal -22d","Kaffrine","MFBI,KYDI,SJOU"
+"Ma_L3_Kaffrine_00002","Maize","MZCER048","HWAM","lit_refinement_R3","L30002","literature round 3 Kaffrine combination 2",225,700,548,7,NA,NA,NA,-6,1.25,NA,"plus",25,"nominal -6d","Kaffrine","MFBI,KYDI,SJOU"
+"Ma_L3_Kaffrine_00003","Maize","MZCER048","HWAM","lit_refinement_R3","L30003","literature round 3 Kaffrine combination 3",225,700,548,7,NA,NA,NA,10,1.25,NA,"plus",25,"nominal +10d","Kaffrine","MFBI,KYDI,SJOU"

@@ -1,0 +1,161 @@
+"run_id","region","d","r","MAE","nRMSE","source","NODWT","LAXS","B01ND","B12ND","B23ND","NODLT","LLIFA","BR1FX","fert_abs_kg","density_pct","sow_offset","harvest_dap","fert_factor","round","eligible","summary_out_dir","rounds_without_gain","converged","round_found","last_gain"
+"Ca_PERM16073","Abia",0.5312,0.3206,2206.022,21.6478,"full_permutation",6,401,231,80,NA,NA,1200,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16315","Adamaoua",0.2914,-0.2164,9462.1335,147.216,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM06250","Adamawa",0.1847,0.014,11253.9846,231.9069,"full_permutation",3.9,660.5,715.5,344,NA,NA,600,2,0,-50,20,330,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10861","Agadez",0.4986,0.5266,4737.2964,74.4076,"full_permutation",6,401,231,212,NA,NA,600,2,40,0,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Ahafo",0.3018,0.0228,3711.5667,26.8439,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Akwa Ibom",0.285,0.0636,4789.0864,75.5588,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Alibori",0.3952,-0.0293,4058.5943,57.7805,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15884","Anambra",0.479,0.2352,2652.6261,25.2293,"full_permutation",6,401,231,344,NA,NA,1200,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10615","Ashanti",0.3907,-0.0651,2445.7715,20.6582,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16315","Atakora",0.5023,0.2417,3142.6048,37.9443,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15379","Atlantique",0.4613,0.343,4584.8849,32.2869,"full_permutation",6,660.5,715.5,212,NA,NA,600,3.8,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12562","Bafatá",0.4706,0.5398,4966.5572,57.874,"full_permutation",6,401,715.5,344,NA,NA,600,2,0,0,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Bas-Sassandra",0.5231,0.5908,2717.1329,43.7113,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09349","Bauchi",0.1513,0.1038,7136.5888,117.1878,"full_permutation",6,401,715.5,80,NA,NA,600,2.9,0,0,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Bayelsa",0.4755,0.2345,3705.1148,45.0241,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Benue",0.2075,-0.0265,2235.4479,21.8351,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09169","Boké",0.1548,0.4727,12534.5494,187.6077,"full_permutation",6,660.5,715.5,344,NA,NA,600,2,0,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12913","Bolama",0.0465,-0.3794,35739.5715,1485.1611,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16612","Bomi",0.422,0.6104,4340.7036,68.5133,"full_permutation",6,401,715.5,80,NA,NA,600,2,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16315","Bong",0.2138,0.2956,3661.6798,59.0352,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09169","Bono",0.267,0.055,5012.8296,34.7668,"full_permutation",6,660.5,715.5,344,NA,NA,600,2,0,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10615","Bono East",0.4579,0.0956,1834.7933,13.5861,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15178","Borgou",0.4256,0.1011,2112.7873,24.5332,"full_permutation",3.9,401,715.5,80,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15505","Borno",0.3814,0.139,4897.3543,97.0043,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16963","Boucle du Mouhoun",0.1092,0.0443,9680.6212,1029.9685,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_R2_Brakna_00017","Brakna",0.4739,0.3565,60778.0289,102.71,"round2_existing",1.7,660.5,231,344,NA,3.6,1320,2.9,NA,NA,20,NA,1,2,TRUE,"results2/Cassava/Brakna/Cassava/summary_out",0,FALSE,2,NA
+"Ca_PERM10645","Cacheu",0.4559,0.4919,3869.1856,55.177,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15019","Cascades",0.391,0.1435,6670.2813,336.9896,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Central",0.2141,-0.0597,7340.9019,53.2927,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Centre",0.6017,0.5322,5312.4075,59.527,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16477","Centre-Est",0.1261,0.03,8275.5052,813.3371,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Centre-Nord",0.0328,0.374,11889.1701,5048.5209,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14638","Centre-Ouest",0.199,0.0847,13061.3352,973.2636,"full_permutation",3.9,401,231,80,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15073","Centre-Sud",0.0937,0.2767,10931.7786,1362.8525,"full_permutation",6,401,231,80,NA,NA,600,2,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Collines",0.4469,0.1219,2144.6678,23.6671,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14020","Comoé",0.5078,0.2285,3085.0968,33.9523,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,0,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_R2_CrossRiver_00015","Cross River",0.5837,0.3354,3311.6688,31.4647,"round2_existing",3.9,504.8,715.5,212,NA,NA,720,3.8,NA,NA,12,NA,1,2,TRUE,"results2/Cassava/Cross_River/Cassava/summary_out",0,FALSE,2,NA
+"Ca_PERM09457","Dakar",0.1656,0.7467,18348.6146,245.6886,"full_permutation",6,401,231,212,NA,NA,600,3.8,0,0,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Delta",0.4042,0.0256,3072.4907,34.9667,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM07081","Denguélé",0.1873,0.241,9725.7562,143.9263,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,50,20,330,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_00211","Diffa",0.4948,0.2505,4385.1831,42.6628,"grid_sample",5.3,741,481,240,281,3.5,700,2.6,NA,NA,-30,NA,0.75,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15019","Diourbel",0.6208,0.4593,1495.583,35.8049,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14020","Donga",0.5344,0.3417,3598.6363,32.3266,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,0,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_R2_Dosso_00024","Dosso",0.4472,0.0653,4695.3608,34.7767,"round2_existing",5.1,497,715.5,212,NA,NA,1200,2.9,NA,NA,0,NA,1,2,TRUE,"results2/Cassava/Dosso/Cassava/summary_out",0,FALSE,2,NA
+"Ca_PERM14993","Eastern",0.3666,0.7285,13034.9131,84.0882,"full_permutation",6,401,715.5,344,NA,NA,1200,2,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14962","Ebonyi",0.4289,0.1249,2323.7891,21.4119,"full_permutation",3.9,401,231,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Edo",0.3053,-0.0082,2833.886,45.7051,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Ekiti",0.5373,0.2862,2859.693,28.5459,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15155","Enugu",0.6021,0.545,2041.5693,24.8954,"full_permutation",6,401,715.5,80,NA,NA,1200,2,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Est",0.5686,0.7237,7177.3794,101.557,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09736","Extrême-Nord",0.3739,0.166,10465.9666,143.1096,"full_permutation",6,660.5,231,80,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Faranah",0.2616,0.388,9482.9519,149.329,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10615","Fatick",0.379,0.2864,4832.7957,70.9074,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_R2_FederalCapit_00019","Federal Capital Territory",0.7031,0.6968,1811.334,29.4559,"round2_existing",6,401.2,231,80,NA,NA,600,2,NA,NA,19,NA,1,2,TRUE,"results2/Cassava/Federal_Capital_Territory/Cassava/summary_out",0,FALSE,2,NA
+"Ca_PERM15586","Gabú",0.1611,0.4372,19574.8113,330.4494,"full_permutation",6,401,231,80,NA,NA,600,2.9,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15155","Gao",0.451,0.1837,3083.0538,49.6637,"full_permutation",6,401,715.5,80,NA,NA,1200,2,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15502","Gbapolu",0.1978,0.2781,5688.1993,98.7082,"full_permutation",3.9,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Gôh-Djiboua",0.5063,0.7173,3574.9907,59.4951,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15505","Gombe",0.1073,0.1108,7430.166,187.3848,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14962","Gorgol",0.5287,0.3269,6947.3792,144.5146,"full_permutation",3.9,401,231,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16828","Grand Bassa",0.2435,0.2002,8225.1892,155.554,"full_permutation",6,401,715.5,212,NA,NA,600,3.8,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16423","Grand Cape Mount",0.2096,0.6468,12519.4376,211.7186,"full_permutation",6,401,231,344,NA,NA,600,3.8,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15019","Grand Gedeh",0.4808,0.3332,1945.2107,41.0026,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15586","Grand Kru",0.1394,0.5924,19574.7113,272.3261,"full_permutation",6,401,231,80,NA,NA,600,2.9,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Greater Accra",0.3633,-0.1535,3459.4069,29.7015,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Guidimaka",0.1692,1,8052.2911,1341.6211,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12562","Haut-Bassins",0.1474,0.0331,8604.7847,776.3935,"full_permutation",6,401,715.5,344,NA,NA,600,2,0,0,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09349","Hodh el Gharbi",0.3756,0.9984,5781.9156,479.1835,"full_permutation",6,401,715.5,80,NA,NA,600,2.9,0,0,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12946","Imo",0.4565,0.0561,1901.8826,17.6382,"full_permutation",3.9,660.5,715.5,212,NA,NA,600,3.8,0,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Jigawa",0.4298,0.2266,4555.111,76.3044,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Kaduna",0.237,0.1767,4412.7022,51.8196,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Kaffrine",0.4849,0.4233,3214.7728,69.8467,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Kankan",0.2608,-0.1464,6925.9158,112.0047,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Kano",0.2551,-0.2963,5721.1021,93.6549,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15451","Kaolack",0.5389,0.4718,2336.57,46.2698,"full_permutation",6,401,231,344,NA,NA,600,3.8,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Kara",0.2274,0.5429,8839.1511,179.4746,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Katsina",0.338,0.1736,5073.5906,76.4614,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Kayes",0.4997,0.3795,6082.3855,85.5897,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Kebbi",0.1393,0.2506,5071.4607,79.048,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Kédougou",0.0534,0.1227,13344.4035,869.2782,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12761","Kidal",0.5807,1,3630,45.7873,"full_permutation",6,660.5,715.5,80,NA,NA,1200,2.9,0,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Kindia",0.2153,-0.0414,7554.5996,125.8239,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Kogi",0.3564,0.0608,3674.1432,33.0014,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12562","Kolda",0.3007,0.1447,5265.1673,84.3432,"full_permutation",6,401,715.5,344,NA,NA,600,2,0,0,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_00125","Kouffo",0.1697,-0.1449,18332.6233,158.4479,"grid_sample",2.6,481,1181,320,221,4,1800,3.4,NA,NA,-30,NA,0.75,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_00066","Koulikoro",0.5177,0.3605,7566.5909,101.9806,"grid_sample",4.7,541,681,340,221,4,600,2,NA,NA,-30,NA,0.75,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12073","Kwara",0.3611,-0.0077,3608.634,45.8765,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,0,-50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10642","Labé",0.2336,0.1831,13184.636,203.3112,"full_permutation",3.9,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15043","Lacs",0.2161,0.4826,8075.2416,149.9098,"full_permutation",3.9,401,715.5,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Lagunes",0.3282,0.1233,3564.5435,77.2264,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16963","Littoral",0.1758,-0.0344,6048.5609,120.1426,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16315","Lofa",0.3487,0.3867,6289.8569,99.8847,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15043","Louga",0.3269,0.4308,4484.0533,91.1935,"full_permutation",3.9,401,715.5,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Maccarthy Island",0.2796,0.5313,3102.553,55.5131,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Mamou",0.2262,0.5917,16115.4883,185.9827,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM13021","Maradi",0.4542,0.1222,7333.174,63.6219,"full_permutation",6,401,231,344,NA,NA,600,3.8,0,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16531","Margibi",0.5093,0.5967,2367.5361,39.4409,"full_permutation",6,401,231,80,NA,NA,600,2,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Maritime",0.5344,0.371,7560.7995,80.3874,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15043","Maryland",0.12,0.3301,15525.8117,231.5927,"full_permutation",3.9,401,715.5,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16828","Matam",0.3699,-0.1743,10732.5408,177.6217,"full_permutation",6,401,715.5,212,NA,NA,600,3.8,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16585","Montagnes",0.1937,-0.008,8316.5917,139.4366,"full_permutation",6,401,231,80,NA,NA,600,3.8,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15559","Mopti",0.4902,0.4889,6380.7461,236.9397,"full_permutation",6,401,231,80,NA,NA,600,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12913","Nasarawa",0.5683,0.3037,1547.2305,20.5108,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15505","Niger",0.3697,0.0583,1807.889,33.9223,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16531","Nimba",0.4728,0.3445,3978.7726,62.5302,"full_permutation",6,401,231,80,NA,NA,600,2,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_00163","Nord",0.3244,0.5562,21333.7648,423.4748,"grid_sample",3.2,581,431,260,281,3.5,600,3.2,NA,NA,-30,NA,0.75,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15019","Nord-Ouest",0.3636,0.139,7735.9459,97.5402,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14920","North East",0.4667,0.5094,6658.7173,67.4111,"full_permutation",6,660.5,231,344,NA,NA,600,2,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Northern",0.5341,0.2837,2161.1893,27.0412,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM12856","Nzérékoré",0.135,0.6336,18670.7024,290.2139,"full_permutation",3.9,401,231,212,NA,NA,600,3.8,0,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10615","Ogun",0.442,-0.0048,2201.8316,23.1563,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14506","Oio",0.2985,0.5253,12786.0768,228.5292,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM08999","Ondo",0.4642,0.1107,3408.7892,24.4714,"full_permutation",6,401,715.5,212,NA,NA,1200,2,0,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15560","Osun",0.4604,0.0935,2716.7893,23.6053,"full_permutation",6,401,231,80,NA,NA,1200,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10615","Oti",0.4244,0.034,2731.2798,20.0806,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Ouest",0.4009,0.3728,7012.7126,74.2353,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Oyo",0.4391,0.1556,2148.3532,24.4685,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15178","Plateau",0.4147,0.3982,6483.8979,91.4939,"full_permutation",3.9,401,715.5,80,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15073","Plateau-Central",0.1333,0.141,6427.284,899.06,"full_permutation",6,401,231,80,NA,NA,600,2,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM17044","Plateaux",0.1212,0.043,17933.2213,356.1115,"full_permutation",6,401,231,80,NA,NA,600,2.9,40,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15559","Quinara",0.098,0.9756,29462.6716,483.9391,"full_permutation",6,401,231,80,NA,NA,600,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16477","Rivercess",0.555,0.553,2146.9832,44.2031,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM07027","River Gee",0.4337,0.1421,4245.3893,91.9173,"full_permutation",6,401,231,212,NA,NA,600,3.8,0,50,20,330,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM11941","Rivers",0.42,0.0507,2943.569,39.5103,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,-50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15505","Sahel",0.1397,0.2357,6516.6201,755.5323,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14480","Saint-Louis",0.2207,-0.2208,27534.3636,144.9394,"full_permutation",6,401,231,344,NA,NA,1200,3.8,40,50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Sassandra-Marahoué",0.2651,0.1203,5819.9395,91.5515,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Savanes",0.3489,-0.3188,9540.8561,164.7699,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15559","Savannah",0.3019,0.6252,9748.7833,93.7678,"full_permutation",6,401,231,80,NA,NA,600,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Sédhiou",0.4217,0.1246,2386.9923,34.9428,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16585","Ségou",0.431,-0.0998,6916.789,117.3501,"full_permutation",6,401,231,80,NA,NA,600,3.8,40,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM07081","Sikasso",0.331,-0.1712,7798.6722,68.4503,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,50,20,330,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16486","Sinoe",0.1267,0.0764,21390.7496,417.7002,"full_permutation",6,660.5,715.5,344,NA,NA,600,2.9,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM11941","Sokoto",0.0457,-0.119,5975.6626,191.34,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,-50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16423","Southern",0.153,0.0357,13259.1854,207.7543,"full_permutation",6,401,231,344,NA,NA,600,3.8,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09970","Sud",0.2652,-0.2592,4989.6443,41.3281,"full_permutation",6,401,715.5,212,NA,NA,600,2,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM11968","Sud-Ouest",0.5496,0.3802,5913.9741,111.4616,"full_permutation",6,401,715.5,212,NA,NA,600,3.8,0,-50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09919","Tahoua",0.3017,0.0524,8493.3334,53.6151,"full_permutation",1.7,660.5,231,212,NA,NA,600,2.9,0,50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10615","Tambacounda",0.3902,-0.0119,5591.8351,78.0352,"full_permutation",3.9,401,715.5,344,NA,NA,600,2,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15046","Taraba",0.2058,0.1623,3327.491,52.6188,"full_permutation",6,401,715.5,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09133","Thiès",0.1666,0.2944,14724.7823,218.5396,"full_permutation",6,401,231,344,NA,NA,600,3.8,0,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM06250","Tillabéry",0.3969,0.0462,7886.0822,67.4539,"full_permutation",3.9,660.5,715.5,344,NA,NA,600,2,0,-50,20,330,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14704","Timbuktu",0.4621,0.1257,4648.3367,82.5419,"full_permutation",6,660.5,715.5,80,NA,NA,600,2.9,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16450","Tombali",0.2562,0.4697,8215.9665,199.8589,"full_permutation",6,401,715.5,344,NA,NA,600,2,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM16501","Trarza",0.2879,-0.593,27311.9097,166.2154,"full_permutation",3.9,401,715.5,344,NA,NA,600,3.8,40,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Upper East",0.1611,0.2979,11320.2548,1026.4798,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM09169","Upper River",0.3187,0.1902,6587.0759,109.4685,"full_permutation",6,660.5,715.5,344,NA,NA,600,2,0,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM11941","Upper West",0.2135,0.1165,10938.5335,590.5724,"full_permutation",6,401,715.5,212,NA,NA,600,2.9,0,-50,0,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15883","Vallée du Bandama",0.124,-0.0675,8515.9859,139.5365,"full_permutation",6,401,231,344,NA,NA,600,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Volta",0.4281,0.1713,2927.2847,22.2602,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_00116","Western",0.1416,0.2164,16199.5528,192.9688,"grid_sample",5.3,501,1131,200,221,2.5,800,3.2,NA,NA,-30,NA,0.75,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15505","Western North",0.3093,-0.0694,2243.7623,24.885,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM14650","Woroba",0.1158,-0.3103,15072.2721,223.557,"full_permutation",6,660.5,231,80,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15043","Yamoussoukro",0.1808,0.5662,8047.9978,121.3446,"full_permutation",3.9,401,715.5,344,NA,NA,600,3.8,0,-50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15505","Yobe",0.2354,0.227,4947.5891,113.5447,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,0,0,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Zamfara",0.1188,0.0046,11423.8439,746.6682,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM15559","Zanzan",0.4912,0.5546,13023.4975,181.7505,"full_permutation",6,401,231,80,NA,NA,600,2,0,50,20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10645","Ziguinchor",0.385,0.1744,3205.2108,42.8501,"full_permutation",6,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10426","Zinder",0.5764,0.4407,5215.9327,38.0851,"full_permutation",3.9,401,231,212,NA,NA,600,3.8,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA
+"Ca_PERM10642","Zou",0.5926,0.3516,2147.5752,22.1007,"full_permutation",3.9,401,715.5,344,NA,NA,600,2.9,40,-50,-20,360,1,0,TRUE,"results/Cassava/summary_out",0,FALSE,0,NA

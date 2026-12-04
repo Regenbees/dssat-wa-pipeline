@@ -1,0 +1,164 @@
+"crop","region","final_round","final_run_id","d","r","MAE","nRMSE","summary_out_dir","P1","P2R","P5","G1","G2","fert_abs_kg","density_pct","sow_offset","fert_factor"
+"Rice","Abia","lit_R4","Ri_L4_Abia_00022",0.3124,0.1234,1506.5668,77.4707,"results_lit/R4/Rice/Abia/Rice/summary_out",290,17,523.8,55,0.043,NA,NA,-10,1.15
+"Rice","Adamaoua","lit_R3","Ri_L3_Adamaoua_00014",0.4727,0.0089,460.908,87.198,"results_lit/R3/Rice/Adamaoua/Rice/summary_out",323,44.2,264,40,0.0217,NA,NA,-20,0.75
+"Rice","Adamawa","lit_R3","Ri_L3_Adamawa_00027",0.3108,0.1627,1247.1588,78.8426,"results_lit/R3/Rice/Adamawa/Rice/summary_out",290,17,523.8,55,0.05,NA,NA,-30,1.25
+"Rice","Adrar","lit_R3","Ri_L3_Adrar_00027",0.4599,0.9999,1467.3265,104.5344,"results_lit/R3/Rice/Adrar/Rice/summary_out",388,20,382,73.8,0.03,NA,NA,30,1.12
+"Rice","Agadez","lit_R3","Ri_L3_Agadez_00002",0.4335,0.1921,4733.8336,136.62,"results_lit/R3/Rice/Agadez/Rice/summary_out",319,40.3,300,40,0.0199,NA,NA,-30,0.75
+"Rice","Ahafo","lit_R4","Ri_L4_Ahafo_00001",0.3348,0.1095,704.9829,57.026,"results_lit/R4/Rice/Ahafo/Rice/summary_out",317,44.6,298,40,0.016,NA,NA,-10,1.25
+"Rice","Akwa Ibom","lit_R3","Ri_L3_AkwaIbom_00019",0.4869,0.0845,873.9813,74.3001,"results_lit/R3/Rice/Akwa_Ibom/Rice/summary_out",310,25,430,62,0.015,NA,NA,14,1.25
+"Rice","Alibori","lit_R3","Ri_L3_Alibori_00027",0.3588,0.2714,2593.7471,90.6539,"results_lit/R3/Rice/Alibori/Rice/summary_out",400,120,523.8,60,0.025,NA,NA,30,1.25
+"Rice","Anambra","round1_inrange","Ri_06631",0.1696,-0.2138,1192.1645,50.4308,"results/Rice/summary_out",350,55.6,371.6,58,0.0195,NA,NA,30,1.25
+"Rice","Ashanti","lit_R3","Ri_L3_Ashanti_00017",0.4137,0.0611,684.1758,34.2737,"results_lit/R3/Rice/Ashanti/Rice/summary_out",254,44.2,454,62,0.0217,NA,NA,-30,0.75
+"Rice","Atakora","round1_inrange","Ri_00705",0.2453,-0.2789,2072.2148,93.681,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,-30,1.25
+"Rice","Atlantique","lit_R3","Ri_L3_Atlantique_00021",0.2716,0.5701,3267.1056,88.4034,"results_lit/R3/Rice/Atlantique/Rice/summary_out",350,55.6,427,58,0.0195,NA,NA,6,1.15
+"Rice","Bafatá","round1_inrange","Ri_04348",0.6694,0.5036,317.7874,44.5304,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,10,1
+"Rice","Bas-Sassandra","lit_R4","Ri_L4_BasSassandra_00024",0.3082,0.1145,2150.5025,87.7346,"results_lit/R4/Rice/Bas-Sassandra/Rice/summary_out",350,125,523.8,60,0.0228,NA,NA,-20,1.25
+"Rice","Bauchi","round1_inrange","Ri_06623",0.1925,0.0124,1389.4971,79.1696,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,30,1.25
+"Rice","Bayelsa","round1_inrange","Ri_00059",0.4536,0.0831,159.5891,9.7568,"results/Rice/summary_out",329.7,133.5,364.6,54,0.025,NA,NA,-30,0.75
+"Rice","Benue","lit_R3","Ri_L3_Benue_00011",0.0435,0.0637,1484.2832,72.2033,"results_lit/R3/Rice/Benue/Rice/summary_out",310,85,523.8,55.4,0.0195,NA,NA,-30,1.18
+"Rice","Boké","round1_inrange","Ri_05311",0.6664,0.6185,594.3495,56.4632,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,20,1
+"Rice","Bolama","lit_R3","Ri_L3_Bolama_00004",0.435,-0.4781,768.9297,134.5337,"results_lit/R3/Rice/Bolama/Rice/summary_out",402,20.7,316,69,0.0285,NA,NA,-18,0.75
+"Rice","Bomi","round1_inrange","Ri_01699",0.634,0.6616,80.7826,9.5625,"results/Rice/summary_out",329.7,133.5,364.6,54,0.025,NA,NA,-20,1.25
+"Rice","Bong","lit_R3","Ri_L3_Bong_00027",0.3488,0.3312,327.2439,27.7904,"results_lit/R3/Rice/Bong/Rice/summary_out",310,25,523.8,62,0.0175,NA,NA,30,1.25
+"Rice","Bono","lit_R3","Ri_L3_Bono_00002",0.2983,-0.0095,599.5836,47.3238,"results_lit/R3/Rice/Bono/Rice/summary_out",310,59.3,430,64,0.0165,NA,NA,-30,1
+"Rice","Bono East","round1_inrange","Ri_03319",0.3305,0.0438,733.8425,55.3172,"results/Rice/summary_out",380,50,300,40,0.0199,NA,NA,0,1
+"Rice","Borgou","lit_R3","Ri_L3_Borgou_00016",0.2956,0.1906,1949.1438,91.5869,"results_lit/R3/Rice/Borgou/Rice/summary_out",336,19.7,472,60,0.0299,NA,NA,30,1.05
+"Rice","Borno","round1_inrange","Ri_00705",0.2963,0.1659,1063.9029,82.2441,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,-30,1.25
+"Rice","Boucle du Mouhoun","round1_inrange","Ri_06305",0.4147,0.0643,1195.889,89.6974,"results/Rice/summary_out",352.9,49.5,335,50,0.024,NA,NA,30,1
+"Rice","Brakna","lit_R3","Ri_L3_Brakna_00021",0.1635,0.0221,4530.2283,95.068,"results_lit/R3/Rice/Brakna/Rice/summary_out",350,25,420,63,0.036,NA,NA,20,1
+"Rice","Cacheu","round1_inrange","Ri_05311",0.4019,0.2401,621.7811,61.3825,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,20,1
+"Rice","Cascades","lit_R3","Ri_L3_Cascades_00027",0.4143,-0.0036,1300.1066,74.7022,"results_lit/R3/Rice/Cascades/Rice/summary_out",393,18.9,523.8,53,0.0265,NA,NA,30,1
+"Rice","Central","lit_R4","Ri_L4_Central_00015",0.3505,-0.0632,402.9933,32.4587,"results_lit/R4/Rice/Central/Rice/summary_out",370,45,318,42,0.024,NA,NA,-30,1
+"Rice","Centre","lit_R3","Ri_L3_Centre_00027",0.3971,-0.3368,811.3168,96.7513,"results_lit/R3/Rice/Centre/Rice/summary_out",254,115.5,297,50,0.05,NA,NA,30,1
+"Rice","Centre-Est","round1_inrange","Ri_00377",0.3972,0.1307,1379.2172,85.7554,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,-30,1
+"Rice","Centre-Nord","round1_inrange","Ri_06292",0.4284,0.1166,1212.8727,99.0988,"results/Rice/summary_out",417.6,18.8,327.6,63,0.03,NA,NA,30,1
+"Rice","Centre-Ouest","round1_inrange","Ri_06305",0.4201,0.1373,1179.03,87.6133,"results/Rice/summary_out",352.9,49.5,335,50,0.024,NA,NA,30,1
+"Rice","Centre-Sud","lit_R3","Ri_L3_CentreSud_00027",0.463,0.2103,901.6092,63.3712,"results_lit/R3/Rice/Centre-Sud/Rice/summary_out",323,44.2,523.8,62,0.0185,NA,NA,30,1
+"Rice","Collines","lit_R3","Ri_L3_Collines_00025",0.2435,0.1533,2298.0956,89.2597,"results_lit/R3/Rice/Collines/Rice/summary_out",413,13.7,282,67.4,0.0165,NA,NA,-10,1.25
+"Rice","Comoé","lit_R4","Ri_L4_Como_00019",0.5161,0.8176,809.1158,65.6873,"results_lit/R4/Rice/Como_/Rice/summary_out",350,125,523.8,50,0.028,NA,NA,-30,1.15
+"Rice","Cross River","lit_R3","Ri_L3_CrossRiver_00027",0.1852,0.0869,1653.3892,75.63,"results_lit/R3/Rice/Cross_River/Rice/summary_out",310,25,523.8,62,0.0175,NA,NA,30,1.25
+"Rice","Dakar","round1_inrange","Ri_00391",0.582,0.4175,788.5517,95.3702,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,-30,1
+"Rice","Delta","lit_R4","Ri_L4_Delta_00022",0.1973,0.0341,618.6,45.7486,"results_lit/R4/Rice/Delta/Rice/summary_out",376,116,523.8,71.6,0.016,NA,NA,0,1.2
+"Rice","Denguélé","lit_R4","Ri_L4_Dengul_00024",0.3553,-0.1578,1041.7399,62.9981,"results_lit/R4/Rice/Dengu_l_/Rice/summary_out",400,120,523.8,60,0.0256,NA,NA,30,1
+"Rice","Diffa","round1_inrange","Ri_04340",0.4201,-0.0664,2601.8766,112.2049,"results/Rice/summary_out",417.4,19.9,345.2,70,0.022,NA,NA,10,1
+"Rice","Diourbel","round1_inrange","Ri_00732",0.7328,0.551,106.9175,45.8355,"results/Rice/summary_out",417.4,19.9,345.2,70,0.022,NA,NA,-30,1.25
+"Rice","Donga","round1_inrange","Ri_06607",0.2829,0.8375,1604.26,77.3867,"results/Rice/summary_out",400,120,420,60,0.027,NA,NA,30,1.25
+"Rice","Dosso","round1_inrange","Ri_02045",0.4264,-0.1093,2092.8451,116.4539,"results/Rice/summary_out",418.8,127.8,339.5,64,0.015,NA,NA,-10,0.75
+"Rice","Eastern","round1_inrange","Ri_01724",0.8214,0.7446,613.7748,31.3902,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,-20,1.25
+"Rice","Ebonyi","round1_inrange","Ri_06644",0.2349,-0.5064,1291.8889,58.1466,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,30,1.25
+"Rice","Edo","lit_R3","Ri_L3_Edo_00027",0.2024,0.0056,1331.8872,69.1165,"results_lit/R3/Rice/Edo/Rice/summary_out",310,85,523.8,64,0.0195,NA,NA,30,1.25
+"Rice","Ekiti","lit_R4","Ri_L4_Ekiti_00027",0.3503,-0.6012,1255.6001,70.0843,"results_lit/R4/Rice/Ekiti/Rice/summary_out",290,17,523.8,50,0.05,NA,NA,0,1.25
+"Rice","Enugu","round1_inrange","Ri_03692",0.2943,0.025,1420.0806,66.717,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,0,1.25
+"Rice","Est","lit_R3","Ri_L3_Est_00024",0.3579,-0.3283,1250.3894,103.0481,"results_lit/R3/Rice/Est/Rice/summary_out",292,44.5,326,57,0.0445,NA,NA,-18,1
+"Rice","Extrême-Nord","round1_inrange","Ri_04676",0.4828,0.5182,1241.7757,83.3618,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,10,1.25
+"Rice","Faranah","round1_inrange","Ri_04969",0.4569,0.2858,628.67,64.3887,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,20,0.75
+"Rice","Fatick","round1_inrange","Ri_06289",0.4985,0.2324,804.8731,67.4964,"results/Rice/summary_out",388.5,20,381.8,73.8,0.0275,NA,NA,30,1
+"Rice","Federal Capital Territory","lit_R3","Ri_L3_FederalCapit_00016",0.0989,0.1012,1913.5496,90.3259,"results_lit/R3/Rice/Federal_Capital_Territory/Rice/summary_out",310,114.7,410,62,0.0299,NA,NA,10,1.05
+"Rice","Gabú","lit_R3","Ri_L3_Gab_00012",0.8541,0.8416,171.4144,24.8208,"results_lit/R3/Rice/Gab_/Rice/summary_out",290,17,490,55.1,0.05,NA,NA,-21,1
+"Rice","Gao","lit_R4","Ri_L4_Gao_00022",0.376,0.0732,1017.0265,87.641,"results_lit/R4/Rice/Gao/Rice/summary_out",290,13.7,490,55,0.05,NA,NA,-6,1.15
+"Rice","Gbapolu","round1_inrange","Ri_04676",0.4161,0.1027,118.6344,12.4831,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,10,1.25
+"Rice","Gôh-Djiboua","round1_inrange","Ri_06609",0.2582,-0.0876,2215.244,82.9884,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,30,1.25
+"Rice","Gombe","lit_R3","Ri_L3_Gombe_00021",0.158,0.1597,1608.3943,84.3875,"results_lit/R3/Rice/Gombe/Rice/summary_out",418,18.8,420,63,0.0366,NA,NA,0,1.2
+"Rice","Gorgol","lit_R4","Ri_L4_Gorgol_00022",0.2851,0.0201,3458.0473,89.6775,"results_lit/R4/Rice/Gorgol/Rice/summary_out",336,19.7,324,60,0.05,NA,NA,20,1.2
+"Rice","Grand Bassa","lit_R3","Ri_L3_GrandBassa_00010",0.2886,0.0435,250.392,27.5375,"results_lit/R3/Rice/Grand_Bassa/Rice/summary_out",380,50,330,40,0.0198,NA,NA,20,1.25
+"Rice","Grand Cape Mount","lit_R3","Ri_L3_GrandCapeMou_00014",0.5447,0.2021,135.8476,13.6328,"results_lit/R3/Rice/Grand_Cape_Mount/Rice/summary_out",323,44.2,270,62,0.015,NA,NA,30,1.05
+"Rice","Grand Gedeh","lit_R3","Ri_L3_GrandGedeh_00022",0.1834,-0.3026,173.416,17.6788,"results_lit/R3/Rice/Grand_Gedeh/Rice/summary_out",323,44.2,282,62,0.015,NA,NA,30,1.2
+"Rice","Grand Kru","lit_R3","Ri_L3_GrandKru_00001",0.4754,0.4264,300.4752,30.5518,"results_lit/R3/Rice/Grand_Kru/Rice/summary_out",317,44.6,270,54,0.015,NA,NA,-30,0.75
+"Rice","Greater Accra","lit_R4","Ri_L4_GreaterAccra_00022",0.2767,-0.5773,1441.2627,63.6488,"results_lit/R4/Rice/Greater_Accra/Rice/summary_out",254,44.5,523.8,57,0.015,NA,NA,-14,0.75
+"Rice","Guidimaka","round1_inrange","Ri_05310",0.2762,0.0167,3443.5738,87.8234,"results/Rice/summary_out",335.5,19.7,324.3,60,0.0225,NA,NA,20,1
+"Rice","Haut-Bassins","lit_R3","Ri_L3_HautBassins_00027",0.4191,0.0975,1713.8271,84.5107,"results_lit/R3/Rice/Haut-Bassins/Rice/summary_out",413,13.7,523.8,69,0.0165,NA,NA,30,1
+"Rice","Hodh el Gharbi","lit_R4","Ri_L4_HodhelGharbi_00006",0.9801,0.9999,14.4941,8.6601,"results_lit/R4/Rice/Hodh_el_Gharbi/Rice/summary_out",418.8,127.8,339.5,64,0.015,NA,NA,23,1.02
+"Rice","Imo","lit_R3","Ri_L3_Imo_00027",0.4883,0.6846,693.3105,64.4577,"results_lit/R3/Rice/Imo/Rice/summary_out",413,13.7,523.8,77,0.0165,NA,NA,0,1.25
+"Rice","Inchiri","lit_R4","Ri_L4_Inchiri_00005",0.331,-0.0434,1116.7923,26.4426,"results_lit/R4/Rice/Inchiri/Rice/summary_out",290,17,477,55,0.05,NA,NA,-30,1
+"Rice","Jigawa","lit_R3","Ri_L3_Jigawa_00027",0.2379,0.2384,1191.1054,74.0908,"results_lit/R3/Rice/Jigawa/Rice/summary_out",350,25,523.8,63,0.05,NA,NA,-20,1.25
+"Rice","Kaduna","round1_inrange","Ri_06609",0.2048,-0.0594,2025.3356,90.0459,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,30,1.25
+"Rice","Kaffrine","round1_inrange","Ri_04616",0.4795,0.5431,655.0373,74.7738,"results/Rice/summary_out",350,125,520,60,0.028,NA,NA,10,1.25
+"Rice","Kankan","lit_R3","Ri_L3_Kankan_00003",0.3938,-0.2076,750.5755,83.5217,"results_lit/R3/Rice/Kankan/Rice/summary_out",400,120,420,60,0.0378,NA,NA,6,0.75
+"Rice","Kano","round1_inrange","Ri_06609",0.1755,0.149,1901.4378,85.6661,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,30,1.25
+"Rice","Kaolack","round1_inrange","Ri_06636",0.4432,0.135,1121.1074,88.2504,"results/Rice/summary_out",417.4,19.9,345.2,70,0.022,NA,NA,30,1.25
+"Rice","Kara","lit_R3","Ri_L3_Kara_00027",0.3223,0.1098,1270.1745,80.2223,"results_lit/R3/Rice/Kara/Rice/summary_out",393,18.9,523.8,53,0.05,NA,NA,10,1.25
+"Rice","Katsina","round1_inrange","Ri_01689",0.2351,-0.1455,985.1165,78.2194,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,-20,1.25
+"Rice","Kayes","lit_R3","Ri_L3_Kayes_00027",0.4186,-0.0567,951.9,79.1291,"results_lit/R3/Rice/Kayes/Rice/summary_out",350,25,450,63,0.05,NA,NA,30,1.25
+"Rice","Kebbi","round1_inrange","Ri_06607",0.1949,0.0044,1589.5787,86.2083,"results/Rice/summary_out",400,120,420,60,0.027,NA,NA,30,1.25
+"Rice","Kédougou","round1_inrange","Ri_01689",0.4494,0.1037,615.882,66.0099,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,-20,1.25
+"Rice","Kidal","lit_R4","Ri_L4_Kidal_00017",0.1336,0.0121,875.4833,75.9064,"results_lit/R4/Rice/Kidal/Rice/summary_out",290,17,490,55,0.05,NA,NA,6,1.15
+"Rice","Kindia","lit_R3","Ri_L3_Kindia_00005",0.2848,-0.0573,544.1597,51.6241,"results_lit/R3/Rice/Kindia/Rice/summary_out",254,115.5,406,50,0.027,NA,NA,-10,0.75
+"Rice","Kogi","round1_inrange","Ri_03632",0.1961,0.0363,1813.8872,81.327,"results/Rice/summary_out",350,125,520,60,0.028,NA,NA,0,1.25
+"Rice","Kolda","lit_R3","Ri_L3_Kolda_00023",0.3463,-0.0056,400.5656,49.3919,"results_lit/R3/Rice/Kolda/Rice/summary_out",310,25,330,62,0.015,NA,NA,30,1.25
+"Rice","Kouffo","lit_R3","Ri_L3_Kouffo_00008",0.3242,0.0924,1418.2281,72.7076,"results_lit/R3/Rice/Kouffo/Rice/summary_out",388,20,483,66.3,0.0275,NA,NA,-18,1.25
+"Rice","Koulikoro","lit_R3","Ri_L3_Koulikoro_00027",0.3683,0.0065,1484.6581,86.5099,"results_lit/R3/Rice/Koulikoro/Rice/summary_out",350,125,523.8,60,0.05,NA,NA,20,1.25
+"Rice","Kwara","round1_inrange","Ri_06623",0.3749,0.0325,1620.7217,84.9277,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,30,1.25
+"Rice","Labé","lit_R3","Ri_L3_Lab_00006",0.4781,0.2943,609.4425,70.4433,"results_lit/R3/Rice/Lab_/Rice/summary_out",290,17,523.8,55,0.05,NA,NA,-10,0.75
+"Rice","Lacs","lit_R3","Ri_L3_Lacs_00003",0.3092,0.1187,2302.5486,80.8025,"results_lit/R3/Rice/Lacs/Rice/summary_out",310,25,523.8,62.6,0.0175,NA,NA,-30,1.25
+"Rice","Lagunes","round1_inrange","Ri_00730",0.4,0.0319,3063.2263,90.5875,"results/Rice/summary_out",413.4,13.7,319.2,69,0.0165,NA,NA,-30,1.25
+"Rice","Littoral","lit_R3","Ri_L3_Littoral_00001",0.6027,0.4704,331.1984,172.5331,"results_lit/R3/Rice/Littoral/Rice/summary_out",380,50,264,40,0.015,NA,NA,20,0.75
+"Rice","Lofa","round1_inrange","Ri_05660",0.4329,0.0122,167.4163,17.7546,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,20,1.25
+"Rice","Louga","lit_R3","Ri_L3_Louga_00027",0.3629,0.1171,1104.3883,74.6014,"results_lit/R3/Rice/Louga/Rice/summary_out",402,20.7,358,69,0.05,NA,NA,30,1.25
+"Rice","Maccarthy Island","round1_inrange","Ri_06637",0.4912,0.9281,328.0302,42.1887,"results/Rice/summary_out",418.8,127.8,339.5,64,0.015,NA,NA,30,1.25
+"Rice","Mamou","lit_R4","Ri_L4_Mamou_00014",0.52,0.4646,426.5818,39.6154,"results_lit/R4/Rice/Mamou/Rice/summary_out",310,25,523.8,77,0.0175,NA,NA,18,1
+"Rice","Maradi","round1_inrange","Ri_04655",0.4387,0.1367,1383.4713,110.3397,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,10,1.25
+"Rice","Margibi","round1_inrange","Ri_05660",0.4918,0.1208,119.9207,12.2067,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,20,1.25
+"Rice","Maritime","lit_R4","Ri_L4_Maritime_00020",0.6781,0.5383,904.938,36.4134,"results_lit/R4/Rice/Maritime/Rice/summary_out",255,64.7,326,57,0.0275,NA,NA,-10,1.25
+"Rice","Maryland","lit_R5","Ri_L5_Maryland_00023",0.4382,0.2023,175.2989,15.8136,"results_lit/R5/Rice/Maryland/Rice/summary_out",256,45,341,42,0.015,NA,NA,20,1
+"Rice","Matam","round1_inrange","Ri_05660",0.4126,-0.0402,3521.8855,98.5131,"results/Rice/summary_out",310,25,410,62,0.0175,NA,NA,20,1.25
+"Rice","Montagnes","round1_inrange","Ri_04983",0.3725,0.0714,1198.382,70.7862,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,20,0.75
+"Rice","Mopti","lit_R3","Ri_L3_Mopti_00027",0.3556,0.0035,1075.9638,83.2655,"results_lit/R3/Rice/Mopti/Rice/summary_out",350,25,450,63,0.05,NA,NA,30,1.25
+"Rice","Nasarawa","lit_R3","Ri_L3_Nasarawa_00021",0.0944,0.1636,1962.8108,87.0291,"results_lit/R3/Rice/Nasarawa/Rice/summary_out",393,18.9,430,53,0.0366,NA,NA,0,1.2
+"Rice","Niger","round1_inrange","Ri_06618",0.2177,0.0886,2178.99,89.0288,"results/Rice/summary_out",393.1,18.9,350.8,53,0.0265,NA,NA,30,1.25
+"Rice","Nimba","lit_R3","Ri_L3_Nimba_00027",0.3897,0.2852,195.4944,19.1392,"results_lit/R3/Rice/Nimba/Rice/summary_out",323,44.2,523.8,62,0.0185,NA,NA,30,1.25
+"Rice","Nord","lit_R3","Ri_L3_Nord_00027",0.4232,-0.0358,877.7331,84.2462,"results_lit/R3/Rice/Nord/Rice/summary_out",393,18.9,523.8,53,0.05,NA,NA,30,1
+"Rice","Nord-Ouest","round1_inrange","Ri_03647",0.2992,-0.1436,1262.7169,83.7242,"results/Rice/summary_out",380,50,300,40,0.0199,NA,NA,0,1.25
+"Rice","North East","lit_R3","Ri_L3_NorthEast_00027",0.2646,0.0099,998.103,49.4648,"results_lit/R3/Rice/North_East/Rice/summary_out",413,13.7,523.8,77,0.0165,NA,NA,30,1.25
+"Rice","Northern","lit_R5","Ri_L5_Northern_00005",0.2866,-0.0886,1487.5966,83.844,"results_lit/R5/Rice/Northern/Rice/summary_out",290,80.5,523.8,59,0.0188,NA,NA,-30,1
+"Rice","Nzérékoré","lit_R3","Ri_L3_Nzrkor_00006",0.4395,0.3207,649.255,61.1958,"results_lit/R3/Rice/Nz_r_kor_/Rice/summary_out",290,17,523.8,53,0.05,NA,NA,-18,1.25
+"Rice","Ogun","round1_inrange","Ri_04663",0.4571,0.1342,903.2497,59.1432,"results/Rice/summary_out",350,55.6,371.6,58,0.0195,NA,NA,10,1.25
+"Rice","Oio","lit_R3","Ri_L3_Oio_00005",0.3165,0.7413,1527.3412,89.1336,"results_lit/R3/Rice/Oio/Rice/summary_out",290,17,420,55,0.05,NA,NA,-30,1
+"Rice","Ondo","round1_inrange","Ri_00730",0.2595,0.0752,1122.2702,56.5793,"results/Rice/summary_out",413.4,13.7,319.2,69,0.0165,NA,NA,-30,1.25
+"Rice","Osun","round1_inrange","Ri_01664",0.1979,0.0773,1167.0697,65.2795,"results/Rice/summary_out",350,125,520,60,0.028,NA,NA,-20,1.25
+"Rice","Oti","round1_inrange","Ri_03304",0.3334,0.0462,1885.8052,63.9868,"results/Rice/summary_out",350,125,520,60,0.028,NA,NA,0,1
+"Rice","Ouest","lit_R3","Ri_L3_Ouest_00001",0.2035,-0.1044,440.9222,87.5591,"results_lit/R3/Rice/Ouest/Rice/summary_out",380,50,270,40,0.016,NA,NA,-20,1.25
+"Rice","Oyo","lit_R3","Ri_L3_Oyo_00027",0.3395,0.027,1467.4068,81.2438,"results_lit/R3/Rice/Oyo/Rice/summary_out",350,125,523.8,60,0.05,NA,NA,10,1.25
+"Rice","Plateau","lit_R4","Ri_L4_Plateau_00022",0.2453,0.0127,1541.487,80.055,"results_lit/R4/Rice/Plateau/Rice/summary_out",350,25,523.8,63,0.0433,NA,NA,-30,1.2
+"Rice","Plateau-Central","round1_inrange","Ri_06289",0.4094,0.197,1298.0185,93.9796,"results/Rice/summary_out",388.5,20,381.8,73.8,0.0275,NA,NA,30,1
+"Rice","Plateaux","lit_R3","Ri_L3_Plateaux_00014",0.4792,0.2657,534.0913,50.075,"results_lit/R3/Rice/Plateaux/Rice/summary_out",317,44.6,270,54,0.016,NA,NA,10,1.25
+"Rice","Quinara","lit_R3","Ri_L3_Quinara_00019",0.4972,0.9578,574.6215,83.5855,"results_lit/R3/Rice/Quinara/Rice/summary_out",380,61,523.8,50,0.0432,NA,NA,6,1
+"Rice","Rivercess","round1_inrange","Ri_04887",0.5144,0.2774,47.666,6.3471,"results/Rice/summary_out",370,45,270,53,0.018,NA,NA,10,1.25
+"Rice","River Gee","lit_R3","Ri_L3_RiverGee_00022",0.493,0.3971,160.8261,15.4633,"results_lit/R3/Rice/River_Gee/Rice/summary_out",255,44.6,368,54,0.016,NA,NA,30,1.2
+"Rice","Rivers","round1_inrange","Ri_01714",0.4237,0.0662,717.288,60.954,"results/Rice/summary_out",413.4,13.7,319.2,69,0.0165,NA,NA,-20,1.25
+"Rice","Sahel","round1_inrange","Ri_00377",0.4725,0.1987,1107.2773,107.6946,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,-30,1
+"Rice","Saint-Louis","lit_R3","Ri_L3_SaintLouis_00022",0.1293,-0.1543,4232.232,88.839,"results_lit/R3/Rice/Saint-Louis/Rice/summary_out",255,96.4,264,77,0.05,NA,NA,24,1.25
+"Rice","Sassandra-Marahoué","round1_inrange","Ri_06824",0.2599,-0.1055,1688.8555,69.0831,"results/Rice/summary_out",310,85,430,64,0.0195,NA,NA,30,1.25
+"Rice","Savanes","round1_inrange","Ri_05318",0.375,-0.242,1205.1505,74.8608,"results/Rice/summary_out",376.5,116,355.5,66,0.016,NA,NA,20,1
+"Rice","Savannah","round1_inrange","Ri_06301",0.0781,-0.5483,1542.1773,78.799,"results/Rice/summary_out",417.4,17.7,350.8,56,0.0195,NA,NA,30,1
+"Rice","Sédhiou","round1_inrange","Ri_05600",0.3432,0.3761,706.037,65.8679,"results/Rice/summary_out",350,125,520,60,0.028,NA,NA,20,1.25
+"Rice","Ségou","round1_inrange","Ri_05639",0.3382,0.1378,3002.1182,95.7271,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,20,1.25
+"Rice","Sikasso","round1_inrange","Ri_06609",0.3381,-0.0868,1263.3717,74.4539,"results/Rice/summary_out",290,17,490,55,0.05,NA,NA,30,1.25
+"Rice","Sinoe","lit_R5","Ri_L5_Sinoe_00001",0.235,-0.1814,600.9458,72.8187,"results_lit/R5/Rice/Sinoe/Rice/summary_out",380,50,334,40,0.016,NA,NA,30,1.25
+"Rice","Sokoto","lit_R3","Ri_L3_Sokoto_00027",0.1994,-0.0256,1203.2897,81.2106,"results_lit/R3/Rice/Sokoto/Rice/summary_out",402,20.7,358,69,0.05,NA,NA,30,1.25
+"Rice","Southern","lit_R3","Ri_L3_Southern_00023",0.2825,-0.0912,812.6767,84.3584,"results_lit/R3/Rice/Southern/Rice/summary_out",317,44.6,362,40,0.036,NA,NA,-20,1.25
+"Rice","Sud","lit_R3","Ri_L3_Sud_00001",0.2899,2e-04,418.1529,307.6219,"results_lit/R3/Rice/Sud/Rice/summary_out",380,50,270,40,0.015,NA,NA,20,0.75
+"Rice","Sud-Ouest","lit_R3","Ri_L3_SudOuest_00014",0.272,-0.3664,964.1157,97.407,"results_lit/R3/Rice/Sud-Ouest/Rice/summary_out",323,44.2,264,62,0.015,NA,NA,-30,0.9
+"Rice","Tagant","round1_inrange","Ri_06279",0.4399,-0.1649,1850.3874,114.3906,"results/Rice/summary_out",400,120,420,60,0.027,NA,NA,30,1
+"Rice","Tahoua","lit_R3","Ri_L3_Tahoua_00020",0.4367,-0.0981,1765.477,128.6607,"results_lit/R3/Rice/Tahoua/Rice/summary_out",418,41.7,328,63,0.03,NA,NA,6,1.15
+"Rice","Tambacounda","lit_R3","Ri_L3_Tambacounda_00027",0.4557,0.0552,1164.0193,102.282,"results_lit/R3/Rice/Tambacounda/Rice/summary_out",418,18.8,523.8,63,0.05,NA,NA,30,1.25
+"Rice","Taraba","lit_R3","Ri_L3_Taraba_00027",0.1962,0.0724,1221.4684,71.6084,"results_lit/R3/Rice/Taraba/Rice/summary_out",310,25,523.8,77,0.0175,NA,NA,-30,1.25
+"Rice","Thiès","round1_inrange","Ri_04333",0.44,-0.2028,1367.6802,102.4315,"results/Rice/summary_out",417.4,17.7,350.8,56,0.0195,NA,NA,10,1
+"Rice","Tillabéry","lit_R3","Ri_L3_Tillabry_00027",0.4331,0.1406,2187.9917,110.837,"results_lit/R3/Rice/Tillab_ry/Rice/summary_out",290,17,523.8,77,0.05,NA,NA,30,1.25
+"Rice","Timbuktu","round1_inrange","Ri_05640",0.3393,0.1175,2443.231,99.879,"results/Rice/summary_out",292.4,44.5,325.8,57,0.03,NA,NA,20,1.25
+"Rice","Tombali","lit_R4","Ri_L4_Tombali_00014",0.7886,0.8062,289.1704,50.4441,"results_lit/R4/Rice/Tombali/Rice/summary_out",380,50,264,39.9,0.0164,NA,NA,0,1.25
+"Rice","Trarza","lit_R3","Ri_L3_Trarza_00027",0.1431,0.0268,4056.1656,89.4321,"results_lit/R3/Rice/Trarza/Rice/summary_out",402,20.7,523.8,77,0.05,NA,NA,-30,1
+"Rice","Upper East","lit_R3","Ri_L3_UpperEast_00016",0.2733,-0.0194,1944.2504,82.9602,"results_lit/R3/Rice/Upper_East/Rice/summary_out",410,57,488,59.8,0.0225,NA,NA,-15,1.05
+"Rice","Upper River","round1_inrange","Ri_05633",0.4576,0.2525,384.3865,45.5253,"results/Rice/summary_out",388.5,20,381.8,73.8,0.0275,NA,NA,20,1.25
+"Rice","Upper West","round1_inrange","Ri_06623",0.4173,0.0339,966.5303,79.0418,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,30,1.25
+"Rice","Vallée du Bandama","lit_R3","Ri_L3_ValleduBanda_00023",0.3355,0.1955,1690.269,82.2022,"results_lit/R3/Rice/Vall_e_du_Bandama/Rice/summary_out",400,120,379,50,0.025,NA,NA,30,1.25
+"Rice","Volta","round1_inrange","Ri_00074",0.3832,0.0136,1373.5673,45.2548,"results/Rice/summary_out",413.4,13.7,319.2,69,0.0165,NA,NA,-30,0.75
+"Rice","Western","round1_inrange","Ri_04660",0.2766,-0.069,1235.9215,109.4328,"results/Rice/summary_out",316.9,44.6,367.8,54,0.016,NA,NA,10,1.25
+"Rice","Western North","lit_R3","Ri_L3_WesternNorth_00010",0.4093,0.1242,478.8336,49.2182,"results_lit/R3/Rice/Western_North/Rice/summary_out",290,17,402,55,0.015,NA,NA,-22,1
+"Rice","Woroba","lit_R4","Ri_L4_Woroba_00027",0.3172,0.037,1390.8888,71.0047,"results_lit/R4/Rice/Woroba/Rice/summary_out",413,13.7,523.8,77,0.0165,NA,NA,30,1.25
+"Rice","Yamoussoukro","lit_R3","Ri_L3_Yamoussoukro_00008",0.2665,0.8651,3266.2671,89.6461,"results_lit/R3/Rice/Yamoussoukro/Rice/summary_out",290,99.3,489,65.5,0.0256,NA,NA,30,1.25
+"Rice","Yobe","lit_R4","Ri_L4_Yobe_00027",0.163,-0.0594,1043.3904,74.3687,"results_lit/R4/Rice/Yobe/Rice/summary_out",290,99.3,523.8,59,0.05,NA,NA,30,1.25
+"Rice","Zamfara","lit_R3","Ri_L3_Zamfara_00027",0.2723,0.011,999.191,77.3795,"results_lit/R3/Rice/Zamfara/Rice/summary_out",290,17,490,55,0.0433,NA,NA,30,1.25
+"Rice","Zanzan","round1_inrange","Ri_06293",0.3614,-0.0729,1510.9166,89.9379,"results/Rice/summary_out",322.6,44.2,281.8,62,0.0185,NA,NA,30,1
+"Rice","Ziguinchor","lit_R3","Ri_L3_Ziguinchor_00027",0.5158,0.2077,1323.2021,86.0428,"results_lit/R3/Rice/Ziguinchor/Rice/summary_out",290,17,523.8,55,0.05,NA,NA,10,1.25
+"Rice","Zinder","round1_inrange","Ri_03024",0.4248,-0.1122,2354.9137,114.8053,"results/Rice/summary_out",402.3,20.7,357.8,69,0.0285,NA,NA,0,0.75
+"Rice","Zou","round1_inrange","Ri_04655",0.2801,0.4945,1741.9227,79.3138,"results/Rice/summary_out",290,99.3,523.8,59,0.0285,NA,NA,10,1.25

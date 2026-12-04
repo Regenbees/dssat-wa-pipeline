@@ -1,0 +1,4 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ma_L4_Quinara_00001","Maize","MZCER048","HWAM","lit_refinement_R4","L40001","literature round 4 Quinara combination 1",182,650,749,8.7,NA,NA,NA,18,1,NA,"base",0,"nominal +18d","Quinara","PVSJ"
+"Ma_L4_Quinara_00002","Maize","MZCER048","HWAM","lit_refinement_R4","L40002","literature round 4 Quinara combination 2",182,650,750,8.7,NA,NA,NA,18,1,NA,"base",0,"nominal +18d","Quinara","PVSJ"
+"Ma_L4_Quinara_00003","Maize","MZCER048","HWAM","lit_refinement_R4","L40003","literature round 4 Quinara combination 3",182,650,749,8.7,NA,NA,NA,20,1,NA,"base",0,"nominal +20d","Quinara","PVSJ"

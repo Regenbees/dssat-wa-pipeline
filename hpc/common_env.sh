@@ -37,7 +37,7 @@ _cenv_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export CONTAINER="${CONTAINER:-}" CONTAINER_RUNTIME="${CONTAINER_RUNTIME:-apptainer}" SCHEDULER="${SCHEDULER:-slurm}"
 if [[ -n "$CONTAINER" ]]; then
   export DSSAT_EXE=/opt/dssat/dscsm048 R_BIN=Rscript
-  _b=""; for _d in "$PKG_ROOT" "$WORK_BASE" "$SCRATCH_DIR" "$PROJECT_DIR" "${MIROC_SRC:-}" "${CONTAINER_EXTRA_BINDS:-}"; do
+  _b=""; for _d in "$PKG_ROOT" "$WORK_BASE" "$SCRATCH_DIR" "$PROJECT_DIR" "${MIROC_SRC:-}" "${W5E5_DIR:-}" "${CONTAINER_EXTRA_BINDS:-}"; do
     if [[ -n "$_d" && -d "$_d" && ",$_b," != *",$_d,"* ]]; then _b="${_b:+$_b,}$_d"; fi; done
   export CONTAINER_BINDS="$_b" APPTAINER_BINDPATH="$_b" SINGULARITY_BINDPATH="$_b"
   chmod +x "$_cenv_dir/container_bin/"* 2>/dev/null; case ":$PATH:" in *":$_cenv_dir/container_bin:"*) ;; *) export PATH="$_cenv_dir/container_bin:$PATH" ;; esac

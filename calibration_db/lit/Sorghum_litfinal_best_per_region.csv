@@ -1,0 +1,160 @@
+"crop","region","final_round","final_run_id","d","r","MAE","nRMSE","summary_out_dir","P1","P5","G1","G2","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor"
+"Sorghum","Abia","round1_inrange","So_02415",0.3371,0.7513,1156.6974,211.3765,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,0,0.75
+"Sorghum","Adamaoua","lit_R3","So_L3_Adamaoua_00001",0.4298,0.1212,976.4804,98.0717,"results_lit/R3/Sorghum/Adamaoua/Sorghum/summary_out",340,420,13.2,1.2,NA,NA,NA,-30,1
+"Sorghum","Adamawa","lit_R3","So_L3_Adamawa_00001",0.2046,-0.0278,396.6559,41.0403,"results_lit/R3/Sorghum/Adamawa/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Adrar","round1_inrange","So_PERM03056",0.3879,0.0719,120.0857,41.6635,"results/Sorghum/summary_out",350,500,5,6,0,0,0,-15,1
+"Sorghum","Agadez","lit_R4","So_L4_Agadez_00003",0.3442,0.0321,388.1083,55.4507,"results_lit/R4/Sorghum/Agadez/Sorghum/summary_out",350,744,5,4.56,0,-50,10,-30,1
+"Sorghum","Ahafo","lit_R3","So_L3_Ahafo_00001",0.2387,0.5692,1158.8375,466.2103,"results_lit/R3/Sorghum/Ahafo/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Akwa Ibom","lit_R3","So_L3_AkwaIbom_00001",0.1869,-0.1526,1104.6145,562.1076,"results_lit/R3/Sorghum/Akwa_Ibom/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Alibori","lit_R3","So_L3_Alibori_00023",0.2778,-0.0273,342.6343,44.0968,"results_lit/R3/Sorghum/Alibori/Sorghum/summary_out",500,532,8,1.2,NA,NA,NA,30,1.25
+"Sorghum","Anambra","round1_inrange","So_PERM08222",0.4043,0.9993,2708.0929,119.7,"results/Sorghum/summary_out",350,500,11,4,0,50,10,15,1
+"Sorghum","Ashanti","lit_R3","So_L3_Ashanti_00001",0.2819,0.7701,1300.5592,450.6454,"results_lit/R3/Sorghum/Ashanti/Sorghum/summary_out",460,420,4,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Assaba","lit_R4","So_L4_Assaba_00001",0.2339,-0.0485,425.1577,102.5343,"results_lit/R4/Sorghum/Assaba/Sorghum/summary_out",500,476,16,1.2,NA,NA,NA,-30,1
+"Sorghum","Atakora","lit_R3","So_L3_Atakora_00001",0.4007,0.8067,567.5099,63.4032,"results_lit/R3/Sorghum/Atakora/Sorghum/summary_out",500,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Atlantique","lit_R3","So_L3_Atlantique_00001",0.3635,-0.0818,871.4105,152.9957,"results_lit/R3/Sorghum/Atlantique/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-20,0.75
+"Sorghum","Bafatá","round1_inrange","So_PERM02796",0.7259,0.6034,183.0015,39.8524,"results/Sorghum/summary_out",500,500,11,4,80,0,-10,-15,1
+"Sorghum","Bas-Sassandra","lit_R3","So_L3_BasSassandra_00001",0.2546,0.1913,1309.1346,326.2997,"results_lit/R3/Sorghum/Bas-Sassandra/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Bauchi","lit_R3","So_L3_Bauchi_00023",0.2885,0.0648,312.5958,37.6801,"results_lit/R3/Sorghum/Bauchi/Sorghum/summary_out",495,532,0.8,1.2,NA,NA,NA,30,1.25
+"Sorghum","Bayelsa","lit_R3","So_L3_Bayelsa_00001",0.4079,0.1119,521.3942,179.1298,"results_lit/R3/Sorghum/Bayelsa/Sorghum/summary_out",300,420,0.8,1.2,NA,NA,NA,0,1
+"Sorghum","Benue","lit_R3","So_L3_Benue_00001",0.3004,-0.1894,165.9089,14.3717,"results_lit/R3/Sorghum/Benue/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Boké","lit_R3","So_L3_Bok_00023",0.3849,0.1406,471.0269,52.0172,"results_lit/R3/Sorghum/Bok_/Sorghum/summary_out",420,476,10,1.2,NA,NA,NA,-10,1.25
+"Sorghum","Bolama","lit_R3","So_L3_Bolama_00001",0.1656,-0.0269,385.436,137.8538,"results_lit/R3/Sorghum/Bolama/Sorghum/summary_out",350,420,11,1.2,0,-50,-10,-30,1
+"Sorghum","Bong","lit_R3","So_L3_Bong_00001",0.1214,0.8976,1407.2888,455.2109,"results_lit/R3/Sorghum/Bong/Sorghum/summary_out",440,420,10,1.2,NA,NA,NA,-20,0.75
+"Sorghum","Bono","lit_R3","So_L3_Bono_00001",0.2606,0.0562,604.401,63.4542,"results_lit/R3/Sorghum/Bono/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-20,1
+"Sorghum","Bono East","lit_R3","So_L3_BonoEast_00001",0.2919,-0.0379,609.8017,60.5699,"results_lit/R3/Sorghum/Bono_East/Sorghum/summary_out",440,420,10,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Borgou","lit_R3","So_L3_Borgou_00001",0.1536,-0.2284,565.9907,67.8908,"results_lit/R3/Sorghum/Borgou/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-20,1.25
+"Sorghum","Borno","lit_R3","So_L3_Borno_00001",0.2978,0.2207,262.5288,29.753,"results_lit/R3/Sorghum/Borno/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-20,0.75
+"Sorghum","Boucle du Mouhoun","lit_R3","So_L3_BoucleduMouh_00001",0.426,0.4971,390.8182,45.53,"results_lit/R3/Sorghum/Boucle_du_Mouhoun/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Brakna","lit_R4","So_L4_Brakna_00001",0.3649,0.055,270.7939,74.3895,"results_lit/R4/Sorghum/Brakna/Sorghum/summary_out",495,476,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Cacheu","lit_R4","So_L4_Cacheu_00014",0.4785,0.663,646.3324,88.1548,"results_lit/R4/Sorghum/Cacheu/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-11,1.25
+"Sorghum","Cascades","lit_R3","So_L3_Cascades_00023",0.2639,0.0985,840.7986,89.7356,"results_lit/R3/Sorghum/Cascades/Sorghum/summary_out",500,476,16,1.2,NA,NA,NA,30,0.75
+"Sorghum","Central","lit_R3","So_L3_Central_00001",0.4584,0.6512,499.2727,231.7231,"results_lit/R3/Sorghum/Central/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Centre","lit_R3","So_L3_Centre_00001",0.2471,-0.2908,913.5754,151.7773,"results_lit/R3/Sorghum/Centre/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,30,1
+"Sorghum","Centre-Est","lit_R3","So_L3_CentreEst_00001",0.4118,0.1201,273.1945,30.3366,"results_lit/R3/Sorghum/Centre-Est/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1
+"Sorghum","Centre-Nord","lit_R3","So_L3_CentreNord_00001",0.359,0.263,466.8865,74.0252,"results_lit/R3/Sorghum/Centre-Nord/Sorghum/summary_out",300,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Centre-Ouest","lit_R3","So_L3_CentreOuest_00001",0.3657,0.2406,418.8517,51.6565,"results_lit/R3/Sorghum/Centre-Ouest/Sorghum/summary_out",500,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Centre-Sud","lit_R3","So_L3_CentreSud_00023",0.2795,-0.1728,169.5212,19.9019,"results_lit/R3/Sorghum/Centre-Sud/Sorghum/summary_out",500,532,4,1.2,NA,NA,NA,30,0.75
+"Sorghum","Collines","lit_R3","So_L3_Collines_00001",0.2114,0.1176,888.5618,119.1706,"results_lit/R3/Sorghum/Collines/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,0,1
+"Sorghum","Comoé","lit_R4","So_L4_Como_00014",0.5167,0.345,687.9174,150.1774,"results_lit/R4/Sorghum/Como_/Sorghum/summary_out",320,400,11,1.2,NA,NA,NA,0,1
+"Sorghum","Cross River","lit_R3","So_L3_CrossRiver_00001",0.2402,0.3855,1128.8649,421.3212,"results_lit/R3/Sorghum/Cross_River/Sorghum/summary_out",400,400,14,1.2,NA,NA,NA,-30,1
+"Sorghum","Dakar","lit_R3","So_L3_Dakar_00004",0.4906,0.1441,322.9881,74.9518,"results_lit/R3/Sorghum/Dakar/Sorghum/summary_out",300,476,16,5,NA,NA,NA,-30,1
+"Sorghum","Dakhlet Nouadhibou","lit_R3","So_L3_DakhletNouad_00026",0.5046,0.523,59.9964,20.1137,"results_lit/R3/Sorghum/Dakhlet_Nouadhibou/Sorghum/summary_out",350,532,11,5,0,50,10,-30,1
+"Sorghum","Delta","lit_R3","So_L3_Delta_00014",0.1756,0.0435,1089.6421,407.189,"results_lit/R3/Sorghum/Delta/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,6,1
+"Sorghum","Denguélé","lit_R3","So_L3_Dengul_00023",0.2743,0.3413,1185.5661,145.3444,"results_lit/R3/Sorghum/Dengu_l_/Sorghum/summary_out",495,476,0.8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Diffa","lit_R3","So_L3_Diffa_00023",0.4545,0.2711,521.1384,168.2577,"results_lit/R3/Sorghum/Diffa/Sorghum/summary_out",300,532,16,1.2,NA,NA,NA,30,1
+"Sorghum","Diourbel","round1_inrange","So_00735",0.3099,0.2283,490.9939,120.5192,"results/Sorghum/summary_out",360,420,14,3.5,NA,NA,NA,-30,1.25
+"Sorghum","Donga","lit_R3","So_L3_Donga_00001",0.428,0.3355,551.5677,56.2043,"results_lit/R3/Sorghum/Donga/Sorghum/summary_out",500,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Dosso","lit_R3","So_L3_Dosso_00001",0.4502,0.2715,545.479,128.4866,"results_lit/R3/Sorghum/Dosso/Sorghum/summary_out",300,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Eastern","lit_R3","So_L3_Eastern_00001",0.4312,0.256,537.8292,91.2664,"results_lit/R3/Sorghum/Eastern/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,1
+"Sorghum","Ebonyi","lit_R3","So_L3_Ebonyi_00014",0.4107,0.2343,455.9257,49.2815,"results_lit/R3/Sorghum/Ebonyi/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,6,1.25
+"Sorghum","Edo","lit_R3","So_L3_Edo_00001",0.208,0.3486,1215.5775,441.6698,"results_lit/R3/Sorghum/Edo/Sorghum/summary_out",440,400,10,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Ekiti","lit_R3","So_L3_Ekiti_00001",0.3323,0.328,601.1432,59.4688,"results_lit/R3/Sorghum/Ekiti/Sorghum/summary_out",420,420,10,1.2,NA,NA,NA,-30,1
+"Sorghum","Enugu","round1_inrange","So_03861",0.4351,0.4643,994.6385,91.423,"results/Sorghum/summary_out",480,420,14,2.5,NA,NA,NA,10,1.25
+"Sorghum","Est","lit_R3","So_L3_Est_00001",0.277,-0.4309,587.9927,94.0273,"results_lit/R3/Sorghum/Est/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,-30,1
+"Sorghum","Extrême-Nord","lit_R3","So_L3_ExtrmeNord_00023",0.3932,-0.0026,439.2204,66.2949,"results_lit/R3/Sorghum/Extr_me-Nord/Sorghum/summary_out",495,476,0.8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Faranah","lit_R3","So_L3_Faranah_00010",0.3445,0.1628,507.1425,68.6369,"results_lit/R3/Sorghum/Faranah/Sorghum/summary_out",495,468,0.8,1.2,NA,NA,NA,-6,0.75
+"Sorghum","Fatick","lit_R3","So_L3_Fatick_00001",0.3357,0.1044,694.8052,79.6728,"results_lit/R3/Sorghum/Fatick/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Federal Capital Territory","round1_inrange","So_03987",0.4741,0.3477,99.4422,7.4448,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,20,0.75
+"Sorghum","Gabú","round1_inrange","So_00593",0.4576,0.2186,302.9895,53.8057,"results/Sorghum/summary_out",380,700,6,2.5,NA,NA,NA,-30,1.25
+"Sorghum","Gao","lit_R4","So_L4_Gao_00001",0.3629,0.038,263.6754,54.9852,"results_lit/R4/Sorghum/Gao/Sorghum/summary_out",350,500,11,2,0,0,6,-30,1
+"Sorghum","Gôh-Djiboua","lit_R3","So_L3_GhDjiboua_00001",0.2621,0.3853,1313.1683,657.9837,"results_lit/R3/Sorghum/G_h-Djiboua/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Gombe","lit_R3","So_L3_Gombe_00014",0.1291,0.149,464.8689,54.6032,"results_lit/R3/Sorghum/Gombe/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,14,0.75
+"Sorghum","Gorgol","round1_inrange","So_01629",0.3417,0.165,635.5813,113.2855,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,-10,0.75
+"Sorghum","Grand Cape Mount","round1_inrange","So_00688",0.0587,1,1895.6593,1654.8039,"results/Sorghum/summary_out",400,420,14,2.5,NA,NA,NA,-30,1.25
+"Sorghum","Grand Gedeh","round1_inrange","So_00057",0.101,0.8617,1860.035,963.0167,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Greater Accra","lit_R3","So_L3_GreaterAccra_00001",0.5633,0.3886,796.992,116.7066,"results_lit/R3/Sorghum/Greater_Accra/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Guidimaka","round1_inrange","So_00164",0.4182,0.224,456.1216,84.8643,"results/Sorghum/summary_out",400,420,14,2.5,NA,NA,NA,-30,0.75
+"Sorghum","Haut-Bassins","lit_R3","So_L3_HautBassins_00001",0.2865,0.1889,439.6207,48.6846,"results_lit/R3/Sorghum/Haut-Bassins/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Hodh ech Chargui","lit_R3","So_L3_HodhechCharg_00002",0.2989,0.0716,258.5397,59.6867,"results_lit/R3/Sorghum/Hodh_ech_Chargui/Sorghum/summary_out",495,644,0.8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Hodh el Gharbi","round1_inrange","So_01367",0.39,0.2265,383.026,96.3056,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,-20,1.25
+"Sorghum","Imo","round1_inrange","So_04029",0.4422,0.567,1321.6747,172.9561,"results/Sorghum/summary_out",440,480,10,2,NA,NA,NA,20,0.75
+"Sorghum","Inchiri","lit_R3","So_L3_Inchiri_00002",0.2191,-0.2771,187.5809,63.9151,"results_lit/R3/Sorghum/Inchiri/Sorghum/summary_out",500,460,11,2,80,50,-10,30,1
+"Sorghum","Jigawa","lit_R3","So_L3_Jigawa_00001",0.3518,0.2143,353.8779,39.1681,"results_lit/R3/Sorghum/Jigawa/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-10,0.75
+"Sorghum","Kaduna","lit_R3","So_L3_Kaduna_00006",0.397,0.1516,273.1401,25.8559,"results_lit/R3/Sorghum/Kaduna/Sorghum/summary_out",500,588,16,1.2,NA,NA,NA,-18,1.25
+"Sorghum","Kaffrine","round1_inrange","So_00057",0.6242,0.4812,361.6294,55.5411,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Kankan","lit_R5","So_L5_Kankan_00014",0.2785,0.0083,514.1898,67.2431,"results_lit/R5/Sorghum/Kankan/Sorghum/summary_out",495,400,0.8,1.2,NA,NA,NA,6,0.75
+"Sorghum","Kano","lit_R3","So_L3_Kano_00001",0.4523,0.1209,236.0996,23.7969,"results_lit/R3/Sorghum/Kano/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Kaolack","round1_inrange","So_00760",0.6072,0.6585,502.0199,77.4937,"results/Sorghum/summary_out",320,420,2,3.5,NA,NA,NA,-30,1.25
+"Sorghum","Kara","lit_R3","So_L3_Kara_00001",0.263,-0.39,793.8264,113.171,"results_lit/R3/Sorghum/Kara/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Katsina","lit_R3","So_L3_Katsina_00001",0.3146,0.1126,205.6496,24.7821,"results_lit/R3/Sorghum/Katsina/Sorghum/summary_out",480,400,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Kayes","lit_R3","So_L3_Kayes_00001",0.2632,-0.0213,462.6141,65.5819,"results_lit/R3/Sorghum/Kayes/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Kebbi","lit_R3","So_L3_Kebbi_00001",0.301,-0.0702,145.1574,14.7648,"results_lit/R3/Sorghum/Kebbi/Sorghum/summary_out",495,400,0.8,1.2,NA,NA,NA,-20,1
+"Sorghum","Kédougou","lit_R3","So_L3_Kdougou_00001",0.4443,0.1139,438.5834,52.2368,"results_lit/R3/Sorghum/K_dougou/Sorghum/summary_out",340,420,0.8,1.2,NA,NA,NA,0,1
+"Sorghum","Kidal","lit_R3","So_L3_Kidal_00002",0.4758,0.1566,157.0417,32.7042,"results_lit/R3/Sorghum/Kidal/Sorghum/summary_out",350,532,5,2,80,-50,-10,15,1
+"Sorghum","Kindia","lit_R3","So_L3_Kindia_00003",0.3498,0.0042,335.3062,42.6737,"results_lit/R3/Sorghum/Kindia/Sorghum/summary_out",310,700,15,3,NA,NA,NA,-30,0.75
+"Sorghum","Kogi","lit_R3","So_L3_Kogi_00001",0.2224,-0.0168,394.871,33.4316,"results_lit/R3/Sorghum/Kogi/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Kolda","lit_R3","So_L3_Kolda_00001",0.2274,0.1287,669.7174,81.4579,"results_lit/R3/Sorghum/Kolda/Sorghum/summary_out",495,420,8.8,1.2,NA,NA,NA,-30,1
+"Sorghum","Kouffo","lit_R3","So_L3_Kouffo_00001",0.2205,0.3298,957.65,148.3485,"results_lit/R3/Sorghum/Kouffo/Sorghum/summary_out",440,420,10,1.2,NA,NA,NA,-30,1
+"Sorghum","Koulikoro","lit_R3","So_L3_Koulikoro_00001",0.284,0.0392,290.7977,38.9798,"results_lit/R3/Sorghum/Koulikoro/Sorghum/summary_out",300,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Kwara","lit_R3","So_L3_Kwara_00001",0.3665,-0.0634,168.2393,13.8514,"results_lit/R3/Sorghum/Kwara/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Labé","lit_R3","So_L3_Lab_00010",0.4626,0.1797,422.9489,61.1413,"results_lit/R3/Sorghum/Lab_/Sorghum/summary_out",495,460,0.8,1.2,NA,NA,NA,-14,0.75
+"Sorghum","Lacs","lit_R3","So_L3_Lacs_00001",0.2652,0.1025,858.8387,167.434,"results_lit/R3/Sorghum/Lacs/Sorghum/summary_out",495,400,0.8,1.2,NA,NA,NA,-30,1
+"Sorghum","Lagunes","lit_R3","So_L3_Lagunes_00001",0.2605,0.039,1414.6104,681.1842,"results_lit/R3/Sorghum/Lagunes/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Littoral","lit_R3","So_L3_Littoral_00001",0.3168,0.2457,1022.4508,301.9497,"results_lit/R3/Sorghum/Littoral/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Lofa","lit_R3","So_L3_Lofa_00001",0.2202,0.067,1051.6367,270.4877,"results_lit/R3/Sorghum/Lofa/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Louga","round1_inrange","So_05035",0.2248,0.0884,997.8213,218.5467,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,30,1
+"Sorghum","Maccarthy Island","lit_R3","So_L3_MaccarthyIsl_00001",0.3546,0.1546,457.1543,54.8827,"results_lit/R3/Sorghum/Maccarthy_Island/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Mamou","round1_inrange","So_00236",0.2393,-0.0295,411.334,48.49,"results/Sorghum/summary_out",320,420,2,3.5,NA,NA,NA,-30,0.75
+"Sorghum","Maradi","lit_R3","So_L3_Maradi_00001",0.3476,0.3362,493.6606,202.5119,"results_lit/R3/Sorghum/Maradi/Sorghum/summary_out",360,420,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Maritime","lit_R4","So_L4_Maritime_00001",0.3466,0.0521,486.4091,59.958,"results_lit/R4/Sorghum/Maritime/Sorghum/summary_out",300,420,0.8,1.2,NA,NA,NA,-6,1.25
+"Sorghum","Maryland","lit_R3","So_L3_Maryland_00001",0.1107,0.9733,1656.9852,1451.9574,"results_lit/R3/Sorghum/Maryland/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1
+"Sorghum","Matam","lit_R4","So_L4_Matam_00001",0.5132,0.19,398.154,74.9258,"results_lit/R4/Sorghum/Matam/Sorghum/summary_out",360,476,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Montagnes","lit_R3","So_L3_Montagnes_00001",0.2367,-0.0784,1435.0362,381.0618,"results_lit/R3/Sorghum/Montagnes/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Mopti","lit_R4","So_L4_Mopti_00001",0.3467,0.1033,416.5264,79.38,"results_lit/R4/Sorghum/Mopti/Sorghum/summary_out",500,476,16,1.2,NA,NA,NA,30,1.25
+"Sorghum","Nasarawa","lit_R3","So_L3_Nasarawa_00001",0.4234,0.0256,186.5584,16.2609,"results_lit/R3/Sorghum/Nasarawa/Sorghum/summary_out",420,420,10,1.2,NA,NA,NA,-30,1
+"Sorghum","Niger","round1_inrange","So_01891",0.4102,0.0523,259.822,24.9799,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,-10,1
+"Sorghum","Nimba","lit_R3","So_L3_Nimba_00001",0.2503,0.7947,1245.0814,657.9094,"results_lit/R3/Sorghum/Nimba/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Nord","lit_R3","So_L3_Nord_00023",0.464,0.2598,508.7807,71.9678,"results_lit/R3/Sorghum/Nord/Sorghum/summary_out",500,532,8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Nord-Ouest","lit_R3","So_L3_NordOuest_00001",0.3912,-0.0177,1307.046,129.6008,"results_lit/R3/Sorghum/Nord-Ouest/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","North East","round1_inrange","So_00064",0.5229,0.2934,395.2462,34.5702,"results/Sorghum/summary_out",360,620,10,2,NA,NA,NA,-30,0.75
+"Sorghum","Northern","lit_R3","So_L3_Northern_00001",0.4321,0.247,444.3993,39.2497,"results_lit/R3/Sorghum/Northern/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Nzérékoré","lit_R3","So_L3_Nzrkor_00001",0.2876,0.1752,942.9646,115.1525,"results_lit/R3/Sorghum/Nz_r_kor_/Sorghum/summary_out",495,400,0.8,1.2,NA,NA,NA,20,0.75
+"Sorghum","Ogun","lit_R3","So_L3_Ogun_00023",0.3828,-0.0474,722.8113,113.1929,"results_lit/R3/Sorghum/Ogun/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,30,0.75
+"Sorghum","Oio","lit_R5","So_L5_Oio_00001",0.6517,0.97,200.3247,47.6547,"results_lit/R5/Sorghum/Oio/Sorghum/summary_out",500,500,11,1.725,40,-50,3,-15,1
+"Sorghum","Ondo","lit_R3","So_L3_Ondo_00001",0.3457,0.1438,900.5418,147.2927,"results_lit/R3/Sorghum/Ondo/Sorghum/summary_out",440,420,10,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Osun","lit_R3","So_L3_Osun_00001",0.2054,0.6368,1244.042,460.4383,"results_lit/R3/Sorghum/Osun/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Oti","lit_R3","So_L3_Oti_00001",0.3331,0.3496,722.3694,70.4863,"results_lit/R3/Sorghum/Oti/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,10,1
+"Sorghum","Ouest","lit_R3","So_L3_Ouest_00001",0.315,0.0292,1627.2727,308.0067,"results_lit/R3/Sorghum/Ouest/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,10,0.75
+"Sorghum","Oyo","lit_R3","So_L3_Oyo_00014",0.195,0.2141,617.4193,61.1357,"results_lit/R3/Sorghum/Oyo/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,6,0.75
+"Sorghum","Plateau","lit_R4","So_L4_Plateau_00001",0.2858,-0.0212,365.2278,29.0325,"results_lit/R4/Sorghum/Plateau/Sorghum/summary_out",480,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Plateau-Central","lit_R3","So_L3_PlateauCentr_00023",0.4498,0.3093,273.8555,42.0217,"results_lit/R3/Sorghum/Plateau-Central/Sorghum/summary_out",500,532,16,1.2,NA,NA,NA,30,0.75
+"Sorghum","Plateaux","lit_R3","So_L3_Plateaux_00001",0.3377,-0.2769,764.0236,91.1557,"results_lit/R3/Sorghum/Plateaux/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Quinara","round1_inrange","So_01736",0.8082,0.9356,100.538,26.3173,"results/Sorghum/summary_out",400,420,14,2.5,NA,NA,NA,-10,0.75
+"Sorghum","River Gee","lit_R3","So_L3_RiverGee_00001",0.0859,0.9474,1623.8665,1530.3164,"results_lit/R3/Sorghum/River_Gee/Sorghum/summary_out",420,420,10,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Rivers","lit_R3","So_L3_Rivers_00001",0.1033,0.7317,1099.6817,1098.2119,"results_lit/R3/Sorghum/Rivers/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,1
+"Sorghum","Sahel","lit_R4","So_L4_Sahel_00001",0.4968,0.3359,404.6661,75.2958,"results_lit/R4/Sorghum/Sahel/Sorghum/summary_out",300,476,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Saint-Louis","round1_inrange","So_00688",0.2901,-0.065,605.0625,96.5892,"results/Sorghum/summary_out",400,420,14,2.5,NA,NA,NA,-30,1.25
+"Sorghum","Sassandra-Marahoué","lit_R3","So_L3_SassandraMar_00001",0.2586,0.566,1331.2068,427.5836,"results_lit/R3/Sorghum/Sassandra-Marahou_/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Savanes","lit_R3","So_L3_Savanes_00001",0.2914,-0.1425,764.8357,90.5603,"results_lit/R3/Sorghum/Savanes/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Savannah","lit_R3","So_L3_Savannah_00001",0.4197,0.0995,384.0365,31.335,"results_lit/R3/Sorghum/Savannah/Sorghum/summary_out",495,400,0.8,1.2,NA,NA,NA,-20,0.75
+"Sorghum","Sédhiou","lit_R3","So_L3_Sdhiou_00014",0.2625,-0.0426,788.9702,94.2464,"results_lit/R3/Sorghum/S_dhiou/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,6,1
+"Sorghum","Ségou","lit_R3","So_L3_Sgou_00023",0.5385,0.3661,291.1577,42.8746,"results_lit/R3/Sorghum/S_gou/Sorghum/summary_out",495,476,0.8,1.2,NA,NA,NA,30,1.25
+"Sorghum","Sikasso","lit_R3","So_L3_Sikasso_00001",0.2518,0.0429,457.0281,55.5346,"results_lit/R3/Sorghum/Sikasso/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-20,0.75
+"Sorghum","Sokoto","lit_R3","So_L3_Sokoto_00001",0.454,0.0692,208.0586,25.5436,"results_lit/R3/Sorghum/Sokoto/Sorghum/summary_out",300,420,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Southern","round1_inrange","So_00688",0.3465,0.1522,582.3928,97.5103,"results/Sorghum/summary_out",400,420,14,2.5,NA,NA,NA,-30,1.25
+"Sorghum","Sud","lit_R3","So_L3_Sud_00001",0.2917,0.0624,1116.0848,308.4238,"results_lit/R3/Sorghum/Sud/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Sud-Ouest","lit_R3","So_L3_SudOuest_00001",0.3422,-0.3322,557.4095,87.1468,"results_lit/R3/Sorghum/Sud-Ouest/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1
+"Sorghum","Tagant","lit_R4","So_L4_Tagant_00001",0.4621,0.1333,154.9966,64.9386,"results_lit/R4/Sorghum/Tagant/Sorghum/summary_out",350,476,11,1.2,80,50,-10,30,1
+"Sorghum","Tahoua","round1_inrange","So_04511",0.3885,0.157,462.1291,134.2335,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,20,1.25
+"Sorghum","Tambacounda","lit_R3","So_L3_Tambacounda_00001",0.4348,0.1728,320.5027,43.03,"results_lit/R3/Sorghum/Tambacounda/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Taraba","lit_R3","So_L3_Taraba_00001",0.242,-0.0964,637.6463,64.8887,"results_lit/R3/Sorghum/Taraba/Sorghum/summary_out",500,420,8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Thiès","lit_R3","So_L3_This_00001",0.3804,0.188,552.5283,102.3753,"results_lit/R3/Sorghum/Thi_s/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,1
+"Sorghum","Tillabéry","lit_R4","So_L4_Tillabry_00001",0.406,0.4853,484.125,175.7544,"results_lit/R4/Sorghum/Tillab_ry/Sorghum/summary_out",300,476,16,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Timbuktu","lit_R3","So_L3_Timbuktu_00023",0.4368,0.1007,367.3212,67.4142,"results_lit/R3/Sorghum/Timbuktu/Sorghum/summary_out",440,476,10,1.2,NA,NA,NA,30,0.75
+"Sorghum","Tombali","round1_inrange","So_01250",0.45,0.1235,122.1985,32.6836,"results/Sorghum/summary_out",440,600,4,5.5,NA,NA,NA,-20,1
+"Sorghum","Trarza","round1_inrange","So_04773",0.3635,0.1716,270.1655,56.4992,"results/Sorghum/summary_out",495,484,0.8,1.2,NA,NA,NA,30,0.75
+"Sorghum","Upper East","lit_R3","So_L3_UpperEast_00001",0.247,-0.1238,583.0754,68.338,"results_lit/R3/Sorghum/Upper_East/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,30,1
+"Sorghum","Upper River","lit_R3","So_L3_UpperRiver_00001",0.306,0.0015,717.7689,89.3746,"results_lit/R3/Sorghum/Upper_River/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Upper West","lit_R3","So_L3_UpperWest_00001",0.4087,-0.0462,342.6923,39.6092,"results_lit/R3/Sorghum/Upper_West/Sorghum/summary_out",495,400,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Vallée du Bandama","lit_R3","So_L3_ValleduBanda_00001",0.1008,-0.2325,966.9863,141.0336,"results_lit/R3/Sorghum/Vall_e_du_Bandama/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,1
+"Sorghum","Volta","lit_R3","So_L3_Volta_00001",0.4104,0.2626,426.1442,48.0172,"results_lit/R3/Sorghum/Volta/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,1
+"Sorghum","Western","lit_R3","So_L3_Western_00014",0.3804,0.5473,860.0989,172.0015,"results_lit/R3/Sorghum/Western/Sorghum/summary_out",320,420,2,1.2,NA,NA,NA,-3,0.75
+"Sorghum","Western North","lit_R3","So_L3_WesternNorth_00001",0.3599,0.6759,891.8489,389.9352,"results_lit/R3/Sorghum/Western_North/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,-30,1
+"Sorghum","Woroba","lit_R3","So_L3_Woroba_00001",0.2342,0.2945,1203.6414,269.5713,"results_lit/R3/Sorghum/Woroba/Sorghum/summary_out",400,420,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Yamoussoukro","lit_R3","So_L3_Yamoussoukro_00001",0.292,0.9909,1343.9205,604.8169,"results_lit/R3/Sorghum/Yamoussoukro/Sorghum/summary_out",460,420,4,1.2,NA,NA,NA,-20,0.75
+"Sorghum","Yobe","lit_R3","So_L3_Yobe_00001",0.3183,0.1543,339.3726,40.6501,"results_lit/R3/Sorghum/Yobe/Sorghum/summary_out",300,420,14,1.2,NA,NA,NA,-30,1.25
+"Sorghum","Zamfara","lit_R3","So_L3_Zamfara_00001",0.4534,0.1237,239.0398,22.5986,"results_lit/R3/Sorghum/Zamfara/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-10,1
+"Sorghum","Zanzan","lit_R3","So_L3_Zanzan_00001",0.4053,0.1889,693.8634,73.9002,"results_lit/R3/Sorghum/Zanzan/Sorghum/summary_out",495,420,0.8,1.2,NA,NA,NA,-30,0.75
+"Sorghum","Ziguinchor","lit_R3","So_L3_Ziguinchor_00001",0.2797,-0.0496,975.9579,142.8654,"results_lit/R3/Sorghum/Ziguinchor/Sorghum/summary_out",500,420,16,1.2,NA,NA,NA,-10,0.75
+"Sorghum","Zinder","round1_inrange","So_00228",0.2073,0.1155,464.2274,231.084,"results/Sorghum/summary_out",380,460,6,3,NA,NA,NA,-30,0.75
+"Sorghum","Zou","lit_R3","So_L3_Zou_00014",0.1934,0.3582,945.3316,151.1957,"results_lit/R3/Sorghum/Zou/Sorghum/summary_out",480,420,14,1.2,NA,NA,NA,6,0.75

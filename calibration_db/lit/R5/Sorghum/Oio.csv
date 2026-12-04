@@ -1,0 +1,7 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G1","G2","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"So_L5_Oio_00001","Sorghum","SGCER048","HWAM","lit_refinement_R5","L50001","literature round 5 Oio combination 1",500,500,11,1.725,40,-50,3,-15,1,NA,"base",0,"nominal -15d","Oio","CKTR"
+"So_L5_Oio_00002","Sorghum","SGCER048","HWAM","lit_refinement_R5","L50002","literature round 5 Oio combination 2",500,500,11,1.735,40,-50,3,-15,1,NA,"base",0,"nominal -15d","Oio","CKTR"
+"So_L5_Oio_00003","Sorghum","SGCER048","HWAM","lit_refinement_R5","L50003","literature round 5 Oio combination 3",500,500,11,1.745,40,-50,3,-15,1,NA,"base",0,"nominal -15d","Oio","CKTR"
+"So_L5_Oio_00004","Sorghum","SGCER048","HWAM","lit_refinement_R5","L50004","literature round 5 Oio combination 4",500,500,11,1.755,40,-50,3,-15,1,NA,"base",0,"nominal -15d","Oio","CKTR"
+"So_L5_Oio_00005","Sorghum","SGCER048","HWAM","lit_refinement_R5","L50005","literature round 5 Oio combination 5",500,500,11,1.765,40,-50,3,-15,1,NA,"base",0,"nominal -15d","Oio","CKTR"
+"So_L5_Oio_00006","Sorghum","SGCER048","HWAM","lit_refinement_R5","L50006","literature round 5 Oio combination 6",500,500,11,1.775,40,-50,3,-15,1,NA,"base",0,"nominal -15d","Oio","CKTR"

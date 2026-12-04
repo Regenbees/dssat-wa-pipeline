@@ -1,0 +1,4 @@
+"run_id","crop","model","yield_col","source","cultivar_code","cultivar_name","P1","P5","G2","G3","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","fert_scale_pct","sow_label","region","target_grid_ids"
+"Ma_L4_Anambra_00001","Maize","MZCER048","HWAM","lit_refinement_R4","L40001","literature round 4 Anambra combination 1",176.1,900,820,8.5,NA,NA,NA,10,0.75,NA,"minus",-25,"nominal +10d","Anambra","KPEI"
+"Ma_L4_Anambra_00002","Maize","MZCER048","HWAM","lit_refinement_R4","L40002","literature round 4 Anambra combination 2",197,900,820,8.5,NA,NA,NA,10,0.75,NA,"minus",-25,"nominal +10d","Anambra","KPEI"
+"Ma_L4_Anambra_00003","Maize","MZCER048","HWAM","lit_refinement_R4","L40003","literature round 4 Anambra combination 3",259,900,820,8.5,NA,NA,NA,10,0.75,NA,"minus",-25,"nominal +10d","Anambra","KPEI"

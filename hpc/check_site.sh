@@ -40,7 +40,12 @@ for v in PKG_ROOT WORK_BASE SCRATCH_DIR PROJECT_DIR; do d="${!v:-}"
 [[ "$(cd "$PKG_ROOT" && pwd)" == "$(pwd)" ]] && ok "this folder is PKG_ROOT" || warn "this folder ($(pwd)) is not PKG_ROOT ($PKG_ROOT)"
 [[ -n "${MIROC_SRC:-}" ]] && { [[ -d "$MIROC_SRC" ]] && ok "MIROC_SRC=$MIROC_SRC" || warn "MIROC_SRC=$MIROC_SRC not found (needed only for the climate scenarios)"; } || warn "MIROC_SRC empty (needed only for the climate scenarios)"
 [[ -n "${SHARE_GROUP:-}" ]] && { id -nG | tr ' ' '\n' | grep -qx "$SHARE_GROUP" && ok "you are in group $SHARE_GROUP" || fail "you are not in group $SHARE_GROUP"; } || ok "no sharing group"
-for d in inputs/weather/W5E5 inputs/soil inputs/genotype calibration_db scripts R; do [[ -d "$d" ]] && ok "package has $d ($(ls "$d" | wc -l) files)" || fail "package lacks $d"; done
+if [[ -n "${W5E5_DIR:-}" ]]; then n=$(ls "$W5E5_DIR" 2>/dev/null | grep -c '\.WTH$' || true)
+  [[ "$n" -gt 0 ]] && ok "W5E5_DIR=$W5E5_DIR ($n weather files)" || fail "W5E5_DIR=$W5E5_DIR has no *.WTH files (copy the weather there)"
+else warn "W5E5_DIR empty: the package must hold the weather itself in inputs/weather/W5E5"; fi
+n=$(ls inputs/weather/W5E5/ 2>/dev/null | grep -c '\.WTH$' || true)
+[[ "$n" -gt 0 ]] && ok "package weather inputs/weather/W5E5 ($n files$( [[ -L inputs/weather/W5E5 ]] && echo ", link to $(readlink inputs/weather/W5E5)"))" || fail "package has no weather in inputs/weather/W5E5 (set W5E5_DIR and rebuild: bash tools/setup_cluster.sh)"
+for d in inputs/soil inputs/genotype calibration_db scripts R; do [[ -d "$d" ]] && ok "package has $d ($(ls "$d" | wc -l) files)" || fail "package lacks $d"; done
 
 echo "SOFTWARE"
 if [[ -n "${CONTAINER:-}" ]]; then
