@@ -3,6 +3,19 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-06: scenarios from the menu, raster locations
+
+- Menu 5 (scenarios): checks MIROC_SRC first and says how to set it; the number of realizations must be one whole
+  number from 1 to 50 (an answer like "1-50" gave a negative number of parallel tasks), tasks at once 1 or more, and a
+  valid results folder name; nothing is submitted when the dry run or the check fails.
+- Every step prints where it writes its rasters (step 3 `<calibration folder>/rasters/<Crop>/`, step 4
+  `results_finalrun/rasters_final/<Crop>/`, scenarios `<results folder>/rasters/`); menu 7 has "where the rasters are",
+  which lists every raster folder with its number of GeoTIFFs.
+- `setup_cluster.sh`: optional MIROC6 weather folder (question, or `--miroc=<folder>`), written as MIROC_SRC; an empty
+  WORK_BASE is set to `<package>/work` (the scenario weather links go there).
+- User manual v2 (`docs/manual/DSSAT_WA_User_Manual_v2.tex` and PDF): MIROC6 question, climate scenarios, a table of
+  where each step writes its rasters.
+
 ## 2026-12-04: set up directly on the cluster
 
 - `setup_cluster.sh` marks the required answers and asks again while one is empty; the site file name has no

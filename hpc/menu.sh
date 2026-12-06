@@ -484,6 +484,7 @@ EOB
   submit_job best "${3:-}"
   plog "best calibration" "$crops" "table $tn from $out" "${LAST_JOBS##* }"
   say "  The final run (step 4) will offer table $tn when this has ended."
+  say "  Rasters of the best run per grid cell: $PKG/$out/rasters/<Crop>/ (<Crop>_yield_mean.tif, one file per year, a stack)"
 }
 do_best() {
   newrecord best
@@ -559,6 +560,7 @@ do_final() {
     if [[ -z "$first" ]]; then first="$t"; elif [[ "$t" != "$first" ]]; then extra="$extra --table-for=$c:$t"; fi
   done
   if [[ -n "$post" ]] && confirm "Make the validation and rasters of:$post" y; then
+    say "  Rasters: $PKG/results_finalrun/rasters_final/<Crop>/   validation: $PKG/results_finalrun/validation/"
     run "bash slurm/submit_final_run.sh --crops=$(echo $post | tr ' ' ',') --post-only" && plog "validation and rasters" "$post" "" "$LAST_JOBS" && follow "$LAST_JOBS" "the validation and rasters"
   fi
   [[ -z "$todo" ]] && return
@@ -574,37 +576,57 @@ do_final() {
     confirm "  Simulate the project's final coefficients (copied run databases), not a new calibration" n || return
     tab="--keep-db"
   else tab="--table=$first$extra"; fi
-  run "bash slurm/submit_final_run.sh $opt $tab --dry-run"
+  run "bash slurm/submit_final_run.sh $opt $tab --dry-run" || { say "  The dry run failed (message above): nothing submitted."; return; }
   confirm "Submit it" y || return
   run "bash slurm/submit_final_run.sh $opt $tab" || return
   if [[ "$DRY" != 1 ]]; then for c in $todo; do t=$(table_for "$c"); echo "${t:-copied}" > "$PKG/runs/.final_$c"; done; fi
   plog "final run" "$todo" "$tab" "$LAST_JOBS"
+  say "  Rasters: $PKG/results_finalrun/rasters_final/<Crop>/   validation: $PKG/results_finalrun/validation/"
   follow "$LAST_JOBS" "the final run, validation and rasters" "" prog_tasks
 }
 
 # ---- 5. climate scenarios ------------------------------------------------------------------------------------------------------
 do_scen() {
   newrecord scenarios
-  local c2 nov=""; for c2 in $CROPS_ALL; do [[ "$(valid_of "$c2")" == "-" ]] && nov="$nov $c2"; done
+  local c2 nov="" out; for c2 in $CROPS_ALL; do [[ "$(valid_of "$c2")" == "-" ]] && nov="$nov $c2"; done
   [[ -n "$nov" ]] && say "  note: no validation yet for:$nov (menu 4). Scenarios run anyway, but check the validation before using them."
+  if [[ -z "${MIROC_SRC:-}" || ! -d "${MIROC_SRC:-/nonexistent}" ]]; then
+    say "  ${B}The MIROC6 climate model weather is not found${N} (MIROC_SRC=${MIROC_SRC:-empty}). Every scenario run needs it."
+    say "  It is not in git (sent separately, like the W5E5 weather). Copy it to the cluster, then, in your clone:"
+    say "    bash tools/setup_cluster.sh --site=<name> --miroc=<folder of the MIROC6 weather> --code-only"
+    say "  (or set MIROC_SRC in hpc/sites/<name>.env with vi, then the same command without --miroc)."
+    return
+  fi
   local kind; kind=$(pick "Which run" 1 "MIROC6 hist-nat and historical" "CO2 fixed at 284 ppm" "adaptation: irrigation / nitrogen / both" "sowing date shifted" "automatic sowing (adaptation)")
   case "$kind" in
     MIROC6*)
       local first crops par out
-      first=$(ask "Realizations (1-50; 1 = a small test)" 1); crops=$(choose_crops Maize)
-      out=$(ask "Results folder" "results_scen_test")
+      while :; do first=$(ask "Number of realizations: one number from 1 to 50 (realizations 1..N are run; 1 = a small test)" 1)
+        [[ "$first" =~ ^[0-9]+$ ]] && (( first >= 1 && first <= 50 )) && break; say "  give one whole number from 1 to 50, e.g. 1 or 50"; done
+      crops=$(choose_crops Maize)
+      while :; do out=$(ask "Results folder (a name inside the package, e.g. results_scen_test)" "results_scen_test")
+        [[ "$out" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] && break; say "  letters, digits, _ . - only, starting with a letter or digit"; done
       local tasks=$(( first * 2 * $(wc -w <<< "$crops") ))
       say "  $tasks tasks (2 scenarios x $first realizations x crops), one node each, about 1-3 hours per task."
-      par=$(ask "Tasks at once (stay at 30 or below: file-count limit, docs/PARALLEL.md)" $(( tasks < 30 ? tasks : 30 )))
-      run "bash slurm/submit_miroc_all.sh --first=$first --crops=${crops// /,} --max-parallel=$par --out=$out --dry-run"
-      confirm "Submit it" n && run "bash slurm/submit_miroc_all.sh --first=$first --crops=${crops// /,} --max-parallel=$par --out=$out" ;;
-    CO2*)        run "bash slurm/submit_co2_sensitivity.sh --verify"; confirm "Submit the full run" n && run "bash slurm/submit_co2_sensitivity.sh" ;;
-    adaptation:*) local m; m=$(pick "Measure" 3 irr fert both)
-                 run "bash slurm/submit_adaptation.sh --measure=$m --verify"; confirm "Submit the full run" n && run "bash slurm/submit_adaptation.sh --measure=$m" ;;
-    sowing*)     run "bash slurm/submit_sowing_shift.sh --verify"; confirm "Submit the full run" n && run "bash slurm/submit_sowing_shift.sh" ;;
-    automatic*)  run "bash slurm/submit_adapt_autosow.sh --verify"; confirm "Submit the full run" n && run "bash slurm/submit_adapt_autosow.sh" ;;
+      while :; do par=$(ask "Tasks at once (1 to 30: file-count limit, docs/PARALLEL.md)" $(( tasks < 30 ? tasks : 30 )))
+        [[ "$par" =~ ^[0-9]+$ ]] && (( par >= 1 )) && break; say "  give a whole number of 1 or more"; done
+      run "bash slurm/submit_miroc_all.sh --first=$first --crops=${crops// /,} --max-parallel=$par --out=$out --dry-run" \
+        || { say "  The dry run failed (message above): nothing submitted."; return; }
+      confirm "Submit it" n && run "bash slurm/submit_miroc_all.sh --first=$first --crops=${crops// /,} --max-parallel=$par --out=$out" \
+        && plog "scenarios MIROC6" "$crops" "r1-r$first in $out" "$LAST_JOBS"
+      say "  Rasters: $PKG/$out/rasters/realizations/ (per realization) and $PKG/$out/rasters/ensemble/ (mean over realizations)"
+      return ;;
+    CO2*)        kind=submit_co2_sensitivity.sh; out=results_scen_co2_284 ;;
+    adaptation:*) local m; m=$(pick "Measure" 3 irr fert both); kind="submit_adaptation.sh --measure=$m"
+                 out="results_scen_adapt_$m"; [[ "$m" == irr ]] || out="${out}_L2" ;;
+    sowing*)     kind=submit_sowing_shift.sh; out="results_scen_sow_<m10|m20|p10|p20>" ;;
+    automatic*)  kind=submit_adapt_autosow.sh; out=results_scen_adapt_autosow ;;
+    *) return ;;
   esac
   say "The --verify step simulates one province in a few minutes and prints what DSSAT applied; check it before the full run."
+  run "bash slurm/$kind --verify" || { say "  The check failed (message above): nothing submitted."; return; }
+  confirm "Submit the full run" n && run "bash slurm/$kind" && plog "scenarios" "" "$kind" "$LAST_JOBS"
+  say "  Rasters: $PKG/$out/rasters/ (per realization and the ensemble mean)"
 }
 
 # ---- 6. status -----------------------------------------------------------------------------------------------------------------
@@ -636,8 +658,14 @@ show_smoke() {
     local l; l=$(ls -t "$PKG"/logs/smoke_test_*.out 2>/dev/null | head -1); [[ -n "$l" ]] && tail -n 8 "$l"; fi
 }
 do_results() {
-  local what; what=$(pick "Show" 1 "reproduction check (smoke test)" "validation of the final run" "best calibration (step 3)" "progress of a calibration" "log of this package")
+  local what; what=$(pick "Show" 1 "reproduction check (smoke test)" "validation of the final run" "best calibration (step 3)" "progress of a calibration" "log of this package" "where the rasters are")
   case "$what" in
+    where*)
+      local d n any=""
+      while IFS= read -r d; do n=$(ls "$d"/*.tif 2>/dev/null | wc -l | tr -d ' '); [[ "$n" -gt 0 ]] || continue
+        any=1; printf '  %5s .tif  %s\n' "$n" "$d"; done < <(find "$PKG" -maxdepth 5 -type d -path '*rasters*' 2>/dev/null | sort)
+      [[ -n "$any" ]] || say "  No rasters yet. Step 3 writes <calibration folder>/rasters/<Crop>/, step 4 results_finalrun/rasters_final/<Crop>/,"
+      [[ -n "$any" ]] || say "  scenarios <results folder>/rasters/." ;;
     reproduction*) show_smoke ;;
     validation*)
       local v="$PKG/results_finalrun/validation"; [[ -d "$v" ]] || { say "No $v yet: run menu 4 first."; return; }

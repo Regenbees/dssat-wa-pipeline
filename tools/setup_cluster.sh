@@ -23,6 +23,8 @@
 #   --pkg-root=DIR --scratch=DIR --container=FILE --container-module=MOD   (with --like; without it they go to configure.sh)
 #   --weather=DIR     the folder of the W5E5 weather files (*.WTH) on this cluster (copy them there first); written
 #                     to the site file as W5E5_DIR, and linked into the package as inputs/weather/W5E5
+#   --miroc=DIR       optional, only for the climate scenarios: the folder of the MIROC6 weather on this cluster
+#                     (<scenario>/<realization>/*.WTH; sent separately, not in git); written as MIROC_SRC
 #   --data-from=DIR   optional: take the input data from this folder (laid out like a package: inputs/, shp/,
 #                     calibration_db/<Crop>_final_run_db.csv) instead of from the clone
 #   --code-only       the package exists: refresh R/, scripts/, slurm/, config/, tests/ and the site file only
@@ -33,19 +35,20 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO="$(pwd)"
-LIKE=""; SET=(); SITE=""; DATA=""; WEATHER=""; CODE=0; PULL=1; IMAGE="docker://ghcr.io/regenbees/dssat-wa-pipeline:latest"; CONF=()
+LIKE=""; SET=(); SITE=""; DATA=""; WEATHER=""; MIROC=""; CODE=0; PULL=1; IMAGE="docker://ghcr.io/regenbees/dssat-wa-pipeline:latest"; CONF=()
 for a in "$@"; do
   case "$a" in
     --site=*) SITE="${a#--site=}" ;;
     --data-from=*) DATA="${a#--data-from=}" ;;
     --weather=*) WEATHER="${a#--weather=}" ;;
+    --miroc=*) MIROC="${a#--miroc=}" ;;
     --code-only) CODE=1 ;;
     --image=*) IMAGE="${a#--image=}" ;;
     --no-pull) PULL=0 ;;
     --like=*) LIKE="${a#--like=}" ;;
     --scratch=*) SET+=("$a") ;;                                 # configure.sh has no option for it: set here
     --pkg-root=*|--container=*|--container-module=*) SET+=("$a"); CONF+=("$a") ;;
-    -h|--help) sed -n 8,31p "$0"; exit 0 ;;
+    -h|--help) sed -n 8,34p "$0"; exit 0 ;;
     *) CONF+=("$a") ;;                       # handed to tools/configure.sh
   esac
 done
@@ -135,11 +138,21 @@ if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: 
       n=$(ls "$WEATHER" 2>/dev/null | grep -c '\.WTH$' || true); [[ "$n" -gt 0 ]] && { echo "  $n weather files found"; break; }
       echo "  no *.WTH files in '$WEATHER'"; done
   fi
+  if [[ -z "$MIROC" ]]; then
+    m0=$( for f in "hpc/sites/$SITE.env" ${LIKE:+"hpc/sites/$LIKE.env"}; do [[ -f "$f" ]] && grep -E '^export MIROC_SRC=' "$f" | tail -1 | sed -E 's/^export MIROC_SRC=//; s/[[:space:]]+#.*$//; s/"//g'; done | grep . | head -1 || true)
+    [[ -n "$m0" && ! -d "$m0" ]] && m0=""
+    info "MIROC6 weather folder (optional, only for the climate scenarios of menu 5): the climate model weather," \
+         "<scenario>/<realization>/*.WTH. Like W5E5 it is not in git and is sent separately. Leave it empty if you do not" \
+         "run scenarios now; you can add it later with --miroc=<folder> --code-only."
+    while :; do MIROC=$(ask "MIROC6 weather folder (optional)" "$m0")
+      [[ -z "$MIROC" || -d "$MIROC" ]] && break; echo "  '$MIROC' is not a folder"; done
+  fi
   say "your answers"
   printf '  site file    hpc/sites/%s.env%s\n' "$SITE" "${LIKE:+ (cluster settings copied from $LIKE)}"
   for a in ${SET[@]+"${SET[@]}"}; do printf '  %s\n' "${a#--}"; done
   for a in ${CONF[@]+"${CONF[@]}"}; do case "$a" in --pkg-root=*|--container=*|--container-module=*) ;; *) printf '  %s\n' "${a#--}" ;; esac; done
   printf '  weather      %s\n' "$WEATHER"
+  printf '  MIROC6       %s\n' "${MIROC:-(none: no climate scenarios)}"
   [[ -n "$DATA" ]] && printf '  data from    %s\n' "$DATA"
   [[ "$(ask "Go ahead (y/n)" y)" == y* ]] || { echo "nothing done"; exit 0; }
 fi
@@ -157,13 +170,17 @@ if [[ -n "$LIKE" ]]; then
                  --container=*) setv CONTAINER "${a#*=}" ;; --container-module=*) setv CONTAINER_MODULE "${a#*=}" ;; esac
   done
   [[ -n "$WEATHER" ]] && setv W5E5_DIR "$WEATHER"
+  [[ -n "$MIROC" ]] && setv MIROC_SRC "$MIROC"
   bash tools/configure.sh --site="$SITE"
 else
   bash tools/configure.sh --site="$SITE" ${CONF[@]+"${CONF[@]}"}
   for a in ${SET[@]+"${SET[@]}"}; do [[ "$a" == --scratch=* ]] && setv SCRATCH_DIR "${a#*=}"; done
   [[ -n "$WEATHER" ]] && setv W5E5_DIR "$WEATHER"
+  [[ -n "$MIROC" ]] && setv MIROC_SRC "$MIROC"
   bash tools/configure.sh --site="$SITE" >/dev/null
 fi
+if ! grep -qE '^export WORK_BASE=[^[:space:]#]' "hpc/sites/$SITE.env"; then   # scenario weather links and cleaned weather go here
+  setv WORK_BASE "$(getv PKG_ROOT)/work"; bash tools/configure.sh --site="$SITE" >/dev/null; fi
 say "your site file hpc/sites/$SITE.env (here on the cluster; the package gets a copy as slurm/config.env)"
 grep -E '^export ' "hpc/sites/$SITE.env" | sed -E 's/^export //; s/[[:space:]]+#.*$//; s/^/  /'
 echo "  To change a value later: open the file in any editor, e.g.  vi hpc/sites/$SITE.env  (or nano), save, and run"
