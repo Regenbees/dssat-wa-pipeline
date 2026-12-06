@@ -601,8 +601,11 @@ do_scen() {
   case "$kind" in
     MIROC6*)
       local first crops par out
-      while :; do first=$(ask "Number of realizations: one number from 1 to 50 (realizations 1..N are run; 1 = a small test)" 1)
-        [[ "$first" =~ ^[0-9]+$ ]] && (( first >= 1 && first <= 50 )) && break; say "  give one whole number from 1 to 50, e.g. 1 or 50"; done
+      while :; do first=$(ask "Realizations to run, always from 1: 50 or 1-50 = all 50, 5 or 1-5 = the first 5, 1 = a small test" 1)
+        first=$(sed -E 's/[[:space:]]//g; s/^r?1(-|\.\.|,+|:|to)r?([0-9]+)$/\2/' <<< "$first")    # 1-50, 1..50, 1,50, 1:50 -> 50
+        [[ "$first" =~ ^[0-9]+$ ]] && (( first >= 1 && first <= 50 )) && break
+        say "  give how many (1 to 50), or a range that starts at 1 (e.g. 1-50); realizations always run from r1"; done
+      say "  realizations r1 to r$first"
       crops=$(choose_crops Maize)
       while :; do out=$(ask "Results folder (a name inside the package, e.g. results_scen_test)" "results_scen_test")
         [[ "$out" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] && break; say "  letters, digits, _ . - only, starting with a letter or digit"; done
