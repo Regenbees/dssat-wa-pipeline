@@ -593,8 +593,8 @@ do_scen() {
   if [[ -z "${MIROC_SRC:-}" || ! -d "${MIROC_SRC:-/nonexistent}" ]]; then
     say "  ${B}The MIROC6 climate model weather is not found${N} (MIROC_SRC=${MIROC_SRC:-empty}). Every scenario run needs it."
     say "  It is not in git (sent separately, like the W5E5 weather). Copy it to the cluster, then, in your clone:"
-    say "    bash tools/setup_cluster.sh --site=<name> --miroc=<folder of the MIROC6 weather> --code-only"
-    say "  (or set MIROC_SRC in hpc/sites/<name>.env with vi, then the same command without --miroc)."
+    say "    bash tools/setup_cluster.sh --site=<name> --hist=<historical weather folder> --histnat=<hist-nat weather folder> --code-only"
+    say "  (each folder: one subfolder per realization with its *.WTH files; or --miroc=<folder holding hist-nat/ and historicalssp245/>)."
     return
   fi
   local kind; kind=$(pick "Which run" 1 "MIROC6 hist-nat and historical" "CO2 fixed at 284 ppm" "adaptation: irrigation / nitrogen / both" "sowing date shifted" "automatic sowing (adaptation)")

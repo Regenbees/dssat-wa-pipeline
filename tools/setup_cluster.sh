@@ -23,8 +23,11 @@
 #   --pkg-root=DIR --scratch=DIR --container=FILE --container-module=MOD   (with --like; without it they go to configure.sh)
 #   --weather=DIR     the folder of the W5E5 weather files (*.WTH) on this cluster (copy them there first); written
 #                     to the site file as W5E5_DIR, and linked into the package as inputs/weather/W5E5
-#   --miroc=DIR       optional, only for the climate scenarios: the folder of the MIROC6 weather on this cluster
-#                     (<scenario>/<realization>/*.WTH; sent separately, not in git); written as MIROC_SRC
+#   --hist=DIR        optional, only for the climate scenarios: the MIROC6 historical weather on this cluster (one
+#                     subfolder per realization with its *.WTH files; sent separately, not in git): MIROC_HIST_DIR
+#   --histnat=DIR     the same for the MIROC6 hist-nat weather: MIROC_HISTNAT_DIR. Both are linked into
+#                     <package>/inputs/weather/MIROC6/{historicalssp245,hist-nat}, which becomes MIROC_SRC
+#   --miroc=DIR       instead of the two: one folder that holds hist-nat/ and historicalssp245/ (MIROC_SRC itself)
 #   --data-from=DIR   optional: take the input data from this folder (laid out like a package: inputs/, shp/,
 #                     calibration_db/<Crop>_final_run_db.csv) instead of from the clone
 #   --code-only       the package exists: refresh R/, scripts/, slurm/, config/, tests/ and the site file only
@@ -35,20 +38,22 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO="$(pwd)"
-LIKE=""; SET=(); SITE=""; DATA=""; WEATHER=""; MIROC=""; CODE=0; PULL=1; IMAGE="docker://ghcr.io/regenbees/dssat-wa-pipeline:latest"; CONF=()
+LIKE=""; SET=(); SITE=""; DATA=""; WEATHER=""; MIROC=""; HIST=""; HISTNAT=""; CODE=0; PULL=1; IMAGE="docker://ghcr.io/regenbees/dssat-wa-pipeline:latest"; CONF=()
 for a in "$@"; do
   case "$a" in
     --site=*) SITE="${a#--site=}" ;;
     --data-from=*) DATA="${a#--data-from=}" ;;
     --weather=*) WEATHER="${a#--weather=}" ;;
     --miroc=*) MIROC="${a#--miroc=}" ;;
+    --hist=*) HIST="${a#--hist=}" ;;
+    --histnat=*) HISTNAT="${a#--histnat=}" ;;
     --code-only) CODE=1 ;;
     --image=*) IMAGE="${a#--image=}" ;;
     --no-pull) PULL=0 ;;
     --like=*) LIKE="${a#--like=}" ;;
     --scratch=*) SET+=("$a") ;;                                 # configure.sh has no option for it: set here
     --pkg-root=*|--container=*|--container-module=*) SET+=("$a"); CONF+=("$a") ;;
-    -h|--help) sed -n 8,34p "$0"; exit 0 ;;
+    -h|--help) sed -n 8,37p "$0"; exit 0 ;;
     *) CONF+=("$a") ;;                       # handed to tools/configure.sh
   esac
 done
@@ -64,7 +69,10 @@ ask() { local p="$1" d="${2:-}" v; read -r -p "$p${d:+ [$d]}: " v || exit 1; ech
 need() { local v; while :; do v=$(ask "$1 (required)" "${2:-}"); [[ -n "$v" ]] && { echo "$v"; return; }; echo "  this value is required" >&2; done; }
 optv() { local a; for a in ${SET[@]+"${SET[@]}"} ${CONF[@]+"${CONF[@]}"}; do [[ "$a" == "$1="* ]] && { echo "${a#*=}"; return 0; }; done; return 1; }
 add() { SET+=("$1=$2"); [[ "$1" != --scratch ]] && CONF+=("$1=$2"); return 0; }
-info() { local l; echo; for l in "$@"; do echo "  $l"; done; }   # the explanation shown above a question
+info() { local l; echo; for l in "$@"; do echo "  $l"; done; }
+nreal() { local n=0 d; for d in "$1"/*/; do ls "$d" 2>/dev/null | grep -q '\.WTH$' && n=$((n + 1)); done; echo "$n"; }   # realization folders with weather
+sitev() { local f; for f in "hpc/sites/$SITE.env" ${LIKE:+"hpc/sites/$LIKE.env"}; do [[ -f "$f" ]] && grep -E "^export $1=" "$f" | tail -1 \
+  | sed -E "s/^export $1=//; s/[[:space:]]+#.*$//; s/\"//g; s#\\\$\\{?USER\\}?#$USER#g"; done | grep . | head -1 || true; }   # a value of your site file or the copied one   # the explanation shown above a question
 sites() { ls hpc/sites/*.env 2>/dev/null | xargs -n1 basename | sed 's/\.env$//' | grep -v '^TEMPLATE$' | tr '\n' ' '; }
 if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: answers from a pipe (tests)
   say "setup questions (Enter takes the suggestion in [ ])"
@@ -138,21 +146,36 @@ if [[ ( -t 0 || -n "${SETUP_ASK:-}" ) && "$CODE" == 0 ]]; then   # SETUP_ASK=1: 
       n=$(ls "$WEATHER" 2>/dev/null | grep -c '\.WTH$' || true); [[ "$n" -gt 0 ]] && { echo "  $n weather files found"; break; }
       echo "  no *.WTH files in '$WEATHER'"; done
   fi
-  if [[ -z "$MIROC" ]]; then
-    m0=$( for f in "hpc/sites/$SITE.env" ${LIKE:+"hpc/sites/$LIKE.env"}; do [[ -f "$f" ]] && grep -E '^export MIROC_SRC=' "$f" | tail -1 | sed -E 's/^export MIROC_SRC=//; s/[[:space:]]+#.*$//; s/"//g'; done | grep . | head -1 || true)
-    [[ -n "$m0" && ! -d "$m0" ]] && m0=""
-    info "MIROC6 weather folder (optional, only for the climate scenarios of menu 5): the climate model weather," \
-         "<scenario>/<realization>/*.WTH. Like W5E5 it is not in git and is sent separately. Leave it empty if you do not" \
-         "run scenarios now; you can add it later with --miroc=<folder> --code-only."
-    while :; do MIROC=$(ask "MIROC6 weather folder (optional)" "$m0")
-      [[ -z "$MIROC" || -d "$MIROC" ]] && break; echo "  '$MIROC' is not a folder"; done
+  if [[ -z "$MIROC$HIST$HISTNAT" ]]; then
+    m0=$(sitev MIROC_SRC); h0=$(sitev MIROC_HIST_DIR); n0=$(sitev MIROC_HISTNAT_DIR)
+    [[ -z "$h0" && -n "$m0" ]] && h0="$m0/historicalssp245"; [[ -z "$n0" && -n "$m0" ]] && n0="$m0/hist-nat"
+    [[ -d "$h0" ]] || h0=""; [[ -d "$n0" ]] || n0=""
+    info "MIROC6 climate model weather (optional, only for the climate scenarios of menu 5): two sets, each with one" \
+         "subfolder per realization (e.g. r1i1p1f1/) holding its *.WTH files:" \
+         "  historical = the climate as it was (MIROC6 historical, extended with SSP2-4.5)" \
+         "  hist-nat   = the same years without human influence on the climate" \
+         "Like W5E5 they are not in git and are sent separately. Leave both empty if you do not run scenarios now;" \
+         "add them later with --hist=<folder> --histnat=<folder> --code-only. A folder that holds both (subfolders" \
+         "hist-nat/ and historicalssp245/) may be given at the first question."
+    while :; do HIST=$(ask "Historical weather folder (optional)" "$h0")
+      if [[ -z "$HIST" ]]; then break; fi
+      if [[ -d "$HIST/hist-nat" && -d "$HIST/historicalssp245" ]]; then MIROC="$HIST"; HISTNAT="$HIST/hist-nat"; HIST="$HIST/historicalssp245"
+        echo "  this folder holds both: historical $(nreal "$HIST") and hist-nat $(nreal "$HISTNAT") realizations"; break; fi
+      n=$(nreal "$HIST"); [[ "$n" -gt 0 ]] && { echo "  $n realizations found"; break; }
+      echo "  no realization folders with *.WTH files in '$HIST'"; done
+    if [[ -n "$HIST" && -z "$HISTNAT" ]]; then
+      while :; do HISTNAT=$(need "Hist-nat weather folder" "$n0")
+        n=$(nreal "$HISTNAT"); [[ "$n" -gt 0 ]] && { echo "  $n realizations found"; break; }
+        echo "  no realization folders with *.WTH files in '$HISTNAT'"; done
+    fi
   fi
   say "your answers"
   printf '  site file    hpc/sites/%s.env%s\n' "$SITE" "${LIKE:+ (cluster settings copied from $LIKE)}"
   for a in ${SET[@]+"${SET[@]}"}; do printf '  %s\n' "${a#--}"; done
   for a in ${CONF[@]+"${CONF[@]}"}; do case "$a" in --pkg-root=*|--container=*|--container-module=*) ;; *) printf '  %s\n' "${a#--}" ;; esac; done
   printf '  weather      %s\n' "$WEATHER"
-  printf '  MIROC6       %s\n' "${MIROC:-(none: no climate scenarios)}"
+  printf '  historical   %s\n' "${HIST:-(none: no climate scenarios)}"
+  printf '  hist-nat     %s\n' "${HISTNAT:-(none: no climate scenarios)}"
   [[ -n "$DATA" ]] && printf '  data from    %s\n' "$DATA"
   [[ "$(ask "Go ahead (y/n)" y)" == y* ]] || { echo "nothing done"; exit 0; }
 fi
@@ -170,13 +193,25 @@ if [[ -n "$LIKE" ]]; then
                  --container=*) setv CONTAINER "${a#*=}" ;; --container-module=*) setv CONTAINER_MODULE "${a#*=}" ;; esac
   done
   [[ -n "$WEATHER" ]] && setv W5E5_DIR "$WEATHER"
-  [[ -n "$MIROC" ]] && setv MIROC_SRC "$MIROC"
   bash tools/configure.sh --site="$SITE"
 else
   bash tools/configure.sh --site="$SITE" ${CONF[@]+"${CONF[@]}"}
   for a in ${SET[@]+"${SET[@]}"}; do [[ "$a" == --scratch=* ]] && setv SCRATCH_DIR "${a#*=}"; done
   [[ -n "$WEATHER" ]] && setv W5E5_DIR "$WEATHER"
-  [[ -n "$MIROC" ]] && setv MIROC_SRC "$MIROC"
+  bash tools/configure.sh --site="$SITE" >/dev/null
+fi
+# MIROC6: a parent folder with both scenarios is MIROC_SRC itself; two folders are linked into one, which becomes MIROC_SRC
+if [[ -n "$MIROC" && -z "$HIST" ]]; then HIST="$MIROC/historicalssp245"; HISTNAT="$MIROC/hist-nat"; fi
+if [[ -n "$HIST$HISTNAT" ]]; then
+  [[ -n "$HIST" && -n "$HISTNAT" ]] || die "give both the historical and the hist-nat weather folder (--hist= --histnat=)"
+  for d in "$HIST" "$HISTNAT"; do [[ "$(nreal "$d")" -gt 0 ]] || die "no realization folders with *.WTH files in $d"; done
+  setv MIROC_HIST_DIR "$HIST"; setv MIROC_HISTNAT_DIR "$HISTNAT"
+  if [[ -n "$MIROC" ]]; then setv MIROC_SRC "$MIROC"
+  else
+    ms="$(getv PKG_ROOT)/inputs/weather/MIROC6"; mkdir -p "$ms"
+    ln -sfn "$HIST" "$ms/historicalssp245"; ln -sfn "$HISTNAT" "$ms/hist-nat"; setv MIROC_SRC "$ms"
+    echo "MIROC6 weather linked: $ms/historicalssp245 -> $HIST, $ms/hist-nat -> $HISTNAT"
+  fi
   bash tools/configure.sh --site="$SITE" >/dev/null
 fi
 if ! grep -qE '^export WORK_BASE=[^[:space:]#]' "hpc/sites/$SITE.env"; then   # scenario weather links and cleaned weather go here

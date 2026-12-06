@@ -37,6 +37,7 @@ anything:
 | container file | one file (about 610 MB) with R, DSSAT and all R packages, so the cluster needs no R; downloaded there if missing | `<package folder>/containers/dssat_wa.sif` | `CONTAINER` |
 | apptainer module | apptainer runs the container; the module that provides it (empty when the command `apptainer` already works) | the newest `apptainer` module | `CONTAINER_MODULE` |
 | weather folder | the W5E5 weather (2,359 `.WTH` files, 1.3 GB), sent separately; copy it to the cluster and give the folder. The package links to it; asked again until the folder holds `*.WTH` files | none | `W5E5_DIR` |
+| historical and hist-nat weather folders | the MIROC6 climate model weather of the climate scenarios (menu 5), sent separately: one subfolder per realization with its `*.WTH` files. Optional: leave empty if you run no scenarios (add later with `--hist= --histnat= --code-only`); a folder holding both `hist-nat/` and `historicalssp245/` may be given at the first question | the PIK shared folders when `pik_hpc2024` is copied | `MIROC_HIST_DIR`, `MIROC_HISTNAT_DIR` (linked as `MIROC_SRC`) |
 
 Every answer except the apptainer module is required. On a cluster without a site file the SLURM account, partition
 and QOS are required when the cluster uses them: after step 1 the setup tests them with `sbatch --test-only` (nothing is

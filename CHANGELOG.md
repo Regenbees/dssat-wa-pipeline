@@ -5,6 +5,11 @@ short version, newest first.
 
 ## 2026-12-06: scenarios from the menu, raster locations
 
+- `setup_cluster.sh` asks for the two MIROC6 weather sets separately: the historical folder and the hist-nat folder
+  (`--hist=`, `--histnat=`; each with one subfolder per realization holding its *.WTH files), checks both, writes
+  MIROC_HIST_DIR and MIROC_HISTNAT_DIR, and links them into `<package>/inputs/weather/MIROC6/` as MIROC_SRC. A folder
+  that holds both (`--miroc=`) still works. Both are bound into the container; `check_site.sh` counts their
+  realizations. User manual v3.
 - Menu 5 (scenarios): checks MIROC_SRC first and says how to set it; the number of realizations must be one whole
   number from 1 to 50 (an answer like "1-50" gave a negative number of parallel tasks), tasks at once 1 or more, and a
   valid results folder name; nothing is submitted when the dry run or the check fails.

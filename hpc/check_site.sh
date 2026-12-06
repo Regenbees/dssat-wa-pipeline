@@ -44,7 +44,11 @@ echo "FOLDERS"
 for v in PKG_ROOT WORK_BASE SCRATCH_DIR PROJECT_DIR; do d="${!v:-}"
   if [[ -z "$d" ]]; then fail "$v empty"; elif mkdir -p "$d" 2>/dev/null && [[ -w "$d" ]]; then ok "$v=$d writable ($(df -h "$d" | awk 'NR==2{print $4}') free)"; else fail "$v=$d not writable"; fi; done
 [[ "$(cd "$PKG_ROOT" && pwd)" == "$(pwd)" ]] && ok "this folder is PKG_ROOT" || warn "this folder ($(pwd)) is not PKG_ROOT ($PKG_ROOT)"
-[[ -n "${MIROC_SRC:-}" ]] && { [[ -d "$MIROC_SRC" ]] && ok "MIROC_SRC=$MIROC_SRC" || warn "MIROC_SRC=$MIROC_SRC not found (needed only for the climate scenarios)"; } || warn "MIROC_SRC empty (needed only for the climate scenarios)"
+if [[ -n "${MIROC_SRC:-}" && -d "${MIROC_SRC:-}" ]]; then
+  for _s in historicalssp245 hist-nat; do _n=$(ls -d "$MIROC_SRC/$_s"/*/ 2>/dev/null | wc -l | tr -d ' ')
+    [[ "$_n" -gt 0 ]] && ok "MIROC6 $_s: $_n realizations ($(readlink -f "$MIROC_SRC/$_s" 2>/dev/null || echo "$MIROC_SRC/$_s"))" \
+      || warn "MIROC6 $_s: no realization folders in $MIROC_SRC/$_s (needed only for the climate scenarios)"; done; unset _s _n
+else warn "MIROC6 weather not set or not found (MIROC_SRC=${MIROC_SRC:-empty}; needed only for the climate scenarios: bash tools/setup_cluster.sh --site=<name> --hist=<folder> --histnat=<folder> --code-only)"; fi
 [[ -n "${SHARE_GROUP:-}" ]] && { id -nG | tr ' ' '\n' | grep -qx "$SHARE_GROUP" && ok "you are in group $SHARE_GROUP" || fail "you are not in group $SHARE_GROUP"; } || ok "no sharing group"
 if [[ -n "${W5E5_DIR:-}" ]]; then n=$(ls "$W5E5_DIR" 2>/dev/null | grep -c '\.WTH$' || true)
   [[ "$n" -gt 0 ]] && ok "W5E5_DIR=$W5E5_DIR ($n weather files)" || fail "W5E5_DIR=$W5E5_DIR has no *.WTH files (copy the weather there)"
