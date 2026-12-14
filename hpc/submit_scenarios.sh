@@ -69,7 +69,7 @@ for s in "${SL[@]}"; do
       echo "$s,$r,$c" >> "$MAN"; done
   done
 done
-N=$(wc -l < "$MAN")
+N=$(wc -l < "$MAN"); PAR=${JOB_AT_ONCE:-$PAR}   # JOB_AT_ONCE, JOB_CPUS, JOB_TIME: set by the menu (plan_parallel)
 if (( N == 0 )); then echo "tasks: 0 - every table of $OUT ($SCEN) exists already, nothing submitted"; rm -f "$MAN"; exit 0; fi
 echo "tasks: $N  (scenarios: $SCEN | crops: $CROPS | years $Y0-$Y1 | suffix $SUFFIX | max $PAR in parallel${AFTER:+ | starts after job $AFTER})"
 head -3 "$MAN"; if [[ $N -gt 3 ]]; then echo "..."; fi
@@ -77,8 +77,9 @@ fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION
 fill slurm/job_scenario.sbatch > slurm/.job_scenario.tmp
 export SCEN_MANIFEST="$PWD/$MAN" SCEN_LINKS="$LINKS" SCEN_SUFFIX="$SUFFIX" SCEN_Y0="$Y0" SCEN_Y1="$Y1" SCEN_OUT="$OUT"
 DEP=(); if [[ -n "$AFTER" ]]; then DEP=(--dependency=afterok:"$AFTER"); fi
-if [[ "$DRY" == 1 ]]; then echo "(dry run) sbatch --array=1-$N%$PAR ${DEP[*]:-} slurm/job_scenario.sbatch"; rm -f slurm/.job_scenario.tmp; exit 0; fi
-J=$(sbatch --parsable --array=1-"$N"%"$PAR" "${DEP[@]}" --export=ALL slurm/.job_scenario.tmp); rm -f slurm/.job_scenario.tmp
+JX=(${JOB_CPUS:+--cpus-per-task=$JOB_CPUS} ${JOB_TIME:+--time=$JOB_TIME})   # menu: plan_parallel
+if [[ "$DRY" == 1 ]]; then echo "(dry run) sbatch --array=1-$N%$PAR ${JX[*]:-} ${DEP[*]:-} slurm/job_scenario.sbatch"; rm -f slurm/.job_scenario.tmp; exit 0; fi
+J=$(sbatch --parsable --array=1-"$N"%"$PAR" ${JX[@]+"${JX[@]}"} "${DEP[@]}" --export=ALL slurm/.job_scenario.tmp); rm -f slurm/.job_scenario.tmp
 echo "submitted job $J"
 echo "watch:   squeue -u \$USER        logs: $PKG_ROOT/logs/scen_${J}_<task>.out"
 echo "results: $PKG_ROOT/$OUT/<scenario>/<realization>/<Crop>/<Crop>_simulated_grid_year.csv.gz"

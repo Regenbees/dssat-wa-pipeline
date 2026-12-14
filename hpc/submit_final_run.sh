@@ -15,6 +15,8 @@
 #   --table=litfinal   which finalized table to use (calibration_db/<Crop>_<table>_best_per_region.csv)
 #   --table-for=Crop:table   a different table for one crop, repeatable (e.g. --table-for=Rice:litirr: rice with its rainfed/irrigated choice from
 #                      92_irrigation_recalibration.R choose; all other crops keep --table)
+#   JOB_CPUS=N JOB_TIME=HH:MM:SS JOB_AT_ONCE=N (environment, set by the menu): cores, wall time and tasks at once of the
+#                      simulation array instead of those in slurm/job_final_run.sbatch
 #   --dry-run          build the database and print what would be submitted, submit nothing
 #   --keep-db          do NOT rebuild calibration_db/<Crop>_final_run_db.csv: simulate the run databases that are there
 #                      (e.g. copied from another package; the finalized tables are then not needed)
@@ -53,10 +55,10 @@ fill() { sed -e "s/__ACCOUNT__/$HPC_ACCOUNT/" -e "s/__PARTITION__/$HPC_PARTITION
 fill slurm/job_final_run.sbatch > slurm/.job_final_run.tmp; fill slurm/job_final_post.sbatch > slurm/.job_final_post.tmp
 export FINAL_CROPS="$CROPS"
 if [[ "$DRY" == 1 ]]; then
-  echo "(dry run) would submit: sbatch --array=1-$N job_final_run, then job_final_post after it (FINAL_CROPS=$CROPS)"; rm -f slurm/.job_final_run.tmp slurm/.job_final_post.tmp; exit 0
+  echo "(dry run) would submit: sbatch --array=1-$N${JOB_AT_ONCE:+%$JOB_AT_ONCE} ${JOB_CPUS:+--cpus-per-task=$JOB_CPUS }${JOB_TIME:+--time=$JOB_TIME }job_final_run, then job_final_post after it (FINAL_CROPS=$CROPS)"; rm -f slurm/.job_final_run.tmp slurm/.job_final_post.tmp; exit 0
 fi
 echo "=== 2/3 submitting the simulations ($N crop task(s)) ==="
-J1=$(sbatch --parsable --array=1-"$N" --export=ALL slurm/.job_final_run.tmp)
+J1=$(sbatch --parsable --array=1-"$N"${JOB_AT_ONCE:+%$JOB_AT_ONCE} ${JOB_CPUS:+--cpus-per-task=$JOB_CPUS} ${JOB_TIME:+--time=$JOB_TIME} --export=ALL slurm/.job_final_run.tmp)
 echo "simulation array: job $J1"
 echo "=== 3/3 submitting rasters + validation + package (starts when the simulations have ended) ==="
 J2=$(sbatch --parsable --dependency=afterany:"$J1" --export=ALL slurm/.job_final_post.tmp)

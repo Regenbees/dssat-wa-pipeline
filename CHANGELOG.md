@@ -3,6 +3,22 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-14: input generation, parallel settings in every step
+
+- Menu step 1 is new: **input generation**. It writes every DSSAT input file of a set of runs, one folder per run that
+  DSSAT can run as it is (FileX, `.CUL`, `WA.SOL`, weather links, `DSSATPRO`, `MODEL.ERR`, `DSSBatch.v48` with every
+  treatment), and the batch files that run them (`run_<Crop>.sbatch` per crop, `submit_all.sh`, `run_local.sh`,
+  `run_one.sh`). Nothing is simulated. Final coefficients or calibration rows; W5E5 or one MIROC6 realization; fixed
+  sowing. Written here or in a SLURM job (`--submit`). New `slurm/generate_inputs.sh` and `scripts/96_generate_inputs.R`;
+  `hpc_common.R` has `stage_iteration()` (what a run writes before DSSAT starts), now also used by the runs themselves.
+- The other menu steps move up by one: 2 smoke test, 3 calibration, 4 best calibration, 5 final run, 6 scenarios,
+  7 status, 8 results, 9 check the site file.
+- Parallel settings in every step through one function (`plan_parallel` in `slurm/menu.sh`): before each submit the
+  menu shows runs per task, cores per task, tasks at once and time per task, and each can be changed (checked). New
+  optional site-file defaults `PAR_CORES`, `PAR_AT_ONCE`, `PAR_TASK_HOURS` (checked by `check_site.sh`).
+  `submit_final_run.sh` and `submit_scenarios.sh` take `JOB_CPUS`, `JOB_TIME`, `JOB_AT_ONCE` from the environment.
+- User manual v6.
+
 ## 2026-12-06: scenarios from the menu, raster locations
 
 - `setup_cluster.sh` asks for the two MIROC6 weather sets separately: the historical folder and the hist-nat folder

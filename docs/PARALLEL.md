@@ -55,6 +55,26 @@ For each row the worker:
 
 Nothing is shared between processes while they run, so no two runs can overwrite each other's files.
 
+## Choosing the parallel settings yourself (2026-12-14)
+
+The three levels above have four numbers you can set: **runs per task** (level 3 work of one task), **cores per task**
+(runs side by side in one task), **tasks at once** (the `%N` throttle of the array) and **time per task**. The menu
+(`slurm/menu.sh`) asks for them through one function, `plan_parallel`, in every step that submits jobs:
+
+| Step | What one task does | Asked |
+|---|---|---|
+| 1 input generation (the generated `run_<Crop>.sbatch`) | runs per task run folders | all four |
+| 3 calibration | runs per task rows of the calibration database | all four |
+| 5 final run | one crop (all its provinces) | cores, time, tasks at once |
+| 6 MIROC6 scenarios | one realization x scenario x crop | cores, time, tasks at once (at most 30 on /p/tmp) |
+| 6 other scenarios | as the scenario script sets it | cores, time, tasks at once |
+
+The menu shows its suggestion and keeps it on `y`; on `n` it asks each value again and checks it. Defaults for every
+step can be set once in the site file: `PAR_CORES`, `PAR_AT_ONCE`, `PAR_TASK_HOURS` (empty = worked out per step). Without
+the menu: `bash slurm/generate_inputs.sh --cores= --runs-per-task= --at-once= --time=`, and for the final run and the
+scenarios `JOB_CPUS=<cores> JOB_TIME=<HH:MM:SS> JOB_AT_ONCE=<n> bash slurm/submit_final_run.sh ...` (also
+`submit_miroc_all.sh`, `submit_scenarios.sh` and the scenario scripts that call it).
+
 ## Settings passed as environment variables
 
 | Variable | Effect |

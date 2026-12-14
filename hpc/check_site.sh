@@ -39,6 +39,8 @@ if command -v sbatch >/dev/null; then   # the real test: does SLURM accept a job
 fi
 fi
 [[ "${CORES_PER_NODE:-0}" -ge 1 ]] && ok "CORES_PER_NODE=$CORES_PER_NODE" || fail "CORES_PER_NODE not set"
+for _v in PAR_CORES PAR_AT_ONCE; do _x="${!_v:-}"; if [[ -z "$_x" ]]; then :; elif [[ "$_x" =~ ^[1-9][0-9]*$ ]]; then ok "$_v=$_x"; else fail "$_v='$_x' is not a whole number"; fi; done
+[[ -z "${PAR_TASK_HOURS:-}" || "$PAR_TASK_HOURS" =~ ^[0-9]+(\.[0-9]+)?$ ]] || fail "PAR_TASK_HOURS='$PAR_TASK_HOURS' is not a number of hours"
 
 echo "FOLDERS"
 for v in PKG_ROOT WORK_BASE SCRATCH_DIR PROJECT_DIR; do d="${!v:-}"

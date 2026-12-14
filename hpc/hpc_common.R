@@ -254,9 +254,12 @@ run_chunk <- function(j) {
 # well under any per-file treatment-numbering limit) - only how they are RUN
 # changes. Runs directly in the iteration's own directory (pr$rd), so there
 # is no longer a need for the per-chunk c01/c02/... subdirectories at all.
-run_iteration_batch <- function(pr) {
+# stage_iteration (2026-12-14): everything run_iteration_batch does BEFORE it starts DSSAT (weather links, WA.SOL, DSSATPRO and
+# MODEL.ERR, the combined DSSBatch.v48), so the input generator (scripts/93_generate_inputs.R) writes folders that are exactly
+# what a run sees. Returns the folder and its treatment count.
+stage_iteration <- function(pr) {
   d <- pr$rd
-  exe <- pr$jobs[[1]]$exe; wdir <- pr$jobs[[1]]$wdir; sol <- pr$jobs[[1]]$sol
+  wdir <- pr$jobs[[1]]$wdir; sol <- pr$jobs[[1]]$sol
 
   ws <- character(0)
   bl <- c("$BATCH", "", paste0("@FILEX", strrep(" ", 88), "TRTNO     RP     SQ     OP     CO"))
@@ -275,9 +278,12 @@ run_iteration_batch <- function(pr) {
   link_or_copy(sol, file.path(d, "WA.SOL"))
   copy_support_files(d)
   writeLines(bl, file.path(d, "DSSBatch.v48"))
-
+  list(dir = d, treatments = length(bl) - 3L, stations = length(ws))
+}
+run_iteration_batch <- function(pr) {
+  d <- stage_iteration(pr)$dir; exe <- pr$jobs[[1]]$exe
   old <- setwd(d); on.exit(setwd(old), add = TRUE)
-  if (DSSAT_VERBOSE) cat(sprintf("  -> running DSSAT (%d treatment(s) across %d chunk(s))...\n", length(bl) - 3L, length(pr$jobs)))
+  if (DSSAT_VERBOSE) cat(sprintf("  -> running DSSAT (%d treatment(s) across %d chunk(s))...\n", length(readLines("DSSBatch.v48")) - 3L, length(pr$jobs)))
   system2(exe, c("N", "DSSBatch.v48"),
          stdout = if (DSSAT_VERBOSE) "" else FALSE, stderr = if (DSSAT_VERBOSE) "" else FALSE)
   if (!file.exists("Summary.OUT")) return(NULL)
