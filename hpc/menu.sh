@@ -376,6 +376,24 @@ do_inputs() {
   while :; do v=$(ask "Rows: 'all', or a:b (e.g. 1:50)" "$([[ $db == final ]] && echo all || echo 1:50)")
     [[ "$v" == all || "$v" =~ ^[0-9]+:[0-9]+$ ]] && break; say "  'all' or a:b, e.g. 1:50"; done
   [[ "$v" == all ]] || rows="--rows=$v"
+  # study area: the countries of the grid (inputs/lookup/grid_admin_lookup.csv), numbered; several can be chosen
+  say "  Study area. The countries of the grid (number, name, grid cells):"
+  local clist nco area="" fill=""; clist=$(bash slurm/generate_inputs.sh --list-countries 2>/dev/null)
+  if [[ -z "$clist" ]]; then say "  (the country list could not be read: R is needed; every country is used)"
+  else
+    echo "$clist" | sed 's/^/      /'; nco=$(echo "$clist" | wc -l | tr -d ' ')
+    while :; do v=$(ask "Countries: numbers separated by spaces or commas (e.g. 2 6 13), or 'all'" all)
+      [[ "$v" == all ]] && break
+      v=$(echo "$v" | tr ',' ' '); local x okc=1; for x in $v; do [[ "$x" =~ ^[0-9]+$ ]] && (( x >= 1 && x <= nco )) || okc=0; done
+      (( okc )) && [[ -n "$v" ]] && break; say "  numbers from 1 to $nco, e.g. 2 6 13, or 'all'"; done
+    if [[ "$v" != all ]]; then area="--countries=$(echo $v | tr ' ' ',')"
+      say "  chosen: $(for x in $v; do echo "$clist" | awk -v n="$x" '$1 == n { $1 = ""; sub(/^ +/, ""); sub(/ +[0-9]+ cells$/, ""); print }'; done | paste -sd ',' - | sed 's/,/, /g')"; fi
+  fi
+  if [[ $db == final ]]; then
+    say "  The final database has sets only for provinces with observed yields; the other cells are uncovered."
+    [[ "$(pick "Cells of provinces without a calibrated set" 1 "take the set of the nearest covered cell (all 2,359 cells simulated)" \
+      "leave them out (each province on its own cells only)")" == leave* ]] && fill="--fill=none"
+  fi
   local wx="--weather=w5e5" r
   if [[ "$(pick "Weather" 1 "W5E5 1979-2017 (the calibration and final run)" "MIROC6 1960-2018, one realization folder")" == MIROC6* ]]; then
     while :; do r=$(ask "Folder of one realization (holds <GridID>6061.WTH files)" "${MIROC_HIST_DIR:-}/r1")
@@ -384,20 +402,21 @@ do_inputs() {
   fi
   local out; out=$(ask "Output folder (outside the package is fine; a folder of a few GB)" "${WORK_BASE:-$PKG/work}/wa_inputs")
   [[ -e "$out" ]] && say "  $out exists: finished run folders in it are kept, the rest is written."
-  # the batch plan: the same numbers as the calibration (runs of all cells); the final run's province runs are shorter
-  local c n tot=0 per tasks; for c in $crops; do n=$(rows_of "$PKG/calibration_db/${c}_${db/final/final_run}_db.csv")
-    [[ -n "$rows" ]] && { local a=${v%%:*} b=${v##*:}; (( b > n )) && b=$n; n=$(( b - a + 1 )); }; tot=$(( tot + n )); done
+  # the batch plan: the same numbers as the calibration (runs of all cells); the final run's province runs are shorter.
+  # The number of runs comes from the generator's own check (rows, study area and fill applied).
+  local cmd="bash slurm/generate_inputs.sh --crops=$(echo $crops | tr ' ' ',') --db=$db $rows $area $fill $wx --out=$out" tot
+  tot=$($cmd --dry-run 2>/dev/null | sed -n 's/.* in \([0-9][0-9]*\) run folders.*/\1/p')
+  [[ -n "$tot" ]] || { run "$cmd --dry-run"; say "  The check failed (message above): nothing written."; return; }
   suggest Maize "$tot"; [[ " $crops " == *" Cassava "* ]] && suggest Cassava "$tot"
   plan_parallel "running the generated inputs" "$tot" "$S_PER" "$S_TASKS" "${PAR_CORES:-$CORES}" "$(hms "$S_TIME")" "$S_NODES"
-  local cmd="bash slurm/generate_inputs.sh --crops=$(echo $crops | tr ' ' ',') --db=$db $rows $wx --out=$out"
   cmd="$cmd --cores=$P_CORES --at-once=$P_AT"                     # runs per task and time: per crop, unless changed here
   [[ "$P_CHANGED" == 1 ]] && cmd="$cmd --runs-per-task=$P_PER --time=$P_TIME"
   run "$cmd --dry-run" || { say "  The check failed (message above): nothing written."; return; }
   local where="here"; (( tot > 200 )) && [[ "${SCHEDULER:-slurm}" != local ]] && where="job"
   say "  Writing takes about 3-5 seconds per run on one core ($tot runs)."
   where=$(pick "Write the files" "$([[ $where == job ]] && echo 2 || echo 1)" "here, now, on 4 cores (a few hundred runs at most)" "in a SLURM job on $P_CORES cores (many runs)")
-  if [[ "$where" == in* ]]; then run "$cmd --submit" && plog "input generation" "$crops" "$db $rows into $out (job)" "$LAST_JOBS"
-  else run "$cmd --gen-cores=4" && plog "input generation" "$crops" "$db $rows into $out" ""; fi
+  if [[ "$where" == in* ]]; then run "$cmd --submit" && plog "input generation" "$crops" "$db $rows $area $fill into $out (job)" "$LAST_JOBS"
+  else run "$cmd --gen-cores=4" && plog "input generation" "$crops" "$db $rows $area $fill into $out" ""; fi
   say "  Files: $out/<Crop>/<run_id>/   batch files: $out/submit_all.sh (SLURM), $out/run_local.sh (this machine)"
 }
 

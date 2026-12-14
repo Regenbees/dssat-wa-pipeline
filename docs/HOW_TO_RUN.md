@@ -100,9 +100,16 @@ Step 1 writes inputs only; steps 2 to 5 are connected, each starting from what t
    `MODEL.ERR` and a `DSSBatch.v48` listing every treatment), and the batch files that run them: `run_<Crop>.sbatch` (one
    SLURM array job per crop), `submit_all.sh`, `run_local.sh` (this machine) and `run_one.sh <folder>`. Nothing is
    simulated. Runs: the final coefficients (`<Crop>_final_run_db.csv`, one run per province) or rows of the calibration
-   database; weather W5E5 1979-2017 or one MIROC6 realization; fixed sowing dates. Same as
-   `bash slurm/generate_inputs.sh [--crops= --db=final|calibration --rows=a:b --out= --cores= --runs-per-task= --at-once= --time=] [--submit]`
-   (`--help` lists everything). The files are made by the same code the runs use (`prepare_row()` and
+   database; weather W5E5 1979-2017 or one MIROC6 realization; fixed sowing dates.
+   **Study area**: the menu lists the 16 countries of the grid with a number each (1 Benin ... 16 Togo, with their
+   cells); type one or several numbers (`2 6 13`) or `all`. Each run keeps only its cells in those countries; runs
+   with none are left out. **All cells**: the final database has a set only for provinces with observed yields
+   (2,031 to 2,229 of the 2,359 cells, by crop); by default every other cell takes the set of the nearest covered cell,
+   so all 2,359 cells are simulated (`--fill=none`: each province on its own cells only). `<out>/<Crop>_INPUT_CELLS.csv`
+   lists every cell with its country, province, run and whether it was filled. Same as
+   `bash slurm/generate_inputs.sh [--crops= --db=final|calibration --rows=a:b --countries=2,6,13 --fill=nearest|none --out= --cores= --runs-per-task= --at-once= --time=] [--submit]`
+   (`--list-countries` prints the numbered list, `--help` lists everything). Use a new `--out` folder for another
+   study area: a folder written for other cells is not overwritten (the generator stops and says so). The files are made by the same code the runs use (`prepare_row()` and
    `stage_iteration()` of `hpc_common.R`). The other steps do not need it.
 2. **Smoke test**: does this cluster reproduce the project (crops that passed are not run again).
 3. **Calibration**: simulates rows of `calibration_db/<Crop>_calibration_db.csv` and scores every run against the

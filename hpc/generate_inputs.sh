@@ -18,6 +18,10 @@
 #   --db=calibration    calibration_db/<Crop>_calibration_db.csv: every candidate coefficient set (thousands of rows)
 #   --db=<file>         any run database; {Crop} in the name is replaced by the crop, e.g. calibration_db/{Crop}_best.csv
 #   --rows=a:b          rows of the database (default all)
+#   --countries=LIST    study area: country numbers or names, e.g. --countries=6,13,16 or --countries=Ghana,Togo (default all)
+#   --list-countries    print the numbered country list and stop
+#   --fill=nearest      cells of provinces without a calibrated set take the set of the nearest covered cell, so the final
+#                       database covers all 2,359 cells (default) | --fill=none: each province on its own cells only
 #   --out=<folder>      where to write (default $WORK_BASE/wa_inputs); an existing folder is continued, finished runs kept
 #   --weather=w5e5      W5E5 1979-2017 (default) | --weather=miroc --realization=<folder with <GridID>6061.WTH files> (1960-2018)
 #   parallel settings of the batch files (the menu suggests them; see docs/PARALLEL.md):
@@ -30,7 +34,7 @@
 #
 # Output
 #   <out>/<Crop>/<run_id>/   CAL<cr><k>.SNX  <cultivar>.CUL  WA.SOL  <station>.WTH (links)  DSSATPRO  MODEL.ERR  DSSBatch.v48
-#   <out>/<Crop>/RUN_LIST.txt  <out>/<Crop>_INPUT_INDEX.csv
+#   <out>/<Crop>/RUN_LIST.txt  <out>/<Crop>_INPUT_INDEX.csv (one row per run)  <out>/<Crop>_INPUT_CELLS.csv (one row per cell)
 #   <out>/run_one.sh <folder>           runs DSSAT in one folder (Summary.OUT, the other .OUT files and dssat.log land there)
 #   <out>/run_<Crop>.sbatch             SLURM array job of one crop, with the parallel settings above
 #   <out>/submit_all.sh                 submits every crop's job;  <out>/run_local.sh [cores]  runs everything on this machine
@@ -40,15 +44,17 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 PKG="$(pwd)"
 source slurm/config.env
-CROPS="Maize,Rice,Sorghum,PearlMillet,Cassava"; DBK=final; ROWS=""; OUT="${WORK_BASE:-$PKG/work}/wa_inputs"; WX=w5e5; REAL=""
+CROPS="Maize,Rice,Sorghum,PearlMillet,Cassava"; DBK=final; ROWS=""; CTRY=""; FILL=nearest; OUT="${WORK_BASE:-$PKG/work}/wa_inputs"; WX=w5e5; REAL=""
 PCORES=""; PPER=""; PAT=10; PTIME=""; GCORES=""; SUBMIT=0; DRY=0; ARGS=()
 for a in "$@"; do
   case "$a" in
     --crops=*) CROPS="${a#*=}" ;; --db=*) DBK="${a#*=}" ;; --rows=*) ROWS="${a#*=}" ;; --out=*) OUT="${a#*=}" ;;
+    --countries=*) CTRY="${a#*=}" ;; --fill=*) FILL="${a#*=}" ;;
+    --list-countries) load_modules "${R_MODULE:-}"; exec $R_BIN scripts/96_generate_inputs.R --list-countries "$PKG" ;;
     --weather=*) WX="${a#*=}" ;; --realization=*) REAL="${a#*=}" ;;
     --cores=*) PCORES="${a#*=}" ;; --runs-per-task=*) PPER="${a#*=}" ;; --at-once=*) PAT="${a#*=}" ;; --time=*) PTIME="${a#*=}" ;;
     --gen-cores=*) GCORES="${a#*=}" ;; --submit) SUBMIT=1; continue ;; --dry-run) DRY=1 ;;
-    -h|--help) sed -n 8,38p "$0"; exit 0 ;;
+    -h|--help) sed -n 8,42p "$0"; exit 0 ;;
     *) echo "unknown option $a (see --help)"; exit 2 ;;
   esac
   ARGS+=("$a")
@@ -63,6 +69,8 @@ isint "$PAT" || fail "--at-once must be a whole number of 1 or more (got '$PAT')
 [[ -z "$PPER" ]] || isint "$PPER" || fail "--runs-per-task must be a whole number of 1 or more (got '$PPER')"
 [[ -z "$PTIME" || "$PTIME" =~ ^([0-9]+-)?[0-9]{1,3}:[0-9]{2}:[0-9]{2}$ ]] || fail "--time must be HH:MM:SS (got '$PTIME')"
 [[ -z "$ROWS" || "$ROWS" =~ ^[0-9]+:[0-9]+$ ]] || fail "--rows must be a:b, e.g. 1:50 (got '$ROWS')"
+[[ "$FILL" == nearest || "$FILL" == none ]] || fail "--fill is nearest or none (got '$FILL')"
+[[ "$CTRY" != *\'* && "$CTRY" != *'"'* ]] || fail "--countries: give the numbers of --list-countries for names with quotes (e.g. Cote d'Ivoire)"
 
 # the weather of the runs, exactly as the run scripts set it; every scenario switch is cleared (fixed sowing, project management)
 unset ADAPT_IRR ADAPT_N ADAPT_N_SPLIT SOW_SHIFT CO2_PPM CO2_OPT AUTO_CELL_FILE SPINUP_DAYS AUTO_PLANT AUTO_WINDOW_FILE CELL_MGMT_FILE \
@@ -83,7 +91,9 @@ ceil() { awk -v a="$1" -v b="$2" 'BEGIN { x = a / b; printf "%d", (x == int(x)) 
 hms() { awk -v h="$1" 'BEGIN { if (h < 0.25) h = 0.25; m = int(h * 60 + 0.5); printf "%02d:%02d:00", int(m / 60), m % 60 }'; }
 
 # ---- what will be written, and the batch plan per crop ----------------------------------------------------------------------
-IFS=',' read -ra CL <<< "$CROPS"; TOTAL=0
+IFS=',' read -ra CL <<< "$CROPS"; TOTAL=0; CELLS=0
+load_modules "${R_MODULE:-}"
+SEL=(--fill="$FILL"); [[ -n "$CTRY" ]] && SEL+=(--countries="$CTRY"); [[ -n "$ROWS" ]] && SEL+=(--rows="$ROWS")
 put() { printf -v "$1_$2" '%s' "$3"; }; get() { local v="$1_$2"; echo "${!v}"; }   # per-crop values (bash 3.2: no associative arrays)
 echo "Input generation -> $OUT"
 echo "  weather   $WXT;  sowing: fixed dates (calendar date + calibrated offset)"
@@ -92,33 +102,42 @@ for c in "${CL[@]}"; do
   n=$(( $(wc -l < "$f") - 1 )); a=1; b=$n
   if [[ -n "$ROWS" ]]; then a=${ROWS%%:*}; b=${ROWS##*:}; (( b > n )) && b=$n; fi
   (( b >= a )) || fail "$c: rows $ROWS are outside its $n rows"
-  nr=$(( b - a + 1 )); TOTAL=$(( TOTAL + nr )); put NR "$c" "$nr"
+  cnt=$($R_BIN scripts/96_generate_inputs.R "$PKG" "$c" "${TMPDIR:-/tmp}" --db="$f" "${SEL[@]}" --count-only 2>&1) \
+    || fail "$c: $(echo "$cnt" | grep -v '^Execution halted' | grep -m1 -A1 '^Error' | sed 's/^Error[^:]*: //' | tr '\n' ' ')"
+  read -r nr nc AREA <<< "$(echo "$cnt" | tail -1)"
+  (( nr >= 1 )) || fail "$c: no run of $f has cells in the study area"
+  TOTAL=$(( TOTAL + nr )); CELLS=$(( CELLS + nc )); put NR "$c" "$nr"
   k=$(cost_of "$c")
   p=${PPER:-$(awk -v c="$PCORES" -v t="$(target_of "$c")" -v k="$k" 'BEGIN { p = int(c * t / k); if (p < 1) p = 1; print p }')}
   (( p > nr )) && p=$nr; put PER "$c" "$p"; put TASKS "$c" "$(ceil "$nr" "$p")"
   put TM "$c" "${PTIME:-$(hms "$(awk -v r="$(ceil "$p" "$PCORES")" -v k="$k" 'BEGIN { print r * k * 1.3 + 0.25 }')")}"
-  printf '  %-12s %6d runs (rows %d:%d of %s)  ->  %d task(s) x %d runs, %d cores, %s each, %d at once\n' \
-    "$c" "$nr" "$a" "$b" "$f" "$(get TASKS "$c")" "$p" "$PCORES" "$(get TM "$c")" "$PAT"
+  printf '  %-12s %6d runs, %5d cells (rows %d:%d of %s)  ->  %d task(s) x %d runs, %d cores, %s each, %d at once\n' \
+    "$c" "$nr" "$nc" "$a" "$b" "$f" "$(get TASKS "$c")" "$p" "$PCORES" "$(get TM "$c")" "$PAT"
 done
-LINKS=$(( TOTAL * 2400 ))
-echo "  files     about $(( TOTAL * 30 )) input files and up to $LINKS weather links (one per cell) in $TOTAL run folders"
+LINKS=$CELLS
+echo "  area      $AREA;  cells of provinces without a calibrated set: $( [[ $FILL == nearest ]] && echo "set of the nearest covered cell" || echo "left out" )"
+echo "  files     about $(( TOTAL * 30 )) input files and $LINKS weather links (one per cell) in $TOTAL run folders"
 (( LINKS > 2000000 )) && echo "  WARNING   that is many files for one folder tree: check the file-count quota of $(dirname "$OUT") (docs/PARALLEL.md)"
 [[ "$DRY" == 1 ]] && { echo "(dry run: nothing written)"; exit 0; }
 
 # ---- write the folders: here, or in a SLURM job --------------------------------------------------------------------------------
 if [[ "$SUBMIT" == 1 ]]; then
   mkdir -p logs
+  WA=""; (( ${#ARGS[@]} )) && WA="$(printf '%q ' "${ARGS[@]}")"          # quoted: country names may hold spaces
   GT=$(hms "$(awk -v n="$TOTAL" -v c="${GCORES:-$PCORES}" 'BEGIN { print n * 0.01 / c + 0.5 }')")
   J=$(sbatch --parsable --job-name=dssat_inputs --nodes=1 --ntasks=1 --cpus-per-task="${GCORES:-$PCORES}" --time="$GT" \
       --output=logs/inputs_%j.out --error=logs/inputs_%j.err \
-      --wrap="bash slurm/generate_inputs.sh ${ARGS[*]:-} --gen-cores=${GCORES:-$PCORES}") || fail "sbatch refused the job (message above)"
+      --wrap="bash slurm/generate_inputs.sh $WA--gen-cores=${GCORES:-$PCORES}") || fail "sbatch refused the job (message above)"
   echo "input generation: job ${J%%;*}   (logs/inputs_${J%%;*}.out); the batch files are in $OUT when it has ended"; exit 0
 fi
-load_modules "${R_MODULE:-}"
 mkdir -p "$OUT" || fail "cannot create $OUT"
+OUT="$(cd "$OUT" && pwd -P)"
+# the output folder may lie outside the folders the container sees (package, WORK_BASE, ...): bind it too
+addbind() { export CONTAINER_BINDS="${CONTAINER_BINDS:+$CONTAINER_BINDS,}$1"; export APPTAINER_BINDPATH="$CONTAINER_BINDS" SINGULARITY_BINDPATH="$CONTAINER_BINDS"; }
+[[ -n "${CONTAINER:-}" ]] && addbind "$OUT"
 for c in "${CL[@]}"; do
-  f=$(dbfile "$c"); r=""; [[ -n "$ROWS" ]] && r="--rows=$ROWS"
-  $R_BIN scripts/96_generate_inputs.R "$PKG" "$c" "$OUT" --db="$f" $r --cores="${GCORES:-1}" || fail "$c: input generation failed (message above)"
+  f=$(dbfile "$c")
+  $R_BIN scripts/96_generate_inputs.R "$PKG" "$c" "$OUT" --db="$f" "${SEL[@]}" --cores="${GCORES:-1}" || fail "$c: input generation failed (message above)"
 done
 
 # ---- the batch files ---------------------------------------------------------------------------------------------------------
@@ -127,6 +146,7 @@ cat > "$OUT/run_one.sh" <<EOF
 # runs DSSAT in ONE run folder written by slurm/generate_inputs.sh:  bash run_one.sh <folder>
 # (Summary.OUT, the other .OUT files and dssat.log are written into that folder)
 source "$PKG/slurm/config.env" >/dev/null 2>&1
+export CONTAINER_BINDS="\${CONTAINER_BINDS:+\$CONTAINER_BINDS,}$OUT"; export APPTAINER_BINDPATH="\$CONTAINER_BINDS" SINGULARITY_BINDPATH="\$CONTAINER_BINDS"
 d="\$1"; cd "\$d" || exit 1
 [[ -s Summary.OUT ]] && { echo "done before: \$d"; exit 0; }
 if [[ -n "\${CONTAINER:-}" ]]; then "$PKG/slurm/container_bin/_in_container" /opt/dssat/dscsm048 N DSSBatch.v48 > dssat.log 2>&1
@@ -165,7 +185,7 @@ N="\${1:-\$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}"
 cat $(for c in "${CL[@]}"; do printf '"%s" ' "$OUT/$c/RUN_LIST.txt"; done)| xargs -P "\$N" -I{} bash "$OUT/run_one.sh" {}
 EOF
 chmod +x "$OUT"/*.sh
-{ echo "Input generation $(date '+%F %T') from $PKG"; echo "database $DBK  rows ${ROWS:-all}  weather $WXT  sowing fixed"
+{ echo "Input generation $(date '+%F %T') from $PKG"; echo "database $DBK  rows ${ROWS:-all}  countries ${CTRY:-all}  fill $FILL  weather $WXT  sowing fixed"
   echo "parallel: cores per task $PCORES, tasks at once $PAT"; for c in "${CL[@]}"; do echo "  $c: $(get NR "$c") runs, $(get TASKS "$c") tasks x $(get PER "$c") runs, $(get TM "$c")"; done; } > "$OUT/SETTINGS.txt"
 cat > "$OUT/README.txt" <<EOF
 DSSAT input files written by slurm/generate_inputs.sh (see SETTINGS.txt). Nothing has been run yet.
@@ -175,7 +195,8 @@ DSSAT input files written by slurm/generate_inputs.sh (see SETTINGS.txt). Nothin
                    *.CUL [*.SPE]    the coefficients of this run (cultivar CAL001)
                    WA.SOL, *.WTH    soil and weather (links), DSSATPRO + MODEL.ERR
                    DSSBatch.v48     every treatment of every FileX: dscsm048 N DSSBatch.v48
-<Crop>/RUN_LIST.txt, <Crop>_INPUT_INDEX.csv   the folders, with region, FileX files and treatments
+<Crop>/RUN_LIST.txt, <Crop>_INPUT_INDEX.csv   the folders, with region, countries, cells, FileX files and treatments
+<Crop>_INPUT_CELLS.csv                       every cell: country, province, the run (set) it is in, filled from the nearest set or not
 
 Run them:
   bash submit_all.sh          SLURM: one array job per crop (run_<Crop>.sbatch holds the parallel settings; edit them there)

@@ -73,7 +73,7 @@ cd <your package folder> && bash slurm/menu.sh
    data, build the package, then on the cluster `bash slurm/check_site.sh`, `bash slurm/build_dssat.sh`,
    `Rscript scripts/00_install_deps.R --pinned` and `bash slurm/smoke_test.sh --submit` (reproduces the project's yields).
 3. Then run the pipeline steps of `docs/HOW_TO_RUN.md`, or let the menu guide you: `bash slurm/menu.sh` on the cluster
-   (1 input generation: every DSSAT input file and the batch files to run them, 2 smoke test, 3 calibration, 4 best
+   (1 input generation: every DSSAT input file and the batch files to run them, for the countries you choose, 2 smoke test, 3 calibration, 4 best
    calibration, 5 final run with validation and rasters, 6 scenarios); it shows what each crop has done and what comes
    next, lets you set the parallel settings of every job (cores, runs per task, tasks at once, time), and keeps a log in
    `runs/pipeline_log.csv`.

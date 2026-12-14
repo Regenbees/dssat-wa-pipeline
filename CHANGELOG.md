@@ -3,6 +3,18 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-14 (2): study area by country, all cells
+
+- Input generation (menu step 1) asks for the **study area**: it lists the 16 countries of the grid, numbered, with their
+  cells (`bash slurm/generate_inputs.sh --list-countries`), and takes one or several numbers (`2 6 13`) or `all`
+  (`--countries=2,6,13`, names work too). Each run keeps only its cells in those countries; runs without any are left out.
+- **All 2,359 cells** with the final coefficients: cells of provinces without a calibrated set take the set of the
+  nearest covered cell (`--fill=nearest`, the default; same rule as `hpc/autoplant_validation_build.R`). `--fill=none`
+  keeps each province on its own cells. New `<out>/<Crop>_INPUT_CELLS.csv` (cell, country, province, run, filled);
+  `<Crop>_INPUT_INDEX.csv` gains countries, cells and cells_filled; every run folder has `CELLS.txt`, checked when an
+  output folder is continued, so a folder written for another study area is never mixed.
+- User manual v7.
+
 ## 2026-12-14: input generation, parallel settings in every step
 
 - Menu step 1 is new: **input generation**. It writes every DSSAT input file of a set of runs, one folder per run that
