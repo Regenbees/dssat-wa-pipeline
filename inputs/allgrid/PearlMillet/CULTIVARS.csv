@@ -1,0 +1,149 @@
+"cultivar","name","run_id","region","cells","cells_own_province","cells_filled","ecotype","P1","P5","G1","G4","P2R","fert_abs_kg","density_pct","rue_pct","sow_offset","fert_factor","harvest_dap","fert_level","sow_label","rue_effective_pct"
+"WA0001","Adamaoua","Pe_F_001","Adamaoua",22,22,0,"IB0001",240,115,2.5,3.5,10,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0002","Adamawa","Pe_F_002","Adamawa",10,10,0,"IB0001",325,115,0.5,1.66,60,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0003","Agadez","Pe_F_003","Agadez",240,240,0,"IB0001",340,314,2.5,5.5,240,NA,NA,NA,30,1.25,NA,"plus","nominal +30d",NA
+"WA0004","Ahafo","Pe_F_004","Ahafo",3,2,1,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,10,1,NA,"base","nominal +10d",NA
+"WA0005","Akwa Ibom","Pe_F_005","Akwa Ibom",5,4,1,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-10,1.25,NA,"plus","nominal -10d",NA
+"WA0006","Alibori","Pe_F_006","Alibori",10,10,0,"IB0001",325,115,0.5,1.66,60,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0007","Ashanti","Pe_F_007","Ashanti",9,8,1,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0008","Assaba","Pe_F_008","Assaba",31,11,20,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0009","Atakora","Pe_F_009","Atakora",5,5,0,"IB0001",325,115,1.7,1.66,60,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0010","Bafata","Pe_F_010","Bafatá",2,2,0,"IB0001",320,300,2.1,10.5,160,NA,NA,NA,-10,1,NA,"base","nominal -10d",NA
+"WA0011","Bas-Sassandra","Pe_F_011","Bas-Sassandra",12,11,1,"IB0001",180,115,0.5,1.5,10,NA,NA,NA,0,0.75,NA,"minus","nominal",NA
+"WA0012","Bauchi","Pe_F_012","Bauchi",19,19,0,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0013","Bayelsa","Pe_F_013","Bayelsa",5,5,0,"IB0001",180,115,2.5,1.66,10,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0014","Benue","Pe_F_014","Benue",8,8,0,"IB0001",220,115,0.5,7.444,260,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0015","Boke","Pe_F_015","Boké",11,11,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,10,1.25,NA,"plus","nominal +10d",NA
+"WA0016","Bolama","Pe_F_016","Bolama",4,4,0,"IB0001",180,160,1.9,9.5,210,NA,NA,NA,-10,1.25,NA,"plus","nominal -10d",NA
+"WA0017","Bong","Pe_F_017","Bong",7,2,5,"IB0001",360,160,2.1,0.56,210,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0018","Bono","Pe_F_018","Bono",4,4,0,"IB0001",400,120.8,2.5,12,460,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0019","Bono East","Pe_F_019","Bono East",7,7,0,"IB0001",180,115,0.5,1.5,10,NA,NA,NA,-6,0.75,NA,"minus","nominal -6d",NA
+"WA0020","Borgou","Pe_F_020","Borgou",8,8,0,"IB0001",325,115,1.7,1.66,60,NA,NA,NA,30,1.25,NA,"plus","nominal +30d",NA
+"WA0021","Borno","Pe_F_021","Borno",24,24,0,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0022","Boucle du Mouhou","Pe_F_022","Boucle du Mouhoun",11,11,0,"IB0001",280,260,2.1,4.5,760,NA,NA,NA,30,1,NA,"base","nominal +30d",NA
+"WA0023","Brakna","Pe_F_023","Brakna",19,12,7,"IB0001",310,210,1.2,1.9,710,NA,NA,NA,20,1,NA,"base","nominal +20d",NA
+"WA0024","Cacheu","Pe_F_024","Cacheu",2,2,0,"IB0001",220,120,1.3,10.5,260,NA,NA,NA,-20,1.25,NA,"plus","nominal -20d",NA
+"WA0025","Cascades","Pe_F_025","Cascades",6,6,0,"IB0001",240,115,1.7,11.5,660,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0026","Central","Pe_F_026","Central",3,3,0,"IB0001",200,120,0.5,1.5,7,NA,NA,NA,17,1,NA,"base","nominal +17d",NA
+"WA0027","Centre","Pe_F_027","Centre",27,27,0,"IB0001",200,115,2.1,1.5,10,NA,NA,NA,-22,0.75,NA,"minus","nominal -22d",NA
+"WA0028","Centre-Est","Pe_F_028","Centre-Est",6,6,0,"IB0001",240,120,2.1,11.5,660,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0029","Centre-Nord","Pe_F_029","Centre-Nord",6,6,0,"IB0001",240,115,0.5,3.5,10,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0030","Centre-Ouest","Pe_F_030","Centre-Ouest",8,8,0,"IB0001",200,115,1.7,1.5,10,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0031","Centre-Sud","Pe_F_031","Centre-Sud",3,3,0,"IB0001",200,115,1.7,1.5,10,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0032","Collines","Pe_F_032","Collines",5,5,0,"IB0001",325,115,0.9,3.6,60,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0033","Comoe","Pe_F_033","Comoé",8,7,1,"IB0001",180,115,0.5,1.5,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0034","Cross River","Pe_F_034","Cross River",7,7,0,"IB0001",200,120,0.5,1.5,5,NA,NA,NA,-16,0.75,NA,"minus","nominal -16d",NA
+"WA0035","Dakar","Pe_F_035","Dakar",3,3,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,20,1.25,NA,"plus","nominal +20d",NA
+"WA0036","Delta","Pe_F_036","Delta",8,7,1,"IB0001",240,115,0.5,3.5,10,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0037","Denguele","Pe_F_037","Denguélé",9,9,0,"IB0001",325,115,0.5,1.66,60,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0038","Diffa","Pe_F_038","Diffa",57,57,0,"IB0001",290,120,0.5,0.56,260,NA,NA,NA,6,1.25,NA,"plus","nominal +6d",NA
+"WA0039","Diourbel","Pe_F_039","Diourbel",2,2,0,"IB0001",325,115,2.5,1.66,10,NA,NA,NA,6,0.75,NA,"minus","nominal +6d",NA
+"WA0040","Donga","Pe_F_040","Donga",3,3,0,"IB0001",198,124,0.6,0.56,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0041","Dosso","Pe_F_041","Dosso",11,11,0,"IB0001",240,115,0.9,11.5,140,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0042","Eastern","Pe_F_042","Eastern",14,12,2,"IB0001",325,115,2.5,0.61,60,NA,NA,NA,-30,1,NA,"base","nominal -30d",NA
+"WA0043","Ebonyi","Pe_F_043","Ebonyi",3,3,0,"IB0001",220,140,0.5,5.5,310,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0044","Edo","Pe_F_044","Edo",6,6,0,"IB0001",220,115,1.7,10.5,260,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0045","Ekiti","Pe_F_045","Ekiti",2,2,0,"IB0001",240,115,2.5,3.5,10,NA,NA,NA,6,1,NA,"base","nominal +6d",NA
+"WA0046","Enugu","Pe_F_046","Enugu",3,3,0,"IB0001",220,115,0.5,10.5,260,NA,NA,NA,-6,0.75,NA,"minus","nominal -6d",NA
+"WA0047","Est","Pe_F_047","Est",62,62,0,"IB0001",200,115,0.9,3.6,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0048","Extreme-Nord","Pe_F_048","Extrême-Nord",23,23,0,"IB0001",290,206,0.5,0.56,760,NA,NA,NA,6,0.75,NA,"minus","nominal +6d",NA
+"WA0049","Faranah","Pe_F_049","Faranah",12,12,0,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,20,0.75,NA,"minus","nominal +20d",NA
+"WA0050","Fatick","Pe_F_050","Fatick",1,1,0,"IB0001",180,115,0.5,0.61,10,NA,NA,NA,6,0.75,NA,"minus","nominal +6d",NA
+"WA0051","Federal Capital ","Pe_F_051","Federal Capital Territory",1,1,0,"IB0001",380,200,1.1,6.5,560,NA,NA,NA,30,1,NA,"base","nominal +30d",NA
+"WA0052","Gabu","Pe_F_052","Gabú",3,3,0,"IB0001",340,260,2.5,5.5,260,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0053","Gao","Pe_F_053","Gao",57,57,0,"IB0001",220,280,2.5,1.5,560,NA,NA,NA,-10,1,NA,"base","nominal -10d",NA
+"WA0054","Goh-Djiboua","Pe_F_054","Gôh-Djiboua",7,6,1,"IB0001",180,115,0.5,1.5,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0055","Gombe","Pe_F_055","Gombe",6,6,0,"IB0001",320,140,1.1,6.5,60,NA,NA,NA,30,1.25,NA,"plus","nominal +30d",NA
+"WA0056","Gorgol","Pe_F_056","Gorgol",5,5,0,"IB0001",290,115,0.5,0.56,610,NA,NA,NA,6,0.75,NA,"minus","nominal +6d",NA
+"WA0057","Grand Gedeh","Pe_F_057","Grand Gedeh",12,4,8,"IB0001",220,115,0.5,10.5,260,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0058","Greater Accra","Pe_F_058","Greater Accra",2,2,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,20,0.75,NA,"minus","nominal +20d",NA
+"WA0059","Guidimaka","Pe_F_059","Guidimaka",3,3,0,"IB0001",180,157,0.5,0.61,490,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0060","Haut-Bassins","Pe_F_060","Haut-Bassins",8,8,0,"IB0001",240,115,1.7,11.5,660,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0061","Hodh ech Chargui","Pe_F_061","Hodh ech Chargui",140,63,77,"IB0001",365,205,0.6,0.73,290,NA,NA,NA,-18,0.75,NA,"minus","nominal -18d",NA
+"WA0062","Hodh el Gharbi","Pe_F_062","Hodh el Gharbi",21,17,4,"IB0001",365,295,0.6,0.73,760,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0063","Imo","Pe_F_063","Imo",3,3,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0064","Jigawa","Pe_F_064","Jigawa",8,8,0,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0065","Kaduna","Pe_F_065","Kaduna",16,16,0,"IB0001",320,140,1.1,6.5,60,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0066","Kaffrine","Pe_F_066","Kaffrine",3,3,0,"IB0001",360,340,0.9,11.5,110,NA,NA,NA,-30,1,NA,"base","nominal -30d",NA
+"WA0067","Kankan","Pe_F_067","Kankan",22,22,0,"IB0001",325,157,2.5,0.61,60,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0068","Kano","Pe_F_068","Kano",6,6,0,"IB0001",325,115,1.7,12,60,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0069","Kaolack","Pe_F_069","Kaolack",2,2,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,0,0.75,NA,"minus","nominal",NA
+"WA0070","Kara","Pe_F_070","Kara",4,4,0,"IB0001",325,115,0.5,1.66,60,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0071","Katsina","Pe_F_071","Katsina",8,8,0,"IB0001",220,115,0.5,10.5,260,NA,NA,NA,-20,1,NA,"base","nominal -20d",NA
+"WA0072","Kayes","Pe_F_072","Kayes",42,42,0,"IB0001",240,115,1.7,11.5,660,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0073","Kebbi","Pe_F_073","Kebbi",12,12,0,"IB0001",325,115,1.7,1.66,10,NA,NA,NA,0,0.75,NA,"minus","nominal",NA
+"WA0074","Kedougou","Pe_F_074","Kédougou",5,5,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,-20,1.25,NA,"plus","nominal -20d",NA
+"WA0075","Kidal","Pe_F_075","Kidal",55,55,0,"IB0001",250,340,1.3,2.964,388.1,NA,NA,NA,-6,1,NA,"base","nominal -6d",NA
+"WA0076","Kindia","Pe_F_076","Kindia",13,13,0,"IB0001",220,340,2.5,5.5,10,NA,NA,NA,-18,1.25,NA,"plus","nominal -18d",NA
+"WA0077","Kogi","Pe_F_077","Kogi",11,11,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,10,1.25,NA,"plus","nominal +10d",NA
+"WA0078","Kolda","Pe_F_078","Kolda",6,6,0,"IB0001",220,115,0.5,5.5,310,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0079","Kouffo","Pe_F_079","Kouffo",5,3,2,"IB0001",240,115,1.7,3.5,60,NA,NA,NA,30,1.25,NA,"plus","nominal +30d",NA
+"WA0080","Koulikoro","Pe_F_080","Koulikoro",30,30,0,"IB0001",396,115,0.6,0.8,60,NA,NA,NA,6,1,NA,"base","nominal +6d",NA
+"WA0081","Kwara","Pe_F_081","Kwara",12,12,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-6,1,NA,"base","nominal -6d",NA
+"WA0082","Labe","Pe_F_082","Labé",10,10,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0083","Lacs","Pe_F_083","Lacs",9,9,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0084","Lagunes","Pe_F_084","Lagunes",6,6,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-20,1.25,NA,"plus","nominal -20d",NA
+"WA0085","Littoral","Pe_F_085","Littoral",9,9,0,"IB0001",180,115,0.5,1.5,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0086","Lofa","Pe_F_086","Lofa",6,4,2,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0087","Louga","Pe_F_087","Louga",10,10,0,"IB0001",400,160,2.5,0.56,460,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0088","Maccarthy Island","Pe_F_088","Maccarthy Island",1,1,0,"IB0001",400,220,2.5,5.5,60,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0089","Mamou","Pe_F_089","Mamou",4,4,0,"IB0001",290,342,0.5,0.56,610,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0090","Maradi","Pe_F_090","Maradi",15,15,0,"IB0001",240,115,2.1,11.5,660,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0091","Maritime","Pe_F_091","Maritime",3,3,0,"IB0001",325,115,2.5,0.61,10,NA,NA,NA,-10,1,NA,"base","nominal -10d",NA
+"WA0092","Maryland","Pe_F_092","Maryland",3,2,1,"IB0001",325,115,0.5,7.444,60,NA,NA,NA,10,1,NA,"base","nominal +10d",NA
+"WA0093","Matam","Pe_F_093","Matam",9,9,0,"IB0001",400,297,2.5,12,140,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0094","Montagnes","Pe_F_094","Montagnes",11,11,0,"IB0001",240,115,1.7,3.5,60,NA,NA,NA,30,1,NA,"base","nominal +30d",NA
+"WA0095","Mopti","Pe_F_095","Mopti",26,26,0,"IB0001",290,164,0.5,0.56,480,NA,NA,NA,-10,1,NA,"base","nominal -10d",NA
+"WA0096","Nasarawa","Pe_F_096","Nasarawa",9,9,0,"IB0001",220,115,0.5,10.5,400,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0097","Niger","Pe_F_097","Niger",23,23,0,"IB0001",220,115,0.5,10.5,260,NA,NA,NA,-10,1.25,NA,"plus","nominal -10d",NA
+"WA0098","Nimba","Pe_F_098","Nimba",3,3,0,"IB0001",360,115,0.5,2.5,210,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0099","Nord","Pe_F_099","Nord",30,30,0,"IB0001",380,200,1.1,6.5,560,NA,NA,NA,20,1.25,NA,"plus","nominal +20d",NA
+"WA0100","Nord-Ouest","Pe_F_100","Nord-Ouest",5,5,0,"IB0001",400,120,2.5,12,459,NA,NA,NA,29,1,NA,"base","nominal +29d",NA
+"WA0101","North East","Pe_F_101","North East",3,3,0,"IB0001",220,120,1.3,10.5,260,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0102","Northern","Pe_F_102","Northern",20,20,0,"IB0001",220,120,1.3,10.5,260,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0103","Nzerekore","Pe_F_103","Nzérékoré",12,12,0,"IB0001",266,115,2.5,3.5,60,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0104","Ogun","Pe_F_104","Ogun",9,9,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,-10,1.25,NA,"plus","nominal -10d",NA
+"WA0105","Oio","Pe_F_105","Oio",1,1,0,"IB0001",300,320,1.7,3.5,60,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0106","Ondo","Pe_F_106","Ondo",5,5,0,"IB0001",220,115,1.7,10.5,260,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0107","Osun","Pe_F_107","Osun",4,4,0,"IB0001",180,115,1.7,0.61,160,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0108","Oti","Pe_F_108","Oti",3,3,0,"IB0001",180,115,0.5,1.5,10,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0109","Ouest","Pe_F_109","Ouest",5,5,0,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0110","Oyo","Pe_F_110","Oyo",8,8,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,30,1,NA,"base","nominal +30d",NA
+"WA0111","Plateau","Pe_F_111","Plateau",10,10,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,0,1,NA,"base","nominal",NA
+"WA0112","Plateau-Central","Pe_F_112","Plateau-Central",3,3,0,"IB0001",300,340,1.5,1.5,710,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0113","Plateaux","Pe_F_113","Plateaux",5,5,0,"IB0001",400,120.8,2.5,12,460,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0114","Quinara","Pe_F_114","Quinara",1,1,0,"IB0001",400,120.8,2.5,12,460,NA,NA,NA,0,1,NA,"base","nominal",NA
+"WA0115","Rivers","Pe_F_115","Rivers",5,5,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,14,0.75,NA,"minus","nominal +14d",NA
+"WA0116","Sahel","Pe_F_116","Sahel",10,10,0,"IB0001",290,209,0.5,0.56,530,NA,NA,NA,-10,1,NA,"base","nominal -10d",NA
+"WA0117","Saint-Louis","Pe_F_117","Saint-Louis",7,7,0,"IB0001",220,180,1.3,9.5,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0118","Sassandra-Maraho","Pe_F_118","Sassandra-Marahoué",9,9,0,"IB0001",200,115,0.5,0.61,10,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0119","Savanes","Pe_F_119","Savanes",17,17,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0120","Savannah","Pe_F_120","Savannah",12,12,0,"IB0001",200,157,0.5,0.61,10,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0121","Sedhiou","Pe_F_121","Sédhiou",3,3,0,"IB0001",220,115,1.3,10.5,10,NA,NA,NA,-12,0.75,NA,"minus","nominal -12d",NA
+"WA0122","Segou","Pe_F_122","Ségou",23,23,0,"IB0001",396,342,0.6,0.8,410,NA,NA,NA,26,1.25,NA,"plus","nominal +26d",NA
+"WA0123","Sikasso","Pe_F_123","Sikasso",23,23,0,"IB0001",220,115,0.5,10.5,260,NA,NA,NA,14,1.25,NA,"plus","nominal +14d",NA
+"WA0124","Sokoto","Pe_F_124","Sokoto",12,12,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,10,1.25,NA,"plus","nominal +10d",NA
+"WA0125","Southern","Pe_F_125","Southern",16,13,3,"IB0001",240,115,1.7,11.5,660,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0126","Sud","Pe_F_126","Sud",20,20,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,10,0.75,NA,"minus","nominal +10d",NA
+"WA0127","Sud-Ouest","Pe_F_127","Sud-Ouest",12,12,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0128","Tahoua","Pe_F_128","Tahoua",37,37,0,"IB0001",290,164,2.5,0.56,350,NA,NA,NA,-20,1.25,NA,"plus","nominal -20d",NA
+"WA0129","Tambacounda","Pe_F_129","Tambacounda",15,15,0,"IB0001",325,114.8,2.5,1.66,60,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0130","Taraba","Pe_F_130","Taraba",22,22,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,30,1.25,NA,"plus","nominal +30d",NA
+"WA0131","Thies","Pe_F_131","Thiès",5,5,0,"IB0001",320,199,1.1,6.5,140,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0132","Tillabery","Pe_F_132","Tillabéry",31,31,0,"IB0001",280,251,2.1,9.712,760,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0133","Timbuktu","Pe_F_133","Timbuktu",256,186,70,"IB0001",240,260,0.7,1.9,560,NA,NA,NA,-10,0.75,NA,"minus","nominal -10d",NA
+"WA0134","Tombali","Pe_F_134","Tombali",2,2,0,"IB0001",365,285,0.6,0.73,260,NA,NA,NA,0,0.75,NA,"minus","nominal",NA
+"WA0135","Trarza","Pe_F_135","Trarza",102,26,76,"IB0001",180,160,1.9,9.5,210,NA,NA,NA,-20,1.25,NA,"plus","nominal -20d",NA
+"WA0136","Upper East","Pe_F_136","Upper East",3,3,0,"IB0001",220,115,0.5,10.5,10,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0137","Upper River","Pe_F_137","Upper River",1,1,0,"IB0001",220,120,1.3,10.5,260,NA,NA,NA,-20,1,NA,"base","nominal -20d",NA
+"WA0138","Upper West","Pe_F_138","Upper West",7,7,0,"IB0001",200,115,2.5,1.5,10,NA,NA,NA,-24,0.75,NA,"minus","nominal -24d",NA
+"WA0139","Vallee du Bandam","Pe_F_139","Vallée du Bandama",8,8,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,-30,1,NA,"base","nominal -30d",NA
+"WA0140","Volta","Pe_F_140","Volta",5,5,0,"IB0001",200,120,0.5,1.5,10,NA,NA,NA,20,0.75,NA,"minus","nominal +20d",NA
+"WA0141","Western","Pe_F_141","Western",9,9,0,"IB0001",220,157,1.3,10.5,10,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0142","Woroba","Pe_F_142","Woroba",9,9,0,"IB0001",325,115,0.5,1.66,60,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0143","Yobe","Pe_F_143","Yobe",16,16,0,"IB0001",200,115,0.5,1.5,10,NA,NA,NA,0,0.75,NA,"minus","nominal",NA
+"WA0144","Zamfara","Pe_F_144","Zamfara",11,11,0,"IB0001",180,326,0.5,0.61,160,NA,NA,NA,-30,1.25,NA,"plus","nominal -30d",NA
+"WA0145","Zanzan","Pe_F_145","Zanzan",14,14,0,"IB0001",200,115,1.7,1.5,60,NA,NA,NA,-30,0.75,NA,"minus","nominal -30d",NA
+"WA0146","Ziguinchor","Pe_F_146","Ziguinchor",4,4,0,"IB0001",240,120,2.1,11.5,660,NA,NA,NA,-20,0.75,NA,"minus","nominal -20d",NA
+"WA0147","Zinder","Pe_F_147","Zinder",47,47,0,"IB0001",365,342,0.6,0.73,660,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA
+"WA0148","Zou","Pe_F_148","Zou",1,1,0,"IB0001",400,120.8,2.5,12,460,NA,NA,NA,30,0.75,NA,"minus","nominal +30d",NA

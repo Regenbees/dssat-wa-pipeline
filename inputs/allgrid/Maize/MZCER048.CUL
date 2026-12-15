@@ -1,0 +1,206 @@
+*MAIZE CULTIVAR COEFFICIENTS: MZCER048 MODEL
+!
+!The P1 values for the varieties used in experiments IBWA8301 and
+!UFGA8201 were recalibrated to obtain a better fit for version 3
+!of the model. After converting from 2.1 to 3.0 the varieties
+!IB0035, IB0060, and IB0063 showed an earlier simulated flowering
+!date. To correct this, the P1 values were recalibrated.
+!The reason for this is that there was an error in PHASEI in
+!version 2.1 that had TLNO=IFIX(CUMDTT/21.+6.) rather than
+!TLNO=IFIX(SUMDTT/21.+6.); see p. 74 of Jones & Kiniry.
+!-Walter Bowen, 22 DEC 1994.
+!
+!All G2 values were increased by a factor of 1.1 for Ritchie's
+!change to RUE -Walter, 28 DEC 1994
+!
+! COEFF       DEFINITIONS
+! ========    ===========
+! VAR#        Identification code or number for a specific cultivar
+! VAR-NAME    Name of cultivar
+! EXPNO       Number of experiments used to estimate cultivar parameters
+! ECO#        Ecotype code of this cultivar, points to the Ecotype in the
+!             ECO file (currently not used).
+! P1          Thermal time from seedling emergence to the end of the juvenile
+!             phase (expressed in degree days above a base temperature of 8 deg.C)
+!             during which the plant is not responsive to changes in
+!             photoperiod.
+! P2          Extent to which development (expressed as days) is delayed for
+!             each hour increase in photoperiod above the longest photoperiod
+!             at which development proceeds at a maximum rate (which is
+!             considered to be 12.5 hours).
+! P5          Thermal time from silking to physiological maturity (expressed
+!             in degree days above a base temperature of 8 deg.C).
+! G2          Maximum possible number of kernels per plant.
+! G3          Kernel filling rate during the linear grain filling stage and
+!             under optimum conditions (mg/day).
+! PHINT       Phylochron interval; the interval in thermal time (degree days)
+!             between successive leaf tip appearances.
+!
+! PIO         Pioneer
+! AS          Asgrow (Monsanto)
+! DK          Dekalb (Monsanto)
+! LH          Holden (Monsanto)
+! C/LOL       Land of Lakes
+!
+!             P/G/N:Phenology/Growth/Not used for calbration
+!
+! West Africa grid set (Maize): best calibrated cultivar of every province (name = province), written 2026-12-15.
+! Province, calibration run and cells of every cultivar: CULTIVARS.csv
+@VAR#  VRNAME.......... EXPNO   ECO#    P1    P2    P5    G2    G3 PHINT
+WA0001 Abia                   IB0001   280 0.750   850   800 8.500 49.00
+WA0002 Adamaoua               IB0001   280 0.750   837   540 7.500 49.00
+WA0003 Adamawa                IB0001   225 0.750   600   520 6.200 49.00
+WA0004 Agadez                 IB0001   270 0.750   780   840 7.800 49.00
+WA0005 Ahafo                  IB0001   280 0.750   600   520 6.200 49.00
+WA0006 Akwa Ibom              IB0001   225 0.750   600   520     7 49.00
+WA0007 Alibori                IB0001   210 0.750   600   520 9.500 49.00
+WA0008 Anambra                IB0001   280 0.750   900   820 8.500 49.00
+WA0009 Ashanti                IB0001   225 0.750   600   520 6.300 49.00
+WA0010 Assaba                 IB0001   215 0.750   600   616     9 49.00
+WA0011 Atakora                IB0001   210 0.750   600   520 6.200 49.00
+WA0012 Atlantique             IB0001   280 0.750   600   520 6.200 49.00
+WA0013 Bafata                 IB0001   182 0.750   650   750 8.700 49.00
+WA0014 Bas-Sassandra          IB0001   218 0.750   760 632.5 8.800 49.00
+WA0015 Bauchi                 IB0001   225 0.750   648   520 6.200 49.00
+WA0016 Bayelsa                IB0001   225 0.750   600   520 6.200 49.00
+WA0017 Benue                  IB0001   225 0.750   600   588     7 49.00
+WA0018 Boke                   IB0001   232 0.750   688   540 8.800 49.00
+WA0019 Bolama                 IB0001   225 0.750   700   548     7 49.00
+WA0020 Bong                   IB0001   225 0.750   600   520 6.200 49.00
+WA0021 Bono                   IB0001   210 0.750   600   520 6.200 49.00
+WA0022 Bono East              IB0001   225 0.750   600   520     7 49.00
+WA0023 Borgou                 IB0001   280 0.750   700   520 6.200 49.00
+WA0024 Borno                  IB0001   185 0.750   900   612 8.500 49.00
+WA0025 Boucle du Mouhou       IB0001   252 0.750   700   520 6.200 49.00
+WA0026 Brakna                 IB0001   232 0.750   688   520 8.800 49.00
+WA0027 Cacheu                 IB0001   280 0.750   600   520 7.500 49.00
+WA0028 Cascades               IB0001   225 0.750   600   520     7 49.00
+WA0029 Central                IB0001   225 0.750   600   520     7 49.00
+WA0030 Centre                 IB0001   210 0.750   600   520 9.500 49.00
+WA0031 Centre-Est             IB0001   280 0.750   750   520 6.200 49.00
+WA0032 Centre-Nord            IB0001 176.1 0.750   600   520 6.200 49.00
+WA0033 Centre-Ouest           IB0001   280 0.750   837   520 6.200 49.00
+WA0034 Centre-Sud             IB0001   210 0.750   600   520 9.500 49.00
+WA0035 Collines               IB0001   232 0.750   750   520 7.500 49.00
+WA0036 Comoe                  IB0001   182 0.750   647   520 6.200 49.00
+WA0037 Cross River            IB0001   261 0.750   850   900 8.500 49.00
+WA0038 Dakar                  IB0001   240 0.750   900   596 8.800 49.00
+WA0039 Delta                  IB0001   225 0.750   700   548     7 49.00
+WA0040 Denguele               IB0001   215 0.750   696   520     9 49.00
+WA0041 Diffa                  IB0001   280 0.750   600   900 6.800 49.00
+WA0042 Diourbel               IB0001   221 0.750   716   548     7 49.00
+WA0043 Donga                  IB0001   182 0.750   600   520 6.600 49.00
+WA0044 Dosso                  IB0001   200 0.750   670   803 6.800 49.00
+WA0045 Eastern                IB0001   280 0.750   600   520 7.500 49.00
+WA0046 Ebonyi                 IB0001   260 0.750   669   858 7.100 49.00
+WA0047 Edo                    IB0001   225 0.750   600   520     7 49.00
+WA0048 Ekiti                  IB0001   280 0.750   600   520 7.500 49.00
+WA0049 Enugu                  IB0001   255 0.750   620   545 7.300 49.00
+WA0050 Est                    IB0001   210 0.750   600   520 9.500 49.00
+WA0051 Extreme-Nord           IB0001   210 0.750   650   520 9.500 49.00
+WA0052 Faranah                IB0001   225 0.750   600   520     7 49.00
+WA0053 Fatick                 IB0001   200 0.750   840   612     7 49.00
+WA0054 Federal Capital        IB0001   265 0.750   750   520     8 49.00
+WA0055 Gabu                   IB0001 274.3 0.750 840.5 816.3 6.300 49.00
+WA0056 Gao                    IB0001   280 0.750   620   520 6.800 49.00
+WA0057 Goh-Djiboua            IB0001   225 0.750   700   520     7 49.00
+WA0058 Gombe                  IB0001   280 0.750   600   520 7.500 49.00
+WA0059 Gorgol                 IB0001   210 0.750   600   520 6.800 49.00
+WA0060 Grand Cape Mount       IB0001   225 0.750   600   520     7 49.00
+WA0061 Grand Gedeh            IB0001   210 0.750   600   520 9.500 49.00
+WA0062 Greater Accra          IB0001   210 0.750   600   520 9.500 49.00
+WA0063 Guidimaka              IB0001   280 0.750   600   520 7.500 49.00
+WA0064 Haut-Bassins           IB0001   280 0.750   653   520 7.500 49.00
+WA0065 Hodh ech Chargui       IB0001   270 0.750   780   840 7.800 49.00
+WA0066 Hodh el Gharbi         IB0001   280 0.750   760   520 7.500 49.00
+WA0067 Imo                    IB0001   225 0.750   700   548     7 49.00
+WA0068 Inchiri                IB0001   240 0.750   900   820     9 49.00
+WA0069 Jigawa                 IB0001   280 0.750   750   540 6.200 49.00
+WA0070 Kaduna                 IB0001   280 0.750   837   540 7.500 49.00
+WA0071 Kaffrine               IB0001   225 0.750   700   548     7 49.00
+WA0072 Kankan                 IB0001   225 0.750   600   520 6.200 49.00
+WA0073 Kano                   IB0001   248 0.750   750   540 6.200 49.00
+WA0074 Kaolack                IB0001   180 0.750   850   520 8.600 49.00
+WA0075 Kara                   IB0001   200 0.750   600   520     7 49.00
+WA0076 Katsina                IB0001   280 0.750   630   540 7.500 49.00
+WA0077 Kayes                  IB0001   225 0.750   600   520 6.200 49.00
+WA0078 Kebbi                  IB0001   280 0.750   700   520 7.500 49.00
+WA0079 Kedougou               IB0001   225 0.750   707   596     7 49.00
+WA0080 Kindia                 IB0001   274 0.750   900   684 6.300 49.00
+WA0081 Kogi                   IB0001   210 0.750   600   520 6.200 49.00
+WA0082 Kolda                  IB0001   225 0.750   600   520     7 49.00
+WA0083 Kouffo                 IB0001   210 0.750   600   520 9.500 49.00
+WA0084 Koulikoro              IB0001   225 0.750   600   520 6.200 49.00
+WA0085 Kwara                  IB0001   210 0.750   600   520 9.500 49.00
+WA0086 Labe                   IB0001   280 0.750   600   520 7.500 49.00
+WA0087 Lacs                   IB0001   245 0.750   648   520 6.200 49.00
+WA0088 Lagunes                IB0001   200 0.750   660   655 6.800 49.00
+WA0089 Littoral               IB0001   225 0.750   700   520 6.200 49.00
+WA0090 Lofa                   IB0001   225 0.750   600   520     7 49.00
+WA0091 Louga                  IB0001   240 0.750   900   756     9 49.00
+WA0092 Maccarthy Island       IB0001   280 0.750   750   591 7.500 49.00
+WA0093 Mamou                  IB0001   267 0.750   837   540 7.300 49.00
+WA0094 Maradi                 IB0001   225 0.750   600   520 6.200 49.00
+WA0095 Maritime               IB0001   185 0.750   600   520 6.200 49.00
+WA0096 Maryland               IB0001   225 0.750   600   520 6.200 49.00
+WA0097 Matam                  IB0001   280 0.750   750   591 7.500 49.00
+WA0098 Montagnes              IB0001   210 0.750   600   520 9.500 49.00
+WA0099 Mopti                  IB0001   280 0.750   600   520 6.200 49.00
+WA0100 Nasarawa               IB0001   210 0.750   600   520 9.500 49.00
+WA0101 Niger                  IB0001   210 0.750   600   520 9.500 49.00
+WA0102 Nimba                  IB0001   200 0.750   600   520 6.600 49.00
+WA0103 Nord                   IB0001   280 0.750   750   540 7.500 49.00
+WA0104 Nord-Ouest             IB0001   225 0.750   600   520     7 49.00
+WA0105 North East             IB0001   280 0.750   750   540 7.500 49.00
+WA0106 Northern               IB0001   225 0.750   600   520     7 49.00
+WA0107 Nzerekore              IB0001   280 0.750   600   520 6.200 49.00
+WA0108 Ogun                   IB0001   280 0.750   600   520 7.500 49.00
+WA0109 Oio                    IB0001   250 0.750   730   840 8.190 49.00
+WA0110 Ondo                   IB0001   210 0.750   600   520 9.500 49.00
+WA0111 Osun                   IB0001   210 0.750   600   520 9.500 49.00
+WA0112 Oti                    IB0001   225 0.750   600   520 6.200 49.00
+WA0113 Ouest                  IB0001   225 0.750   600   520 6.200 49.00
+WA0114 Oyo                    IB0001   210 0.750   600   520 6.200 49.00
+WA0115 Plateau                IB0001   210 0.750   600   520 9.500 49.00
+WA0116 Plateau-Central        IB0001   225 0.750   600   520 6.200 49.00
+WA0117 Plateaux               IB0001   225 0.750   600   520     7 49.00
+WA0118 Quinara                IB0001   182 0.750   650   749 8.700 49.00
+WA0119 River Gee              IB0001   280 0.750   600   520 6.200 49.00
+WA0120 Rivers                 IB0001   210 0.750   600   520 9.500 49.00
+WA0121 Sahel                  IB0001   210 0.750   600   520 9.500 49.00
+WA0122 Saint-Louis            IB0001 215.2 0.750 832.3   736 6.180 49.00
+WA0123 Sassandra-Maraho       IB0001   225 0.750   600   588     7 49.00
+WA0124 Savanes                IB0001   185 0.750   600   520 6.300 49.00
+WA0125 Savannah               IB0001   225 0.750   600   520     7 49.00
+WA0126 Sedhiou                IB0001   232 0.750   688   540 8.800 49.00
+WA0127 Segou                  IB0001   210 0.750   600   520 6.200 49.00
+WA0128 Sikasso                IB0001   225 0.750   700   520 6.200 49.00
+WA0129 Sokoto                 IB0001   225 0.750   660   520     7 49.00
+WA0130 Southern               IB0001   225 0.750   600   520     7 49.00
+WA0131 Sud                    IB0001   276 0.750   867   660 8.120 49.00
+WA0132 Sud-Ouest              IB0001   280 0.750   837   540 7.500 49.00
+WA0133 Tagant                 IB0001   215 0.750   890   880     9 49.00
+WA0134 Tahoua                 IB0001   280 0.750   837   520 6.200 49.00
+WA0135 Tambacounda            IB0001   185 0.750   820   578     9 49.00
+WA0136 Taraba                 IB0001   225 0.750   600   520 6.200 49.00
+WA0137 Thies                  IB0001   210 0.750   600   520 9.500 49.00
+WA0138 Tillabery              IB0001   232 0.750   688   540 8.800 49.00
+WA0139 Timbuktu               IB0001   276 0.750   846   828 8.100 49.00
+WA0140 Tombali                IB0001   232 0.750   688   540 8.800 49.00
+WA0141 Trarza                 IB0001   225 0.750   895   875 8.800 49.00
+WA0142 Upper East             IB0001 176.1 0.750   600   649 6.300 49.00
+WA0143 Upper River            IB0001   280 0.750   707   596 7.500 49.00
+WA0144 Upper West             IB0001   225 0.750   600   588     7 49.00
+WA0145 Vallee du Bandam       IB0001   225 0.750   600   520 6.200 49.00
+WA0146 Volta                  IB0001   225 0.750   600   520     7 49.00
+WA0147 Western                IB0001   210 0.750   600   520 9.500 49.00
+WA0148 Western North          IB0001   210 0.750   600   520 6.200 49.00
+WA0149 Woroba                 IB0001   225 0.750   600   520 6.200 49.00
+WA0150 Yamoussoukro           IB0001   210 0.750   600   520 6.200 49.00
+WA0151 Yobe                   IB0001   265 0.750   840   520 6.200 49.00
+WA0152 Zamfara                IB0001   280 0.750   600   520 6.200 49.00
+WA0153 Zanzan                 IB0001   280 0.750   600   520 7.500 49.00
+WA0154 Ziguinchor             IB0001   225 0.750   700   520     7 49.00
+WA0155 Zinder                 IB0001   265 0.750   630   540 6.900 49.00
+WA0156 Zou                    IB0001   225 0.750   600   520     7 49.00
+

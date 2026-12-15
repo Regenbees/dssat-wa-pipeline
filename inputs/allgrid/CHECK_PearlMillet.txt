@@ -1,0 +1,7 @@
+PearlMillet all-grid check, 2026-12-15 11:28:25
+Summary.OUT: 92001 rows, 2359 of 2359 cells, 39-39 seasons per cell (39), yield HWAM: 0 missing (-99), mean 651 kg/ha
+cells missing from Summary.OUT: none
+treatment order: every Summary row's FILEX/TRNO is its cell's in CELLS.csv: TRUE
+  Pe_F_001       22 cells,   858 seasons: 858 matched in the all-grid run; yield identical in 858, max |diff| 0.0 kg/ha; MDAT identical 858, HDAT identical 858
+  Pe_F_002       10 cells,   390 seasons: 390 matched in the all-grid run; yield identical in 390, max |diff| 0.0 kg/ha; MDAT identical 390, HDAT identical 390
+  Pe_F_004        3 cells,   117 seasons: 117 matched in the all-grid run; yield identical in 117, max |diff| 0.0 kg/ha; MDAT identical 117, HDAT identical 117

@@ -1,0 +1,9 @@
+Rice all-grid check, 2026-12-15 11:40:35
+Summary.OUT: 92001 rows, 2359 of 2359 cells, 39-39 seasons per cell (39), yield HWAM: 0 missing (-99), mean 1474 kg/ha
+cells missing from Summary.OUT: none
+treatment order: every Summary row's FILEX/TRNO is its cell's in CELLS.csv: TRUE
+  Ri_F_001        1 cells,    39 seasons: 39 matched in the all-grid run; yield identical in 38, max |diff| 4.0 kg/ha; MDAT identical 39, HDAT identical 39
+  Ri_F_002       22 cells,   858 seasons: 858 matched in the all-grid run; yield identical in 858, max |diff| 0.0 kg/ha; MDAT identical 858, HDAT identical 858
+  Ri_F_004      178 cells,  6942 seasons: 6942 matched in the all-grid run; yield identical in 6870, max |diff| 52.0 kg/ha; MDAT identical 6942, HDAT identical 6942
+  Ri_F_015       19 cells,   741 seasons: 741 matched in the all-grid run; yield identical in 727, max |diff| 11.0 kg/ha; MDAT identical 741, HDAT identical 741
+  Ri_F_019        4 cells,   156 seasons: 156 matched in the all-grid run; yield identical in 156, max |diff| 0.0 kg/ha; MDAT identical 156, HDAT identical 156

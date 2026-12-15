@@ -1,0 +1,179 @@
+*** *  DSSAT PROFILE LINUX* ***
+DDB // /opt/dssat
+DTB // /opt/dssat
+DTE // /opt/dssat
+DTO // /opt/dssat
+DAT // /opt/dssat
+DPT // /opt/dssat
+DIM // /opt/dssat
+DTP // /opt/dssat
+DPF // /opt/dssat
+DFO // /opt/dssat
+DIS // /opt/dssat
+DDW // /opt/dssat
+DWG // /opt/dssat
+DWC // /opt/dssat
+DDS // /opt/dssat
+DTS // /opt/dssat
+DDG // /opt/dssat
+DCG // /opt/dssat/TOOLS/GENCALC GENCALC2.EXE
+DGL // /opt/dssat/TOOLS/GLUE GLUE.BAT
+DPM // /opt/dssat
+DDE // /opt/dssat
+TOG // /opt/dssat/TOOLS/GBUILD GBUILD.EXE
+
+MAL // /opt/dssat dscsm048 PRFRM048
+MBA // /opt/dssat dscsm048 CSCER048
+MBH // /opt/dssat dscsm048 PRFRM048
+MBM // /opt/dssat dscsm048 PRFRM048
+MBN // /opt/dssat dscsm048 CRGRO048
+MBR // /opt/dssat dscsm048 PRFRM048
+MBS // /opt/dssat dscsm048 BSCER048
+MCB // /opt/dssat dscsm048 CRGRO048
+MCH // /opt/dssat dscsm048 CRGRO048
+MCN // /opt/dssat dscsm048 CRGRO048
+MCO // /opt/dssat dscsm048 CRGRO048
+MCP // /opt/dssat dscsm048 CRGRO048
+MCS // /opt/dssat dscsm048 CSYCA048
+MFA // /opt/dssat dscsm048 CRGRO048
+MFB // /opt/dssat dscsm048 CRGRO048
+MGB // /opt/dssat dscsm048 CRGRO048
+MGG // /opt/dssat dscsm048 PRFRM048
+MLT // /opt/dssat dscsm048 CRGRO048
+MML // /opt/dssat dscsm048 MLCER048
+MMZ // /opt/dssat dscsm048 MZCER048
+MNP // /opt/dssat dscsm048 CRGRO048
+MPI // /opt/dssat dscsm048 PIALO048
+MPN // /opt/dssat dscsm048 CRGRO048
+MPP // /opt/dssat dscsm048 CRGRO048
+MPR // /opt/dssat dscsm048 CRGRO048
+MPT // /opt/dssat dscsm048 PTSUB048
+MRI // /opt/dssat dscsm048 RICER048
+MSB // /opt/dssat dscsm048 CRGRO048
+MSC // /opt/dssat dscsm048 SCCAN048
+MSF // /opt/dssat dscsm048 CRGRO048
+MSG // /opt/dssat dscsm048 SGCER048
+MSI // /opt/dssat
+MSU // /opt/dssat dscsm048 CRGRO048
+MSW // /opt/dssat dscsm048 SWCER048
+MTF // /opt/dssat dscsm048 TFAPS048
+MTM // /opt/dssat dscsm048 CRGRO048
+MTN // /opt/dssat dscsm048 TNARO048
+MTR // /opt/dssat dscsm048 TRARO048
+MVB // /opt/dssat dscsm048 CRGRO048
+MWH // /opt/dssat dscsm048 CSCER048
+MOT // /opt/dssat
+MU1 // /opt/dssat
+MU2 // /opt/dssat
+MIO // /opt/dssat
+MLO // /opt/dssat
+
+MGR // /opt/dssat
+NSH // /opt/dssat
+ASP // /opt/dssat
+ASS // /opt/dssat dscsm048
+ASA // /opt/dssat VARAN2.EXE
+AGR // /opt/dssat
+AQS // /opt/dssat dscsm048
+AQA // /opt/dssat SUSTAIN2.EXE
+ASX // /opt/dssat
+APS // /opt/dssat dscsm048
+APV // /opt/dssat
+APM // /opt/dssat
+APA // /opt/dssat VARAN2.EXE
+APJ // /opt/dssat
+APF // /opt/dssat
+APP // /opt/dssat
+APK // /opt/dssat DISC9801.EXE
+TOE // /WINDOWS NOTEPAD.EXE
+TOS // /
+TOM // /
+STD // /opt/dssat/StandardData
+WED // /opt/dssat/Weather
+WGD // /opt/dssat/Weather/Gen
+CLD // /opt/dssat/Weather/Climate
+WMD // /opt/dssat/Weather/Month
+SLD // /opt/dssat/Soil
+CRD // /opt/dssat/Genotype
+FID // /opt/dssat/Background
+ALD // /opt/dssat/Alfalfa
+GCD // /opt/dssat/GCWork
+GUD // /opt/dssat/GLWork
+BAD // /opt/dssat/Barley
+BHD // /opt/dssat/Bahia
+BMD // /opt/dssat/Bermudagrass
+BND // /opt/dssat/Drybean
+BRD // /opt/dssat/Brachiaria
+BSD // /opt/dssat/Sugarbeet
+CBD // /opt/dssat/Cabbage
+CHD // /opt/dssat/Chickpea
+CND // /opt/dssat/Canola
+COD // /opt/dssat/Cotton
+CPD // /opt/dssat/Cowpea
+CSD // /opt/dssat/Cassava
+FAD // /opt/dssat/Fallow
+FBD // /opt/dssat/Fababean
+GBD // /opt/dssat/GreenBean
+GGD // /opt/dssat/Guineagrass
+LTD // /opt/dssat/Lentil
+MLD // /opt/dssat/PearlMillet
+MZD // /opt/dssat/Maize
+NPD // /opt/dssat/Napier
+PED // /opt/dssat/Pea
+PID // /opt/dssat/Pineapple
+PND // /opt/dssat/Peanut
+POD // /opt/dssat/PerennialPeanut
+PPD // /opt/dssat/Pigeonpea
+PRD // /opt/dssat/BellPepper
+PTD // /opt/dssat/Potato
+RID // /opt/dssat/Rice
+SBD // /opt/dssat/Soybean
+SCD // /opt/dssat/Sugarcane
+SFD // /opt/dssat/Safflower
+SGD // /opt/dssat/Sorghum
+SID // /opt/dssat
+SUD // /opt/dssat/Sunflower
+SWD // /opt/dssat/SweetCorn
+TFD // /opt/dssat/Teff
+TMD // /opt/dssat/Tomato
+TND // /opt/dssat/Tanier
+TRD // /opt/dssat/Taro
+VBD // /opt/dssat/Velvetbean
+WHD // /opt/dssat/Wheat
+U1D // /opt/dssat/CROP1
+U2D // /opt/dssat/CROP2
+OTD // /
+ASD // /opt/dssat/Seasonal
+AQD // /opt/dssat/Sequence
+APD // /opt/dssat/Spatial
+PSD // /opt/dssat/Pest
+ECD // /opt/dssat/Economic
+TOD // /
+
+MQU // /opt/dssat dscsm048 CRGRO048
+QUD // /opt/dssat/Quinoa
+ACC // /opt/dssat dscsm048
+CCD // /opt/dssat/ClimateChange
+AYF // /opt/dssat dscsm048
+YFD // /opt/dssat/YieldForecast
+SRD // /opt/dssat/Strawberry
+MSR // /opt/dssat dscsm048 CRGRO048
+CID // /opt/dssat/Chia
+MCI // /opt/dssat dscsm048 CRGRO048
+MPE // /opt/dssat dscsm048 CRGRO048
+MPO // /opt/dssat dscsm048 PRFRM048
+
+MBC // /opt/dssat dscsm048 CRGRO048
+BCD // /opt/dssat/Carinata
+MGY // /opt/dssat dscsm048 CRGRO048
+GYD // /opt/dssat/Guar
+MBG // /opt/dssat dscsm048 CRGRO048
+BGD // /opt/dssat/BambaraGroundnut
+MAM // /opt/dssat dscsm048 CRGRO048
+AMD // /opt/dssat/Amaranth
+MHM // /opt/dssat dscsm048 CRGRO048
+HMD // /opt/dssat/Hemp
+MRY // /opt/dssat dscsm048 CSCER048
+RYD // /opt/dssat/Rye
+MFX // /opt/dssat dscsm048 CRGRO048
+FXD // /opt/dssat/Flax

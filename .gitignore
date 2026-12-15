@@ -58,3 +58,6 @@ inputs/weather/
 transfer/remote.env
 hpc/remote.env
 results_smoke/
+
+# --- ready-made all-grid input sets keep their batch file ---
+!inputs/allgrid/*/DSSBatch.v48

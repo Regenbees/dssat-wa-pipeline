@@ -53,6 +53,10 @@ The input data is in the repository: `inputs/` (soils, genotype files, templates
 `shp/` and `calibration_db/`. Only the W5E5 weather (1.3 GB) is not: it is sent separately, and `tools/setup_cluster.sh`
 asks for the folder you copied it to on the cluster. Results stay on the cluster; `docs/DATA.md` says where.
 
+**Extra input, ready-made DSSAT runs for all 2,359 cells:** `inputs/allgrid/<Crop>/` holds, for Maize, Rice, Sorghum,
+PearlMillet and Cassava, the FileX files (`WA<cr><nnnn>.SNX`, 99 cells each), the cultivar file with every province's
+best calibrated set, `WA.SOL` and `DSSBatch.v48`. Add the W5E5 weather and run DSSAT; see `inputs/allgrid/README.md`.
+
 ## Quick start
 
 Everything happens on the cluster, from a git clone (no laptop step):

@@ -1,0 +1,17 @@
+Sorghum all-grid check, 2026-12-15 11:29:21
+Summary.OUT: 92001 rows, 2359 of 2359 cells, 39-39 seasons per cell (39), yield HWAM: 0 missing (-99), mean 959 kg/ha
+cells missing from Summary.OUT: none
+treatment order: every Summary row's FILEX/TRNO is its cell's in CELLS.csv: TRUE
+  So_F_001        1 cells,    39 seasons: 39 matched in the all-grid run; yield identical in 39, max |diff| 0.0 kg/ha; MDAT identical 39, HDAT identical 39
+  So_F_002       22 cells,   858 seasons: 858 matched in the all-grid run; yield identical in 858, max |diff| 0.0 kg/ha; MDAT identical 858, HDAT identical 858
+  So_F_004      167 cells,  6513 seasons: 6513 matched in the all-grid run; yield identical in 6513, max |diff| 0.0 kg/ha; MDAT identical 6513, HDAT identical 6513
+  So_F_005      240 cells,  9360 seasons: 9360 matched in the all-grid run; yield identical in 9351, max |diff| 1.0 kg/ha; MDAT identical 9360, HDAT identical 9360
+  So_F_009        1 cells,    39 seasons: 39 matched in the all-grid run; yield identical in 39, max |diff| 0.0 kg/ha; MDAT identical 39, HDAT identical 39
+  So_F_014        2 cells,    78 seasons: 78 matched in the all-grid run; yield identical in 78, max |diff| 0.0 kg/ha; MDAT identical 78, HDAT identical 78
+  So_F_020        4 cells,   156 seasons: 156 matched in the all-grid run; yield identical in 156, max |diff| 0.0 kg/ha; MDAT identical 156, HDAT identical 156
+  So_F_040       14 cells,   546 seasons: 546 matched in the all-grid run; yield identical in 546, max |diff| 0.0 kg/ha; MDAT identical 546, HDAT identical 546
+  So_F_058       57 cells,  2223 seasons: 2223 matched in the all-grid run; yield identical in 2223, max |diff| 0.0 kg/ha; MDAT identical 2223, HDAT identical 2223
+  So_F_070       18 cells,   702 seasons: 702 matched in the all-grid run; yield identical in 702, max |diff| 0.0 kg/ha; MDAT identical 702, HDAT identical 702
+  So_F_082       55 cells,  2145 seasons: 2145 matched in the all-grid run; yield identical in 2144, max |diff| 1.0 kg/ha; MDAT identical 2145, HDAT identical 2145
+  So_F_112        1 cells,    39 seasons: 39 matched in the all-grid run; yield identical in 39, max |diff| 0.0 kg/ha; MDAT identical 39, HDAT identical 39
+  So_F_136       32 cells,  1248 seasons: 1248 matched in the all-grid run; yield identical in 1248, max |diff| 0.0 kg/ha; MDAT identical 1248, HDAT identical 1248

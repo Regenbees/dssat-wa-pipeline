@@ -1,0 +1,7 @@
+Maize all-grid check, 2026-12-15 11:15:57
+Summary.OUT: 92001 rows, 2359 of 2359 cells, 39-39 seasons per cell (39), yield HWAM: 0 missing (-99), mean 1048 kg/ha
+cells missing from Summary.OUT: none
+treatment order: every Summary row's FILEX/TRNO is its cell's in CELLS.csv: TRUE
+  Ma_F_001        1 cells,    39 seasons: 39 matched in the all-grid run; yield identical in 39, max |diff| 0.0 kg/ha; MDAT identical 39, HDAT identical 39
+  Ma_F_002       22 cells,   858 seasons: 858 matched in the all-grid run; yield identical in 858, max |diff| 0.0 kg/ha; MDAT identical 858, HDAT identical 858
+  Ma_F_004      249 cells,  9711 seasons: 9711 matched in the all-grid run; yield identical in 9711, max |diff| 0.0 kg/ha; MDAT identical 9711, HDAT identical 9711
