@@ -29,7 +29,7 @@ Cells of provinces without a calibrated set use the set of the nearest calibrate
 Management is the same as in the final calibration run:
 
 - **Sowing:** each cell's sowing-calendar date plus its province's calibrated offset, on a fixed date. There is no automatic sowing.
-- **Nitrogen:** each cell's rate times the province's calibrated factor.
+- **Nitrogen:** the province's calibrated nitrogen, either a factor on the cell's own rate or a fixed amount.
 - **Plant density:** each cell's density, adjusted by the province's calibrated change.
 - **Irrigation:** rice uses the practice calibrated for its province (rainfed, bunded, flooded, or supplemental irrigation). The other crops are rainfed.
 - **Cassava harvest:** on a reported date, 330 or 360 days after planting depending on the province (`CELLS.csv`).
@@ -46,10 +46,11 @@ This is the same as running `cd Maize; /full/path/to/dscsm048 N DSSBatch.v48`.
 
 `Summary.OUT` has one line per cell and season. The `TNAM` column holds the GridID, and `HWAM` holds the yield (kg/ha dry matter).
 
-Run times on one core, for the whole crop, are about the following:
+Run times on one core, for the whole crop (2,359 cells × 39 seasons), on the PIK cluster:
 
-- cereals: about XX minutes
-- cassava: about XX hours
+- Maize, Sorghum and PearlMillet: about 25 minutes each
+- Rice: about 35 minutes
+- Cassava: about 4 hours
 
 To run in parallel, split `DSSBatch.v48` into several batch files of whole FileX files, and run each one in its own copy of the folder.
 
@@ -71,6 +72,11 @@ To send a folder elsewhere with the weather, copy it with the links resolved (`r
 
 ## Check
 
-Each crop folder was run as delivered, and its `Summary.OUT` was checked: every cell, every season.
-A few provinces were also compared, cell by cell, with the earlier per-province input folders.
+Each crop folder was run as delivered, and its `Summary.OUT` was checked: 92,001 rows, every cell with all 39 seasons, and every row on its cell's FileX and treatment in `CELLS.csv`.
+A few provinces were also compared, cell by cell, with the earlier per-province input folders. These include provinces with filled cells, every rice practice, every sorghum RUE province and both cassava harvest days.
+Sowing, maturity and harvest dates are identical, and so is the yield, with two exceptions:
+
+- **Sorghum:** in about 0.1 % of seasons the yield differs by 1 kg/ha. This is rounding from carrying the RUE in the ecotype rather than in the species file.
+- **Rice:** in about 1 % of seasons the yield differs by a few kg/ha (at most about 50). DSSAT keeps some rice state from one treatment to the next, so the result depends on the run order. A cell run on its own gives exactly the earlier result.
+
 The results are in `CHECK_<Crop>.txt`.
