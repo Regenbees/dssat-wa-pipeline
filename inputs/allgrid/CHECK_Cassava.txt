@@ -1,0 +1,8 @@
+Cassava all-grid check, 2026-12-15 15:01:42
+Summary.OUT: 92001 rows, 2359 of 2359 cells, 39-39 seasons per cell (39), yield HWAM: 0 missing (-99), mean 2214 kg/ha
+cells missing from Summary.OUT: none
+treatment order: every Summary row's FILEX/TRNO is its cell's in CELLS.csv: TRUE
+  Ca_F_001        1 cells,    39 seasons: 39 matched in the all-grid run; yield identical in 39, max |diff| 0.0 kg/ha; MDAT identical 39, HDAT identical 39
+  Ca_F_002       22 cells,   858 seasons: 858 matched in the all-grid run; yield identical in 858, max |diff| 0.0 kg/ha; MDAT identical 858, HDAT identical 858
+  Ca_F_003       10 cells,   390 seasons: 390 matched in the all-grid run; yield identical in 390, max |diff| 0.0 kg/ha; MDAT identical 390, HDAT identical 390
+  Ca_F_026       34 cells,  1326 seasons: 1326 matched in the all-grid run; yield identical in 1326, max |diff| 0.0 kg/ha; MDAT identical 1326, HDAT identical 1326

@@ -73,4 +73,4 @@ To send a folder elsewhere with the weather, copy it with the links resolved (`r
 
 Each crop folder was run as delivered, and its `Summary.OUT` was checked: every cell, every season.
 A few provinces were also compared, cell by cell, with the earlier per-province input folders.
-The results are in `CHECK_<Crop>.txt` (the Cassava check is still running and its file follows).
+The results are in `CHECK_<Crop>.txt`.
