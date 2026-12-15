@@ -123,6 +123,7 @@ if [[ "$CMODE" != keep ]]; then
   "$RT" test "$CONTAINER" 2>/dev/null | tail -3 || true
 fi
 say "4/4 package"
+# no questions (stdin from /dev/null): the folders, container and weather are those of the site file, exactly as before
 cd "$DIR" && bash tools/setup_cluster.sh --site="$SITE" --no-pull --weather="$W5" ${MH:+--hist="$MH"} ${MN:+--histnat="$MN"} \
-  || die "setup_cluster.sh failed (message above)"
+  < /dev/null || die "setup_cluster.sh failed (message above)"
 say "fresh installation done. Next:  cd $PKG_ROOT && bash slurm/menu.sh   (log: $LOG)"
