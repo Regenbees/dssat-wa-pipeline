@@ -211,6 +211,8 @@ On the cluster, `hpc/*.sh` and `hpc/*.sbatch` are deployed to `slurm/`, and `hpc
 
 | Script | What it does |
 |---|---|
+| `tools/fresh_install.sh` | FRESH INSTALLATION (2026-12-15): deletes the clone, package and scratch folder of one site file (asks; keeps site files and weather), clones from GitHub, downloads or compiles the container, builds and checks the package. |
+| `container/dssat_wa_source.def` | Apptainer recipe (2026-12-15) that compiles the runtime from source on the cluster: DSSAT 4.8 from github.com/DSSAT and R 4.3.2 with every package (same steps as container/Dockerfile). |
 | `hpc/generate_inputs.sh` | INPUT GENERATION (2026-12-14, menu step 1): writes every DSSAT input file of a set of runs and the batch files that run them (run_<Crop>.sbatch, submit_all.sh, run_local.sh, run_one.sh), with chosen parallel settings; here or as a SLURM job. Options --countries= (numbers or names), --list-countries, --fill=nearest|none. |
 | `hpc/collect_filex_calibration.sh` | FILEX + CALIBRATION DATABASES FOR THE LOCAL COMPUTER (2026-10-14). Run on the CLUSTER. Builds one arranged folder: |
 | `hpc/collect_scenario_package.sh` | COLLECT EVERYTHING FOR THE LOCAL COMPUTER IN ONE ARRANGED FOLDER (2026-10-14). Run on the CLUSTER after the scenario tables are |

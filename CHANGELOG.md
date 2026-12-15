@@ -3,6 +3,19 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-15: study area as menu step 0, simpler step 1, fresh installation
+
+- Menu **0) study area**: choose your countries once (numbered list, several at a time); kept in
+  `runs/study_area.txt`, shown at the top of the menu and used by step 1.
+- Step 1 asks less: which parameters (the best parameters, or sets of the calibration table by row), the crops and
+  the output folder. W5E5 always (MIROC6 belongs to the final run and the scenarios); the cells of provinces without a
+  calibrated set always take the nearest province's set (`--fill=none` remains on the command line).
+- New `tools/fresh_install.sh`: deletes the clone, the package and the scratch folder of one site file (asks you to
+  type DELETE; keeps the site files and the weather; results only with `--delete-results`), clones the code from
+  GitHub again, downloads the container or compiles it from source (`--container=build`, new
+  `container/dssat_wa_source.def`), and builds and checks the package.
+- User manual v8.
+
 ## 2026-12-14 (2): study area by country, all cells
 
 - Input generation (menu step 1) asks for the **study area**: it lists the 16 countries of the grid, numbered, with their

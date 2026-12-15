@@ -84,6 +84,18 @@ To take new code from GitHub into a package later, without touching its inputs, 
 cd dssat-wa-pipeline && git pull && bash tools/setup_cluster.sh --site=<name> --code-only
 ```
 
+To start again from nothing (to see the whole installation work once more): `tools/fresh_install.sh` deletes the clone, the
+package (`PKG_ROOT`) and its scratch folder of one site file, downloads the code again from GitHub, gets the container
+again (downloaded, or compiled from source on the cluster with `--container=build`: DSSAT from github.com/DSSAT and R
+with every package, `container/dssat_wa_source.def`, 30-90 minutes) and builds and checks the package. The site files
+and the weather folders are kept; a package with results is only deleted with `--delete-results`; it asks you to type
+DELETE first.
+
+```bash
+bash ~/dssat-wa-pipeline/tools/fresh_install.sh --site=<name> --dry-run        # what would be deleted and done
+bash ~/dssat-wa-pipeline/tools/fresh_install.sh --site=<name>                  # do it (add --container=build to compile)
+```
+
 ## The menu (cluster)
 
 Once the package, its inputs and (with a container) the image are on the cluster, every step below can also be chosen from
@@ -93,19 +105,23 @@ a menu instead of typed:
 cd <PKG_ROOT> && bash slurm/menu.sh            # bash slurm/menu.sh --dry-run prints the commands without running them
 ```
 
-Step 1 writes inputs only; steps 2 to 5 are connected, each starting from what the step before left:
+Step 0 chooses the study area, step 1 writes inputs only; steps 2 to 5 are connected, each starting from what the step
+before left:
 
+0. **Study area**: the menu lists the 16 countries of the grid with a number each (1 Benin ... 16 Togo, with their grid
+   cells); type one or several numbers (`2 6 13`) or `all`. The choice is kept in `runs/study_area.txt`, shown at the
+   top of the menu, and used by step 1; choose again at any time.
 1. **Input generation**: writes every DSSAT input file of a set of runs, one folder per run that DSSAT can run as it is
    (FileX `CAL<cr><k>.SNX`, the `.CUL` with the run's coefficients, `WA.SOL`, links to the weather files, `DSSATPRO`,
    `MODEL.ERR` and a `DSSBatch.v48` listing every treatment), and the batch files that run them: `run_<Crop>.sbatch` (one
    SLURM array job per crop), `submit_all.sh`, `run_local.sh` (this machine) and `run_one.sh <folder>`. Nothing is
-   simulated. Runs: the final coefficients (`<Crop>_final_run_db.csv`, one run per province) or rows of the calibration
-   database; weather W5E5 1979-2017 or one MIROC6 realization; fixed sowing dates.
-   **Study area**: the menu lists the 16 countries of the grid with a number each (1 Benin ... 16 Togo, with their
-   cells); type one or several numbers (`2 6 13`) or `all`. Each run keeps only its cells in those countries; runs
-   with none are left out. **All cells**: the final database has a set only for provinces with observed yields
+   simulated. The menu asks only which parameters (the best parameters, one calibrated set per province; or sets of
+   the calibration table by row, e.g. `1:50`), the crops and the output folder; the weather is W5E5 1979-2017 (as in
+   the calibration; MIROC6 comes with the final run and the scenarios), the sowing dates the calibrated ones.
+   Only the cells of the study area (step 0) are written: each run keeps its cells in those countries; runs with none
+   are left out. **All cells**: the final database has a set only for provinces with observed yields
    (2,031 to 2,229 of the 2,359 cells, by crop); by default every other cell takes the set of the nearest covered cell,
-   so all 2,359 cells are simulated (`--fill=none`: each province on its own cells only). `<out>/<Crop>_INPUT_CELLS.csv`
+   so all 2,359 cells are simulated (`--fill=none` on the command line: each province on its own cells only). `<out>/<Crop>_INPUT_CELLS.csv`
    lists every cell with its country, province, run and whether it was filled. Same as
    `bash slurm/generate_inputs.sh [--crops= --db=final|calibration --rows=a:b --countries=2,6,13 --fill=nearest|none --out= --cores= --runs-per-task= --at-once= --time=] [--submit]`
    (`--list-countries` prints the numbered list, `--help` lists everything). Use a new `--out` folder for another

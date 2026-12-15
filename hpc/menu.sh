@@ -361,63 +361,73 @@ plan_parallel() {
   return 0
 }
 
-# ---- 1. input generation ------------------------------------------------------------------------------------------------------
+# ---- 0. study area ------------------------------------------------------------------------------------------------------------
+# The countries chosen here are kept in runs/study_area.txt (line 1: their numbers, line 2: names, line 3: cells) and used by
+# step 1. Choose again at any time.
+AREA_FILE="$PKG/runs/study_area.txt"
+area_nums()  { [[ -f "$AREA_FILE" ]] && sed -n 1p "$AREA_FILE"; }
+area_line() {
+  if [[ -f "$AREA_FILE" ]]; then say "  ${B}Study area:${N} $(sed -n 2p "$AREA_FILE") ($(sed -n 3p "$AREA_FILE") grid cells)"
+  else say "  ${B}Study area:${N} not chosen yet (option 0)"; fi
+}
+do_area() {
+  local clist nco v x ok names cells
+  clist=$(cd "$PKG" && bash slurm/generate_inputs.sh --list-countries 2>/dev/null)
+  [[ -n "$clist" ]] || { say "  The country list could not be read (R is needed: bash slurm/check_site.sh)."; return 1; }
+  nco=$(echo "$clist" | wc -l | tr -d ' ')
+  say "${B}Study area${N}: the countries of the grid (number, country, grid cells)"
+  echo "$clist" | sed 's/^/    /'
+  while :; do v=$(ask "Your countries: their numbers, separated by spaces (e.g. 2 6 13), or 'all'" "$(area_nums | tr ',' ' ' || true)")
+    [[ -z "$v" ]] && v=all; [[ "$v" == all ]] && break
+    v=$(echo "$v" | tr ',' ' '); ok=1; for x in $v; do [[ "$x" =~ ^[0-9]+$ ]] && (( x >= 1 && x <= nco )) || ok=0; done
+    (( ok )) && break; say "  numbers from 1 to $nco, e.g. 2 6 13, or 'all'"; done
+  [[ "$v" == all ]] && v=$(seq -s ' ' 1 "$nco")
+  v=$(for x in $v; do echo "$x"; done | sort -n -u | tr '\n' ' '); v=${v% }
+  names=$(for x in $v; do echo "$clist" | awk -v n="$x" '$1 == n { $1 = ""; sub(/^ +/, ""); sub(/ +[0-9]+ cells$/, ""); print }'; done | paste -sd ',' - | sed 's/,/, /g')
+  cells=$(for x in $v; do echo "$clist" | awk -v n="$x" '$1 == n { print $(NF - 1) }'; done | awk '{ s += $1 } END { print s }')
+  [[ $(echo $v | wc -w) -eq $nco ]] && names="all $nco countries"
+  if [[ "$DRY" == 1 ]]; then say "  (dry run: not saved) study area: $names, $cells cells"; AREA_DRY="${v// /,}"; return 0; fi
+  mkdir -p "$PKG/runs"; printf '%s\n%s\n%s\n' "${v// /,}" "$names" "$cells" > "$AREA_FILE"
+  say "  Saved: $names ($cells grid cells). Step 1 writes the input files of these cells."
+}
+
+# ---- 1. input generation -------------------------------------------------------------------------------------------------------
 # Writes one ready-to-run folder per run (FileX, .CUL, WA.SOL, weather links, DSSATPRO, DSSBatch.v48) and the batch files that
-# run them (slurm/generate_inputs.sh). Nothing is run; the other steps do not need it.
+# run them (slurm/generate_inputs.sh), for the cells of the study area. Nothing is run; the other steps do not need it.
 do_inputs() {
   newrecord input_generation
-  say "Writes every DSSAT input file of a set of runs, one folder per run that DSSAT can run as it is, and the batch files"
-  say "(run_<Crop>.sbatch, submit_all.sh, run_local.sh). Nothing is simulated. Fixed sowing dates, as in steps 2 to 5."
-  local kind; kind=$(pick "Which runs" 1 "final coefficients (one run per province: calibration_db/<Crop>_final_run_db.csv)" \
-    "calibration candidates (calibration_db/<Crop>_calibration_db.csv; thousands of runs, choose rows)")
-  local db=final; [[ "$kind" == calibration* ]] && db=calibration
+  [[ -f "$AREA_FILE" || -n "${AREA_DRY:-}" ]] || { say "First choose your study area (option 0)."; do_area || return; }
+  local nums; nums=$(area_nums); nums=${nums:-${AREA_DRY:-}}
+  area_line
+  say "Writes the DSSAT input files of every grid cell of your study area, one folder per parameter set, and the batch files"
+  say "that run them. Nothing is simulated yet. Weather: W5E5 1979-2017 (as in the calibration). Sowing: calibrated dates."
+  local kind; kind=$(pick "Which parameters" 1 \
+    "the best parameters: one calibrated set per province (cells of a province without observed yields use the nearest province's set)" \
+    "parameter sets of the calibration table, chosen by row (e.g. 1:50), each simulated on every cell of your study area")
+  local db=final rows="" v; [[ "$kind" == "parameter sets"* ]] && db=calibration
   local crops; crops=$(choose_crops all); [[ -z "$crops" ]] && return
-  local rows="" v
-  while :; do v=$(ask "Rows: 'all', or a:b (e.g. 1:50)" "$([[ $db == final ]] && echo all || echo 1:50)")
-    [[ "$v" == all || "$v" =~ ^[0-9]+:[0-9]+$ ]] && break; say "  'all' or a:b, e.g. 1:50"; done
-  [[ "$v" == all ]] || rows="--rows=$v"
-  # study area: the countries of the grid (inputs/lookup/grid_admin_lookup.csv), numbered; several can be chosen
-  say "  Study area. The countries of the grid (number, name, grid cells):"
-  local clist nco area="" fill=""; clist=$(bash slurm/generate_inputs.sh --list-countries 2>/dev/null)
-  if [[ -z "$clist" ]]; then say "  (the country list could not be read: R is needed; every country is used)"
-  else
-    echo "$clist" | sed 's/^/      /'; nco=$(echo "$clist" | wc -l | tr -d ' ')
-    while :; do v=$(ask "Countries: numbers separated by spaces or commas (e.g. 2 6 13), or 'all'" all)
-      [[ "$v" == all ]] && break
-      v=$(echo "$v" | tr ',' ' '); local x okc=1; for x in $v; do [[ "$x" =~ ^[0-9]+$ ]] && (( x >= 1 && x <= nco )) || okc=0; done
-      (( okc )) && [[ -n "$v" ]] && break; say "  numbers from 1 to $nco, e.g. 2 6 13, or 'all'"; done
-    if [[ "$v" != all ]]; then area="--countries=$(echo $v | tr ' ' ',')"
-      say "  chosen: $(for x in $v; do echo "$clist" | awk -v n="$x" '$1 == n { $1 = ""; sub(/^ +/, ""); sub(/ +[0-9]+ cells$/, ""); print }'; done | paste -sd ',' - | sed 's/,/, /g')"; fi
+  if [[ $db == calibration ]]; then
+    while :; do v=$(ask "Rows of the calibration table (a:b, e.g. 1:50)" 1:50); [[ "$v" =~ ^[0-9]+:[0-9]+$ ]] && break; say "  a:b, e.g. 1:50"; done
+    rows="--rows=$v"
   fi
-  if [[ $db == final ]]; then
-    say "  The final database has sets only for provinces with observed yields; the other cells are uncovered."
-    [[ "$(pick "Cells of provinces without a calibrated set" 1 "take the set of the nearest covered cell (all 2,359 cells simulated)" \
-      "leave them out (each province on its own cells only)")" == leave* ]] && fill="--fill=none"
-  fi
-  local wx="--weather=w5e5" r
-  if [[ "$(pick "Weather" 1 "W5E5 1979-2017 (the calibration and final run)" "MIROC6 1960-2018, one realization folder")" == MIROC6* ]]; then
-    while :; do r=$(ask "Folder of one realization (holds <GridID>6061.WTH files)" "${MIROC_HIST_DIR:-}/r1")
-      ls "$r"/*6061.WTH >/dev/null 2>&1 && break; say "  no *6061.WTH files in '$r'"; done
-    wx="--weather=miroc --realization=$r"
-  fi
-  local out; out=$(ask "Output folder (outside the package is fine; a folder of a few GB)" "${WORK_BASE:-$PKG/work}/wa_inputs")
-  [[ -e "$out" ]] && say "  $out exists: finished run folders in it are kept, the rest is written."
-  # the batch plan: the same numbers as the calibration (runs of all cells); the final run's province runs are shorter.
-  # The number of runs comes from the generator's own check (rows, study area and fill applied).
-  local cmd="bash slurm/generate_inputs.sh --crops=$(echo $crops | tr ' ' ',') --db=$db $rows $area $fill $wx --out=$out" tot
+  local area=""; local nco; nco=$(bash slurm/generate_inputs.sh --list-countries 2>/dev/null | wc -l | tr -d ' ')
+  [[ $(echo "${nums//,/ }" | wc -w) -lt ${nco:-16} ]] && area="--countries=$nums"
+  local out; out=$(ask "Output folder (a new folder for each study area)" "${WORK_BASE:-$PKG/work}/wa_inputs_$(date +%Y%m%d)")
+  [[ -e "$out" ]] && say "  $out exists: finished folders in it are kept, the rest is written."
+  local cmd="bash slurm/generate_inputs.sh --crops=$(echo $crops | tr ' ' ',') --db=$db $rows $area --out=$out" tot
   tot=$($cmd --dry-run 2>/dev/null | sed -n 's/.* in \([0-9][0-9]*\) run folders.*/\1/p')
   [[ -n "$tot" ]] || { run "$cmd --dry-run"; say "  The check failed (message above): nothing written."; return; }
   suggest Maize "$tot"; [[ " $crops " == *" Cassava "* ]] && suggest Cassava "$tot"
-  plan_parallel "running the generated inputs" "$tot" "$S_PER" "$S_TASKS" "${PAR_CORES:-$CORES}" "$(hms "$S_TIME")" "$S_NODES"
+  plan_parallel "running the input files" "$tot" "$S_PER" "$S_TASKS" "${PAR_CORES:-$CORES}" "$(hms "$S_TIME")" "$S_NODES"
   cmd="$cmd --cores=$P_CORES --at-once=$P_AT"                     # runs per task and time: per crop, unless changed here
   [[ "$P_CHANGED" == 1 ]] && cmd="$cmd --runs-per-task=$P_PER --time=$P_TIME"
   run "$cmd --dry-run" || { say "  The check failed (message above): nothing written."; return; }
   local where="here"; (( tot > 200 )) && [[ "${SCHEDULER:-slurm}" != local ]] && where="job"
-  say "  Writing takes about 3-5 seconds per run on one core ($tot runs)."
-  where=$(pick "Write the files" "$([[ $where == job ]] && echo 2 || echo 1)" "here, now, on 4 cores (a few hundred runs at most)" "in a SLURM job on $P_CORES cores (many runs)")
-  if [[ "$where" == in* ]]; then run "$cmd --submit" && plog "input generation" "$crops" "$db $rows $area $fill into $out (job)" "$LAST_JOBS"
-  else run "$cmd --gen-cores=4" && plog "input generation" "$crops" "$db $rows $area $fill into $out" ""; fi
-  say "  Files: $out/<Crop>/<run_id>/   batch files: $out/submit_all.sh (SLURM), $out/run_local.sh (this machine)"
+  say "  Writing takes about 3-5 seconds per folder on one core ($tot folders)."
+  where=$(pick "Write the files" "$([[ $where == job ]] && echo 2 || echo 1)" "here, now, on 4 cores (a few hundred folders at most)" "in a SLURM job on $P_CORES cores (many folders)")
+  if [[ "$where" == in* ]]; then run "$cmd --submit" && plog "input generation" "$crops" "$db $rows $area into $out (job)" "$LAST_JOBS"
+  else run "$cmd --gen-cores=4" && plog "input generation" "$crops" "$db $rows $area into $out" ""; fi
+  say "  Files: $out/<Crop>/<run_id>/   run them: bash $out/submit_all.sh (SLURM) or bash $out/run_local.sh (this machine)"
 }
 
 # ---- 2. reproduction check -----------------------------------------------------------------------------------------------------
@@ -852,7 +862,9 @@ now_line() {
 LAST_JOBS=""
 while true; do
   say; now_line
+  area_line
   say "${B}DSSAT West Africa: what do you want to do?${N}"
+  say "   0) study area: choose your countries"
   say "   1) input generation: every DSSAT input file (FileX, .CUL, soil, weather links, DSSBatch) and the batch files to run them"
   say "   2) smoke test: does this cluster reproduce the project"
   say "   3) calibration: rows of the calibration databases (a few to test, or all); finished runs are skipped"
@@ -863,7 +875,7 @@ while true; do
   c=$(ask "Choice" q)
   RECORD=""
   case "$c" in
-    1) do_inputs ;; 2) do_smoke ;; 3) do_calibration ;; 4) do_best ;; 5) do_final ;; 6) do_scen ;; 7) do_status ;; 8) do_results ;;
+    0) newrecord study_area; do_area ;; 1) do_inputs ;; 2) do_smoke ;; 3) do_calibration ;; 4) do_best ;; 5) do_final ;; 6) do_scen ;; 7) do_status ;; 8) do_results ;;
     9) do_check ;; p|P) change_pkg; show_site ;; h|H) do_help ;; s|S) show_site; for c in $CROPS_ALL; do show_db "$c"; done ;; q|Q) exit 0 ;; *) say "?" ;;
   esac
   [[ -n "$RECORD" ]] && say "(record: ${RECORD#$PKG/})"

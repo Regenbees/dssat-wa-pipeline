@@ -1,0 +1,71 @@
+# =============================================================================
+# Created by : Ponraj
+# Dated on   : 2026-12-15
+# Project    : DSSAT West Africa calibration and climate-scenario pipeline
+# File       : container/dssat_wa_source.def
+# =============================================================================
+# APPTAINER RECIPE THAT BUILDS THE WHOLE RUNTIME FROM SOURCE ON THE CLUSTER: the same steps as container/Dockerfile (DSSAT 4.8
+# compiled from github.com/DSSAT at a fixed version, R 4.3.2 and every R package of the pipeline), without Docker and without
+# the published image. Run from the root of a clone (the %files paths are relative to it):
+#   apptainer build --fakeroot dssat_wa.sif container/dssat_wa_source.def
+#   (tools/fresh_install.sh --container=build does this; it takes 30-90 minutes, mostly the R packages)
+# The DSSAT version: DSSAT_REF below (the same default as the Dockerfile). Test the image: apptainer test dssat_wa.sif
+Bootstrap: docker
+From: rocker/r-ver:4.3.2
+
+%files
+    scripts/00_install_deps.R /tmp/deps/scripts/00_install_deps.R
+    config /tmp/deps/config
+
+%environment
+    export DSSAT_EXE=/opt/dssat/dscsm048
+    export PATH=/opt/dssat:$PATH
+    export R_LIBS_USER=/nonexistent
+
+%post
+    set -eux
+    DSSAT_REF=v4.8.5.62; DSSAT_DATA_REF=""
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        gfortran cmake make git ca-certificates \
+        libgdal-dev libgeos-dev libproj-dev libsqlite3-dev libudunits2-dev \
+        libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev \
+        zip unzip rsync procps bc
+    rm -rf /var/lib/apt/lists/*
+    # ---- DSSAT: the same steps as hpc/build_dssat.sh and the Dockerfile ----
+    P=/opt/dssat; S=/tmp/dssat-src
+    git clone -q https://github.com/DSSAT/dssat-csm-os.git "$S"; git -C "$S" checkout -q "$DSSAT_REF"
+    git clone -q https://github.com/DSSAT/dssat-csm-data.git /tmp/dssat-data
+    if [ -n "$DSSAT_DATA_REF" ]; then git -C /tmp/dssat-data checkout -q "$DSSAT_DATA_REF"; fi
+    cp -r /tmp/dssat-data/* "$S/Data/"
+    printf 'program t\nend program t\n' > /tmp/t.f90
+    if ! gfortran -static /tmp/t.f90 -o /tmp/t >/dev/null 2>&1; then sed -i '/-static/ s/^/#/' "$S/cmake/Modules/SetFortranFlags.cmake"; fi
+    mkdir -p "$S/build" "$P"; cd "$S/build"
+    cmake .. -DCMAKE_INSTALL_PREFIX="$P" -DCMAKE_Fortran_COMPILER="$(command -v gfortran)" -DCMAKE_BUILD_TYPE=RELEASE > /dev/null
+    make -j"$(nproc)" > /dev/null
+    cp bin/dscsm048 "$P/"; cp -r "$S/Data/"* "$P/"
+    sed -i "s#/usr/local#$P#g" "$P/DSSATPRO.L48"
+    cd "$P/Maize" && "$P/dscsm048" A UFGA8201.MZX > /dev/null; test -s "$P/Maize/Summary.OUT"; rm -f "$P"/Maize/*.OUT
+    { echo "DSSAT built $(date -u '+%F %T') UTC in the container image (container/dssat_wa_source.def, built on the cluster)"
+      echo "dssat-csm-os   $(git -C "$S" rev-parse HEAD) ($DSSAT_REF)"
+      echo "dssat-csm-data $(git -C /tmp/dssat-data rev-parse HEAD) (${DSSAT_DATA_REF:-default branch at build time})"
+      echo "compiler       $(gfortran --version | head -1)"; } > "$P/BUILD_INFO.txt"
+    rm -rf "$S" /tmp/dssat-data /tmp/t*; chmod -R a+rX "$P"
+    # ---- R packages: the recorded versions (config/r_packages.csv) when the file exists, else the frozen CRAN of this R ----
+    if [ -f /tmp/deps/config/r_packages.csv ]; then Rscript /tmp/deps/scripts/00_install_deps.R --pinned
+    else Rscript /tmp/deps/scripts/00_install_deps.R; fi
+    Rscript -e 'for (p in c("data.table","R.utils","terra","sf","ggplot2","patchwork","writexl","readxl","yaml","jsonlite")) stopifnot(requireNamespace(p, quietly = TRUE))'
+    Rscript -e 'ip <- installed.packages()[, c("Package","Version")]; write.csv(ip, "/opt/R_PACKAGES_IN_IMAGE.csv", row.names = FALSE)'
+    rm -rf /tmp/deps /tmp/downloaded_packages
+
+%runscript
+    exec /usr/local/bin/Rscript "$@"
+
+%test
+    cat /opt/dssat/BUILD_INFO.txt
+    T=$(mktemp -d); cp -r /opt/dssat/Maize/. /opt/dssat/DSSATPRO.L48 /opt/dssat/MODEL.ERR "$T"/
+    cd "$T" && /opt/dssat/dscsm048 A UFGA8201.MZX > /dev/null && test -s Summary.OUT && echo "DSSAT OK"
+    /usr/local/bin/Rscript -e 'for (p in c("data.table","terra","sf")) stopifnot(requireNamespace(p, quietly = TRUE)); cat("R packages OK\n")'
+
+%labels
+    Author Ponraj
