@@ -23,6 +23,9 @@
 #   --fill=nearest      cells of provinces without a calibrated set take the set of the nearest covered cell, so the final
 #                       database covers all 2,359 cells (default) | --fill=none: each province on its own cells only
 #   --out=<folder>      where to write (default $WORK_BASE/wa_inputs); an existing folder is continued, finished runs kept
+#   --sowing=fixed      fixed sowing dates (default) | --sowing=auto: calibrated automatic sowing per grid cell (PLANT=F, the
+#                       settings of calibration_db/autoplant/<Crop>_autosow_calib_cells.csv, simulation start 50 days before
+#                       the window); cassava, and rice cells that are irrigated, are not in those files and keep fixed dates
 #   --weather=w5e5      W5E5 1979-2017 (default) | --weather=miroc --realization=<folder with <GridID>6061.WTH files> (1960-2018)
 #   parallel settings of the batch files (the menu suggests them; see docs/PARALLEL.md):
 #   --cores=N           cores of one task = runs side by side in one task      (default CORES_PER_NODE of the site file)
@@ -45,11 +48,11 @@ cd "$(dirname "$0")/.."
 PKG="$(pwd)"
 source slurm/config.env
 CROPS="Maize,Rice,Sorghum,PearlMillet,Cassava"; DBK=final; ROWS=""; CTRY=""; FILL=nearest; OUT="${WORK_BASE:-$PKG/work}/wa_inputs"; WX=w5e5; REAL=""
-PCORES=""; PPER=""; PAT=10; PTIME=""; GCORES=""; SUBMIT=0; DRY=0; ARGS=()
+PCORES=""; PPER=""; PAT=10; PTIME=""; GCORES=""; SUBMIT=0; DRY=0; ARGS=(); SOW=fixed
 for a in "$@"; do
   case "$a" in
     --crops=*) CROPS="${a#*=}" ;; --db=*) DBK="${a#*=}" ;; --rows=*) ROWS="${a#*=}" ;; --out=*) OUT="${a#*=}" ;;
-    --countries=*) CTRY="${a#*=}" ;; --fill=*) FILL="${a#*=}" ;;
+    --countries=*) CTRY="${a#*=}" ;; --fill=*) FILL="${a#*=}" ;; --sowing=*) SOW="${a#*=}" ;;
     --list-countries) load_modules "${R_MODULE:-}"; exec $R_BIN scripts/96_generate_inputs.R --list-countries "$PKG" ;;
     --weather=*) WX="${a#*=}" ;; --realization=*) REAL="${a#*=}" ;;
     --cores=*) PCORES="${a#*=}" ;; --runs-per-task=*) PPER="${a#*=}" ;; --at-once=*) PAT="${a#*=}" ;; --time=*) PTIME="${a#*=}" ;;
@@ -70,6 +73,7 @@ isint "$PAT" || fail "--at-once must be a whole number of 1 or more (got '$PAT')
 [[ -z "$PTIME" || "$PTIME" =~ ^([0-9]+-)?[0-9]{1,3}:[0-9]{2}:[0-9]{2}$ ]] || fail "--time must be HH:MM:SS (got '$PTIME')"
 [[ -z "$ROWS" || "$ROWS" =~ ^[0-9]+:[0-9]+$ ]] || fail "--rows must be a:b, e.g. 1:50 (got '$ROWS')"
 [[ "$FILL" == nearest || "$FILL" == none ]] || fail "--fill is nearest or none (got '$FILL')"
+[[ "$SOW" == fixed || "$SOW" == auto ]] || fail "--sowing is fixed or auto (got '$SOW')"
 [[ "$CTRY" != *\'* && "$CTRY" != *'"'* ]] || fail "--countries: give the numbers of --list-countries for names with quotes (e.g. Cote d'Ivoire)"
 
 # the weather of the runs, exactly as the run scripts set it; every scenario switch is cleared (fixed sowing, project management)
@@ -81,6 +85,11 @@ case "$WX" in
          REAL="$(cd "$REAL" && pwd)"; export WEATHER_DIR="$REAL" WEATHER_SUFFIX=6061 SIM_Y0=1960 SIM_Y1=2018; WXT="MIROC6 1960-2018 ($REAL)" ;;
   *) fail "--weather is w5e5 or miroc (got '$WX')" ;;
 esac
+SOWT="fixed dates (calendar date + calibrated offset)"
+if [[ "$SOW" == auto ]]; then   # the same switches as slurm/submit_all_autosow.sh and the final run (submit_final_run.sh --sowing=auto)
+  export AUTO_CELL_FILE="calibration_db/autoplant/{crop}_autosow_calib_cells.csv" SPINUP_DAYS=50
+  SOWT="automatic per grid cell (calibrated settings, start 50 days before the window); cassava and irrigated rice: fixed dates"
+fi
 
 dbfile() {  # dbfile crop -> path of its run database (relative to the package when inside it)
   case "$DBK" in final) echo "calibration_db/$1_final_run_db.csv" ;; calibration) echo "calibration_db/$1_calibration_db.csv" ;; *) echo "${DBK//\{Crop\}/$1}" ;; esac
@@ -96,7 +105,7 @@ load_modules "${R_MODULE:-}"
 SEL=(--fill="$FILL"); [[ -n "$CTRY" ]] && SEL+=(--countries="$CTRY"); [[ -n "$ROWS" ]] && SEL+=(--rows="$ROWS")
 put() { printf -v "$1_$2" '%s' "$3"; }; get() { local v="$1_$2"; echo "${!v}"; }   # per-crop values (bash 3.2: no associative arrays)
 echo "Input generation -> $OUT"
-echo "  weather   $WXT;  sowing: fixed dates (calendar date + calibrated offset)"
+echo "  weather   $WXT;  sowing: $SOWT"
 for c in "${CL[@]}"; do
   f=$(dbfile "$c"); [[ -f "$f" ]] || fail "$c: run database $f not found"
   n=$(( $(wc -l < "$f") - 1 )); a=1; b=$n

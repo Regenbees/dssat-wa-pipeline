@@ -32,7 +32,7 @@ IFS=',' read -ra CROPS <<< "${FINAL_CROPS:-Maize,Rice,Cassava,PearlMillet,Sorghu
 i=$(( SLURM_ARRAY_TASK_ID - 1 ))
 if (( i >= ${#CROPS[@]} )); then echo "task $SLURM_ARRAY_TASK_ID is beyond the ${#CROPS[@]} crop(s) - nothing to do"; exit 0; fi
 CROP=${CROPS[$i]}
-DB="calibration_db/${CROP}_final_run_db.csv"
+DB="calibration_db/${CROP}_final_run_db${FINAL_DB_TAG:+_$FINAL_DB_TAG}.csv"   # FINAL_DB_TAG=area: the run database of the study area (submit_final_run.sh --countries)
 [[ -f "$DB" ]] || { echo "ERROR: missing $DB - run scripts/77_build_final_run.R first"; exit 1; }
 N=$(( $(wc -l < "$DB") - 1 ))
 export RESULTS_DIR=results_finalrun

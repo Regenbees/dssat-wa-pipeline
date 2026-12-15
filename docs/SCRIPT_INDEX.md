@@ -205,7 +205,7 @@ On the cluster, `hpc/*.sh` and `hpc/*.sbatch` are deployed to `slurm/`, and `hpc
 | `scripts/94b_collect_practice_evidence.R` | PRACTICE EVIDENCE (2026-10-23). Turns the single-scenario pilots (the same coefficient sets simulated under several water practices in each province,
  |
 | `scripts/95_compare_calibrations.R` | COMPARE TWO ALLOCATED CALIBRATIONS PROVINCE BY PROVINCE (2026-10-24). Both must have been finalized (92_irrigation_recalibration.R finalize --variant= |
-| `scripts/96_generate_inputs.R` | INPUT GENERATION (2026-12-14, menu step 1): one ready-to-run folder per run (FileX, .CUL, WA.SOL, weather links, DSSATPRO, DSSBatch.v48), made by prepare_row() and stage_iteration() of hpc_common.R; nothing is run. Study area by country (--countries, --list-countries); cells of provinces without a set take the nearest covered cell's set (--fill=nearest, all 2,359 cells). |
+| `scripts/96_generate_inputs.R` | INPUT GENERATION (2026-12-14; menu steps 1 and 3): one ready-to-run folder per run (FileX, .CUL, WA.SOL, weather links, DSSATPRO, DSSBatch.v48), made by prepare_row() and stage_iteration() of hpc_common.R; nothing is run. Study area by country (--countries, --list-countries); cells of provinces without a set take the nearest covered cell's set (--fill=nearest, all 2,359 cells). --write-cells / --write-db: only the cells, or the run database, of the study area (menu steps 1 and 3). |
 
 ## K. Cluster jobs and submit scripts (hpc/ -> slurm/)
 
@@ -213,7 +213,7 @@ On the cluster, `hpc/*.sh` and `hpc/*.sbatch` are deployed to `slurm/`, and `hpc
 |---|---|
 | `tools/fresh_install.sh` | FRESH INSTALLATION (2026-12-15): deletes the clone, package and scratch folder of one site file (asks; keeps site files and weather), clones from GitHub, downloads or compiles the container, builds and checks the package. |
 | `container/dssat_wa_source.def` | Apptainer recipe (2026-12-15) that compiles the runtime from source on the cluster: DSSAT 4.8 from github.com/DSSAT and R 4.3.2 with every package (same steps as container/Dockerfile). |
-| `hpc/generate_inputs.sh` | INPUT GENERATION (2026-12-14, menu step 1): writes every DSSAT input file of a set of runs and the batch files that run them (run_<Crop>.sbatch, submit_all.sh, run_local.sh, run_one.sh), with chosen parallel settings; here or as a SLURM job. Options --countries= (numbers or names), --list-countries, --fill=nearest|none. |
+| `hpc/generate_inputs.sh` | INPUT GENERATION (2026-12-14; menu steps 1 and 3): writes every DSSAT input file of a set of runs and the batch files that run them (run_<Crop>.sbatch, submit_all.sh, run_local.sh, run_one.sh), with chosen parallel settings; here or as a SLURM job. Options --countries= (numbers or names), --list-countries, --fill=nearest|none. |
 | `hpc/collect_filex_calibration.sh` | FILEX + CALIBRATION DATABASES FOR THE LOCAL COMPUTER (2026-10-14). Run on the CLUSTER. Builds one arranged folder: |
 | `hpc/collect_scenario_package.sh` | COLLECT EVERYTHING FOR THE LOCAL COMPUTER IN ONE ARRANGED FOLDER (2026-10-14). Run on the CLUSTER after the scenario tables are |
 | `hpc/hpc_benchmark_maize.R` | STANDALONE, INTERACTIVE timing benchmark for Maize -- run inside a `salloc` |

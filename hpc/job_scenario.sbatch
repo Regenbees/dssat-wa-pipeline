@@ -33,7 +33,7 @@ cd "$PKG_ROOT"
 LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" "$SCEN_MANIFEST")
 [[ -n "$LINE" ]] || { echo "no manifest line $SLURM_ARRAY_TASK_ID in $SCEN_MANIFEST"; exit 1; }
 IFS=',' read -r SCEN REAL CROP <<< "$LINE"
-DB="calibration_db/${CROP}_final_run_db.csv"
+DB="calibration_db/${CROP}_final_run_db${FINAL_DB_TAG:+_$FINAL_DB_TAG}.csv"   # FINAL_DB_TAG=area: the run database of the study area (submit_final_run.sh --countries)
 [[ -f "$DB" ]] || { echo "ERROR: missing $DB (build it with scripts/77_build_final_run.R)"; exit 1; }
 WDIR="$SCEN_LINKS/$SCEN/$REAL"
 [[ -d "$WDIR" ]] || { echo "ERROR: missing weather folder $WDIR"; exit 1; }

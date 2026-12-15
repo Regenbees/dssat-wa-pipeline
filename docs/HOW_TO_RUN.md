@@ -37,7 +37,7 @@ anything:
 | container file | one file (about 610 MB) with R, DSSAT and all R packages, so the cluster needs no R; downloaded there if missing | `<package folder>/containers/dssat_wa.sif` | `CONTAINER` |
 | apptainer module | apptainer runs the container; the module that provides it (empty when the command `apptainer` already works) | the newest `apptainer` module | `CONTAINER_MODULE` |
 | weather folder | the W5E5 weather (2,359 `.WTH` files, 1.3 GB), sent separately; copy it to the cluster and give the folder. The package links to it; asked again until the folder holds `*.WTH` files | none | `W5E5_DIR` |
-| historical and hist-nat weather folders | the MIROC6 climate model weather of the climate scenarios (menu 6), sent separately: one subfolder per realization with its `*.WTH` files. Optional: leave empty if you run no scenarios (add later with `--hist= --histnat= --code-only`); a folder holding both `hist-nat/` and `historicalssp245/` may be given at the first question | the PIK shared folders when `pik_hpc2024` is copied | `MIROC_HIST_DIR`, `MIROC_HISTNAT_DIR` (linked as `MIROC_SRC`) |
+| historical and hist-nat weather folders | the MIROC6 climate model weather of the final run (menu 3), sent separately: one subfolder per realization with its `*.WTH` files. Optional: leave empty if you run no scenarios (add later with `--hist= --histnat= --code-only`); a folder holding both `hist-nat/` and `historicalssp245/` may be given at the first question | the PIK shared folders when `pik_hpc2024` is copied | `MIROC_HIST_DIR`, `MIROC_HISTNAT_DIR` (linked as `MIROC_SRC`) |
 
 Every answer except the apptainer module is required. On a cluster without a site file the SLURM account, partition
 and QOS are required when the cluster uses them: after step 1 the setup tests them with `sbatch --test-only` (nothing is
@@ -105,53 +105,56 @@ a menu instead of typed:
 cd <PKG_ROOT> && bash slurm/menu.sh            # bash slurm/menu.sh --dry-run prints the commands without running them
 ```
 
-Step 0 chooses the study area, step 1 writes inputs only; steps 2 to 5 are connected, each starting from what the step
-before left:
+Step 0 chooses where and what; steps 1 to 3 are connected, each starting from what the step before left.
 
-0. **Study area**: the menu lists the 16 countries of the grid with a number each (1 Benin ... 16 Togo, with their grid
-   cells); type one or several numbers (`2 6 13`) or `all`. The choice is kept in `runs/study_area.txt`, shown at the
-   top of the menu, and used by step 1; choose again at any time.
-1. **Input generation**: writes every DSSAT input file of a set of runs, one folder per run that DSSAT can run as it is
-   (FileX `CAL<cr><k>.SNX`, the `.CUL` with the run's coefficients, `WA.SOL`, links to the weather files, `DSSATPRO`,
-   `MODEL.ERR` and a `DSSBatch.v48` listing every treatment), and the batch files that run them: `run_<Crop>.sbatch` (one
-   SLURM array job per crop), `submit_all.sh`, `run_local.sh` (this machine) and `run_one.sh <folder>`. Nothing is
-   simulated. The menu asks only which parameters (the best parameters, one calibrated set per province; or sets of
-   the calibration table by row, e.g. `1:50`), the crops and the output folder; the weather is W5E5 1979-2017 (as in
-   the calibration; MIROC6 comes with the final run and the scenarios), the sowing dates the calibrated ones.
-   Only the cells of the study area (step 0) are written: each run keeps its cells in those countries; runs with none
-   are left out. **All cells**: the final database has a set only for provinces with observed yields
-   (2,031 to 2,229 of the 2,359 cells, by crop); by default every other cell takes the set of the nearest covered cell,
-   so all 2,359 cells are simulated (`--fill=none` on the command line: each province on its own cells only). `<out>/<Crop>_INPUT_CELLS.csv`
-   lists every cell with its country, province, run and whether it was filled. Same as
-   `bash slurm/generate_inputs.sh [--crops= --db=final|calibration --rows=a:b --countries=2,6,13 --fill=nearest|none --out= --cores= --runs-per-task= --at-once= --time=] [--submit]`
-   (`--list-countries` prints the numbered list, `--help` lists everything). Use a new `--out` folder for another
-   study area: a folder written for other cells is not overwritten (the generator stops and says so). The files are made by the same code the runs use (`prepare_row()` and
-   `stage_iteration()` of `hpc_common.R`). The other steps do not need it.
-2. **Smoke test**: does this cluster reproduce the project (crops that passed are not run again).
-3. **Calibration**: simulates rows of `calibration_db/<Crop>_calibration_db.csv` and scores every run against the
-   observed yields. The menu shows what each database holds (runs, coefficients with their ranges, management factors);
-   the databases are fixed, so to add crops, coefficients or rows edit those files first. Choose `1:50` to test, then
-   `all`: runs that already have a result in the results folder are skipped (`hpc_run_iterations.R --skip-done`), so a
-   calibration can be continued, or a task that hit its time limit resubmitted, without repeating finished runs.
-4. **Best calibration**: one job that ranks every run on the validation (`hpc_collect.R`), picks the best run per
+**Sowing in steps 1 and 3: automatic.** Maize, sorghum, pearl millet and rainfed rice are sown automatically in every
+grid cell with its calibrated setting (`calibration_db/autoplant/<Crop>_autosow_calib_cells.csv`: window around the
+FAO sowing date, soil-water threshold and depth; `PLANT=F`, sown on the last day of the window if the soil never gets
+wet enough; every season starts 50 days before its window). Cassava and the irrigated rice cells are not in those
+files and keep their fixed calibrated dates. `SOWING=fixed` in the site file gives fixed dates everywhere, as before
+(`generate_inputs.sh --sowing=`, `submit_final_run.sh --sowing=`). A calibration results folder holds one sowing mode
+(`<folder>/SOWING.txt`).
+
+0. **Study area and crops**: the menu lists the 16 countries of the grid with a number each (1 Benin ... 16 Togo, with
+   their grid cells); type one or several numbers (`2 6 13`) or `all`, then the crops (numbers 1-5 or names, or `all`).
+   The choice is kept in `runs/study_area.txt`, shown at the top of the menu and used by every later step; choose again
+   at any time.
+1. **Calibration**: for each crop of step 0 the menu asks the rows of its calibration table
+   (`calibration_db/<Crop>_calibration_db.csv`, one row = one coefficient set): `1:50` to test, `all` for everything.
+   It then writes the input files of those rows for the cells of the study area (FileX `CAL<cr><k>.SNX`, the `.CUL`,
+   `WA.SOL`, weather links, `DSSATPRO`, `DSSBatch.v48`, in `<results folder>/inputs/<Crop>/<run_id>/`, with
+   `run_one.sh` and the batch files; a SLURM job) and submits the simulations: every row on every cell of the study area,
+   W5E5 1979-2017, scored against the observed yields there (`hpc_run_iterations.R` with `SENS_GRID_IDS` = the cells,
+   kept in `<results folder>/AREA_CELLS.txt`). A results folder holds one study area; another area needs a new folder.
+   Runs that already have a result are skipped (`--skip-done`), so a calibration can be continued, or a task that hit
+   its time limit resubmitted. Very large sets of input files (more than 500,000 run-cells) are written only after a
+   yes: the simulations do not need them. The menu shows what each database holds (runs, coefficients with their
+   ranges, management factors); to add coefficients or rows edit those files first.
+2. **Best calibration**: one job that ranks every run on the validation (`hpc_collect.R`), picks the best run per
    province and per grid cell with the rasters of that mosaic (`hpc_rasterize_best.R --by=grid`), and writes the best run
    of every province with its coefficients as the table of the final run, `calibration_db/<Crop>_<table>_best_per_region.csv`
    (`hpc_finalize_best.R`; the table is named after the results folder, `results_calib` -> `calib`, never overwritten).
-   Step 3 can submit it to start by itself when the calibration has ended. Crops with no new runs since are skipped.
-5. **Final run**: simulates every province with the newest table of step 4 (else the project's `litfinal`, rice
-   `litirr`), then the validation and the rasters, in one chain of jobs. A crop already run with the same table is skipped;
-   one with a final run but no validation gets only the validation and rasters.
+   Step 1 can submit it to start by itself when the calibration has ended. Crops with no new runs since are skipped.
+3. **Final run**: the newest table of step 2 (else the project's `litfinal`, rice `litirr`) on every cell of the study
+   area: each cell takes its province's set, cells of provinces without one the set of the nearest covered cell
+   (`calibration_db/<Crop>_final_run_db_area.csv`, written by `submit_final_run.sh --countries=`). In one chain of jobs:
+   - W5E5 1979-2017: the input files (`results_finalrun/inputs/`), the simulations, the validation against the observed
+     yields (`results_finalrun/validation/`) and the rasters (`results_finalrun/rasters_final/<Crop>/`);
+   - MIROC6 historical and hist-nat 1960-2018 with the same sets: the menu asks how many realizations (1-50, from r1;
+     0 = none); weather cleaning, simulations, rasters per realization and the ensemble (`results_finalrun_miroc/`).
+   Same as `bash slurm/submit_final_run.sh --crops=Maize --countries=6,16 --inputs --miroc=1 --sowing=auto`.
 
-Each step starts only when the one before is complete. Step 4 needs every run of the rows asked for in step 3 to have
-a result (the menu records the rows in `runs/.calib_<Crop>`; when step 4 was chained after step 3, its job checks this
-again when it starts and stops if a run is missing). Step 5 needs the table of step 4, made after the last calibration
-run; while step 4 is running, step 5 waits. A crop that was never calibrated in the package uses the project's table, or
+Each step starts only when the one before is complete. Step 2 needs every run of the rows asked for in step 1 to have
+a result (the menu records the rows in `runs/.calib_<Crop>`; when step 2 was chained after step 1, its job checks this
+again when it starts and stops if a run is missing). Step 3 needs the table of step 2, made after the last calibration
+run; while step 2 is running, step 3 waits. A crop that was never calibrated in the package uses the project's table, or
 the copied run database only after an explicit yes.
 
-Then 6 (climate scenarios and adaptation, always the `--verify` step first), 7 (jobs), 8 (results and log), 9 (check the
-site file).
+Then 4 (other scenarios on the whole grid: CO2 284 ppm, irrigation / nitrogen, sowing shifted, automatic sowing; always
+the `--verify` step first), 5 (jobs), 6 (results and log), 7 (smoke test: does this cluster reproduce the project; optional),
+8 (check the site file).
 
-**Parallel settings, one function for every step.** Before anything is submitted (steps 1, 3, 5 and 6) the menu shows
+**Parallel settings, one function for every step.** Before anything is submitted (steps 1, 3, 4 and 7) the menu shows
 the parallel settings it suggests: runs per task, cores per task (runs side by side), tasks at once and time per task,
 for example `23 task(s) x 22 runs, 100 cores and 03:41:00 per task, 10 task(s) at once`. Answer `n` to change each
 value (each is checked; a time over `HPC_TIME` or more cores than a node has gives a note). The same function
@@ -178,15 +181,15 @@ also kept with its job files in `runs/<date>_<time>_<what>.txt`, so a run can be
 
 | Step | Needs | Leaves |
 |---|---|---|
-| 1 input generation | a run database | `<out>/<Crop>/<run_id>/` (run folders), `<out>/run_<Crop>.sbatch`, `submit_all.sh`, `run_local.sh` |
-| 2 smoke test | `calibration_db/<Crop>_final_run_db.csv` | `results_smoke/SMOKE_RESULT.csv` |
-| 3 calibration | `calibration_db/<Crop>_calibration_db.csv`; the smoke test passed | `<folder>/<Crop>/summary_task*.csv` (one row per run) |
-| 4 best calibration | runs of step 3 | `<folder>/<Crop>_best_per_region.csv`, `_best_per_grid.csv`, rasters, `calibration_db/<Crop>_<table>_best_per_region.csv` |
-| 5 final run | a table of step 4 or the project's | `results_finalrun/<Crop>/`, `results_finalrun/validation/`, `results_finalrun/rasters_final/` |
-| 6 scenarios | the run database; best after the validation | `results_scen*/<Crop>/` |
+| 0 study area and crops | nothing | `runs/study_area.txt` |
+| 1 calibration | `calibration_db/<Crop>_calibration_db.csv` | `<folder>/inputs/`, `<folder>/<Crop>/summary_task*.csv` (one row per run), `<folder>/AREA_CELLS.txt` |
+| 2 best calibration | runs of step 1 | `<folder>/<Crop>_best_per_region.csv`, `_best_per_grid.csv`, rasters, `calibration_db/<Crop>_<table>_best_per_region.csv` |
+| 3 final run | a table of step 2 or the project's | `results_finalrun/inputs/`, `results_finalrun/<Crop>/`, `validation/`, `rasters_final/`; `results_finalrun_miroc/` |
+| 4 other scenarios | the run database; best after the validation | `results_scen*/<Crop>/` |
+| 7 smoke test | `calibration_db/<Crop>_final_run_db.csv` | `results_smoke/SMOKE_RESULT.csv` |
 
-The package already holds the project's tables and run databases, so on a new cluster 2, 5, 6 is enough; 3 and 4 are for
-recalibrating, and 1 when you want the input files themselves.
+The package already holds the project's tables and run databases, so on a new cluster 0 and 3 are enough; 1 and 2 are
+for recalibrating, and 7 checks that the cluster reproduces the project.
 
 ## 1. Set up the laptop
 

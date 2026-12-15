@@ -24,6 +24,8 @@
 #                cell (by lon/lat, as hpc/autoplant_validation_build.R), so all 2,359 cells are simulated. none: province cells only.
 #   --cores      rows written side by side (default 1)
 #   --count-only print the number of runs and of cells after --rows, --countries and --fill, write nothing
+#   --write-cells=FILE  write only the GridIDs of the study area (comma-separated, one line), e.g. for SENS_GRID_IDS
+#   --write-db=FILE     write only the run database of the study area (the rows kept, target_grid_ids = their cells there)
 #   Rscript scripts/96_generate_inputs.R --list-countries <PKG_ROOT>   numbered list of the countries (number, name, cells)
 #   Weather, years and sowing come from the environment, as in the runs: WEATHER_DIR, WEATHER_SUFFIX, SIM_Y0, SIM_Y1
 #   (default W5E5 1979-2017, fixed sowing dates). A folder that already has its DSSBatch.v48 is skipped (generation resumes);
@@ -100,6 +102,15 @@ if (has_ids) {
   if (length(CSEL) < nrow(CL)) { if (!"target_grid_ids" %in% names(db)) db$target_grid_ids <- NA_character_; db$target_grid_ids[sel] <- paste(cells$GridID, collapse = ",") }
 }
 cells_of <- function(rid) if (has_ids) by_run[[rid]] else cells
+if (!is.na(getarg("write-cells"))) {                  # the GridIDs of the study area, comma-separated (SENS_GRID_IDS of the calibration)
+  writeLines(paste(unique(cells$GridID), collapse = ","), getarg("write-cells"))
+  cat(sprintf("%s: %d cells of the study area -> %s\n", CROP, length(unique(cells$GridID)), getarg("write-cells"))); quit(status = 0)
+}
+if (!is.na(getarg("write-db"))) {                     # the run database of the study area: its rows, each on its cells there (filled)
+  utils::write.csv(db[sel, , drop = FALSE], getarg("write-db"), row.names = FALSE)
+  cat(sprintf("%s: %d run(s), %d cells (%d filled from the nearest covered cell) -> %s\n", CROP, length(sel),
+    sum(!duplicated(cells$GridID)), sum(cells$filled), getarg("write-db"))); quit(status = 0)
+}
 source(file.path(PKG, "scripts", "hpc_common.R"))
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE); OUT <- normalizePath(OUT)
 od <- file.path(OUT, CROP); dir.create(od, recursive = TRUE, showWarnings = FALSE)

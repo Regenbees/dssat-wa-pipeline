@@ -3,6 +3,26 @@
 Created by Ponraj. The comments inside the scripts still carry the dated notes of how each step came about; this file is the
 short version, newest first.
 
+## 2026-12-15 (2): menu in the order of the work; final run with MIROC6
+
+- Menu **0) study area and crops**: countries and crops together (`runs/study_area.txt`, line 4 the crops); every
+  later step uses them without asking again.
+- Menu **1) calibration** (was 3, and absorbs input generation): the rows of each crop's calibration table, then the
+  input files of those rows for the cells of the study area (`<results folder>/inputs/`), then the simulations, on the
+  study area only (`SENS_GRID_IDS` from `<results folder>/AREA_CELLS.txt`; cost and time scale with the cells).
+- Menu **2) best calibration** (was 4).
+- Menu **3) final run** (was 5): on every cell of the study area, cells of provinces without a set taking the nearest
+  province's set; input files, simulations, validation and rasters for W5E5, and in the same go MIROC6 historical and
+  hist-nat (realizations asked, from r1) with cleaning and rasters. New `submit_final_run.sh --countries= --inputs
+  --miroc=N [--miroc-out=]`; the study-area run database is `calibration_db/<Crop>_final_run_db_area.csv`
+  (`96_generate_inputs.R --write-db`), used by the final run and MIROC6 jobs through `FINAL_DB_TAG=area`.
+- Menu 4 other scenarios (MIROC6 moved to 3), 5 status, 6 results, **7 smoke test** (optional, was 2), 8 check site.
+- `96_generate_inputs.R`: `--write-cells=` and `--write-db=`.
+- **Automatic sowing** in steps 1 and 3 (menu default `SOWING=auto`): maize, sorghum, pearl millet and rainfed rice with
+  their calibrated per-cell setting (`calibration_db/autoplant/<Crop>_autosow_calib_cells.csv`, `PLANT=F`, start 50 days
+  before the window); cassava and irrigated rice keep fixed dates. New `--sowing=auto|fixed` in `generate_inputs.sh`
+  and `submit_final_run.sh` (default fixed); `SOWING=fixed` in the site file restores fixed dates in the menu.
+
 ## 2026-12-15: study area as menu step 0, simpler step 1, fresh installation
 
 - Menu **0) study area**: choose your countries once (numbered list, several at a time); kept in
